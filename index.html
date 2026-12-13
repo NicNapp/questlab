@@ -426,6 +426,13 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .ccard.locked{border-style:dashed;opacity:.75}.ccard.on{box-shadow:0 0 0 2px var(--xp),0 0 20px rgba(255,216,74,.35)}
 .ccard .cpic{width:96px;height:96px}.ccard small{color:var(--mute);font-size:12px;font-weight:700}.ccard small.cab{color:#9dffd6}
 .ccard .btn{margin-top:auto;padding:6px 14px;min-height:38px;font-size:14px}
+.ghero{display:flex;flex-direction:column;align-items:center;text-align:center}.ghfig{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center}.ghfig img,.ghfig svg{height:100%;width:auto}
+.gbadge{position:absolute;right:-8px;bottom:12px;display:flex;flex-direction:column;gap:4px}.gbadge span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(10,15,44,.8);border:2px solid var(--xp);font-size:22px;box-shadow:0 0 10px rgba(255,216,74,.5)}
+.pfigw{position:relative}.pfigw .gbadge span{width:30px;height:30px;font-size:16px}
+.bhero{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.bhfig{position:relative;height:120px;width:70px;flex:none;display:flex;align-items:flex-end;justify-content:center}.bhfig img,.bhfig svg{height:100%;width:auto}.bhfig .gbadge{right:-14px;bottom:0}.bhfig .gbadge span{width:26px;height:26px;font-size:14px}
+.bfxhero{position:absolute;left:2%;bottom:-2%;height:48%;width:30%;display:flex;align-items:flex-end;justify-content:center;animation:hlunge .6s ease-out both;z-index:2}.bfxhero img,.bfxhero svg{height:100%;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}.bfxhero .gbadge span{width:24px;height:24px;font-size:13px}
+@keyframes hlunge{0%{transform:translateX(-40%)}40%{transform:translateX(18%)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.bfxhero{animation:none}}
 .pstage{position:relative;margin-top:14px;padding:18px 10px 0;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgba(255,216,74,.22),transparent 60%),linear-gradient(180deg,rgba(62,232,255,.08),rgba(255,79,163,.08));overflow:hidden}
 .ptitle{text-align:center;font-family:'Dela Gothic One',Impact,sans-serif;font-size:22px;margin-bottom:6px}
 .pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:10px;max-width:760px;margin:0 auto}
@@ -867,7 +874,7 @@ const BKC=[{id:'',n:'Original'},{id:'rot',n:'Rot',h:0},{id:'orange',n:'Orange',h
 const SKIN=[{id:'',n:'Original'},{id:'s1',n:'Sehr hell',c:'#f7d9c4'},{id:'s2',n:'Hell',c:'#eec19a'},{id:'s3',n:'Mittel',c:'#c98e5f'},{id:'s4',n:'Dunkel',c:'#9c6844'},{id:'s5',n:'Sehr dunkel',c:'#70472c'}];
 const bkItems=s=>Object.keys(BK.items||{}).filter(k=>BK.items[k].s===s);
 const bkOn=m=>!!(m.av&&m.av.on&&BK.W);
-const avDef=()=>({on:0,face:'',hair:'',top:'',bottom:'',dress:'',shoes:'',acc:[],hc:'',ct:'',cb:'',cs:'',sk:'',shape:''});
+const avDef=()=>({on:0,face:'',hair:'',top:'',bottom:'',dress:'',shoes:'',acc:[],hc:'',ct:'',cb:'',cs:'',sk:'',shape:'',hand:'',armor:'',back:''});
 const avOf=m=>Object.assign(avDef(),m.av||{});
 const bkSwc=c=>c.id===''?'conic-gradient(var(--soft) 0 100%)':c.dark?'#1b1b24':c.light?'#f4f4f8':c.c||`hsl(${c.h} 80% 50%)`;
 function bkFig(m,cl){return `<img class="${cl||'fig'}" data-bk='${JSON.stringify(avOf(m))}' style="visibility:hidden" alt="Baukasten-Figur">`}
@@ -919,7 +926,7 @@ function bkWarpLayer(img,it,id){const c=document.createElement('canvas');c.width
 const BKR={},BKSHOE=686;
 function bkCompose(av){const key=JSON.stringify(av);if(BKR[key])return BKR[key];
  const tone=SKIN.find(s=>s.id===av.sk&&s.c),H=HAIR.find(h=>h.id===av.hc&&h.d);
- const sel=[];BKO.forEach(s=>{(s==='acc'?av.acc||[]:[av[s]]).forEach(c=>{if(c&&BK.items[c])sel.push(c)})});
+ const AR=av.armor&&BK.items[av.armor],sel=[];['back',...BKO.flatMap(s=>s==='top'?['top','armor']:[s]),'hand'].forEach(s=>{if(AR&&(s==='top'||s==='bottom'||s==='dress'))return;(s==='acc'?av.acc||[]:[av[s]]).forEach(c=>{if(c&&BK.items[c])sel.push(c)})});
  const msk=src=>bkImg(src).then(im=>bkData(im)[2].data).catch(()=>null);
  return BKR[key]=Promise.all([bkImg('img/bk/base.webp'),tone?msk('img/bk/base-k.png'):null,...sel.map(c=>Promise.all([bkImg(`img/bk/${c}.webp`),BK.items[c].k?msk(`img/bk/${c}-k.png`):null,BK.items[c].e?bkImg(`img/bk/${c}-x.png`):null]))]).then(([bi,bk,...L])=>{
   const [c,x,d]=bkData(bi),fs=JAW[av.shape]?av.shape:'',B0=fs?d.data.slice():null;/* Standardschuhe sind Teil der Grundfigur: ohne eigenes Schuh-Teil die Schuhe der Grundfigur (unterster Bereich) einfärben */
@@ -931,7 +938,7 @@ function bkCompose(av){const key=JSON.stringify(av);if(BKR[key])return BKR[key];
    if(er){x.globalCompositeOperation='destination-out';if(wf)x.drawImage(bkWarpLayer(er,it,fs),0,0);else x.drawImage(er,it.x,it.y,it.w,it.h);x.globalCompositeOperation='source-over'}
    if(it.s==='hair'){if(fs)bkJawCut(p,it,fs,B0);bkHair(p,K,H)}
    else{const C=BKC.find(q=>q.id===(it.s==='top'||it.s==='dress'?av.ct:it.s==='bottom'?av.cb:it.s==='shoes'?av.cs:''));if(C)bkCloth(p,K,it,C)}
-   bkSkin(p,K,tone);lx.putImageData(ld,0,0);if(wf)x.drawImage(bkWarpLayer(lc,it,fs),0,0);else x.drawImage(lc,it.x,it.y,it.w,it.h)});
+   bkSkin(p,K,tone);lx.putImageData(ld,0,0);if(it.s==='back')x.globalCompositeOperation='destination-over';if(wf)x.drawImage(bkWarpLayer(lc,it,fs),0,0);else x.drawImage(lc,it.x,it.y,it.w,it.h);x.globalCompositeOperation='source-over'});
   return c.toDataURL('image/webp',.92)})}
 /* Vorschaubild: Teil auf der Grundfigur, auf den Bereich des Teils zugeschnitten */
 const BKT={};
@@ -1229,8 +1236,61 @@ CK.forEach(k=>CEQ[k].forEach(([n,ic],j)=>EQ.push({id:k+'-'+j,n,sl:'hand',ic,r:['
 const EQM=Object.fromEntries(EQ.map(e=>[e.id,e]));
 const eqArt=(it,cl)=>XIMG['eq-'+it.id]?`<img class="${cl||'eqi'}" src="${XIMG['eq-'+it.id]}" alt="${it.n}">`:`<span class="${cl||'eqi'}" aria-hidden="true">${it.ic}</span>`;
 
+/* ---------- Figuren-Ausrüstung: sichtbar an der Baukasten-Figur (Hand vorne, Rüstung statt Kleidung, Rücken hinter der Figur) ---------- */
+/* b = Baukasten-Bild (img/bk/<b>.webp, kommt aus dem Bilderplan), w = Welt, u = Freischaltung: p Münzen | g Ziel (wie Sammelbuch) | boss Beute */
+const GW={f:['Fantasy','🐉'],s:['Sci-Fi','🚀'],a:['Alltag','📱']},GSL={hand:'Hand',armor:'Rüstung',back:'Rücken'};
+const GEAR=[
+ {id:'ritterschwert',b:'W1',w:'f',sl:'hand',r:'c',n:'Ritterschwert',ic:'🗡️',p:90},
+ {id:'sternstab',b:'W2',w:'f',sl:'hand',r:'r',n:'Sternen-Zauberstab',ic:'🪄',p:240},
+ {id:'dreizack',b:'W3',w:'f',sl:'hand',r:'l',n:'Tiefsee-Dreizack',ic:'🔱',boss:'leviaxa'},
+ {id:'lederruestung',b:'P1',w:'f',sl:'armor',r:'c',n:'Abenteurer-Lederrüstung',ic:'🦺',p:120},
+ {id:'magierrobe',b:'P2',w:'f',sl:'armor',r:'e',n:'Sternen-Magierrobe',ic:'🧙',g:{k:'Deutsch',n:25,d:'Schaffe 25 Deutsch-Quests'}},
+ {id:'drachenruestung',b:'P3',w:'f',sl:'armor',r:'l',n:'Drachenschuppen-Rüstung',ic:'🐲',boss:'ignaris'},
+ {id:'heldenumhang',b:'U1',w:'f',sl:'back',r:'r',n:'Heldenumhang',ic:'🧣',p:220},
+ {id:'hydraschild',b:'U2',w:'f',sl:'back',r:'e',n:'Hydra-Schild',ic:'🛡️',boss:'hydrax'},
+ {id:'laserschluessel',b:'W4',w:'s',sl:'hand',r:'c',n:'Laser-Schraubenschlüssel',ic:'🔧',p:90},
+ {id:'holotablet',b:'W5',w:'s',sl:'hand',r:'r',n:'Holo-Tablet',ic:'💠',p:250},
+ {id:'plasmaklinge',b:'W6',w:'s',sl:'hand',r:'e',n:'Plasma-Klinge',ic:'⚡',g:{k:'Mathe',n:25,d:'Schaffe 25 Mathe-Quests'}},
+ {id:'techweste',b:'P4',w:'s',sl:'armor',r:'c',n:'Neon-Techweste',ic:'🦾',p:120},
+ {id:'raumanzug',b:'P5',w:'s',sl:'armor',r:'r',n:'Raumfahrer-Anzug',ic:'🧑‍🚀',p:280},
+ {id:'exoruestung',b:'P6',w:'s',sl:'armor',r:'l',n:'Titan-Exo-Rüstung',ic:'🤖',boss:'gorrak'},
+ {id:'jetpack',b:'U3',w:'s',sl:'back',r:'e',n:'Jetpack',ic:'🚀',g:{k:'days',n:15,d:'Mach an 15 verschiedenen Tagen eine Quest'}},
+ {id:'hoverboard',b:'U4',w:'s',sl:'back',r:'l',n:'Nebel-Hoverboard',ic:'🛹',boss:'morvain'},
+ {id:'influencerhandy',b:'W7',w:'a',sl:'hand',r:'c',n:'Influencer-Handy',ic:'📱',p:80},
+ {id:'mikrofon',b:'W8',w:'a',sl:'hand',r:'r',n:'Bühnen-Mikrofon',ic:'🎤',p:220},
+ {id:'kamera',b:'W9',w:'a',sl:'hand',r:'e',n:'Profi-Kamera',ic:'📷',g:{k:'Englisch',n:25,d:'Schaffe 25 Englisch-Quests'}},
+ {id:'pokal',b:'W10',w:'a',sl:'hand',r:'l',n:'Goldener Pokal',ic:'🏆',g:{k:'rank',n:8,d:'Erreiche Rang 8 in einer Klasse'}},
+ {id:'trainingsanzug',b:'P7',w:'a',sl:'armor',r:'c',n:'Trainingsanzug',ic:'🏃',p:110},
+ {id:'galaoutfit',b:'P8',w:'a',sl:'armor',r:'e',n:'Gala-Outfit',ic:'✨',g:{k:'helps',n:5,d:'Hilf 5-mal anderen (von der Lehrkraft bestätigt)'}},
+ {id:'egitarre',b:'U5',w:'a',sl:'back',r:'r',n:'E-Gitarre',ic:'🎸',p:260},
+ {id:'goldskate',b:'U6',w:'a',sl:'back',r:'l',n:'Goldenes Skateboard',ic:'🛹',g:{k:'boss',n:5,d:'Besiegt 5 Wochen-Bosse, bei denen du mitgetroffen hast'}}
+];
+const GM=Object.fromEntries(GEAR.map(g=>[g.id,g])),GB=Object.fromEntries(GEAR.map(g=>[g.b,g]));
+const gOwn=(m,id)=>(m.gear||[]).includes(id);
+const gImg=g=>!!BK.items[g.b];
+const gBossName=id=>{const B=BOSSES.find(x=>x.id===id);return B?B.n.split(',')[0]:id};
+/* Ziele prüfen (läuft mit sbCheck) */
+function gearCheck(m,s){let ch=0;GEAR.forEach(g=>{if(!g.g||gOwn(m,g.id))return;if((s[g.g.k]||0)>=g.g.n){m.gear.push(g.id);ch=1;
+ celQ(m,{k:'pass',kick:'Ausrüstung freigeschaltet!',big:g.n,sub:g.g.d+': geschafft!',rw:[card(`<span class="eqi big">${g.ic}</span>`,g.n,GW[g.w][0]+' · '+GSL[g.sl],g.r)]})}});return ch}
+function gearWear(m,id){const g=GM[id];if(!g||!gOwn(m,id))return;const w=m.gw=m.gw||{};w[g.sl]=w[g.sl]===g.b?'':g.b}
+/* Kampf-Look: Alltagsfigur + angelegte Ausrüstung. Nur beim Wochen-Boss, auf dem Boss-Treppchen und später im Abenteuer */
+const avBattle=m=>Object.assign(avOf(m),{hand:'',armor:'',back:''},m.gw||{});
+const gWorn=m=>['hand','armor','back'].map(sl=>GB[(m.gw||{})[sl]]).filter(Boolean);
+function heroFig(m,cl){mig(m);const f=bkOn(m)?`<img class="${cl||'fig'}" data-bk='${JSON.stringify(avBattle(m))}' style="visibility:hidden" alt="Kampf-Look">`:figure(m.cls,m.fig||0,wst(m),cl||'fig',look(m));
+ const miss=gWorn(m).filter(g=>!gImg(g)||!bkOn(m));return f+(miss.length?`<div class="gbadge">${miss.map(g=>`<span title="${g.n}">${g.ic}</span>`).join('')}</div>`:'')}
+function gearSec(m){const s=sbStat(m),av=m.gw||{},wf=S.gw||'alle';
+ const card1=g=>{const own=gOwn(m,g.id),on=own&&av[g.sl]===g.b,v=g.g?Math.min(s[g.g.k]||0,g.g.n):0;
+  const how=own?'':g.p?`<button class="btn" data-gbuy="${g.id}" ${m.coins<g.p?'disabled':''}>${g.p} Münzen</button>`:g.g?`<small class="sbg">Ziel: ${g.g.d}</small><div class="bar sbbar"><i style="width:${v/g.g.n*100}%"></i></div><small class="sbn">${v} / ${g.g.n}</small>`:`<span class="chip">Beute von ${gBossName(g.boss)}</span>`;
+  return `<div class="gcard r-${g.r} ${own?'':'nown'} ${on?'on':''}"><div class="gpic"><span class="eqi big">${g.ic}</span></div><div class="gtx"><b>${g.n}</b><small>${RAR[g.r].n} · ${GW[g.w][0]} · ${GSL[g.sl]}</small>${own&&!gImg(g)?'<small class="cab">Bild folgt: bis dahin als Symbol neben deiner Figur</small>':''}</div><div class="gact">${own?`<button class="btn ${on?'':'w'}" data-gwear="${g.id}">${on?'Angelegt':'Anlegen'}</button>`:how}</div></div>`};
+ const L=GEAR.filter(g=>wf==='alle'||g.w===wf).sort((a,b)=>'crel'.indexOf(a.r)-'crel'.indexOf(b.r));
+ return `<div class="split"><div class="box sec ghero"><h2>Dein Kampf-Look</h2><div class="ghfig">${heroFig(m,'fig')}</div><p class="muted" style="margin:0">So trittst du gegen den Wochen-Boss an, später auch im Abenteuer. Im Alltag trägt deine Figur keine Ausrüstung.</p></div>
+ <div class="box sec"><h2>Angelegt</h2><div class="slots">${['hand','armor','back'].map(sl=>{const g=GB[av[sl]];return `<div class="slot ${g?'r-'+g.r:''}"><div class="spic"><span class="eqi big" ${g?'':'style="opacity:.25"'}>${g?g.ic:'＋'}</span></div><small>${GSL[sl]}</small><b>${g?g.n:'leer'}</b></div>`}).join('')}</div></div></div>
+ <div class="box sec"><h2>Ausrüstung für deine Figur <span class="chip">${(m.gear||[]).length} / ${GEAR.length}</span></h2><p class="muted" style="margin-top:0">Gegenstände aus drei Welten für deinen Kampf-Look: in der Hand, als Rüstung (statt Kleidung) und auf dem Rücken. Gewöhnliche und seltene kannst du kaufen, epische verdienst du mit einem Ziel, legendäre mit großen Zielen oder als Beute, wenn die Klasse einen Wochen-Boss besiegt.${bkOn(m)?'':' <b>Tipp:</b> Sichtbar ist die Ausrüstung an der Baukasten-Figur (Garderobe → Baukasten).'}</p>
+ <div class="filt"><button data-gw="alle" class="${wf==='alle'?'on':''}">Alle Welten</button>${Object.entries(GW).map(([k,[n,ic]])=>`<button data-gw="${k}" class="${wf===k?'on':''}">${ic} ${n}</button>`).join('')}</div>
+ ${['hand','armor','back'].map(sl=>`<h3 class="rh" style="margin:14px 0 8px">${GSL[sl]}${sl==='armor'?' <small>ersetzt Oberteil und Hose</small>':sl==='back'?' <small>hinter der Figur</small>':''}</h3><div class="ggrid">${L.filter(g=>g.sl===sl).map(card1).join('')}</div>`).join('')}</div>`}
+
 /* ---------- Konto-Migration ---------- */
-function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.ce=u.ce||{};u.items=u.items||[];u.eq=u.eq||{};u.cq=u.cq||[];u.owned=u.owned||[];
+function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.ce=u.ce||{};u.items=u.items||[];u.eq=u.eq||{};u.gear=u.gear||[];u.gw=u.gw||{};u.cq=u.cq||[];u.owned=u.owned||[];
  if(u.rkPend)delete u.rkPend;if(u.aura==null)u.aura=1;
  CK.forEach(k=>{if(rnk(u,k)>=10)u.comp['m-'+k]=1});return u}
 
@@ -1354,7 +1414,7 @@ function sbCheck(m){if(!m)return;mig(m);const s=sbStat(m);let ch=0;
   if(m.comp[id]){const st=sbStars(id,s);if(st>m.comp[id]&&st<=3){m.comp[id]=st;ch=1;celQ(m,{k:'pass',kick:'Neuer Stern!',big:c.n+' '+'★'.repeat(st),sub:'Die Fähigkeit wird stärker: '+abTxt(c.ab,STARM[st]),rw:[card(compArt(id,'cmp'),c.n+', '+c.t,'★'.repeat(st),c.r)]})}}
   else if(m.ce[id]==null&&v>=SB[id].th[0]){m.ce[id]=s.all;ch=1;const h=HN[c.r];
    celQ(m,{k:'pass',kick:'Ziel erreicht!',big:gen(c.n)+' Ei',sub:'Noch '+h+(h>1?' Quests':' Quest')+', dann schlüpft '+c.n+'.',rw:[card(eggArt(ER[c.r],'egg'),gen(c.n)+' Ei','Ei im Sammelbuch',c.r)]})}});
- if(ch)save();return s}
+ if(gearCheck(m,s))ch=1;if(ch)save();return s}
 function hatchC(m,id){const c=CMAP[id],s=sbStat(m);if(!c||m.comp[id]||m.ce[id]==null||sbLeft(m,id,s)>0)return;
  delete m.ce[id];m.comp[id]=Math.max(1,sbStars(id,s));if(!m.cAct)m.cAct=id;save();celShow({k:'hatch',egg:ER[c.r],id,res:'new',st:m.comp[id]})}
 /* Wahl-Eier (Battle Pass): selbst aussuchen statt Zufall */
@@ -1386,12 +1446,12 @@ function compTab(){const m=me(),act=m.cAct&&ownComp(m,m.cAct)?CMAP[m.cAct]:null,
  ${groups.map(g=>{const L=COMP.filter(c=>c.r===g);return `<h3 class="rh r-${g}">${RAR[g].n} <small>${L.filter(c=>ownComp(m,c.id)).length}/${L.length}</small></h3><div class="cgrid">${L.map(c=>{const o=ownComp(m,c.id),on=m.cAct===c.id;return `<div class="ccard r-${c.r} ${o?'':'locked'} ${on?'on':''}"><div class="cpic">${compArt(c.id,'cmp',!o)}</div><b>${c.n}</b><small>${c.t}</small>${o?`<small class="cab">${abTxt(c.ab,c.r==='m'||c.r==='s'?1:STARM[m.comp[c.id]||1])}</small>${m.comp[c.id]>1?`<span class="stars">${'★'.repeat(m.comp[c.id])}</span>`:''}`:''}${goal(c)}${o?`<button class="btn ${on?'':'w'}" data-cact="${c.id}">${on?'Begleiter':'Mitnehmen'}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
 
 /* ---------- Ausrüstung ---------- */
-function gearTab(){const m=me(),R=rnk(m);
+function gearTab(){const m=me(),R=rnk(m);const GS=gearSec(m);
  const it=e=>{const own=m.items.includes(e.id),on=m.eq[e.sl]===e.id,lockR=e.rk&&R<e.rk,wrong=e.cls&&e.cls!==m.cls;
   return `<div class="gcard r-${e.r} ${own?'':'nown'} ${on?'on':''}"><div class="gpic">${eqArt(e,'eqi big')}</div><div class="gtx"><b>${e.n}</b><small>${RAR[e.r].n} · ${SLN[e.sl]}</small><small class="cab">${abTxt(e.ab)}</small></div><div class="gact">${own?(wrong?'<span class="muted">Nur für '+CL[e.cls].n+'</span>':`<button class="btn ${on?'':'w'}" data-equip="${e.id}">${on?'Ausgerüstet':'Ausrüsten'}</button>`):e.bp?`<span class="chip">Battle Pass · Stufe ${e.bp}</span>`:lockR?`<span class="chip">ab Rang ${e.rk}</span>`:`<button class="btn" data-buyeq="${e.id}" ${m.coins<e.p?'disabled':''}>${e.p} Münzen</button>`}</div></div>`};
  const slot=s=>{const e=EQM[m.eq[s]],ok=e&&(!e.cls||e.cls===m.cls);return `<div class="slot ${ok?'r-'+e.r:''}"><div class="spic">${ok?eqArt(e,'eqi big'):'<span class="eqi big" style="opacity:.25">＋</span>'}</div><small>${SLN[s]}</small><b>${ok?e.n:'leer'}</b></div>`};
  const B=boni(m);
- return `<div class="box sec"><h2>Ausgerüstet</h2><div class="slots">${['hand','acc','charm'].map(slot).join('')}</div>
+ return GS+`<div class="box sec"><h2>Bonus-Gegenstände</h2><p class="muted" style="margin-top:0">Diese Gegenstände sieht man nicht an der Figur. Dafür geben sie dir kleine Boni.</p><div class="slots">${['hand','acc','charm'].map(slot).join('')}</div>
  <div class="abx" style="margin-top:12px"><b>✦ Aktive Boni</b>${B.length?B.map(b=>`<small><b>${esc(b.src)}:</b> ${abTxt(b,b.mu)}</small>`).join(''):'<small>Noch keine. Rüste Gegenstände aus oder nimm einen Begleiter mit.</small>'}${B.length?'<small>Alle XP-Boni zusammen höchstens +50 %.</small>':''}</div></div>
  <div class="box sec"><h2>Klassen-Ausrüstung: ${CL[m.cls].n}</h2><p class="muted" style="margin-top:0">Verstärkt deinen Klassen-Bonus (${CL[m.cls].pn.replace('+10 % XP auf ','')}). Wird mit höherem Rang freigeschaltet.</p><div class="ggrid">${EQ.filter(e=>e.cls===m.cls).map(it).join('')}</div></div>
  ${['hand','acc','charm'].map(s=>`<div class="box sec"><h2>${{hand:'Waffen & Zauberstäbe',acc:'Accessoires',charm:'Glücksbringer'}[s]}</h2><div class="ggrid">${EQ.filter(e=>e.sl===s&&!e.cls).map(it).join('')}</div></div>`).join('')}
@@ -1479,9 +1539,9 @@ function bossFx(o){const s=bossState(),B=s.B,img=BIMG[B.id],el=document.createEl
  const hp0=o.hp0,hp1=s.tot-s.got;
  el.innerHTML=`<div class="bfxin"><div class="bfxk">${o.hit?(o.crit?'Kritischer Treffer!':'Treffer!'):'Verfehlt!'}</div>
  <div class="bfxst" style="--bc:${B.c}"><div class="bfxboss">${img?`<img src="${img}" alt="${B.n}">`:`<svg viewBox="0 0 240 240">${B.svg}</svg>`}</div>
- <div class="bfxshot"></div><div class="bfxslash"></div><div class="bfxdmg">${o.hit?'−'+o.d:'MISS'}</div>${o.down?'<div class="bfxzone">Etappe geschafft!</div>':''}</div>
+ <div class="bfxhero">${heroFig(me(),'fig')}</div><div class="bfxshot"></div><div class="bfxslash"></div><div class="bfxdmg">${o.hit?'−'+o.d:'MISS'}</div>${o.down?'<div class="bfxzone">Etappe geschafft!</div>':''}</div>
  <div class="hp"><i style="width:${hp0/s.tot*100}%"></i><b>${o.hit?hp1:hp0} / ${s.tot}</b></div><p class="bfxt">${o.hit?esc(o.zn)+' getroffen'+(o.won?' · Der Boss ist besiegt!':''):'Ab 60 % richtig triffst du. Gleich nochmal versuchen!'}</p><button class="btn p" data-bfxclose>Weiter</button></div>`;
- document.body.appendChild(el);const bar=el.querySelector('.hp i');
+ document.body.appendChild(el);applyColors();const bar=el.querySelector('.hp i');
  sfx('whoosh');setTimeout(()=>{sfx(o.hit?(o.crit?'crit':'hit'):'miss');if(o.hit)bar.style.width=(hp1/s.tot*100)+'%';if(o.down)setTimeout(()=>sfx('zone'),400)},620);
  const done=()=>{el.remove();if(o.won)celQ(me(),{k:'boss',kick:'Boss besiegt!',big:B.n.split(',')[0],sub:'Die Klasse hat gewonnen! Hol dir die Beute im Boss-Reiter.',svg:`<svg class="tro big" viewBox="0 0 240 240">${B.svg}</svg>`,rw:[]});celCheck()};
  el.addEventListener('click',e=>{if(e.target.closest('[data-bfxclose]')||e.target===el)done()})}
@@ -2086,10 +2146,10 @@ function podScores(r,all){const t0=all?0:monday().getTime(),QM=Object.fromEntrie
  return kids().map((k,i)=>{let v=0,n=0;k.log.forEach(e=>{if(e.t<t0)return;const q=QM[e.q];if(!q||q.s!==r)return;(e.sc||[]).forEach(x=>{if(x==null)return;n++;v+=x})});
   return {tag:k.tag,i,real:!k.demo,v:Math.round(v),acc:n?v/n:0}})}
 function podRank(r,all){return podScores(r,all).filter(e=>e.v>0).sort((a,b)=>b.v-a.v||(b.acc||0)-(a.acc||0)||a.tag.localeCompare(b.tag))}
-function podFig(e){const u=S.users[e.tag];if(u){mig(u);return bkOn(u)?bkFig(u,'pfig'):figure(u.cls,u.fig||0,wst(u),'pfig',look(u))}
+function podFig(e,bt){const u=S.users[e.tag];if(u){mig(u);if(bt)return heroFig(u,'pfig');return bkOn(u)?bkFig(u,'pfig'):figure(u.cls,u.fig||0,wst(u),'pfig',look(u))}
  const x=S.mates.find(y=>y.tag===e.tag);if(!x)return '';const R=rnk(x);return figure(x.cls,e.i%2,R>=7?2:R>=4?1:0,'pfig')}
 function podium(self){const r=S.podR||'Mathe',all=!!S.podAll,L=podRank(r,all),R=PODR.find(x=>x[0]===r),unit=r==='boss'?['Treffer','Treffer']:['richtige Aufgabe','richtige Aufgaben'];
- const col=k=>{const e=L[k],h=['p1','p2','p3'][k];return `<div class="pcol ${h}" style="--d:${[.5,.25,0][k]}s">${e?`<div class="pfigw">${podFig(e)}</div><div class="pname"><b>${esc(e.tag)}</b><small>${e.v} ${e.v===1?unit[0]:unit[1]}</small></div>`:`<div class="pfigw empty"><span>?</span></div><div class="pname"><b>Noch frei</b><small>Schnapp dir den Platz!</small></div>`}<div class="pblk">${medal(k)}<span class="pnum">${k+1}</span></div></div>`};
+ const col=k=>{const e=L[k],h=['p1','p2','p3'][k];return `<div class="pcol ${h}" style="--d:${[.5,.25,0][k]}s">${e?`<div class="pfigw">${podFig(e,r==='boss')}</div><div class="pname"><b>${esc(e.tag)}</b><small>${e.v} ${e.v===1?unit[0]:unit[1]}</small></div>`:`<div class="pfigw empty"><span>?</span></div><div class="pname"><b>Noch frei</b><small>Schnapp dir den Platz!</small></div>`}<div class="pblk">${medal(k)}<span class="pnum">${k+1}</span></div></div>`};
  const m=self&&me(),myI=m?L.findIndex(e=>e.tag===m.tag):-1,mine=myI>=0?L[myI]:null;
  const tip=!m?'':myI>=0&&myI<3?`<p class="podme win">Du stehst auf dem Treppchen: Platz ${myI+1}! ${MEDC[myI][2]}!</p>`:mine?`<p class="podme">Dein Platz: <b>${myI+1}</b> mit ${mine.v} ${unit[1]}. Noch <b>${L[2].v-mine.v+1}</b> bis aufs Treppchen.</p>`:`<p class="podme">Du bist hier noch nicht dabei. ${r==='boss'?'Lande einen Treffer am Wochen-Boss':'Schaffe eine '+r+'-Quest'}, dann zählst du mit.</p>`;
  return `<div class="box sec podbox"><h2>${self?'🏆 Siegertreppchen':'Siegertreppchen der Klasse'}</h2><p class="muted" style="margin-top:0">Die drei Besten in jeder Rubrik. ${r==='boss'?'Gezählt werden Treffer am Wochen-Boss.':'Gezählt werden richtig gelöste Aufgaben (Teilpunkte anteilig).'} ${all?'Seit Beginn.':'Jeden Montag geht es von vorn los.'}</p>
@@ -2530,7 +2590,8 @@ function bossTab(){
    <div class="hp"><i style="width:${(1-s.got/s.tot)*100}%"></i><b>${s.tot-s.got} / ${s.tot} Lebenspunkte</b></div>
    <div class="row"><span class="chip">${s.won?'Geschafft!':s.over?'Die Woche ist vorbei':days>1?`Noch ${days} Schultage`:days===1?'Letzter Tag!':''}</span>${s.cur&&!s.won?`<span class="chip" style="background:var(--xp);color:#2a1600">Jetzt dran: ${s.cur.n}</span>`:''}${evOn('crit')?'<span class="chip" style="background:var(--xp)">Kritische Treffer heute</span>':''}</div>
    <p style="margin:0"><b>Belohnung bei Sieg:</b> ${esc(S.bossCfg.prize)}</p>
-   ${canLoot?'<button class="btn p" id="bLoot">Beute abholen: +100 XP, +60 Münzen, Trophäe</button>':''}
+   ${canLoot?`<button class="btn p" id="bLoot">Beute abholen: +100 XP, +60 Münzen, Trophäe${(g=>g&&!gOwn(m,g.id)?', '+g.n:'')(GEAR.find(g=>g.boss===B.id))}</button>`:''}
+   <div class="bhero"><div class="bhfig">${heroFig(m,'fig')}</div><div><b>Dein Kampf-Look</b><br><span class="muted">${gWorn(m).map(g=>g.ic+' '+g.n).join(' · ')||'Noch keine Ausrüstung angelegt.'}</span>${(g=>g?`<br><span class="muted">Beute dieses Bosses: ${g.ic} ${g.n} (${RAR[g.r].n})</span>`:'')(GEAR.find(g=>g.boss===B.id))}<br><button class="btn w" data-tab="gear" style="margin-top:6px">Zur Ausrüstung</button></div></div>
   </div></div>
  <div class="box sec"><h2>Etappen der Woche</h2><p class="muted" style="margin-top:0">Jeden Tag ist eine neue Etappe dran. Sie öffnet sich erst, wenn die vorige geschafft ist. Was liegen bleibt, könnt ihr nachholen. Jede Etappe kannst du einmal pro Woche treffen (ab 60 % richtig). Zusammen braucht ihr viele verschiedene Kinder, allein geht es nicht.</p>
  <div class="zl">${zs.map(z=>{const hit=b.by[m.tag+':'+z.j],st=zStat(z,s);return `<div class="zr ${z.down?'down':z.open?'cur':'lock'}"><span class="zn">${z.down?'✕':WD[z.day]}</span><div style="flex:1;min-width:0"><b>${z.n}</b>${z.g?' <span class="chip">Team-Finale</span>':''}${z.today?' <span class="chip">an einem Tag</span>':''}${z.late?' <span class="chip">Zeitdruck</span>':''}<br><span class="muted">${esc(z.h0||'')}</span>
@@ -2853,6 +2914,9 @@ document.addEventListener('click',e=>{
  if(t.id==='bPw'){const u=S.users[$('#pwWho').value],p=$('#pwNew').value;if(!u||p.length<4)return toast('Mindestens 4 Zeichen');u.pw=p;save();toast('Passwort geändert');return render()}
  if(t.id==='bAdd'){edSync();if(!ed.t.trim())return toast('Bitte einen Titel eingeben');if(!ed.steps.length)return toast('Füge mindestens eine Aufgabe hinzu');
   S.quests.unshift({id:'u'+Date.now(),t:ed.t.trim(),st:ed.st.trim(),s:ed.s,len:ed.len,d:ed.d,tag:ed.tag,steps:ed.steps});ed={steps:[]};save();toast('Quest ist auf dem Board');return render()}
+ if(d.gbuy&&m){const g=GM[d.gbuy];if(!g||!g.p||gOwn(m,g.id)||m.coins<g.p)return;m.coins-=g.p;m.gear.push(g.id);gearWear(m,g.id);sfx('coin');save();toast(g.n+' gekauft und angelegt');return render()}
+ if(d.gwear&&m){gearWear(m,d.gwear);sfx('tap');save();return render()}
+ if(d.gw){S.gw=d.gw;save();return render()}
  if(d.podr){S.podR=d.podr;sfx('tap');save();return render()}
  if(d.podall!==undefined){S.podAll=d.podall==='1';sfx('tap');save();return render()}
  if(d.podoff){S.podOff=!S.podOff;if(S.podOff&&S.tab==='podium')S.tab='quests';save();toast(S.podOff?'Siegertreppchen für Kinder ausgeblendet':'Siegertreppchen für Kinder sichtbar');return render()}
@@ -2860,7 +2924,7 @@ document.addEventListener('click',e=>{
  if(d.zone!==undefined&&S.mode==='s'&&m){const st=bossState(),z=st.zs[+d.zone];if(!z||z.down||st.won||st.over)return;if(!z.open)return toast(zStat(z,st)==='ab '+DNL[z.day]?'Diese Etappe ist erst am '+DNL[z.day]+' dran':'Erst muss „'+st.zs[z.j-1].n+'“ fallen');if(z.g)return bossPick(z,st);if(st.b.by[m.tag+':'+z.j])return toast('Diese Etappe hast du diese Woche schon getroffen');if(!z.qs.length)return;return bossPick(z,st)}
  if(d.bq&&S.mode==='s'&&m){const [j,qid]=d.bq.split(':'),q=S.quests.find(x=>x.id===qid);if(!q)return;$('#ov').hidden=true;startQuest(q,false);run.bz=+j;return}
  if(d.grp!==undefined){const st=bossState(),z=st.zs[+d.grp];if(!z||!z.open)return;st.b.grp[+d.grp]=(st.b.grp[+d.grp]||0)+1;st.b.log.unshift({w:'Team',t:z.n+' · Team-Finale',d:1,ts:Date.now()});bossState();save();toast('Team bestätigt!');return render()}
- if(t.id==='bLoot'){const b=ensureBoss();if(b.won&&!b.paid[m.tag]){b.paid[m.tag]=1;m.coins+=60;m.bosses=(m.bosses||0)+1;(m.troph=m.troph||[]).push(b.i);gain(m,100);save();toast('Beute: +100 XP, +60 Münzen, Trophäe!')}return render()}
+ if(t.id==='bLoot'){const b=ensureBoss();if(b.won&&!b.paid[m.tag]){b.paid[m.tag]=1;m.coins+=60;{const gl=GEAR.find(g=>g.boss===BOSSES[b.i].id);if(gl&&!gOwn(m,gl.id)){m.gear.push(gl.id);celQ(m,{k:'pass',kick:'Boss-Beute!',big:gl.n,sub:'Die Klasse hat '+gBossName(gl.boss)+' besiegt. Leg die Beute unter Ausrüstung an!',rw:[card(`<span class="eqi big">${gl.ic}</span>`,gl.n,GW[gl.w][0]+' · '+GSL[gl.sl],gl.r)]})}}m.bosses=(m.bosses||0)+1;(m.troph=m.troph||[]).push(b.i);gain(m,100);save();toast('Beute: +100 XP, +60 Münzen, Trophäe!')}return render()}
  if(t.id==='bBoss'){const st=bossState(),c=S.bossCfg;c.zq=c.zq||{};st.zs.forEach(z=>{const el=$('#zq'+z.j);if(!el)return;if(el.value)c.zq[st.B.id+':'+z.j]=el.value;else delete c.zq[st.B.id+':'+z.j]});c.prize=$('#bPz').value.trim()||c.prize;
   const L=$('#bLad').value.split('\n').map(l=>l.match(/^\s*(\d+)\s*[:.)-]?\s*(.+)$/)).filter(Boolean).map(x=>[+x[1],x[2].trim()]).sort((a,b)=>a[0]-b[0]);if(L.length)c.ladder=L;save();toast('Boss gespeichert');return render()}
  if(t.id==='bNext'){ensureBoss();S.boss.wk='alt';ensureBoss();S.boss.manual=1;save();toast('Neuer Boss: '+BOSSES[S.boss.i].n);return render()}
