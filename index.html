@@ -613,7 +613,7 @@ const BKC=[{id:'',n:'Original'},{id:'rot',n:'Rot',h:0},{id:'orange',n:'Orange',h
 const SKIN=[{id:'',n:'Original'},{id:'s1',n:'Sehr hell',c:'#f7d9c4'},{id:'s2',n:'Hell',c:'#eec19a'},{id:'s3',n:'Mittel',c:'#c98e5f'},{id:'s4',n:'Dunkel',c:'#9c6844'},{id:'s5',n:'Sehr dunkel',c:'#70472c'}];
 const bkItems=s=>Object.keys(BK.items||{}).filter(k=>BK.items[k].s===s);
 const bkOn=m=>!!(m.av&&m.av.on&&BK.W);
-const avDef=()=>({on:0,face:'',hair:'',top:'',bottom:'',dress:'',shoes:'',acc:[],hc:'',ct:'',cb:'',cs:'',sk:''});
+const avDef=()=>({on:0,face:'',hair:'',top:'',bottom:'',dress:'',shoes:'',acc:[],hc:'',ct:'',cb:'',cs:'',sk:'',shape:''});
 const avOf=m=>Object.assign(avDef(),m.av||{});
 const bkSwc=c=>c.id===''?'conic-gradient(var(--soft) 0 100%)':c.dark?'#1b1b24':c.light?'#f4f4f8':c.c||`hsl(${c.h} 80% 50%)`;
 function bkFig(m,cl){return `<img class="${cl||'fig'}" data-bk='${JSON.stringify(avOf(m))}' style="visibility:hidden" alt="Baukasten-Figur">`}
@@ -636,38 +636,67 @@ function bkCloth(p,K,it,C){if(!C||!C.id)return;const chrom=it.dh!=null&&it.dc>.3
   const vv=chrom?v:Math.min(1,v*.9+.04);let o;
   if(C.dark)o=hsvRgb(h,s*.2,vv*.34);else if(C.light)o=hsvRgb(h,s*.08,Math.min(1,.42+vv*.62));else o=hsvRgb(C.h,chrom?Math.max(.45,s):.62,vv);
   p[i]=o[0];p[i+1]=o[1];p[i+2]=o[2]}}
-const BKR={};
+/* Gesichtsform: Kinnlinie der Grundfigur (und der Gesichter) wird per Verformung verschoben. Standard = unverändert.
+   Werte: Abstand der Kinnlinie vom Gesichtsmittelpunkt je Winkel (-70° … 70°, 2°-Schritte; 0° = senkrecht nach unten) */
+const JAW={"r0":[44.3,44.3,44.3,44.5,44.5,44.7,44.9,45.3,45.7,46.2,46.6,47.0,47.5,48.0,48.7,49.1,49.4,49.5,49.5,49.4,49.5,49.6,49.7,49.8,50.0,50.2,50.3,50.4,50.8,51.3,51.7,52.2,52.7,53.2,53.8,54.1,54.0,53.6,53.1,52.6,51.9,51.3,50.7,50.1,49.7,49.3,49.0,48.8,48.5,48.3,48.0,47.8,47.7,47.5,47.2,46.9,46.5,46.1,45.6,44.9,44.3,43.7,43.0,42.5,42.1,41.8,41.4,41.1,40.8,40.7,40.5],"rund":[44.3,44.4,44.8,45.4,46.3,47.4,48.6,49.8,50.9,51.9,52.6,53.1,53.4,53.5,53.5,53.6,53.6,53.6,53.7,53.7,53.7,53.8,53.8,53.8,53.9,53.9,53.9,53.9,53.9,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,54.0,53.9,53.9,53.9,53.9,53.9,53.8,53.8,53.8,53.7,53.7,53.7,53.6,53.6,53.6,53.5,53.5,53.3,53.0,52.3,51.3,50.1,48.5,46.9,45.3,43.7,42.4,41.5,40.9,40.7],"eck":[44.3,44.3,44.4,44.6,44.9,45.4,46.2,47.2,48.6,50.1,51.9,53.7,55.4,56.9,58.1,59.1,59.7,60.2,60.3,60.3,60.0,59.6,58.9,58.1,57.3,56.5,55.9,55.3,54.7,54.3,53.9,53.7,53.4,53.3,53.2,53.1,53.2,53.3,53.4,53.7,53.9,54.3,54.7,55.3,55.9,56.5,57.3,58.1,58.9,59.6,60.0,60.3,60.3,60.2,59.7,59.1,58.1,56.9,55.4,53.6,51.6,49.6,47.7,46.0,44.5,43.3,42.3,41.6,41.1,40.8,40.6],"spitz":[44.3,44.6,45.3,46.5,47.7,48.3,48.3,48.3,48.4,48.5,48.4,48.2,47.9,47.6,47.4,47.2,47.1,47.0,47.0,47.0,47.1,47.3,47.5,47.8,48.1,48.6,49.0,49.6,50.2,50.9,51.7,52.6,53.5,54.5,55.4,55.8,55.4,54.5,53.5,52.6,51.7,50.9,50.2,49.6,49.0,48.6,48.1,47.8,47.5,47.3,47.1,47.0,47.0,47.0,47.1,47.2,47.4,47.6,47.9,48.1,48.1,48.0,47.5,47.0,46.5,45.8,44.7,43.2,41.9,41.1,40.7],"oval":[44.3,44.3,44.4,44.6,44.8,45.1,45.6,46.1,46.6,47.2,47.7,48.2,48.7,49.2,49.7,50.1,50.6,51.1,51.6,52.1,52.6,53.0,53.5,53.9,54.4,54.8,55.2,55.5,55.8,56.1,56.4,56.6,56.7,56.9,56.9,57.0,56.9,56.9,56.7,56.6,56.4,56.1,55.8,55.5,55.2,54.8,54.4,53.9,53.5,53.0,52.6,52.1,51.6,51.1,50.6,50.1,49.7,49.2,48.7,48.1,47.4,46.7,45.8,44.9,43.9,43.1,42.3,41.6,41.1,40.8,40.6]};
+const SHAPES=[{id:'',n:'Standard'},{id:'rund',n:'Rund'},{id:'eck',n:'Eckig'},{id:'spitz',n:'Spitz'},{id:'oval',n:'Oval'}];
+function bkWarp(cv,id,clip){const T1=JAW[id];if(!id||!T1)return cv;const T0=JAW.r0,CX=258,CY=87.5,TI=4,TO=6,X0=176,Y0=94,X1=342,Y1=156,w=X1-X0,h=Y1-Y0;
+ const x=cv.getContext('2d'),sd=x.getImageData(X0,Y0,w,h),s=sd.data,od=x.createImageData(w,h),o=od.data;
+ const ip=(T,th)=>{const f=Math.max(0,Math.min(T.length-1.001,(th+70)/2)),i=Math.floor(f),t=f-i;return T[i]*(1-t)+T[i+1]*t};
+ for(let py=0;py<h;py++)for(let px=0;px<w;px++){const dx=px+X0+.5-CX,dy=py+Y0+.5-CY,r=Math.hypot(dx,dy),th=Math.atan2(dx,dy)*180/Math.PI,j=(py*w+px)*4;let rho=r;
+  const R0=Math.abs(th)<=70?ip(T0,th):0,A=Math.max(30,Math.min(R0,ip(T1,th))-8);
+  const cf=clip&&R0?Math.max(0,Math.min(1,(ip(T1,th)-TI-5-r)/3)):1;
+  if(Math.abs(th)<=70&&r>=A){const R1=ip(T1,th),d=R1-R0;let R=Math.min(R0+31,(Y1-3-CY)/Math.max(.2,Math.cos(th*Math.PI/180)));R=Math.max(R,R1+TO+2,R0+TO+2);
+   if(r<R1-TI)rho=A+(r-A)*((R0-TI)-A)/Math.max(.001,(R1-TI)-A);else if(r<R1+TO)rho=r-d;else if(r<R)rho=(R0+TO)+(r-(R1+TO))*(R-(R0+TO))/Math.max(.001,R-(R1+TO))}
+  if(rho===r){o[j]=s[j];o[j+1]=s[j+1];o[j+2]=s[j+2];o[j+3]=s[j+3]*cf;continue}
+  const k=rho/r,sx=Math.max(0,Math.min(w-1.001,CX+dx*k-X0-.5)),sy=Math.max(0,Math.min(h-1.001,CY+dy*k-Y0-.5)),ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;
+  let a=0,c0=0,c1=0,c2=0;[[0,0,(1-fx)*(1-fy)],[1,0,fx*(1-fy)],[0,1,(1-fx)*fy],[1,1,fx*fy]].forEach(([ox,oy,wt])=>{const q=((iy+oy)*w+ix+ox)*4,aw=s[q+3]*wt;a+=aw;c0+=s[q]*aw;c1+=s[q+1]*aw;c2+=s[q+2]*aw});
+  o[j+3]=a;if(a>0){o[j]=c0/a;o[j+1]=c1/a;o[j+2]=c2/a}
+  o[j+3]*=cf}
+ x.putImageData(od,X0,Y0);return cv}
+/* Ebene (zugeschnitten) auf eine volle Leinwand legen, verformen und zurückgeben */
+/* Frisur: dunkle Reste der alten Kinnlinie in der Haar-Ebene entfernen, wo sich das Kinn verschoben hat */
+function bkJawCut(p,it,id,B){const T1=JAW[id];if(!id||!T1)return;const T0=JAW.r0,CX=258,CY=87.5;
+ const ip=(T,th)=>{const f=Math.max(0,Math.min(T.length-1.001,(th+70)/2)),i=Math.floor(f),t=f-i;return T[i]*(1-t)+T[i+1]*t};
+ for(let y=Math.max(0,94-it.y);y<Math.min(it.h,156-it.y);y++)for(let x=0;x<it.w;x++){const dx=x+it.x+.5-CX,dy=y+it.y+.5-CY,th=Math.atan2(dx,dy)*180/Math.PI;if(Math.abs(th)>70)continue;
+  const R0=ip(T0,th);if(Math.abs(ip(T1,th)-R0)<1)continue;const r=Math.hypot(dx,dy);if(r<R0-3||r>R0+16)continue;
+  const i=(y*it.w+x)*4,q=((y+it.y)*BK.W+x+it.x)*4;if(Math.abs(th)<35||.3*p[i]+.59*p[i+1]+.11*p[i+2]<80&&B[q+3]>200&&Math.abs(p[i]-B[q])+Math.abs(p[i+1]-B[q+1])+Math.abs(p[i+2]-B[q+2])<70)p[i+3]=0}}
+function bkWarpLayer(img,it,id){const c=document.createElement('canvas');c.width=BK.W;c.height=BK.H;c.getContext('2d').drawImage(img,it.x,it.y,it.w,it.h);return bkWarp(c,id,1)}
+const BKR={},BKSHOE=686;
 function bkCompose(av){const key=JSON.stringify(av);if(BKR[key])return BKR[key];
  const tone=SKIN.find(s=>s.id===av.sk&&s.c),H=HAIR.find(h=>h.id===av.hc&&h.d);
  const sel=[];BKO.forEach(s=>{(s==='acc'?av.acc||[]:[av[s]]).forEach(c=>{if(c&&BK.items[c])sel.push(c)})});
  const msk=src=>bkImg(src).then(im=>bkData(im)[2].data).catch(()=>null);
  return BKR[key]=Promise.all([bkImg('img/bk/base.webp'),tone?msk('img/bk/base-k.png'):null,...sel.map(c=>Promise.all([bkImg(`img/bk/${c}.webp`),BK.items[c].k?msk(`img/bk/${c}-k.png`):null,BK.items[c].e?bkImg(`img/bk/${c}-x.png`):null]))]).then(([bi,bk,...L])=>{
-  const [c,x,d]=bkData(bi);bkSkin(d.data,bk,tone);x.putImageData(d,0,0);
+  const [c,x,d]=bkData(bi),fs=JAW[av.shape]?av.shape:'',B0=fs?d.data.slice():null;/* Standardschuhe sind Teil der Grundfigur: ohne eigenes Schuh-Teil die Schuhe der Grundfigur (unterster Bereich) einfärben */
+  const SC=!av.shoes&&BKC.find(q=>q.id===av.cs&&q.id);if(SC)bkCloth(d.data.subarray(BKSHOE*c.width*4),null,{dc:0},SC);
+  bkSkin(d.data,bk,tone);x.putImageData(d,0,0);bkWarp(c,fs);
   L.forEach(([im,K,er],i)=>{const it=BK.items[sel[i]],[lc,lx,ld]=bkData(im),p=ld.data;
    /* erst wegradieren, was das neue Teil ersetzt (z. B. Shirt-Ärmel unter einer schmaleren Jacke), dann das Teil darüberlegen */
-   if(er){x.globalCompositeOperation='destination-out';x.drawImage(er,it.x,it.y,it.w,it.h);x.globalCompositeOperation='source-over'}
-   if(it.s==='hair')bkHair(p,K,H);
+   const wf=fs&&it.s==='face';
+   if(er){x.globalCompositeOperation='destination-out';if(wf)x.drawImage(bkWarpLayer(er,it,fs),0,0);else x.drawImage(er,it.x,it.y,it.w,it.h);x.globalCompositeOperation='source-over'}
+   if(it.s==='hair'){if(fs)bkJawCut(p,it,fs,B0);bkHair(p,K,H)}
    else{const C=BKC.find(q=>q.id===(it.s==='top'||it.s==='dress'?av.ct:it.s==='bottom'?av.cb:it.s==='shoes'?av.cs:''));if(C)bkCloth(p,K,it,C)}
-   bkSkin(p,K,tone);lx.putImageData(ld,0,0);x.drawImage(lc,it.x,it.y,it.w,it.h)});
+   bkSkin(p,K,tone);lx.putImageData(ld,0,0);if(wf)x.drawImage(bkWarpLayer(lc,it,fs),0,0);else x.drawImage(lc,it.x,it.y,it.w,it.h)});
   return c.toDataURL('image/webp',.92)})}
 /* Vorschaubild: Teil auf der Grundfigur, auf den Bereich des Teils zugeschnitten */
 const BKT={};
 /* Einheitlicher Bildausschnitt je Kategorie: alle Gesichter/Frisuren gleich groß (Kopf), Kleidung je Bereich */
-function bkFrame(sl){if(sl==='face'||sl==='hair')return {cx:256,cy:118,s:250};
+function bkFrame(sl){if(sl==='shape')return {cx:258,cy:104,s:124};if(sl==='face'||sl==='hair')return {cx:256,cy:118,s:250};
  const its=Object.values(BK.items).filter(i=>i.s===sl);if(!its.length)return {cx:256,cy:384,s:768};
  const x0=Math.min(...its.map(i=>i.x)),y0=Math.min(...its.map(i=>i.y)),x1=Math.max(...its.map(i=>i.x+i.w)),y1=Math.max(...its.map(i=>i.y+i.h));
  return {cx:(x0+x1)/2,cy:(y0+y1)/2,s:Math.max(x1-x0,y1-y0)+16}}
-function bkThumb(k){if(BKT[k])return BKT[k];const it=BK.items[k],av=avDef();if(it.s==='acc')av.acc=[k];else av[it.s]=k;
+function bkThumb(k){if(BKT[k])return BKT[k];const av=avDef(),it=k.startsWith('shape:')?{s:'shape'}:BK.items[k];if(it===BK.items[k]){if(it.s==='acc')av.acc=[k];else av[it.s]=k}else av.shape=k.slice(6);
  return BKT[k]=bkCompose(av).then(ldImg).then(im=>{const f=bkFrame(it.s),s=f.s,cx=f.cx,cy=f.cy,c=document.createElement('canvas');c.width=c.height=160;
   c.getContext('2d').drawImage(im,cx-s/2,cy-s/2,s,s,0,0,160,160);return c.toDataURL('image/webp',.9)})}
 function bkEditor(m){const av=avOf(m),cat=S.bkCat||'face';
- const thumbs=cat==='colors'?'':`<div class="bkg">${cat==='acc'?'':`<button class="bkt ${av[cat]===''?'on':''}" data-bkp="${cat}" data-bkv=""><span>Standard</span></button>`}${bkItems(cat).map(k=>`<button class="bkt ${(cat==='acc'?av.acc.includes(k):av[cat]===k)?'on':''}" data-bkp="${cat}" data-bkv="${k}"><img data-bkth="${k}" style="visibility:hidden" alt="${k}"><small>${k}</small></button>`).join('')}${bkItems(cat).length?'':`<p class="muted">Hier kommen bald Teile dazu.</p>`}</div>`;
+ const thumbs=cat==='colors'?'':cat==='shape'?`<div class="bkg">${SHAPES.map(f=>`<button class="bkt ${(av.shape||'')===f.id?'on':''}" data-bkp="shape" data-bkv="${f.id}"><img data-bkth="shape:${f.id}" style="visibility:hidden" alt="${f.n}"><small>${f.n}</small></button>`).join('')}</div>`:`<div class="bkg">${cat==='acc'?'':`<button class="bkt ${av[cat]===''?'on':''}" data-bkp="${cat}" data-bkv=""><span>Standard</span></button>`}${bkItems(cat).map(k=>`<button class="bkt ${(cat==='acc'?av.acc.includes(k):av[cat]===k)?'on':''}" data-bkp="${cat}" data-bkv="${k}"><img data-bkth="${k}" style="visibility:hidden" alt="${k}"><small>${k}</small></button>`).join('')}${bkItems(cat).length?'':`<p class="muted">Hier kommen bald Teile dazu.</p>`}</div>`;
  const row=(f,list,cur)=>`<div class="row">${list.map(c=>`<button class="btn ${cur===c.id?'':'w'}" data-bkc="${f}" data-bkv="${c.id}"><span class="swt" style="background:${f==='hc'?grad(c):bkSwc(c)}"></span>${c.n}${f==='hc'&&c.p&&!m.owned.includes(c.id)?' (Shop)':''}</button>`).join('')}</div>`;
  const cols=`<h3 style="margin:6px 0">Hautton</h3>${row('sk',SKIN,av.sk)}<h3 style="margin:14px 0 6px">Haarfarbe</h3>${row('hc',HAIR,av.hc)}<h3 style="margin:14px 0 6px">Oberteil / Kleid</h3>${row('ct',BKC,av.ct)}<h3 style="margin:14px 0 6px">Hose / Rock</h3>${row('cb',BKC,av.cb)}<h3 style="margin:14px 0 6px">Schuhe</h3>${row('cs',BKC,av.cs)}`;
  return `<div class="box sec bked"><h2>Charakter-Baukasten <span class="chip">Beta</span></h2><p class="muted" style="margin-top:0">Stell dir deine eigene Figur zusammen. Alle Teile sind kostenlos.</p>
  <div class="bkw"><div class="bkp">${bkFig(m,'bkfig')}</div><div class="bkr">
  <div class="row"><button class="btn ${av.on?'':'p'}" id="bkOn">${av.on?'Klassen-Figur zeigen':'Diese Figur benutzen'}</button><button class="btn w" id="bkReset">Alles zurücksetzen</button></div>
- <nav class="bkn">${[...BKS,['colors','Farben']].map(([k,n])=>`<button class="${cat===k?'on':''}" data-bkcat="${k}">${n}</button>`).join('')}</nav>
+ <nav class="bkn">${[BKS[0],['shape','Gesichtsform'],...BKS.slice(1),['colors','Farben']].map(([k,n])=>`<button class="${cat===k?'on':''}" data-bkcat="${k}">${n}</button>`).join('')}</nav>
  ${cat==='colors'?cols:thumbs}</div></div></div>`}
 function bkClick(t,d,m){
  if(d.bkcat){S.bkCat=d.bkcat;render();return 1}
