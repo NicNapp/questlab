@@ -71,6 +71,44 @@
   src: url(fonts/MPLUSRounded1c-800-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Begleiter-Arena */
+.arena-tab h3{margin:18px 0 8px}.argrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0}
+.arpick{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:12px;border:2px solid var(--edge);background:rgba(10,8,40,.5);color:#fff;cursor:pointer;font:inherit}
+.arpick .cmp{width:84px;height:84px;object-fit:contain}.arpick small{font-size:12px;color:#c8c4ee}.arpick.on{border-color:var(--xp);box-shadow:0 0 0 2px var(--xp),0 0 18px rgba(255,216,74,.35);background:rgba(60,40,10,.45)}
+.arst{color:#ffd84a!important;letter-spacing:1px}
+.archip{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ec) 30%,#120c3a);border:1px solid var(--ec);color:#fff;white-space:nowrap}
+.arfoes{display:grid;gap:10px}.arfoe{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:12px;border:1px solid var(--edge);background:rgba(10,8,40,.45)}
+.arfoe.lock{opacity:.55}.aric{font-size:40px;line-height:1}.arft{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.arel{margin-top:14px}.arel summary{cursor:pointer}.arelg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:8px}
+.arena{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:10px;background:rgba(4,2,20,.9);backdrop-filter:blur(4px);animation:celin .2s;overflow:auto}
+.arin{width:min(720px,100%);display:grid;gap:8px}
+.arhead{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px}.arhead .btn{margin-left:auto}
+.arfield{position:relative;border-radius:18px;border:1px solid var(--edge);overflow:hidden;min-height:330px;padding:10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr auto;gap:4px;
+ background:radial-gradient(ellipse at 70% 38%,rgba(130,90,255,.35),transparent 55%),radial-gradient(ellipse at 30% 78%,rgba(255,180,60,.25),transparent 55%),linear-gradient(#1c1458,#0a0f2c)}
+.arfield::after{content:"";position:absolute;left:8%;right:8%;bottom:16%;height:24%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.arbench{grid-column:1/3;display:flex;gap:6px;justify-content:flex-end}.arbench.me{justify-content:flex-start}
+.arbench span{width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);background:rgba(255,255,255,.08);overflow:hidden;display:grid;place-items:center}.arbench span .cmp{width:30px;height:30px}
+.arbench span.on{border-color:var(--xp)}.arbench span.ko{filter:grayscale(1) brightness(.5)}
+.armon{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.armon.foe{grid-column:1/3;justify-content:flex-end}.armon.foe .arfig{order:2}
+.armon.me{grid-column:1/3;justify-content:flex-start}.armon.me .arinfo{order:2}
+.arfig{width:clamp(110px,26vw,160px);aspect-ratio:1;display:grid;place-items:center;animation:cbob 3s ease-in-out infinite}.arfig .cmp{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.armon.me .arfig .cmp{transform:scaleX(-1)}
+.armon.ko .arfig{animation:none;filter:grayscale(1) brightness(.55);transform:rotate(-8deg) translateY(8px)}
+.armon.hit .arfig{animation:bshake .5s both}.armon.hit .arfig .cmp{animation:bflash .5s both}
+.arinfo{background:rgba(5,4,30,.72);border:1px solid var(--edge);border-radius:12px;padding:8px 10px;min-width:180px;color:#fff}
+.arhp{position:relative;height:14px;border-radius:7px;background:#2a2550;margin-top:6px;overflow:hidden}.arhp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2ee59d,#9dff6a);transition:width .6s}
+.arhp span{position:relative;display:block;text-align:center;font-size:11px;font-weight:800;line-height:14px}
+.ardmg{position:absolute;z-index:3;font-family:"Dela Gothic One";font-size:40px;color:#fff;-webkit-text-stroke:2px #0a0f2c;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.ardmg.show{animation:dmg 1.3s forwards}.ardmg.crit{color:#ffd84a;font-size:52px}.ardmg.weak{color:#aeb6e8;font-size:30px}.ardmg.foe{color:#ff6a6a}
+.arlog{min-height:44px;color:#d8d4ff;font-size:14px;display:grid;gap:2px}
+.arpanel{background:rgba(5,4,30,.8);border:1px solid var(--edge);border-radius:14px;padding:12px;color:#fff}
+.arhint{margin:0 0 10px}.arbtns{display:flex;gap:8px;flex-wrap:wrap}.arbtns .btn{flex:1 1 180px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
+.arbtns .btn small{font-size:12px;font-weight:600;opacity:.85}.arstrong{background:linear-gradient(90deg,#ff4fa3,#ff8a3d)!important}
+.arqp{font-weight:800;font-size:19px;margin:0 0 10px;flex:1}.arq input{font-size:20px;padding:8px 10px;border-radius:8px;border:2px solid var(--edge);background:#120c3a;color:#fff;width:150px}
+.arfb{padding:10px 12px;border-radius:10px;margin-bottom:10px}.arfb.ok{background:rgba(46,229,157,.18);border:1px solid #2ee59d}.arfb.no{background:rgba(255,79,163,.15);border:1px solid #ff4fa3}
+.arend{text-align:center}.arend h2{font-size:34px;margin:4px 0}.arend.win h2{color:#ffd84a;text-shadow:0 0 18px rgba(255,216,74,.7)}
+@media(prefers-reduced-motion:reduce){.arfig{animation:none}}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -2247,6 +2285,129 @@ function classSubs(K){return `<section class="box sec"><h2>Fächer der Klasse</h
  return `<div class="sbr"><span class="sbl"><span class="sdot" style="background:${SUBC[s]}"></span>${s}</span><div class="sbt"><i style="width:${a==null?0:Math.max(2,a*100)}%;background:${SUBC[s]}"></i></div><span class="sbv">${a==null?'–':pct(a)}</span><span class="chip">${w} ${w===1?'Kind':'Kinder'} schwach</span></div>`}).join('')}</div></section>`}
 
 /* ---------- Rendering ---------- */
+/* =====================================================================
+   BEGLEITER-ARENA: 3 gegen 3 gegen Computer-Gegner. Die richtige Antwort entscheidet über die Stärke der Attacke (kein Zufall).
+   ===================================================================== */
+const EL={feuer:{n:'Feuer',ic:'🔥',c:'#ff6a3d',a:['Funkenstoß','Glutsturm']},wasser:{n:'Wasser',ic:'💧',c:'#3aa0ff',a:['Wasserstrahl','Flutwelle']},
+ pflanze:{n:'Pflanze',ic:'🌿',c:'#3fcf6a',a:['Blattwirbel','Dornenranke']},erde:{n:'Erde',ic:'🪨',c:'#b0803e',a:['Steinwurf','Erdbeben']},
+ blitz:{n:'Blitz',ic:'⚡',c:'#ffd23f',a:['Funkenschlag','Donnerkeil']},luft:{n:'Luft',ic:'☁️',c:'#9fd8ff',a:['Windstoß','Wirbelsturm']},
+ licht:{n:'Licht',ic:'⭐',c:'#fff09a',a:['Lichtstrahl','Sternenregen']},schatten:{n:'Schatten',ic:'🌙',c:'#8a6bff',a:['Schattenkralle','Mondfinsternis']}};
+/* stark gegen … (×1,5); umgekehrt nur ×0,7 */
+const ELS={feuer:['pflanze','schatten'],wasser:['feuer','erde'],pflanze:['wasser','erde'],erde:['feuer','blitz'],blitz:['wasser','luft'],luft:['pflanze','feuer'],licht:['schatten'],schatten:['licht']};
+const CEL={mochi:'luft',pip:'pflanze',bubbel:'wasser',kiro:'feuer',nuri:'erde',luma:'licht',fizz:'blitz',taro:'schatten',brokki:'erde',aurora:'licht',blaze:'feuer',shiro:'schatten',solaris:'feuer',nyx:'schatten',frosti:'wasser',
+ 'm-fussball':'feuer','m-influencer':'blitz','m-fashion':'luft','m-schauspiel':'licht','m-gamer':'blitz','m-musik':'luft','m-adventurer':'pflanze','m-racer':'blitz','m-tiere':'schatten','m-scientist':'licht'};
+const ARR={c:{hp:45,at:14},r:{hp:48,at:15},e:{hp:51,at:16},l:{hp:54,at:17},s:{hp:54,at:17},m:{hp:54,at:17}};
+const elMul=(a,d)=>ELS[a]&&ELS[a].includes(d)?1.5:ELS[d]&&ELS[d].includes(a)?.7:1;
+const ARL=[ /* Computer-Gegner: Team, Stärke, Aufgaben (sichere / starke Attacke), Belohnung */
+ {n:'Übungs-Robo Bolt',ic:'🤖',lv:'Leicht',t:['bubbel','pip','mochi'],k:.55,qd:['leicht','leicht'],co:20,bp:20,d:'Ein freundlicher Trainings-Roboter. Perfekt zum Ausprobieren.'},
+ {n:'Waldhüterin Fenna',ic:'🧝',lv:'Leicht',t:['nuri','pip','kiro'],k:.7,qd:['leicht','mittel'],co:30,bp:25,d:'Kennt jeden Baum im Wald. Achte auf die Elemente!'},
+ {n:'Kapitän Wellenbrecher',ic:'🏴‍☠️',lv:'Mittel',t:['bubbel','fizz','frosti'],k:.85,qd:['mittel','mittel'],co:40,bp:30,d:'Kommt mit Wasser und Blitz. Pflanzen und Erde helfen dir.'},
+ {n:'Schattenmeisterin Nocturna',ic:'🦇',lv:'Schwer',t:['taro','shiro','nyx'],k:1,qd:['mittel','experte'],co:55,bp:40,d:'Nur Licht und Feuer kommen gegen ihre Schatten an.'},
+ {n:'Drachenkönig Ignatius',ic:'👑',lv:'Meister',t:['blaze','brokki','solaris'],k:1.15,qd:['experte','experte'],co:75,bp:50,smart:1,d:'Der Meister der Arena. Er wechselt klug und nutzt jede Schwäche.'}];
+const ARDAY=5; /* so viele Siege pro Tag geben Belohnungen */
+const ARSUB={Gemischt:['mathe','deu','eng','mat','atom'],Mathe:['mathe'],Deutsch:['deu'],Englisch:['eng'],NuT:['mat','atom']};
+function arOf(m){const a=m.arena=m.arena||{best:0,wins:0,day:'',dw:0,cw:{},sub:'Gemischt'};if(a.day!==today()){a.day=today();a.dw=0}return a}
+/* Team: eigene Begleiter; fehlen welche, springen Leih-Begleiter ein */
+const LEIH=['mochi','pip','bubbel','kiro','nuri'];
+function arPool(m){const own=COMP.filter(c=>ownComp(m,c.id)).map(c=>c.id);return {own,leih:LEIH.filter(id=>!own.includes(id))}}
+function arTeam(m){const {own,leih}=arPool(m),all=[...own,...leih];let t=(m.arT||[]).filter(id=>all.includes(id)).slice(0,3);
+ for(const id of [...own,...leih]){if(t.length>=3)break;if(!t.includes(id))t.push(id)}return t}
+const arStars=w=>[3,10,25].filter(x=>w>=x).length;
+/* ---------- Aufgaben ---------- */
+function arGen(d){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let p,a;
+ if(d==='leicht'){const k=r(0,2);if(k===0){const x=r(3,9),y=r(3,9);p=`${x} · ${y} = ?`;a=x*y}else if(k===1){const y=r(3,9),x=y*r(3,9);p=`${x} : ${y} = ?`;a=x/y}else{const x=r(25,80),y=r(12,40);p=`${x} + ${y} = ?`;a=x+y}}
+ else if(d==='mittel'){const k=r(0,2);if(k===0){const x=r(2,9),y=r(10,20);p=`${x} − ${y} = ?`;a=x-y}else if(k===1){const q=[10,20,25,50][r(0,3)],g=r(2,12)*20;p=`${q} % von ${g} = ?`;a=g*q/100}else{const n=r(2,5),z=r(1,n-1)*1,g=n*r(3,9);p=`${z}/${n} von ${g} = ?`;a=g/n*z}}
+ else{const k=r(0,2);if(k===0){const x=r(2,12),m=r(2,6),b=r(1,15);p=`${m} · x + ${b} = ${m*x+b}. Wie groß ist x?`;a=x}else if(k===1){const x=r(-9,-2),y=r(-8,8);p=`(${x}) · (${y}) = ?`;a=x*y}else{const x=r(2,9);p=`${x}² + ${x} = ?`;a=x*x+x}}
+ return {type:'num',p,a,gen:1}}
+function arQ(m,d){const keys=ARSUB[arOf(m).sub]||ARSUB.Gemischt,th=keys[Math.floor(Math.random()*keys.length)];
+ if(th==='mathe'&&Math.random()<.5)return arGen(d);
+ const P=((POOL[th]||{})[d]||[]).filter(t=>t.type==='mc'||t.type==='tf'||(t.type==='num'&&typeof t.a==='number'));
+ if(!P.length)return arGen(d);const t=P[Math.floor(Math.random()*P.length)];
+ return t.type==='mc'?{...t,ord:shuf(t.o.map((_,i)=>i))}:{...t}}
+/* ---------- Kampf ---------- */
+let AR=null;
+const arMon=id=>{const c=CMAP[id],s=ARR[c.r]||ARR.c;return {id,el:CEL[id]||'luft',hp:s.hp,max:s.hp,at:s.at}};
+function arStart(m,li){const L=ARL[li];AR={li,L,me:arTeam(m).map(arMon),foe:L.t.map(arMon),a:0,f:0,ph:'pick',q:null,att:0,log:[`${L.n} fordert dich heraus!`],turn:0,cnt:0,ok:0,tot:0};
+ const el=document.createElement('div');el.className='arena';el.id='arena';document.body.appendChild(el);
+ el.addEventListener('click',arClick);el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='arNum'){e.preventDefault();arAnswer(e.target.value)}});sfx('whoosh');arDraw()}
+const arAlive=t=>t.filter(x=>x.hp>0);
+function arMonHtml(x,side,act){const c=CMAP[x.id],E=EL[x.el];return `<div class="armon ${side} ${x.hp<=0?'ko':''}" id="arm-${side}">
+ <div class="arinfo"><b>${c.n}</b> <span class="archip" style="--ec:${E.c}">${E.ic} ${E.n}</span><div class="arhp"><i style="width:${x.hp/x.max*100}%"></i><span>${Math.max(0,x.hp)} / ${x.max}</span></div></div>
+ <div class="arfig">${compArt(x.id,'cmp')}</div></div>`}
+function arBench(t,cur,side){return `<div class="arbench ${side}">${t.map((x,i)=>`<span class="${i===cur?'on':''} ${x.hp<=0?'ko':''}" title="${CMAP[x.id].n}">${compArt(x.id,'cmp')}</span>`).join('')}</div>`}
+function arDraw(){const el=$('#arena');if(!el||!AR)return;const m=me(),A=AR.me[AR.a],F=AR.foe[AR.f],E=EL[A.el];
+ let panel='';
+ if(AR.ph==='pick'){const mu=elMul(A.el,F.el);panel=`<p class="arhint">${mu>1?`${E.ic} ${E.n} ist <b>stark</b> gegen ${EL[F.el].n}!`:mu<1?`${E.ic} ${E.n} ist <b>schwach</b> gegen ${EL[F.el].n}. Vielleicht wechseln?`:`${E.ic} ${E.n} gegen ${EL[F.el].ic} ${EL[F.el].n}: normaler Schaden.`}</p>
+  <div class="arbtns"><button class="btn p" data-ara="0">${E.a[0]}<small>sicher · ${AR.L.qd[0]==='leicht'?'leichte':AR.L.qd[0]==='mittel'?'mittlere':'Experten-'} Aufgabe</small></button>
+  <button class="btn p arstrong" data-ara="1">${E.a[1]}<small>stark · ${AR.L.qd[1]==='leicht'?'leichte':AR.L.qd[1]==='mittel'?'mittlere':'Experten-'} Aufgabe</small></button>
+  <button class="btn w" data-arsw="1" ${arAlive(AR.me).length<2?'disabled':''}>Wechseln<small>kostet deinen Zug</small></button></div>`}
+ else if(AR.ph==='sw'){panel=`<p class="arhint">Wen schickst du in den Kampf?</p><div class="arbtns">${AR.me.map((x,i)=>i===AR.a||x.hp<=0?'':`<button class="btn w" data-arto="${i}">${EL[x.el].ic} ${CMAP[x.id].n}<small>${x.hp} / ${x.max} · ${elMul(x.el,F.el)>1?'stark gegen '+EL[F.el].n:elMul(x.el,F.el)<1?'schwach gegen '+EL[F.el].n:'normal'}</small></button>`).join('')}${AR.forced?'':'<button class="btn" data-arsw="0">Zurück</button>'}</div>`}
+ else if(AR.ph==='q'||AR.ph==='block'){const q=AR.q;panel=`<p class="arhint">${AR.ph==='block'?`<b>${CMAP[F.id].n} lädt einen Spezialangriff!</b> Löse die Aufgabe, dann wehrst du die Hälfte ab.`:`<b>${E.a[AR.att]}</b>: Löse die Aufgabe für einen Volltreffer.`}</p>
+  <div class="arq"><div class="row" style="gap:8px;align-items:flex-start"><p class="arqp">${esc(q.p)}</p><button class="btn w sm" data-say="${esc(q.p)}" aria-label="Vorlesen">🔊</button></div>
+  ${q.type==='mc'?`<div class="arbtns">${q.ord.map(i=>`<button class="btn w" data-arans="${i}">${esc(q.o[i])}</button>`).join('')}</div>`
+   :q.type==='tf'?`<div class="arbtns"><button class="btn w" data-arans="t">Richtig</button><button class="btn w" data-arans="f">Falsch</button></div>`
+   :`<div class="row" style="gap:8px"><input id="arNum" inputmode="decimal" autocomplete="off" placeholder="Zahl"${q.u?` aria-label="Antwort in ${esc(q.u)}"`:''}>${q.u?`<b>${esc(q.u)}</b>`:''}<button class="btn p" data-arnum="1">Prüfen</button></div>`}</div>`}
+ else if(AR.ph==='fb'){panel=`<div class="arfb ${AR.fb.ok?'ok':'no'}"><b>${AR.fb.ok?'Richtig!':'Leider falsch.'}</b> ${AR.fb.sol?'Lösung: '+esc(AR.fb.sol)+'. ':''}${AR.fb.e?esc(AR.fb.e):''}</div><div class="arbtns"><button class="btn p" data-arnext="1">Weiter</button></div>`}
+ else if(AR.ph==='end'){panel=arEndHtml()}
+ el.innerHTML=`<div class="arin"><div class="arhead"><b>${AR.L.ic} ${AR.L.n}</b><span class="chip">${AR.L.lv}</span><button class="btn sm" data-arquit="1">${AR.ph==='end'?'Schließen':'Aufgeben'}</button></div>
+ <div class="arfield">${arBench(AR.foe,AR.f,'foe')}${arMonHtml(F,'foe')}${arMonHtml(A,'me')}${arBench(AR.me,AR.a,'me')}<div class="ardmg" id="ardmg"></div></div>
+ <div class="arlog">${AR.log.slice(-2).map(x=>`<div>${x}</div>`).join('')}</div><div class="arpanel">${panel}</div></div>`;
+ applyColors();const n=$('#arNum');if(n)n.focus()}
+function arPop(side,txt,cls){const f=$('#arm-'+side),d=$('#ardmg');if(!f||!d)return;f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
+ const r=f.getBoundingClientRect(),R=d.parentElement.getBoundingClientRect();d.className='ardmg show '+(cls||'');d.textContent=txt;d.style.left=(r.left-R.left+r.width*.62)+'px';d.style.top=(r.top-R.top+r.height*.35)+'px'}
+function arCheck(q,v){if(q.type==='mc')return +v===0;if(q.type==='tf')return (v==='t')===!!q.a;const x=parseFloat(String(v).trim().replace(',','.').replace('−','-'));return !isNaN(x)&&Math.abs(x-q.a)<.011}
+function arSol(q){return q.type==='mc'?q.o[0]:q.type==='tf'?(q.a?'Richtig':'Falsch'):String(q.a).replace('.',',')+(q.u?' '+q.u:'')}
+function arAnswer(v){const q=AR.q,ok=arCheck(q,v);AR.tot++;if(ok)AR.ok++;sfx(ok?'hit':'miss');
+ if(AR.ph==='block'){const F=AR.foe[AR.f];arEnemyHit(1.6*(ok?.5:1),ok?'Abgewehrt! Nur halber Schaden.':'Nicht abgewehrt!');AR.fb={ok,sol:ok?'':arSol(q),e:ok?'':q.e};AR.after='pick';AR.ph='fb';return arDraw2()}
+ const A=AR.me[AR.a],F=AR.foe[AR.f],mu=elMul(A.el,F.el),pw=AR.att?1.6:1,dmg=Math.max(1,Math.round(A.at*pw*mu*(ok?1:.3)));
+ F.hp=Math.max(0,F.hp-dmg);AR.log.push(`${CMAP[A.id].n} setzt <b>${EL[A.el].a[AR.att]}</b> ein: ${dmg} Schaden${ok?'':' (falsche Antwort, schwacher Treffer)'}${mu>1?' · sehr effektiv!':mu<1?' · wenig effektiv':''}`);
+ AR.fb={ok,sol:ok?'':arSol(q),e:ok?'':q.e};AR.pend={side:'foe',txt:'−'+dmg,cls:(mu>1&&ok?'crit':'')+(ok?'':' weak')};
+ if(F.hp<=0){AR.log.push(`${CMAP[F.id].n} ist erschöpft!`)}AR.after=F.hp<=0?'foeKO':'enemy';AR.ph='fb';arDraw2()}
+function arDraw2(){arDraw();if(AR.pend){const p=AR.pend;AR.pend=null;setTimeout(()=>arPop(p.side,p.txt,p.cls),30)}}
+function arEnemyHit(k,txt){const A=AR.me[AR.a],F=AR.foe[AR.f],mu=elMul(F.el,A.el),dmg=Math.max(1,Math.round(F.at*AR.L.k*k*mu));A.hp=Math.max(0,A.hp-dmg);
+ AR.log.push(`${CMAP[F.id].n} greift mit <b>${EL[F.el].a[k>1.2?1:0]}</b> an: ${dmg} Schaden${mu>1?' · sehr effektiv!':''}${txt?' · '+txt:''}`);AR.pend={side:'me',txt:'−'+dmg,cls:'foe'};if(A.hp<=0)AR.log.push(`${CMAP[A.id].n} ist erschöpft!`)}
+/* Computer ist dran: jeder dritte Zug ist ein angekündigter Spezialangriff (Abwehr-Aufgabe) */
+function arEnemy(){AR.cnt++;if(AR.cnt%3===0){AR.q=arQ(me(),AR.L.qd[0]);AR.ph='block';return arDraw()}
+ arEnemyHit(1);AR.ph='pick';arAfterEnemy()}
+function arAfterEnemy(){const A=AR.me[AR.a];if(A.hp<=0){if(!arAlive(AR.me).length)return arEnd(0);AR.ph='sw';AR.forced=1}arDraw2()}
+function arFoeNext(){const al=AR.foe.map((x,i)=>[x,i]).filter(([x])=>x.hp>0);if(!al.length)return arEnd(1);
+ let pick=al[0][1];if(AR.L.smart){const A=AR.me[AR.a],best=al.find(([x])=>elMul(x.el,A.el)>1);if(best)pick=best[1]}
+ AR.f=pick;AR.log.push(`${AR.L.n} schickt ${CMAP[AR.foe[pick].id].n} in den Kampf.`);AR.ph='pick';arDraw()}
+function arEnd(win){const m=me(),a=arOf(m);AR.ph='end';AR.win=win;AR.rw=null;
+ if(win){const first=a.best<=AR.li,paid=a.dw<ARDAY;a.wins++;if(first)a.best=AR.li+1;
+  AR.me.forEach(x=>{a.cw[x.id]=(a.cw[x.id]||0)+1});
+  if(paid){a.dw++;const co=AR.L.co*(first?2:1);m.coins+=co;const bp=bpAdd(m,AR.L.bp);AR.rw={co,bp,first}}
+  sfx('fanfare')}else sfx('miss');
+ save();arDraw()}
+function arEndHtml(){const a=arOf(me());return `<div class="arend ${AR.win?'win':''}"><h2>${AR.win?'Sieg!':'Knapp verloren'}</h2>
+ <p>${AR.ok} von ${AR.tot} Aufgaben richtig.</p>
+ ${AR.win?(AR.rw?`<div class="row" style="justify-content:center;gap:8px"><span class="chip">+${AR.rw.co} Münzen${AR.rw.first?' (erster Sieg: doppelt)':''}</span><span class="chip">+${AR.rw.bp} Pass-Punkte</span></div>`:`<p class="muted">Heute hast du schon ${ARDAY} belohnte Siege. Weiter üben geht immer, Belohnungen gibt es morgen wieder.</p>`)
+  +`<p class="muted">Arena-Sterne: ${AR.me.map(x=>CMAP[x.id].n+' '+('★'.repeat(arStars(a.cw[x.id]||0))||'☆')).join(' · ')}</p>`
+  :'<p>Tipp: Achte auf die Elemente und wechsle, wenn dein Begleiter schwach ist. Mit der sicheren Attacke kommst du auch weit.</p>'}
+ <div class="arbtns"><button class="btn p" data-arquit="1">Zur Arena</button></div></div>`}
+function arClick(e){const b=e.target.closest('button');if(!b||!AR)return;const d=b.dataset;
+ if(d.arquit){$('#arena').remove();AR=null;return render()}
+ if(d.ara!==undefined&&AR.ph==='pick'){AR.att=+d.ara;AR.q=arQ(me(),AR.L.qd[AR.att]);AR.ph='q';sfx('tap');return arDraw()}
+ if(d.arsw!==undefined){AR.ph=d.arsw==='1'?'sw':'pick';return arDraw()}
+ if(d.arto!==undefined){const forced=AR.forced;AR.forced=0;AR.a=+d.arto;AR.log.push(`Du schickst ${CMAP[AR.me[AR.a].id].n} in den Kampf.`);sfx('whoosh');if(forced){AR.ph='pick';return arDraw()}return arEnemy()}
+ if(d.arans!==undefined&&(AR.ph==='q'||AR.ph==='block'))return arAnswer(d.arans);
+ if(d.arnum&&(AR.ph==='q'||AR.ph==='block')){const v=$('#arNum').value;if(!v.trim())return;return arAnswer(v)}
+ if(d.arnext){const nx=AR.after;AR.after=null;if(nx==='foeKO')return arFoeNext();if(nx==='enemy')return arEnemy();AR.ph='pick';return arAfterEnemy()}}
+/* ---------- Reiter ---------- */
+function arenaTab(){const m=me(),a=arOf(m),{own,leih}=arPool(m),team=arTeam(m);
+ const cardC=id=>{const c=CMAP[id],E=EL[CEL[id]||'luft'],s=ARR[c.r]||ARR.c,on=team.includes(id),w=a.cw[id]||0;
+  return `<button class="arpick ${on?'on':''}" data-arteam="${id}" aria-pressed="${on}">${compArt(id,'cmp')}<b>${c.n}</b><span class="archip" style="--ec:${E.c}">${E.ic} ${E.n}</span><small>${s.hp} LP · Kraft ${s.at}${leih.includes(id)?' · geliehen':''}</small><small class="arst">${'★'.repeat(arStars(w))}${'☆'.repeat(3-arStars(w))} · ${w} Siege</small></button>`};
+ return `<div class="box sec arena-tab"><h2>Begleiter-Arena</h2><p class="muted" style="margin-top:0">Stell ein Team aus 3 Begleitern zusammen und tritt gegen Computer-Gegner an. Jede Attacke ist eine Aufgabe: Richtig gelöst gibt es einen Volltreffer, falsch nur einen schwachen Treffer. Die starke Attacke bringt eine schwerere Aufgabe. Es gibt keinen Zufall, nur Wissen und kluge Elemente.</p>
+ <h3>Dein Team <span class="muted" style="font-size:15px">(${team.length}/3, tippe zum Tauschen)</span></h3>
+ <div class="argrid">${[...own,...leih].map(cardC).join('')}</div>
+ ${own.length<3?`<p class="muted">Du hast ${own.length?'erst '+own.length:'noch keinen'} eigene${own.length===1?'n':''} Begleiter. Leih-Begleiter springen ein, bis du mehr im Sammelbuch freischaltest.</p>`:''}
+ <h3>Fach der Aufgaben</h3><div class="row" style="gap:6px">${Object.keys(ARSUB).map(k=>`<button class="btn ${a.sub===k?'p':'w'} sm" data-arsub="${k}">${k}</button>`).join('')}</div>
+ <h3>Gegner</h3><p class="muted" style="margin-top:0">Heute belohnte Siege: <b>${a.dw} / ${ARDAY}</b>. Der erste Sieg gegen einen Gegner gibt doppelte Münzen.</p>
+ <div class="arfoes">${ARL.map((L,i)=>{const lock=i>a.best;return `<div class="arfoe ${lock?'lock':''}"><span class="aric">${L.ic}</span><div style="flex:1;min-width:0"><b>${L.n}</b> <span class="chip">${L.lv}</span><br><span class="muted">${L.d}</span><div class="arft">${L.t.map(id=>`<span class="archip" style="--ec:${EL[CEL[id]].c}">${EL[CEL[id]].ic} ${CMAP[id].n}</span>`).join('')}</div><small class="muted">Belohnung: ${L.co} Münzen, ${L.bp} Pass-Punkte</small></div>
+  ${lock?`<span class="chip">🔒 erst ${ARL[i-1].n} besiegen</span>`:`<button class="btn p" data-arfight="${i}">Kämpfen</button>`}</div>`}).join('')}</div>
+ <details class="arel"><summary><b>Elemente: wer ist stark gegen wen?</b></summary><div class="arelg">${Object.keys(EL).map(k=>`<div><span class="archip" style="--ec:${EL[k].c}">${EL[k].ic} ${EL[k].n}</span> stark gegen ${ELS[k].map(x=>EL[x].ic+' '+EL[x].n).join(', ')}</div>`).join('')}</div><p class="muted">Stark: 1,5-facher Schaden. Schwach: nur 0,7-facher Schaden.</p></details>
+ <p class="muted">Arena-Sterne für jeden Begleiter: ★ nach 3, ★★ nach 10, ★★★ nach 25 Siegen im Team.</p></div>`}
+
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(!gateOk()){$('#mS').parentElement.style.visibility='hidden';return gateScreen()}
@@ -2256,8 +2417,8 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
+ const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
+ const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
@@ -2935,6 +3096,9 @@ document.addEventListener('click',e=>{
  if(t.id==='bPw'){const u=S.users[$('#pwWho').value],p=$('#pwNew').value;if(!u||p.length<4)return toast('Mindestens 4 Zeichen');u.pw=p;save();toast('Passwort geändert');return render()}
  if(t.id==='bAdd'){edSync();if(!ed.t.trim())return toast('Bitte einen Titel eingeben');if(!ed.steps.length)return toast('Füge mindestens eine Aufgabe hinzu');
   S.quests.unshift({id:'u'+Date.now(),t:ed.t.trim(),st:ed.st.trim(),s:ed.s,len:ed.len,d:ed.d,tag:ed.tag,steps:ed.steps});ed={steps:[]};save();toast('Quest ist auf dem Board');return render()}
+ if(d.arteam&&m){const t=arTeam(m),id=d.arteam;if(t.includes(id)){toast('Tippe auf einen anderen Begleiter, um ihn ins Team zu holen');return}t.shift();t.push(id);m.arT=t;sfx('tap');save();return render()}
+ if(d.arsub&&m){arOf(m).sub=d.arsub;save();return render()}
+ if(d.arfight!==undefined&&m){const i=+d.arfight;if(i>arOf(m).best)return;return arStart(m,i)}
  if(d.gbuy&&m){const g=GM[d.gbuy];if(!g||!g.p||gOwn(m,g.id)||m.coins<g.p)return;m.coins-=g.p;m.gear.push(g.id);gearWear(m,g.id);sfx('coin');save();toast(g.n+' gekauft und angelegt');return render()}
  if(d.gwear&&m){gearWear(m,d.gwear);sfx('tap');save();return render()}
  if(d.gw){S.gw=d.gw;save();return render()}
