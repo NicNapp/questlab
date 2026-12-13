@@ -426,6 +426,27 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .ccard.locked{border-style:dashed;opacity:.75}.ccard.on{box-shadow:0 0 0 2px var(--xp),0 0 20px rgba(255,216,74,.35)}
 .ccard .cpic{width:96px;height:96px}.ccard small{color:var(--mute);font-size:12px;font-weight:700}.ccard small.cab{color:#9dffd6}
 .ccard .btn{margin-top:auto;padding:6px 14px;min-height:38px;font-size:14px}
+.pstage{position:relative;margin-top:14px;padding:18px 10px 0;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgba(255,216,74,.22),transparent 60%),linear-gradient(180deg,rgba(62,232,255,.08),rgba(255,79,163,.08));overflow:hidden}
+.ptitle{text-align:center;font-family:'Dela Gothic One',Impact,sans-serif;font-size:22px;margin-bottom:6px}
+.pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:10px;max-width:760px;margin:0 auto}
+.pcol{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pfigw{height:230px;width:100%;display:flex;align-items:flex-end;justify-content:center;animation:ppop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d) + .55s)}
+.p1 .pfigw{height:260px}
+.pfigw img,.pfigw svg{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.pfigw.empty span{display:grid;place-items:center;width:90px;height:90px;margin-bottom:20px;border:3px dashed var(--edge);border-radius:50%;font-size:40px;font-weight:900;opacity:.5}
+.pname{text-align:center;padding:6px 2px;min-width:0;max-width:100%}.pname b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pname small{color:var(--mute);font-weight:700;font-size:13px}
+.pblk{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding-top:10px;border:2px solid rgba(255,255,255,.5);border-bottom:0;border-radius:12px 12px 0 0;transform-origin:bottom;animation:prise .7s ease-out both;animation-delay:var(--d)}
+.p1 .pblk{height:180px;background:linear-gradient(180deg,#ffe27a,#d99a00);box-shadow:0 0 30px rgba(255,210,63,.5)}
+.p2 .pblk{height:140px;background:linear-gradient(180deg,#f4f7fb,#9aa7bd)}
+.p3 .pblk{height:112px;background:linear-gradient(180deg,#f3b27c,#a35a24)}
+.pblk .medal,.pnum{flex:none}.pblk .medal{width:44px;height:62px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.p1 .pblk .medal{width:54px;height:76px;animation:pshine 2.4s ease-in-out infinite}
+.pnum{font-family:'Dela Gothic One',Impact,sans-serif;font-size:28px;color:rgba(42,26,74,.55)}
+.podme{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);text-align:center}.podme.win{background:linear-gradient(90deg,rgba(255,210,63,.35),rgba(255,79,163,.25));font-weight:800}
+@keyframes prise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ppop{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pshine{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media(max-width:560px){.pfigw{height:150px}.p1 .pfigw{height:175px}.p1 .pblk{height:120px}.p2 .pblk{height:90px}.p3 .pblk{height:76px}.pblk .medal{width:32px;height:46px}.p1 .pblk .medal{width:40px;height:56px}.pnum{font-size:20px}.pname b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.pfigw,.pblk,.p1 .pblk .medal{animation:none!important}}
 .sbbar{height:10px!important;width:100%;margin-top:4px}.ccard small.sbg{color:#ffe9a6}.ccard small.sbn{font-size:11px}.eggc .sbbar{max-width:120px}
 .stars{position:absolute;top:6px;right:8px;color:var(--xp);font-size:13px;text-shadow:0 0 6px rgba(255,216,74,.8)}
 .ccard.r-m{background:linear-gradient(160deg,rgba(255,79,163,.2),rgba(255,216,74,.12),rgba(62,232,255,.15))}
@@ -2053,6 +2074,29 @@ function bkEditor(m){const av=avOf(m),cat=BKCAT.find(c=>c[0]===S.bkCat)||BKCAT[0
  <h3 class="bkh">${cat[1]}</h3>${thumbs}${row}</div></div></div>`}
 
 
+/* ---------- Siegertreppchen: Top 3 je Rubrik ---------- */
+const PODR=[['Deutsch','✏️','Deutsch'],['Mathe','➗','Mathe'],['Englisch','💬','Englisch'],['NuT','🔬','NuT'],['boss','🐉','Wochen-Boss']];
+const MEDC=[['#ffd23f','#9a6200','Gold'],['#e9eef6','#6f7d98','Silber'],['#e8995a','#87451a','Bronze']];
+const medal=(i,cl)=>{const [a,b]=MEDC[i];return `<svg class="${cl||'medal'}" viewBox="0 0 60 84" aria-hidden="true"><path d="M12 0h14l9 30H21z" fill="#ff4fa3" stroke="#2a1a4a" stroke-width="2"/><path d="M48 0H34l-9 30h14z" fill="#3ee8ff" stroke="#2a1a4a" stroke-width="2"/><circle cx="30" cy="56" r="24" fill="${a}" stroke="${b}" stroke-width="4"/><circle cx="30" cy="56" r="16" fill="none" stroke="${b}" stroke-width="2" opacity=".55"/><path d="M19 46 Q30 38 41 46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><text x="30" y="64" text-anchor="middle" font-family="Dela Gothic One,Impact" font-size="22" fill="${b}">${i+1}</text></svg>`};
+/* Punkte: Fächer = richtig gelöste Aufgaben (Teilpunkte zählen anteilig), Wochen-Boss = Treffer */
+function podScores(r,all){const t0=all?0:monday().getTime(),QM=Object.fromEntries(S.quests.map(q=>[q.id,q]));
+ if(r==='boss'){const b=ensureBoss(),wn=+b.wk.split('-').join('')%997,B=BOSSES[b.i];
+  return [...S.mates.map((x,i)=>({tag:x.tag,i,v:all?Math.round(x.xp/110)+Math.floor(hsh(i+3,7)*4):B.z.reduce((a,z,j)=>a+(!z.g&&(b.dn[j]!=null||(wday()>=z.day&&(j===0||b.dn[j-1]!=null)))&&hsh(i+7,j+wn)<.55?1:0),0)})),
+   ...Object.values(S.users).map(u=>({tag:u.tag,real:1,v:all?(u.bh||0):b.hl.filter(h=>h.w===u.tag).reduce((a,h)=>a+h.d,0)}))]}
+ return kids().map((k,i)=>{let v=0,n=0;k.log.forEach(e=>{if(e.t<t0)return;const q=QM[e.q];if(!q||q.s!==r)return;(e.sc||[]).forEach(x=>{if(x==null)return;n++;v+=x})});
+  return {tag:k.tag,i,real:!k.demo,v:Math.round(v),acc:n?v/n:0}})}
+function podRank(r,all){return podScores(r,all).filter(e=>e.v>0).sort((a,b)=>b.v-a.v||(b.acc||0)-(a.acc||0)||a.tag.localeCompare(b.tag))}
+function podFig(e){const u=S.users[e.tag];if(u){mig(u);return bkOn(u)?bkFig(u,'pfig'):figure(u.cls,u.fig||0,wst(u),'pfig',look(u))}
+ const x=S.mates.find(y=>y.tag===e.tag);if(!x)return '';const R=rnk(x);return figure(x.cls,e.i%2,R>=7?2:R>=4?1:0,'pfig')}
+function podium(self){const r=S.podR||'Mathe',all=!!S.podAll,L=podRank(r,all),R=PODR.find(x=>x[0]===r),unit=r==='boss'?['Treffer','Treffer']:['richtige Aufgabe','richtige Aufgaben'];
+ const col=k=>{const e=L[k],h=['p1','p2','p3'][k];return `<div class="pcol ${h}" style="--d:${[.5,.25,0][k]}s">${e?`<div class="pfigw">${podFig(e)}</div><div class="pname"><b>${esc(e.tag)}</b><small>${e.v} ${e.v===1?unit[0]:unit[1]}</small></div>`:`<div class="pfigw empty"><span>?</span></div><div class="pname"><b>Noch frei</b><small>Schnapp dir den Platz!</small></div>`}<div class="pblk">${medal(k)}<span class="pnum">${k+1}</span></div></div>`};
+ const m=self&&me(),myI=m?L.findIndex(e=>e.tag===m.tag):-1,mine=myI>=0?L[myI]:null;
+ const tip=!m?'':myI>=0&&myI<3?`<p class="podme win">Du stehst auf dem Treppchen: Platz ${myI+1}! ${MEDC[myI][2]}!</p>`:mine?`<p class="podme">Dein Platz: <b>${myI+1}</b> mit ${mine.v} ${unit[1]}. Noch <b>${L[2].v-mine.v+1}</b> bis aufs Treppchen.</p>`:`<p class="podme">Du bist hier noch nicht dabei. ${r==='boss'?'Lande einen Treffer am Wochen-Boss':'Schaffe eine '+r+'-Quest'}, dann zählst du mit.</p>`;
+ return `<div class="box sec podbox"><h2>${self?'🏆 Siegertreppchen':'Siegertreppchen der Klasse'}</h2><p class="muted" style="margin-top:0">Die drei Besten in jeder Rubrik. ${r==='boss'?'Gezählt werden Treffer am Wochen-Boss.':'Gezählt werden richtig gelöste Aufgaben (Teilpunkte anteilig).'} ${all?'Seit Beginn.':'Jeden Montag geht es von vorn los.'}</p>
+ <div class="filt">${PODR.map(([k,ic,n])=>`<button data-podr="${k}" class="${k===r?'on':''}">${ic} ${n}</button>`).join('')}</div>
+ <div class="filt" style="margin-top:6px"><button data-podall="0" class="${all?'':'on'}">Diese Woche</button><button data-podall="1" class="${all?'on':''}">Gesamt</button></div>
+ <div class="pstage"><div class="ptitle">${R[1]} ${R[2]}</div><div class="pod">${col(1)}${col(0)}${col(2)}</div></div>${tip}</div>`}
+
 /* ---------- Einzelstatistik pro Kind (Lehrkraft) ---------- */
 const SUBC={NuT:'#1ea5c2',Mathe:'#c49500',Deutsch:'#f0559e',Englisch:'#9a7bff'};
 const SUBS=['NuT','Mathe','Deutsch','Englisch'];
@@ -2130,11 +2174,11 @@ function render(){
  $('#mS').parentElement.style.visibility='';
  if(S.mode==='t'&&!tOk())S.mode='s';
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
- if(S.mode==='t'){teacher();sndIc();drawWk();return}
+ if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1)};if(!TF[S.tab])S.tab='quests';
+ const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
+ const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
@@ -2465,7 +2509,7 @@ function bossState(){const b=ensureBoss(),B=BOSSES[b.i],D=wday(),zs=[];let prev=
 function bossHit(u,j,ok,label,mult,sub){
  const s=bossState();if(s.won||s.over||!ok)return 0;const z=s.zs[j];if(!z||z.down||z.g)return 0;if(!z.open)return -2;
  const key=u.tag+':'+j;if(s.b.by[key])return -1;
- const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;s.b.hl.push({w:u.tag,j,d,day:wday(),s:sub||''});
+ const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;u.bh=(u.bh||0)+d;s.b.hl.push({w:u.tag,j,d,day:wday(),s:sub||''});
  s.b.log.unshift({w:u.tag,t:z.n+(sub&&z.mix?' · '+sub:'')+(label?' · '+label:''),d,ts:Date.now()});s.b.log=s.b.log.slice(0,30);
  bossState();return d;
 }
@@ -2528,7 +2572,7 @@ function teacher(){
  $('#app').innerHTML=`
  <nav class="tabs" style="margin-top:4px">${[['uebersicht','Übersicht'],['lernstand','Lernstand'],['quests','Quests'],['einstellungen','Einstellungen']].map(([k,n])=>`<button data-ttab="${k}" class="${tt===k?'on':''}">${n}${k==='uebersicht'&&ib.length?' ('+ib.length+')':''}</button>`).join('')}</nav>
 
-${tt==='uebersicht'?`${bossTeacher()}
+${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <section class="box sec"><h2>Zu bestätigen (${ib.length})</h2>
  ${ib.length?ib.map(i=>i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
   <button class="btn g" data-rv="${i.id}:1">Gut</button><button class="btn" data-rv="${i.id}:0.5">Teilweise</button><button class="btn w" data-rv="${i.id}:0">Nicht erfüllt</button></div>`:`<div class="inbox"><div><b>${esc(i.who)}</b> · ${i.kind==='help'?`hat <b>${esc(i.to)}</b> geholfen: ${esc(i.what)}`:`möchte einlösen: <b>${esc(i.n)}</b>`}</div>
@@ -2542,6 +2586,7 @@ ${tt==='uebersicht'?`${bossTeacher()}
  ${tt==='lernstand'?lernstand():''}
  ${tt==='quests'?editorHtml():''}
  ${tt==='einstellungen'?`
+ <section class="box sec"><h2>Siegertreppchen</h2><p class="muted" style="margin-top:0">Zeigt die drei Besten in Deutsch, Mathe, Englisch, NuT und beim Wochen-Boss, mit ihren Figuren. Wenn du das nicht möchtest, blende es für die Kinder aus. In deiner Übersicht bleibt es sichtbar.</p><button class="btn ${S.podOff?'':'w'}" data-podoff="1">${S.podOff?'Ausgeblendet · für Kinder einblenden':'Für Kinder sichtbar · ausblenden'}</button></section>
  <section class="box sec"><h2>Konten &amp; Passwörter</h2>
  ${us.length?`<div class="row"><select id="pwWho" aria-label="Konto" style="max-width:240px">${us.map(u=>`<option>${esc(u.tag)}</option>`).join('')}</select><input id="pwNew" placeholder="Neues Passwort" style="max-width:220px"><button class="btn" id="bPw">Passwort zurücksetzen</button></div>`:'<p class="muted">Noch keine echten Konten. Sie entstehen, wenn sich Schüler:innen in der Schüleransicht registrieren.</p>'}
  </section>
@@ -2808,6 +2853,9 @@ document.addEventListener('click',e=>{
  if(t.id==='bPw'){const u=S.users[$('#pwWho').value],p=$('#pwNew').value;if(!u||p.length<4)return toast('Mindestens 4 Zeichen');u.pw=p;save();toast('Passwort geändert');return render()}
  if(t.id==='bAdd'){edSync();if(!ed.t.trim())return toast('Bitte einen Titel eingeben');if(!ed.steps.length)return toast('Füge mindestens eine Aufgabe hinzu');
   S.quests.unshift({id:'u'+Date.now(),t:ed.t.trim(),st:ed.st.trim(),s:ed.s,len:ed.len,d:ed.d,tag:ed.tag,steps:ed.steps});ed={steps:[]};save();toast('Quest ist auf dem Board');return render()}
+ if(d.podr){S.podR=d.podr;sfx('tap');save();return render()}
+ if(d.podall!==undefined){S.podAll=d.podall==='1';sfx('tap');save();return render()}
+ if(d.podoff){S.podOff=!S.podOff;if(S.podOff&&S.tab==='podium')S.tab='quests';save();toast(S.podOff?'Siegertreppchen für Kinder ausgeblendet':'Siegertreppchen für Kinder sichtbar');return render()}
  if(d.ev!==undefined){S.event=d.ev?{k:d.ev,day:today()}:null;save();toast(d.ev?'Event gestartet':'Event beendet');return render()}
  if(d.zone!==undefined&&S.mode==='s'&&m){const st=bossState(),z=st.zs[+d.zone];if(!z||z.down||st.won||st.over)return;if(!z.open)return toast(zStat(z,st)==='ab '+DNL[z.day]?'Diese Etappe ist erst am '+DNL[z.day]+' dran':'Erst muss „'+st.zs[z.j-1].n+'“ fallen');if(z.g)return bossPick(z,st);if(st.b.by[m.tag+':'+z.j])return toast('Diese Etappe hast du diese Woche schon getroffen');if(!z.qs.length)return;return bossPick(z,st)}
  if(d.bq&&S.mode==='s'&&m){const [j,qid]=d.bq.split(':'),q=S.quests.find(x=>x.id===qid);if(!q)return;$('#ov').hidden=true;startQuest(q,false);run.bz=+j;return}
