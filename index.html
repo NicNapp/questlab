@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>School Quest</title>
-<meta name="claude:search" content="Lern-App im Anime-Gaming-Stil für eine 7. Klasse: Quests in NuT (Materie und Atome) und Grundwissen Mathe, Deutsch, Englisch in drei Stufen und mit 5, 10 oder 20 Aufgaben, ein Wissen-Reiter zum Nachlesen und Mini-Mathe für Vorschulkinder mit Vorlesefunktion. Klassen mit 10 Rängen, Begleiter aus Eiern, Ausrüstung, Battle Pass, Wochen-Boss und freischaltbare Effekte. Animierter Startbildschirm mit Kirschblüten. Lehrkräfte sehen pro Kind eine Statistik mit Stärken und Schwächen je Fach, Wochenverlauf und häufigsten Fehlern.">
+<meta name="claude:search" content="Lern-App im Anime-Gaming-Stil für eine 7. Klasse: Quests in NuT (Materie und Atome) und Grundwissen Mathe, Deutsch, Englisch in drei Stufen und mit 5, 10 oder 20 Aufgaben, ein Wissen-Reiter zum Nachlesen mit Vorlesefunktion. Klassen mit 10 Rängen, Begleiter aus Eiern, Ausrüstung, Battle Pass, Wochen-Boss und freischaltbare Effekte. Animierter Startbildschirm mit Kirschblüten. Lehrkräfte sehen pro Kind eine Statistik mit Stärken und Schwächen je Fach, Wochenverlauf und häufigsten Fehlern.">
 <style>/* Schriften liegen in der App selbst (kein Abruf bei Google, datenschutzfreundlich) */
 @font-face {
   font-family: 'Dela Gothic One';
@@ -526,7 +526,7 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .bfxt{margin:0;font-weight:700;color:#e8e4ff}
 .bfx .hp i{transition:width .8s .1s cubic-bezier(.3,1.4,.5,1)}
 .sndb{border:1px solid var(--edge);background:rgba(5,4,30,.55);color:#fff;border-radius:4px;min-width:42px;min-height:42px;font-size:18px}
-/* ===== Runde 2: Quests, Wissen, Mini-Mathe, Effekte, Start ===== */
+/* ===== Runde 2: Quests, Wissen, Effekte, Start ===== */
 .qgh{color:#fff;font-size:22px;margin:18px 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .qp{font-weight:800;font-size:19px;margin:10px 0;white-space:pre-line}
 .qp.big{font-size:clamp(28px,7vw,44px);line-height:1.35;text-align:center;letter-spacing:.04em}
@@ -565,12 +565,6 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .merke{border-left:4px solid var(--xp);background:rgba(255,216,74,.1);padding:10px 14px;border-radius:4px;font-size:16px;margin:10px 0}
 .wtip{display:flex;gap:10px;align-items:center;margin:10px 0}.wtb{width:54px;flex:none}.wtip p{margin:0!important;background:rgba(62,232,255,.1);border:1px solid rgba(62,232,255,.4);border-radius:12px;padding:8px 12px;font-size:15px!important}
 .wfig{display:block;width:100%;max-width:520px;margin:10px auto;background:rgba(0,0,0,.25);border-radius:12px;padding:6px}
-/* Mini-Mathe */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding-bottom:30px}
-.mcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px;border:0;border-radius:22px;background:linear-gradient(160deg,#ffd84a,#ff8fc7);color:#2a1050;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s}
-.mcard:nth-child(2n){background:linear-gradient(160deg,#8fe3ff,#b28dff)}.mcard:nth-child(3n){background:linear-gradient(160deg,#9dffd6,#3ee8ff)}
-.mcard:active{transform:translateY(4px)}.mcard.done{opacity:.8}
-.mic{font-size:56px}.mcard b{font-family:"Dela Gothic One";font-size:22px}.mcard small{font-weight:800}
 /* Startbildschirm */
 .startbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .startbg svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1794,30 +1788,6 @@ experte:[
 /* der Generator „z/n von x kg“ braucht die echte Lösung: */
 POOL.mathe.experte[11]=r=>{const z=ri(r,2,4),n=z+ri(r,2,5),x=n*ri(r,3,9)*10;return NU(`Wie viel sind ${z}/${n} von ${x} kg?`,x/n*z,'kg','Erst durch den Nenner teilen, dann mal den Zähler.')};
 
-/* ---------- Mini-Mathe (Vorschule / 1. Klasse): Bilder, große Knöpfe, Vorlesen ---------- */
-const MIC=[['🍎','Äpfel'],['⭐','Sterne'],['🐶','Hunde'],['🚗','Autos'],['🎈','Luftballons'],['🐟','Fische'],['🌸','Blumen'],['🍓','Erdbeeren'],['🐥','Küken'],['⚽','Bälle']];
-const rep=(e,n)=>Array(n).fill(e).join(' ');
-const numO=(r,a,lo,hi)=>{const s=new Set([a]);while(s.size<3){const x=a+pk(r,[-2,-1,1,2]);if(x>=lo&&x<=hi)s.add(x)}return [...s].map(String)};
-const MM=(p,say,a,o,e)=>cl({type:'mc',p,say,o:[String(a),...o.filter(x=>x!==String(a))],e,big:1});
-POOL.mini={
-leicht:[
- r=>{const [e,w]=pk(r,MIC),n=ri(r,2,8);return MM(`Wie viele ${e}?\n${rep(e,n)}`,`Wie viele ${w} siehst du?`,n,numO(r,n,1,10))},
- r=>{const [e,w]=pk(r,MIC),a=ri(r,1,4),b=ri(r,1,4);return MM(`${rep(e,a)}  +  ${rep(e,b)}`,`${a} ${w} und noch ${b} ${w}. Wie viele sind es zusammen?`,a+b,numO(r,a+b,1,10))},
- r=>{const [e,w]=pk(r,MIC),a=ri(r,4,8),b=ri(r,1,a-1);return MM(`${rep(e,a)}\n${b} fliegen weg 💨`,`Da sind ${a} ${w}. ${b} gehen weg. Wie viele bleiben übrig?`,a-b,numO(r,a-b,0,10))},
- r=>{const a=ri(r,1,6);return MM(`${a}, ${a+1}, ${a+2}, ?`,`${a}, ${a+1}, ${a+2}. Welche Zahl kommt als Nächstes?`,a+3,numO(r,a+3,1,12))},
- r=>{const a=ri(r,1,5),b=ri(r,1,5);return MM(`${a} + ${b} = ?`,`Wie viel ist ${a} plus ${b}?`,a+b,numO(r,a+b,1,10))},
- r=>{const a=ri(r,3,10),b=ri(r,1,a);return MM(`${a} − ${b} = ?`,`Wie viel ist ${a} minus ${b}?`,a-b,numO(r,a-b,0,10))},
- r=>{const [e,w]=pk(r,MIC),a=ri(r,2,7);let b=ri(r,2,7);if(b===a)b=a+1;const A=rep(e,a),B=rep(e,b);return cl({type:'mc',p:'Wo sind mehr?',say:`Wo sind mehr ${w}?`,o:[a>b?A:B,a>b?B:A],big:1})},
- r=>{const n=ri(r,1,6),s=Array.from({length:4},(_,i)=>String(n+i));return cl({type:'order',p:'Sortiere: klein → groß',say:'Bringe die Zahlen in die richtige Reihenfolge. Die kleinste Zahl kommt nach oben.',items:s,big:1})},
- r=>{const m=[1,2,3,4,5].sort(()=>r()-.5).slice(0,3);return cl({type:'match',p:'Welche Zahl passt?',say:'Tippe links die Punkte an und dann rechts die passende Zahl.',pairs:m.map(x=>[rep('🔴',x),String(x)]),big:1})},
- r=>pk(r,[MM('▲ Wie viele Ecken?','Wie viele Ecken hat ein Dreieck?',3,['4','2']),MM('■ Wie viele Ecken?','Wie viele Ecken hat ein Quadrat?',4,['3','5']),MM('● Wie viele Ecken?','Wie viele Ecken hat ein Kreis?',0,['1','4'])]),
- r=>{const a=ri(r,1,5),b=ri(r,1,5),ok=r()<.5,s=ok?a+b:a+b+pk(r,[1,-1]);return cl({type:'tf',p:`${a} + ${b} = ${s}`,say:`Stimmt das? ${a} plus ${b} ist ${s}.`,a:ok,big:1})},
- r=>{const a=ri(r,2,9);return MM(`Welche Zahl ist größer?`,`Welche Zahl ist größer?`,a+ri(r,1,3)>10?a:a+1,[String(a+1>10?a-1:a)])},
- r=>{const [e,w]=pk(r,MIC),n=pk(r,[5,10]),a=ri(r,1,n-1);return MM(`${rep(e,a)} … bis ${n}: Wie viele fehlen?`,`Hier sind ${a} ${w}. Wie viele fehlen bis ${n}?`,n-a,numO(r,n-a,0,10))}
-]};
-/* Korrektur „größer“-Generator: immer zwei verschiedene Zahlen */
-POOL.mini.leicht[11]=r=>{const a=ri(r,1,9),b=a+ri(r,1,3);return cl({type:'mc',p:`${a}   oder   ${b}?`,say:`Welche Zahl ist größer: ${a} oder ${b}?`,o:[String(b),String(a)],big:1})};
-
 /* ---------- Quests aus den Pools bauen ---------- */
 const DN={leicht:'Anfänger',mittel:'Fortgeschritten',experte:'Experte'};
 const LNUM={kurz:5,mittel:10,lang:20},XPS={leicht:4,mittel:6,experte:9};
@@ -1838,10 +1808,6 @@ const TOP={
 const QS=[];
 Object.entries(TOP).forEach(([th,T])=>['leicht','mittel','experte'].forEach(d=>['kurz','mittel','lang'].forEach(len=>{const id=`${th}-${d}-${len}`;
  QS.push({id,th,ch:T.ch,t:T.t[len],st:T.st[d],s:T.s,d,len,tag:T.tag,steps:pickSteps(POOL[th][d],LNUM[len],hstr(id))})})));
-const MINI=[['zaehlen','Zählen mit Bildern',[0,0,6,12,7,8]],['plus','Plus und Minus',[1,2,4,5,10,12]],['mix','Zahlen-Mix',[3,7,8,9,11,4]]];
-MINI.forEach(([k,t,gi])=>['kurz','mittel'].forEach(len=>{const id='mini-'+k+'-'+len,n=LNUM[len],r=rng(hstr(id));
- const steps=Array.from({length:n},(_,i)=>JSON.parse(JSON.stringify(POOL.mini.leicht[gi[i%gi.length]](rng(hstr(id)+i*131)))));
- QS.push({id,th:'mini',ch:'mini',t,st:'Für Vorschulkinder und Erstklässler: Schau genau hin und tippe die richtige Antwort.',s:'Mini-Mathe',d:'leicht',len,tag:'denken',mini:1,steps})}));
 QS.push({id:'t1',t:'Erklär-Duell',s:'Team',d:'mittel',len:'kurz',tag:'team',st:'Wissen teilen macht stärker.',steps:[{type:'task',p:'Erkläre jemandem aus der Klasse eine Aufgabe, die du schon kannst. Melde es danach hier, die Lehrkraft bestätigt.'}]});
 QS.push({id:'t2',t:'Versuch im Team',s:'Team',d:'experte',len:'kurz',tag:'team',st:'Gemeinsam forschen wie im Labor.',steps:[{type:'task',p:'Baut zu dritt mit Murmeln oder Knete ein Teilchenmodell für fest, flüssig und gasförmig und erklärt es der Lehrkraft.'}]});
 
@@ -1928,8 +1894,6 @@ const WIS=[
   {h:'Simple past',p:['Für abgeschlossene Vergangenheit. Signalwörter: yesterday, last week, two days ago, in 2020.','Regelmäßig: play → played, watch → watched. Unregelmäßig: go – went, see – saw, have – had, buy – bought, eat – ate, write – wrote. was (I, he, she, it) / were (you, we, they).','Frage und Verneinung mit did/didn\'t, das Verb bleibt in der Grundform: Did you visit …? He didn\'t play.'],m:'Nach did: Grundform!'},
   {h:'Vergleiche und Zukunft',p:['Kurze Adjektive: big – bigger – the biggest, happy – happier. Lange: more interesting. Unregelmäßig: good – better – the best.','Pläne für die Zukunft: am/is/are + going to + Verb: We are going to visit London. must = müssen: You must wear a helmet.']}
  ]}},
-{id:'mini',n:'Mini-Mathe',s:'Mini-Mathe',ic:'🧸',lv:{
- leicht:[{h:'Für Eltern und Lehrkräfte',p:['Mini-Mathe ist für Vorschulkinder und Erstklässler: Zählen bis 10, Plus und Minus im Zahlenraum bis 10, mehr oder weniger, Zahlen ordnen und Formen.','Jede Aufgabe kann vorgelesen werden (Lautsprecher-Knopf). Die Antworten sind große Knöpfe mit Zahlen oder Bildern.'],tip:'Zählt die Bilder gemeinsam mit dem Finger ab!'}]}}
 ];
 const WMAP=Object.fromEntries(WIS.map(w=>[w.id,w]));
 /* Grafiken für die Lerntexte */
@@ -1976,17 +1940,12 @@ function say(t){try{if(!canSay())return toast('Vorlesen geht auf diesem Gerät n
 /* ---------- Wissen ---------- */
 function wissenTab(){const m=me(),w=WMAP[S.wch]||WIS[0],lv=S.wlv&&w.lv[S.wlv]?S.wlv:Object.keys(w.lv)[0],secs=w.lv[lv],ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi',rd=m.read||{};
  const done=secs.filter((s,i)=>rd[w.id+':'+lv+':'+i]).length,qs=S.quests.filter(q=>q.ch===w.id&&q.d===lv);
- return `<div class="box sec wtop"><div class="wbud">${compArt(ca,'cmp')}</div><div class="bubble"><b>${ownComp(m,ca)?CMAP[ca].n:'Mochi'}:</b> ${w.id==='mini'?'Hier steht, wie Mini-Mathe funktioniert.':`Lies dir das Kapitel <b>${w.n}</b> in der ${LVN[lv]} durch. Danach klappen die Quests viel leichter! Für jeden gelesenen Abschnitt gibt es +10 Pass-Punkte.`}</div></div>
+ return `<div class="box sec wtop"><div class="wbud">${compArt(ca,'cmp')}</div><div class="bubble"><b>${ownComp(m,ca)?CMAP[ca].n:'Mochi'}:</b> Lies dir das Kapitel <b>${w.n}</b> in der ${LVN[lv]} durch. Danach klappen die Quests viel leichter! Für jeden gelesenen Abschnitt gibt es +10 Pass-Punkte.</div></div>
  <div class="filt">${WIS.map(x=>`<button data-wch="${x.id}" class="${x.id===w.id?'on':''}">${x.ic} ${x.n}</button>`).join('')}</div>
  ${Object.keys(w.lv).length>1?`<div class="filt">${Object.keys(w.lv).map(k=>`<button data-wlv="${k}" class="${k===lv?'on':''}">${LVN[k]}${secs&&k===lv?` · ${done}/${secs.length} ✓`:''}</button>`).join('')}</div>`:''}
  ${secs.map((s,i)=>{const id=w.id+':'+lv+':'+i,ok=rd[id];return `<article class="box sec wsec ${ok?'read':''}"><h2>${s.h}</h2>${s.fig?wFig(s.fig):''}${s.p.map(p=>`<p>${p}</p>`).join('')}${s.m?`<div class="merke"><b>Merke:</b> ${s.m}</div>`:''}${s.tip?`<div class="wtip"><span class="wtb">${compArt(ca,'cmp')}</span><p>${s.tip}</p></div>`:''}
   <div class="row" style="margin-top:10px"><button class="btn w" data-say="${esc(s.h+'. '+s.p.join(' ')+(s.m?' Merke: '+s.m:''))}">🔊 Vorlesen</button>${ok?'<span class="chip">✓ Gelesen</span>':`<button class="btn g" data-read="${id}">Gelesen ✓ +10 Pass-Punkte</button>`}</div></article>`}).join('')}
  ${qs.length?`<div class="box sec"><h2>Jetzt üben</h2><div class="row">${qs.map(q=>`<button class="btn" data-q="${q.id}">${esc(q.t)} · ${q.steps.length} Aufgaben</button>`).join('')}</div></div>`:''}`}
-
-/* ---------- Mini-Mathe ---------- */
-function miniTab(){const m=me(),L=S.quests.filter(q=>q.mini);
- return `<div class="box sec mini-h"><div class="wbud">${compArt(m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi','cmp')}</div><div class="bubble big"><b>Hallo!</b> Hier gibt es Mathe für Vorschulkinder und Erstklässler. Tippe auf 🔊, dann lese ich dir die Aufgabe vor.</div></div>
- <div class="mgrid">${L.map(q=>`<button class="mcard ${q.id in m.done?'done':''}" data-q="${q.id}" ${q.id in m.done?'data-pr="1"':''}><span class="mic">${q.id.includes('zaehlen')?'🍎':q.id.includes('plus')?'➕':'🔢'}</span><b>${esc(q.t)}</b><small>${q.steps.length} Aufgaben${q.id in m.done?' · nochmal üben':' · +'+calcXp(q,1)+' XP'}</small></button>`).join('')}</div>`}
 
 /* ---------- Quest-Board ---------- */
 const LENL=q=>{const n=q.steps.length;return `${n} ${n>1?'Aufgaben':'Aufgabe'} · ca. ${Math.max(1,Math.round(n*.4))} Min.`};
@@ -2057,10 +2016,10 @@ function subStats(T){return SUBS.map(s=>{const A=T.filter(x=>x.sub===s&&x.v!=nul
  rec=avgOf(A.filter(x=>x.t>=cut).map(x=>x.v)),old=avgOf(A.filter(x=>x.t<cut).map(x=>x.v));return {s,n,av,tr:rec!=null&&old!=null&&A.filter(x=>x.t>=cut).length>=5?rec-old:null}})}
 function weakest(T){const ss=subStats(T).filter(x=>x.n>=10);if(!ss.length)return null;ss.sort((a,b)=>a.av-b.av);return {weak:ss[0],strong:ss[ss.length-1],all:ss}}
 const trTxt=t=>t==null?'':t>.04?`<span class="trd up" title="besser als vor 2 Wochen">▲ ${Math.round(t*100)}</span>`:t<-.04?`<span class="trd dn" title="schlechter als vor 2 Wochen">▼ ${Math.round(-t*100)}</span>`:'<span class="trd eq" title="etwa gleich">▬</span>';
-function kidProfile(tag){const K=kids(),k=K.find(x=>x.tag===tag);if(!k)return '<p>Kind nicht gefunden.</p>';
+function kidProfile(tag,self){const K=self?[]:kids(),m0=self&&me(),k=self?{tag:m0.tag,cls:m0.cls,log:(m0.log||[]).filter(e=>!e.pr)}:K.find(x=>x.tag===tag);if(!k)return '<p>Kind nicht gefunden.</p>';
  const T=kTasks(k),GD=T.filter(x=>x.v!=null),pend=T.length-GD.length,qn=new Set(k.log.map(e=>e.q)).size,last=Math.max(0,...k.log.map(e=>e.t)),ov=avgOf(GD.map(x=>x.v));
  const wk=weakest(T),ss=subStats(T),W=wkBuckets(T,8),wkAct=new Set(k.log.map(e=>Math.floor((monday().getTime()-e.t)/(7*DAY)))).size;
- const ix=K.findIndex(x=>x.tag===tag),prev=K[(ix-1+K.length)%K.length].tag,next=K[(ix+1)%K.length].tag;
+ const ix=K.findIndex(x=>x.tag===tag),prev=self?'':K[(ix-1+K.length)%K.length].tag,next=self?'':K[(ix+1)%K.length].tag;
  /* Themen × Stufen */
  const TH=[...new Set(T.map(x=>x.th).filter(Boolean))].map(th=>({th,n:TOP[th]?TOP[th].n:th,c:['leicht','mittel','experte'].map(d=>{const v=GD.filter(x=>x.th===th&&x.d===d).map(x=>x.v);return {n:v.length,a:avgOf(v)}})}));
  /* Aufgabentypen */
@@ -2071,12 +2030,12 @@ function kidProfile(tag){const K=kids(),k=K.find(x=>x.tag===tag);if(!k)return '<
  const ER=Object.values(E).sort((a,b)=>b.c-a.c||b.last-a.last).slice(0,12);
  /* Empfehlung */
  let rec='';if(wk){const w=wk.weak.s,ths=TH.filter(t=>TOP[t.th]&&TOP[t.th].s===w);let best=null;ths.forEach(t=>t.c.forEach((c,j)=>{if(c.n>=3&&(!best||c.a<best.a))best={th:t.th,d:['leicht','mittel','experte'][j],a:c.a}}));
-  if(best){const q=S.quests.find(q=>q.id===`${best.th}-${best.d}-kurz`),ch=TOP[best.th].ch;rec=`<div class="rec"><b>Empfehlung:</b> Wiederholen in <b>${TOP[best.th].n}, ${DN[best.d]}</b> (${pct(best.a)} richtig). Passend: das Wissen-Kapitel „${WMAP[ch]?WMAP[ch].n:''}“ (${LVN[best.d]}) und danach die Quest „${q?esc(q.t):''}“.${TY.length?` Schwierigster Aufgabentyp: <b>${TYN[TY[0].t]}</b> (${pct(TY[0].a)}).`:''}</div>`}}
+  if(best){const q=S.quests.find(q=>q.id===`${best.th}-${best.d}-kurz`),ch=TOP[best.th].ch;rec=`<div class="rec"><b>${self?'Tipp für dich':'Empfehlung'}:</b> Wiederholen in <b>${TOP[best.th].n}, ${DN[best.d]}</b> (${pct(best.a)} richtig). Passend: das Wissen-Kapitel „${WMAP[ch]?WMAP[ch].n:''}“ (${LVN[best.d]}) und danach die Quest „${q?esc(q.t):''}“.${TY.length?` Schwierigster Aufgabentyp: <b>${TYN[TY[0].t]}</b> (${pct(TY[0].a)}).`:''}</div>`}}
  const sub=x=>`<span class="sdot" style="background:${SUBC[x]||'#888'}"></span>`;
- return `<section class="box sec kp"><div class="row" style="justify-content:space-between"><button class="btn w" data-kidback="1">← Zur Übersicht</button><div class="kidnav"><button class="btn w" data-kid="${esc(prev)}" aria-label="Vorheriges Kind">‹</button><select id="kidSel" aria-label="Kind wählen" style="max-width:200px">${K.map(x=>`<option ${x.tag===tag?'selected':''}>${esc(x.tag)}</option>`).join('')}</select><button class="btn w" data-kid="${esc(next)}" aria-label="Nächstes Kind">›</button></div></div>
- <h2 style="margin-top:14px">${esc(tag)}</h2><p class="muted" style="margin:0">${G(CL[k.cls].n,'d')}${k.demo?' · simulierte Beispieldaten':''} · zuletzt aktiv ${ago(last)}</p>
- <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:12px"><div class="stat"><b>${qn}</b><small>Quests bearbeitet</small></div><div class="stat"><b>${GD.length}</b><small>Aufgaben bewertet</small></div><div class="stat"><b>${ov==null?'–':pct(ov)}</b><small>richtig gesamt</small></div><div class="stat"><b>${wkAct}</b><small>aktive Wochen</small></div>${pend?`<div class="stat"><b>${pend}</b><small>warten auf dich</small></div>`:''}</div></section>
- <section class="box sec"><h2>Stärken und Schwächen</h2>${wk?`<div class="sw2"><div class="swk bad">${sub(wk.weak.s)}<div><small>Größte Schwäche</small><b>${wk.weak.s}</b><span>${pct(wk.weak.av)} richtig · ${wk.weak.n} Aufgaben · ${conf(wk.weak.n)[0]}</span></div></div>${wk.all.length>1?`<div class="swk good">${sub(wk.strong.s)}<div><small>Größte Stärke</small><b>${wk.strong.s}</b><span>${pct(wk.strong.av)} richtig · ${wk.strong.n} Aufgaben · ${conf(wk.strong.n)[0]}</span></div></div>`:''}</div>${rec}`:'<p class="muted">Noch zu wenige Daten. Ab etwa 10 Aufgaben pro Fach erscheint hier eine erste Tendenz, mit jeder Woche wird das Bild genauer.</p>'}
+ return `<section class="box sec kp">${self?`<h2>📊 Meine Statistik</h2><p class="muted" style="margin:0">Hier siehst du, in welchen Fächern du schon stark bist und wo du noch üben kannst. Deine Lehrkraft sieht diese Übersicht auch.</p>`:`<div class="row" style="justify-content:space-between"><button class="btn w" data-kidback="1">← Zur Übersicht</button><div class="kidnav"><button class="btn w" data-kid="${esc(prev)}" aria-label="Vorheriges Kind">‹</button><select id="kidSel" aria-label="Kind wählen" style="max-width:200px">${K.map(x=>`<option ${x.tag===tag?'selected':''}>${esc(x.tag)}</option>`).join('')}</select><button class="btn w" data-kid="${esc(next)}" aria-label="Nächstes Kind">›</button></div></div>`}
+ ${self?'':`<h2 style="margin-top:14px">${esc(tag)}</h2><p class="muted" style="margin:0">${G(CL[k.cls].n,'d')}${k.demo?' · simulierte Beispieldaten':''} · zuletzt aktiv ${ago(last)}</p>`}
+ <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:12px"><div class="stat"><b>${qn}</b><small>Quests bearbeitet</small></div><div class="stat"><b>${GD.length}</b><small>Aufgaben bewertet</small></div><div class="stat"><b>${ov==null?'–':pct(ov)}</b><small>richtig gesamt</small></div><div class="stat"><b>${wkAct}</b><small>aktive Wochen</small></div>${pend?`<div class="stat"><b>${pend}</b><small>${self?'werden noch geprüft':'warten auf dich'}</small></div>`:''}</div></section>
+ <section class="box sec"><h2>Stärken und Schwächen</h2>${wk?`<div class="sw2"><div class="swk bad">${sub(wk.weak.s)}<div><small>${self?'Hier kannst du noch zulegen':'Größte Schwäche'}</small><b>${wk.weak.s}</b><span>${pct(wk.weak.av)} richtig · ${wk.weak.n} Aufgaben · ${conf(wk.weak.n)[0]}</span></div></div>${wk.all.length>1?`<div class="swk good">${sub(wk.strong.s)}<div><small>${self?'Deine Stärke':'Größte Stärke'}</small><b>${wk.strong.s}</b><span>${pct(wk.strong.av)} richtig · ${wk.strong.n} Aufgaben · ${conf(wk.strong.n)[0]}</span></div></div>`:''}</div>${rec}`:'<p class="muted">Noch zu wenige Daten. Ab etwa 10 Aufgaben pro Fach erscheint hier eine erste Tendenz, mit jeder Woche wird das Bild genauer.</p>'}
  <div class="sbars">${ss.map(x=>`<div class="sbr"><span class="sbl">${sub(x.s)}${x.s}</span><div class="sbt"><i style="width:${x.av==null?0:Math.max(2,x.av*100)}%;background:${SUBC[x.s]}"></i></div><span class="sbv">${x.av==null?'–':pct(x.av)} ${trTxt(x.tr)}</span><span class="chip cf-${conf(x.n)[1]}">${x.n} · ${conf(x.n)[0]}</span></div>`).join('')}</div>
  <p class="muted" style="font-size:13px;margin:8px 0 0">▲▼ = Veränderung der letzten 2 Wochen gegenüber vorher, in Prozentpunkten. „aussagekräftig“ ab 30 Aufgaben im Fach.</p></section>
  <section class="box sec"><h2>Verlauf der letzten 8 Wochen</h2><p class="muted" style="margin-top:0">Anteil richtig pro Woche und Fach. Lücken: in dieser Woche weniger als 3 Aufgaben im Fach.</p>
@@ -2084,7 +2043,7 @@ function kidProfile(tag){const K=kids(),k=K.find(x=>x.tag===tag);if(!k)return '<
  <details class="wkt"><summary>Als Tabelle</summary><div class="scroll"><table><thead><tr><th>Woche</th>${SUBS.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${W.map(w=>`<tr><td>KW ${w.kw}</td>${SUBS.map(s=>`<td>${w[s]==null?(w[s+'n']?w[s+'n']+' Aufg.':'–'):pct(w[s])+' <small class="muted">('+w[s+'n']+')</small>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></section>
  <section class="box sec"><h2>Themen und Stufen</h2><div class="scroll"><table class="tsg"><thead><tr><th>Thema</th>${['leicht','mittel','experte'].map(d=>`<th>${DN[d]}</th>`).join('')}</tr></thead><tbody>${TH.map(t=>`<tr><td><b>${t.n}</b></td>${t.c.map(c=>`<td>${c.n?`<span class="cell" style="--c:${bcol(c.a)}">${pct(c.a)}</span><small class="muted"> ${c.n}</small>`:'<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4" class="muted">Noch keine Quests.</td></tr>'}</tbody></table></div>
  ${TY.length?`<h3 style="margin:16px 0 6px">Nach Aufgabentyp</h3><div class="sbars">${TY.map((x,j)=>`<div class="sbr"><span class="sbl">${TYN[x.t]}</span><div class="sbt"><i style="width:${Math.max(2,x.a*100)}%;background:${j===0?'var(--pink)':'#8fa0c8'}"></i></div><span class="sbv">${pct(x.a)}</span><span class="chip">${x.n}</span></div>`).join('')}</div>`:''}</section>
- <section class="box sec"><h2>Häufigste Fehler</h2>${ER.length?ER.map(({x,c,tries,last})=>`<div class="err1"><div class="row" style="gap:6px">${sub(x.sub)}<b>${esc(x.Q.t)}</b><span class="muted">· ${DN[x.d]} · Aufgabe ${x.i+1} · ${TYN[x.ty]}</span></div><p>${esc(x.st.p)}</p>${x.a!=null&&x.a!==''?`<div class="aw"><span>Antwort: <b class="no">${esc(x.a)}</b></span>${x.so?`<span>Richtig: <b class="yes">${esc(x.so)}</b></span>`:''}</div>`:''}<small class="muted">${c} von ${tries} ${tries>1?'Versuchen':'Versuch'} nicht ganz richtig · zuletzt ${ago(last)}${x.h?' · mit Tipp':''}</small></div>`).join(''):'<p class="muted">Keine Fehler. Stark!</p>'}${k.demo?'<p class="muted" style="font-size:13px">Bei Beispieldaten gibt es keine gespeicherten Antworten. Bei echten Konten siehst du hier die Antwort des Kindes und die richtige Lösung.</p>':''}</section>
+ ${self?'':`<section class="box sec"><h2>Häufigste Fehler</h2>${ER.length?ER.map(({x,c,tries,last})=>`<div class="err1"><div class="row" style="gap:6px">${sub(x.sub)}<b>${esc(x.Q.t)}</b><span class="muted">· ${DN[x.d]} · Aufgabe ${x.i+1} · ${TYN[x.ty]}</span></div><p>${esc(x.st.p)}</p>${x.a!=null&&x.a!==''?`<div class="aw"><span>Antwort: <b class="no">${esc(x.a)}</b></span>${x.so?`<span>Richtig: <b class="yes">${esc(x.so)}</b></span>`:''}</div>`:''}<small class="muted">${c} von ${tries} ${tries>1?'Versuchen':'Versuch'} nicht ganz richtig · zuletzt ${ago(last)}${x.h?' · mit Tipp':''}</small></div>`).join(''):'<p class="muted">Keine Fehler. Stark!</p>'}${k.demo?'<p class="muted" style="font-size:13px">Bei Beispieldaten gibt es keine gespeicherten Antworten. Bei echten Konten siehst du hier die Antwort des Kindes und die richtige Lösung.</p>':''}</section>`}
  <section class="box sec"><details><summary><b>Alle bearbeiteten Quests (${k.log.length})</b></summary>${[...k.log].sort((a,b)=>b.t-a.t).map(e=>{const Q=S.quests.find(q=>q.id===e.q);if(!Q)return '';const s=e.sc.filter(v=>v!=null),a=avgOf(s);
   return `<div class="hb"><div>${sub(Q.s)}<b>${esc(Q.t)}</b> · ${DN[Q.d]} · ${Q.steps.length} Aufg.<br><span class="muted">${ago(e.t)}</span></div><div><div class="row" style="gap:3px">${e.sc.map((v,i)=>`<span class="sq sm2" title="Aufgabe ${i+1}: ${TYN[Q.steps[i].type]}" style="background:${v==null?'var(--soft)':bcol(v)}"></span>`).join('')}</div><small class="muted">${a==null?'wird geprüft':pct(a)+' richtig'}</small></div></div>`}).join('')}</details></section>`}
 /* Wochen-Linien zeichnen (in echter Breite, mit Hover) */
@@ -2117,8 +2076,8 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me()),L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['mini','🧸','Mini-Mathe'],['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,mini:miniTab};if(!TF[S.tab])S.tab='quests';
+ const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
+ const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
@@ -2147,7 +2106,7 @@ function render(){
  <nav class="tabs">${tabs.map(([k,i,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${i}</span> ${n}${(k==='bp'&&misOpen)||(k==='comp'&&eggs)?' <span class="dot" style="display:inline-block"></span>':''}</button>`).join('')}</nav>
  <section>${TF[S.tab]()}</section>`;
  if(m.gen)$('#app').innerHTML=G($('#app').innerHTML,m.gen);
- applyColors();sndIc();celCheck();
+ applyColors();sndIc();celCheck();if(S.tab==='stats')drawWk();
  const nx=document.querySelector('.bpc.next');if(nx)nx.parentElement.scrollLeft=Math.max(0,nx.offsetLeft-nx.parentElement.offsetLeft-24);
 }
 function clsSwitch(m,R){
@@ -2293,12 +2252,12 @@ function lernstand(){
  if(S.kidV)return kidProfile(S.kidV);
  const sub=S.lsub||'Alle',qok=q=>sub==='Alle'||q.s===sub,K=kids(),now=Date.now();K.forEach(k=>{k.T=kTasks(k);k.wk=weakest(k.T)});
  const qq=S.quests.filter(qok),qid=new Set(qq.map(q=>q.id));
- K.forEach(k=>{k.L=k.log.filter(e=>qid.has(e.q));k.last=Math.max(0,...k.log.map(e=>e.t));const s=k.L.flatMap(e=>e.sc.filter(v=>v!=null));k.avg=s.length?s.reduce((a,b)=>a+b,0)/s.length:null;k.hints=k.L.reduce((a,e)=>a+e.h.filter(Boolean).length,0);k.week=k.L.filter(e=>e.t>now-7*DAY).length;k.quests=new Set(k.L.map(e=>e.q)).size});
+ K.forEach(k=>{k.L=k.log.filter(e=>qid.has(e.q));k.last=Math.max(0,...k.log.map(e=>e.t));const s=k.L.flatMap(e=>e.sc.filter(v=>v!=null));k.avg=s.length?s.reduce((a,b)=>a+b,0)/s.length:null;k.hints=k.L.reduce((a,e)=>a+(e.h||[]).filter(Boolean).length,0);k.week=k.L.filter(e=>e.t>now-7*DAY).length;k.quests=new Set(k.L.map(e=>e.q)).size});
  const act=K.filter(k=>k.last>now-7*DAY).length,wk=K.reduce((a,k)=>a+k.week,0),sAll=K.flatMap(k=>k.L.flatMap(e=>e.sc.filter(v=>v!=null))),avg=sAll.length?sAll.reduce((a,b)=>a+b,0)/sAll.length:0;
  const st={};K.forEach(k=>k.L.forEach(e=>e.sc.forEach((v,i)=>{if(v==null)return;const key=e.q+':'+i;(st[key]=st[key]||{s:0,n:0});st[key].s+=v;st[key].n++})));
  const hard=Object.entries(st).filter(([k,v])=>v.n>=3).map(([k,v])=>{const [q,i]=k.split(':'),Q=S.quests.find(x=>x.id===q);return Q&&Q.steps[+i]?{Q,i:+i,v:v.s/v.n,n:v.n}:null}).filter(Boolean).sort((a,b)=>a.v-b.v).slice(0,6);
  const inact=K.filter(k=>k.last<now-7*DAY);
- return `<section class="box sec"><div class="row" style="justify-content:space-between"><h2>Lernstand</h2><select id="lsub" aria-label="Fach" style="max-width:200px">${['Alle','NuT','Mathe','Deutsch','Englisch','Mini-Mathe','Team'].map(x=>`<option ${sub===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ return `<section class="box sec"><div class="row" style="justify-content:space-between"><h2>Lernstand</h2><select id="lsub" aria-label="Fach" style="max-width:200px">${['Alle','NuT','Mathe','Deutsch','Englisch','Team'].map(x=>`<option ${sub===x?'selected':''}>${x}</option>`).join('')}</select></div>
  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="stat"><b>${act}/${K.length}</b><small>diese Woche aktiv</small></div><div class="stat"><b>${wk}</b><small>Quests diese Woche</small></div><div class="stat"><b>${pct(avg)}</b><small>richtig im Schnitt</small></div><div class="stat"><b style="color:${inact.length?'var(--pink)':'inherit'}">${inact.length}</b><small>seit 7 Tagen inaktiv</small></div></div>
  <p class="muted" style="font-size:14px;margin:10px 0 0">Die Werte der 19 simulierten Kinder sind Beispieldaten. Echte Konten fließen automatisch mit ein.</p></section>
 ${classSubs(K)}
