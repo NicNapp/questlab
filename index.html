@@ -213,7 +213,7 @@ textarea{width:100%;border:3px solid var(--line);border-radius:12px;padding:10px
 .hp b{position:relative;display:block;text-align:center;line-height:24px;color:#fff;font-weight:800;text-shadow:0 1px 2px #000}
 .bstage.sm{width:150px;flex:none;aspect-ratio:1}
 .zone{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid var(--line);background:var(--xp);font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--line);cursor:pointer;animation:pulse 1.6s ease-in-out infinite;padding:0}
-.zone.grp{background:var(--cyan)}.zone.down{background:#8b90a8;color:#fff;animation:none;cursor:default}
+.zone.grp{background:var(--cyan)}.zone.lock{opacity:.45;filter:grayscale(.7);animation:none}.zr.lock{opacity:.55}.zr.cur{box-shadow:0 0 0 2px var(--xp)}.zmix{gap:6px;margin-top:6px}.zmix .chip.ok{background:#2ee59d;color:#062a1a}.bmech{margin:8px 0 0;font-size:15px}.zone.down{background:#8b90a8;color:#fff;animation:none;cursor:default}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15)}}
 .zl{display:grid;gap:10px}.zr{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--soft);border-radius:14px;flex-wrap:wrap}
 .zr.down{opacity:.6}.zn{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid var(--line);background:var(--xp);display:grid;place-items:center;font-weight:900}
@@ -426,6 +426,7 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .ccard.locked{border-style:dashed;opacity:.75}.ccard.on{box-shadow:0 0 0 2px var(--xp),0 0 20px rgba(255,216,74,.35)}
 .ccard .cpic{width:96px;height:96px}.ccard small{color:var(--mute);font-size:12px;font-weight:700}.ccard small.cab{color:#9dffd6}
 .ccard .btn{margin-top:auto;padding:6px 14px;min-height:38px;font-size:14px}
+.sbbar{height:10px!important;width:100%;margin-top:4px}.ccard small.sbg{color:#ffe9a6}.ccard small.sbn{font-size:11px}.eggc .sbbar{max-width:120px}
 .stars{position:absolute;top:6px;right:8px;color:var(--xp);font-size:13px;text-shadow:0 0 6px rgba(255,216,74,.8)}
 .ccard.r-m{background:linear-gradient(160deg,rgba(255,79,163,.2),rgba(255,216,74,.12),rgba(62,232,255,.15))}
 /* Ausrüstung */
@@ -1169,8 +1170,7 @@ function compSVG(id,cl,lock){const C=CMAP[id];if(!C)return '';const d=C.d,o='#2a
  return s+'</svg>'}
 
 /* ---------- Eier ---------- */
-const EGG={n:{n:'Begleiter-Ei',d:'Gewöhnlich bis Legendär',c1:'#fff4e0',c2:'#3ee8ff'},g:{n:'Goldenes Ei',d:'Garantiert Episch oder Legendär',c1:'#ffe27a',c2:'#ff9f1a'},l:{n:'Legendäres Ei',d:'Garantiert Legendär',c1:'#e6d6ff',c2:'#ff4fa3'}};
-const EGGR={n:[['c',.55],['r',.3],['e',.12],['l',.03]],g:[['e',.75],['l',.25]],l:[['l',1]]};
+const EGG={n:{n:'Wahl-Ei',d:'Du wählst einen gewöhnlichen Begleiter',c1:'#fff4e0',c2:'#3ee8ff'},g:{n:'Goldenes Wahl-Ei',d:'Du wählst einen seltenen oder epischen Begleiter',c1:'#ffe27a',c2:'#ff9f1a'},l:{n:'Legendäres Wahl-Ei',d:'Du wählst einen legendären Begleiter',c1:'#e6d6ff',c2:'#ff4fa3'}};
 function eggSVG(t,cl){const E=EGG[t],id='eg'+t;return `<svg class="${cl||'egg'}" viewBox="0 0 100 120" aria-label="${E.n}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${E.c1}"/><stop offset="1" stop-color="${t==='l'?'#b46bff':t==='g'?'#e08a00':'#ffd6a8'}"/></radialGradient></defs>
  ${t!=='n'?`<ellipse cx="50" cy="64" rx="46" ry="52" fill="${E.c2}" opacity=".25"/>`:''}<path d="M50 6C24 6 10 46 10 72C10 98 28 114 50 114S90 98 90 72C90 46 76 6 50 6Z" fill="url(#${id})" stroke="#2a1a4a" stroke-width="3"/>
  ${t==='n'?`<g fill="${E.c2}" opacity=".85"><ellipse cx="34" cy="58" rx="8" ry="10"/><ellipse cx="64" cy="44" rx="6" ry="8"/><ellipse cx="60" cy="86" rx="10" ry="8"/><ellipse cx="28" cy="92" rx="5" ry="4"/></g>`:''}
@@ -1209,7 +1209,7 @@ const EQM=Object.fromEntries(EQ.map(e=>[e.id,e]));
 const eqArt=(it,cl)=>XIMG['eq-'+it.id]?`<img class="${cl||'eqi'}" src="${XIMG['eq-'+it.id]}" alt="${it.n}">`:`<span class="${cl||'eqi'}" aria-hidden="true">${it.ic}</span>`;
 
 /* ---------- Konto-Migration ---------- */
-function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.items=u.items||[];u.eq=u.eq||{};u.cq=u.cq||[];u.owned=u.owned||[];
+function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.ce=u.ce||{};u.items=u.items||[];u.eq=u.eq||{};u.cq=u.cq||[];u.owned=u.owned||[];
  if(u.rkPend)delete u.rkPend;if(u.aura==null)u.aura=1;
  CK.forEach(k=>{if(rnk(u,k)>=10)u.comp['m-'+k]=1});return u}
 
@@ -1240,9 +1240,9 @@ const BPR=[{k:'coins',v:50},{k:'egg',v:'n'},{k:'title',v:'Frostfunke'},{k:'item'
  {k:'afx',v:'blitz'},{k:'title',v:'Eissturm-Champion'},{k:'egg',v:'n'},{k:'item',v:'frostklingen'},{k:'bg',v:'sb-2'},{k:'item',v:'mondstein'},{k:'egg',v:'g'},{k:'fx',v:'schnee'},{k:'item',v:'frostkrone'},{k:'multi',v:[{k:'title',v:'Frostfeuer-Legende'},{k:'egg',v:'l'},{k:'frame',v:'frostfeuer'}]}];
 const FRN={'':'Ohne',gold:'Gold',rainbow:'Regenbogen',frost:'Eiskristall',frostfeuer:'Frostfeuer'};
 const frameIc=v=>`<div class="rfr f-${v}"></div>`;
-function bpCard(r){if(r.k==='multi')return card(eggArt('l','egg'),'Legenden-Paket','Titel, Ei und Rahmen','l');
+function bpCard(r){if(r.k==='multi')return card(eggArt('l','egg'),'Legenden-Paket','Titel, Wahl-Ei und Rahmen','l');
  if(r.k==='coins')return card(coinSVG(),r.v+' Münzen','Münzen','c');
- if(r.k==='egg')return card(eggArt(r.v,'egg'),EGG[r.v].n,'Begleiter-Ei',{n:'r',g:'e',l:'l'}[r.v]);
+ if(r.k==='egg')return card(eggArt(r.v,'egg'),EGG[r.v].n,'Du wählst selbst',{n:'r',g:'e',l:'l'}[r.v]);
  if(r.k==='title')return card(titleIc(),r.v,'Saison-Titel','e');
  if(r.k==='item'){const it=EQM[r.v];return card(eqArt(it,'eqi big'),it.n,'Ausrüstung · '+SLN[it.sl],it.r)}
  if(r.k==='bg')return card(sceneIc(r.v),SBG[r.v],'Saison-Hintergrund','e');
@@ -1295,17 +1295,74 @@ function roadTab(){const m=me(),k=S.roadK&&CL[S.roadK]?S.roadK:m.cls,c=CL[k],R=r
   <div class="rws">${cs.map(x=>`<div class="rwc r-${x.r}"><div class="rwi">${x.ic}</div><div><b>${esc(x.n)}</b><small>${esc(x.s)} · ${RAR[x.r].n}</small></div></div>`).join('')}</div></div></div>`}).join('')}</div></div>`}
 
 /* ---------- Begleiter ---------- */
-function compTab(){const m=me(),act=m.cAct&&ownComp(m,m.cAct)?CMAP[m.cAct]:null;
+/* ---------- Sammelbuch: kein Zufall. Jeder Begleiter hat ein Ziel. Ziel erreicht → eigenes Ei → schlüpft nach ein paar Quests ---------- */
+const SB={
+ mochi:{d:'Schaffe {n} Quests',th:[5,15,40],k:'all'},
+ pip:{d:'Schaffe {n} kurze Quests',th:[10,25,50],k:'kurz'},
+ bubbel:{d:'Schaffe {n} Englisch-Quests',th:[10,25,50],k:'Englisch'},
+ kiro:{d:'Schaffe {n} Mathe-Quests',th:[10,25,50],k:'Mathe'},
+ nuri:{d:'Schaffe {n} NuT-Quests',th:[10,25,50],k:'NuT'},
+ luma:{d:'Schaffe {n} Experten-Quests',th:[10,20,35],k:'exp'},
+ fizz:{d:'Hilf {n}-mal anderen (von der Lehrkraft bestätigt)',th:[3,8,15],k:'helps'},
+ taro:{d:'Erreiche Battle-Pass-Stufe {n}',th:[8,14,20],k:'bp'},
+ brokki:{d:'Schaffe {n} Quests ganz ohne Fehler',th:[10,25,50],k:'perf'},
+ aurora:{d:'Besiegt {n} Wochen-Bosse, bei denen du mitgetroffen hast',th:[3,6,10],k:'boss'},
+ blaze:{d:'Schaffe {n} Experten-Quests',th:[30,50,80],k:'exp'},
+ shiro:{d:'Mach an {n} verschiedenen Tagen eine Quest',th:[10,20,40],k:'days'},
+ solaris:{d:'Erreiche Rang {n} in einer Klasse',th:[8,9,10],k:'rank'},
+ nyx:{d:'Erreiche {n} % in allen 4 Fächern (je mind. 10 Aufgaben)',th:[70,80,90],k:'sub4',u:' %'}
+};
+const HN={c:1,r:2,e:3,l:5},ER={c:'n',r:'n',e:'g',l:'l'};
+const gen=n=>/[sxzß]$/.test(n)?n+'’':n+'s';
+const sbTxt=(id,i)=>SB[id].d.replace('{n}',SB[id].th[i]);
+/* Zahlen für alle Ziele. Eine Quest zählt ab 50 % richtig (Aufgaben, die die Lehrkraft prüft, zählen mit). */
+function sbStat(m){const L=tLog(m).filter(e=>{const v=(e.sc||[]).filter(x=>x!=null);return !v.length||v.reduce((a,b)=>a+b,0)/v.length>=.5}),
+ o={all:L.length,kurz:0,exp:0,perf:0,NuT:0,Mathe:0,Deutsch:0,Englisch:0};
+ L.forEach(e=>{const q=S.quests.find(x=>x.id===e.q);if(!q)return;if(q.len==='kurz')o.kurz++;if(q.d==='experte')o.exp++;if(q.s in o)o[q.s]++;
+  const v=(e.sc||[]).filter(x=>x!=null);if(v.length&&v.every(x=>x>=.999))o.perf++});
+ o.helps=m.helps||0;o.bp=(bpOf(m).tier)||0;o.boss=(m.bw||[]).length;o.days=new Set(L.map(e=>new Date(e.t).toDateString())).size;
+ o.rank=Math.max(...CK.map(k=>rnk(m,k)));
+ const ss=subStats(kTasks({log:tLog(m)}));o.sub4=ss.every(x=>x.n>=10)?Math.floor(Math.min(...ss.map(x=>x.av))*100):0;
+ return o}
+const sbStars=(id,s)=>SB[id].th.filter(t=>s[SB[id].k]>=t).length;
+const sbLeft=(m,id,s)=>Math.max(0,HN[CMAP[id].r]-(s.all-m.ce[id]));
+function sbReady(m){if(!m.ce)return 0;const s=sbStat(m);return Object.keys(m.ce).filter(id=>CMAP[id]&&!m.comp[id]&&sbLeft(m,id,s)===0).length}
+/* nach jeder Quest und beim Öffnen: neue Eier und neue Sterne */
+function sbCheck(m){if(!m)return;mig(m);const s=sbStat(m);let ch=0;
+ Object.keys(SB).forEach(id=>{const c=CMAP[id],v=s[SB[id].k];
+  if(m.comp[id]){const st=sbStars(id,s);if(st>m.comp[id]&&st<=3){m.comp[id]=st;ch=1;celQ(m,{k:'pass',kick:'Neuer Stern!',big:c.n+' '+'★'.repeat(st),sub:'Die Fähigkeit wird stärker: '+abTxt(c.ab,STARM[st]),rw:[card(compArt(id,'cmp'),c.n+', '+c.t,'★'.repeat(st),c.r)]})}}
+  else if(m.ce[id]==null&&v>=SB[id].th[0]){m.ce[id]=s.all;ch=1;const h=HN[c.r];
+   celQ(m,{k:'pass',kick:'Ziel erreicht!',big:gen(c.n)+' Ei',sub:'Noch '+h+(h>1?' Quests':' Quest')+', dann schlüpft '+c.n+'.',rw:[card(eggArt(ER[c.r],'egg'),gen(c.n)+' Ei','Ei im Sammelbuch',c.r)]})}});
+ if(ch)save();return s}
+function hatchC(m,id){const c=CMAP[id],s=sbStat(m);if(!c||m.comp[id]||m.ce[id]==null||sbLeft(m,id,s)>0)return;
+ delete m.ce[id];m.comp[id]=Math.max(1,sbStars(id,s));if(!m.cAct)m.cAct=id;save();celShow({k:'hatch',egg:ER[c.r],id,res:'new',st:m.comp[id]})}
+/* Wahl-Eier (Battle Pass): selbst aussuchen statt Zufall */
+function wahlList(m,t){const miss=r=>COMP.filter(c=>c.r===r&&SB[c.id]&&!m.comp[c.id]);
+ if(t==='n')return miss('c').length?miss('c'):miss('r');if(t==='g')return [...miss('r'),...miss('e')];return miss('l')}
+function wahlModal(t){const m=me();if(!m.eggs[t])return;const L=wahlList(m,t);
+ if(!L.length){m.eggs[t]--;m.coins+=100;save();toast('Du hast schon alle passenden Begleiter: +100 Münzen');return render()}
+ open(`<h2>${EGG[t].n}</h2><p class="muted" style="margin-top:0">Such dir einen Begleiter aus, den du noch nicht hast. Die anderen kannst du dir weiter über ihre Ziele verdienen.</p>
+ <div class="cgrid">${L.map(c=>`<div class="ccard r-${c.r}"><div class="cpic">${compArt(c.id,'cmp')}</div><span class="chip r-${c.r}">${RAR[c.r].n}</span><b>${c.n}</b><small>${c.t}</small><small class="cab">${abTxt(c.ab)}</small><button class="btn" data-pick="${t}:${c.id}">Wählen</button></div>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><button class="btn w" data-close>Später</button></div>`)}
+function pickComp(m,t,id){if(!m.eggs[t]||!wahlList(m,t).some(c=>c.id===id))return;m.eggs[t]--;delete m.ce[id];const s=sbStat(m);
+ m.comp[id]=Math.max(1,sbStars(id,s));if(!m.cAct)m.cAct=id;save();$('#ov').hidden=true;celShow({k:'hatch',egg:t,id,res:'new',st:m.comp[id]})}
+function compTab(){const m=me(),act=m.cAct&&ownComp(m,m.cAct)?CMAP[m.cAct]:null,s=sbStat(m);
  const groups=['c','r','e','l','s','m'],own=COMP.filter(c=>ownComp(m,c.id)).length;
- return `<div class="split"><div class="box sec cshow">${act?`<div class="cstage r-${act.r}">${compArt(act.id,'cmp big')}</div><div><span class="chip r-${act.r}">${RAR[act.r].n}</span><h2 style="margin:6px 0 2px">${act.n}</h2><p class="muted" style="margin:0">${act.t}${m.comp[act.id]>1?' · '+'★'.repeat(m.comp[act.id]):''}</p><div class="abx" style="margin-top:10px"><b>✦ Unterstützung</b><small>${abTxt(act.ab,act.r==='m'||act.r==='s'?1:STARM[m.comp[act.id]||1])}</small></div></div>`:`<h2>Dein Begleiter</h2><p class="muted">Öffne ein Ei und wähle einen Begleiter. Er begleitet dich auf deiner Bühne und hilft dir mit einer kleinen Fähigkeit.</p>`}</div>
- <div class="box sec"><h2>Eier</h2><div class="eggs">${['n','g','l'].map(t=>`<div class="eggc ${m.eggs[t]?'':'none'}">${eggArt(t,'egg')}<b>${EGG[t].n}</b><small>${EGG[t].d}</small><span class="chip">× ${m.eggs[t]||0}</span>${m.eggs[t]?`<button class="btn p" data-hatch="${t}">Ausbrüten</button>`:''}</div>`).join('')}</div>
- <div class="row" style="margin-top:12px;justify-content:space-between"><span class="muted">Eier gibt es bei jedem zweiten Level, im Battle Pass und hier.</span><button class="btn" data-buyegg="1" ${m.coins<150?'disabled':''}>Ei kaufen · 150 Münzen</button></div></div></div>
- <div class="box sec"><h2>Sammelalbum <span class="chip">${own} / ${COMP.length}</span></h2><p class="muted" style="margin-top:0">Doppelte Begleiter bekommen einen Stern (bis ★★★): Ihre Fähigkeit wird stärker. Mythische Begleiter gibt es nur bei Rang 10 einer Klasse.</p>
- ${groups.map(g=>{const L=COMP.filter(c=>c.r===g);return `<h3 class="rh r-${g}">${RAR[g].n} <small>${L.filter(c=>ownComp(m,c.id)).length}/${L.length}</small></h3><div class="cgrid">${L.map(c=>{const o=ownComp(m,c.id),on=m.cAct===c.id;return `<div class="ccard r-${c.r} ${o?'':'locked'} ${on?'on':''}"><div class="cpic">${compArt(c.id,'cmp',!o)}</div><b>${o?c.n:'???'}</b><small>${o?c.t:c.r==='m'?'Rang 10: '+CL[c.cls].n:c.r==='s'?'Battle Pass Stufe 10':'Noch nicht gefunden'}</small>${o?`<small class="cab">${abTxt(c.ab,c.r==='m'||c.r==='s'?1:STARM[m.comp[c.id]||1])}</small>${m.comp[c.id]>1?`<span class="stars">${'★'.repeat(m.comp[c.id])}</span>`:''}<button class="btn ${on?'':'w'}" data-cact="${c.id}">${on?'Begleiter':'Mitnehmen'}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
-function hatch(m,t){if(!m.eggs[t])return;m.eggs[t]--;const r0=Math.random();let acc=0,rar='c';for(const [r,p] of EGGR[t]){acc+=p;if(r0<=acc){rar=r;break}}
- const pool=COMP.filter(c=>c.r===rar&&!c.season),c=pool[Math.floor(Math.random()*pool.length)];let res;
- if(!m.comp[c.id]){m.comp[c.id]=1;res='new';if(!m.cAct)m.cAct=c.id}else if(m.comp[c.id]<3){m.comp[c.id]++;res='star'}else{m.coins+=50;res='coins'}
- save();celShow({k:'hatch',egg:t,id:c.id,res,st:m.comp[c.id]})}
+ const inc=Object.keys(m.ce||{}).filter(id=>CMAP[id]&&!m.comp[id]),wahl=['n','g','l'].filter(t=>m.eggs[t]);
+ const bar=(v,g)=>`<div class="bar sbbar"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
+ const goal=c=>{const g=SB[c.id],v=g?s[g.k]:0,o=ownComp(m,c.id);
+  if(c.r==='m')return `<small>${o?'Mythischer Begleiter':'Ziel: Rang 10 als '+CL[c.cls].n}</small>`;
+  if(c.r==='s')return `<small>${o?'Saison-Begleiter':'Ziel: Battle Pass Stufe 10'}</small>`;
+  if(!g)return '';
+  if(o){const st=m.comp[c.id]||1;return st>=3?'<small class="sbg">Alle Sterne!</small>':`<small class="sbg">Nächster Stern: ${sbTxt(c.id,st)}</small>${bar(v,g.th[st])}<small class="sbn">${Math.min(v,g.th[st])}${g.u||''} / ${g.th[st]}${g.u||''}</small>`}
+  if(m.ce[c.id]!=null){const l=sbLeft(m,c.id,s);return l?`<small class="sbg">Ei gefunden! Noch ${l} ${l>1?'Quests':'Quest'} bis zum Schlüpfen</small>`:`<button class="btn p" data-hatch="${c.id}">Schlüpfen lassen!</button>`}
+  return `<small class="sbg">Ziel: ${sbTxt(c.id,0)}</small>${bar(v,g.th[0])}<small class="sbn">${Math.min(v,g.th[0])}${g.u||''} / ${g.th[0]}${g.u||''}</small>`};
+ return `<div class="split"><div class="box sec cshow">${act?`<div class="cstage r-${act.r}">${compArt(act.id,'cmp big')}</div><div><span class="chip r-${act.r}">${RAR[act.r].n}</span><h2 style="margin:6px 0 2px">${act.n}</h2><p class="muted" style="margin:0">${act.t}${m.comp[act.id]>1?' · '+'★'.repeat(m.comp[act.id]):''}</p><div class="abx" style="margin-top:10px"><b>✦ Unterstützung</b><small>${abTxt(act.ab,act.r==='m'||act.r==='s'?1:STARM[m.comp[act.id]||1])}</small></div></div>`:`<h2>Dein Begleiter</h2><p class="muted">Erfülle ein Ziel im Sammelbuch, dann bekommst du das Ei dieses Begleiters. Er begleitet dich auf deiner Bühne und hilft dir mit einer kleinen Fähigkeit.</p>`}</div>
+ <div class="box sec"><h2>Eier</h2>${inc.length||wahl.length?`<div class="eggs">${inc.map(id=>{const c=CMAP[id],l=sbLeft(m,id,s),h=HN[c.r];return `<div class="eggc">${eggArt(ER[c.r],'egg')}<b>${gen(c.n)} Ei</b><small>${RAR[c.r].n}</small>${bar(h-l,h)}${l?`<span class="chip">Noch ${l} ${l>1?'Quests':'Quest'}</span>`:`<button class="btn p" data-hatch="${id}">Schlüpfen!</button>`}</div>`}).join('')}
+ ${wahl.map(t=>`<div class="eggc">${eggArt(t,'egg')}<b>${EGG[t].n}</b><small>${EGG[t].d}</small><span class="chip">× ${m.eggs[t]}</span><button class="btn p" data-wahl="${t}">Aussuchen</button></div>`).join('')}</div>`:'<p class="muted" style="margin:0">Gerade brütest du kein Ei aus. Schau ins Sammelbuch: Dort steht bei jedem Begleiter, wie du sein Ei bekommst.</p>'}
+ <p class="muted" style="margin:12px 0 0">Kein Glücksspiel: Jeden Begleiter verdienst du dir mit einem Ziel. Ein gefundenes Ei schlüpft nach ein paar weiteren Quests. Wahl-Eier aus dem Battle Pass darfst du selbst aussuchen.</p></div></div>
+ <div class="box sec"><h2>Sammelbuch <span class="chip">${own} / ${COMP.length}</span></h2><p class="muted" style="margin-top:0">Wer das Ziel weiter übertrifft, bekommt Sterne (bis ★★★): Die Fähigkeit wird stärker. Je seltener der Begleiter, desto größer das Ziel.</p>
+ ${groups.map(g=>{const L=COMP.filter(c=>c.r===g);return `<h3 class="rh r-${g}">${RAR[g].n} <small>${L.filter(c=>ownComp(m,c.id)).length}/${L.length}</small></h3><div class="cgrid">${L.map(c=>{const o=ownComp(m,c.id),on=m.cAct===c.id;return `<div class="ccard r-${c.r} ${o?'':'locked'} ${on?'on':''}"><div class="cpic">${compArt(c.id,'cmp',!o)}</div><b>${c.n}</b><small>${c.t}</small>${o?`<small class="cab">${abTxt(c.ab,c.r==='m'||c.r==='s'?1:STARM[m.comp[c.id]||1])}</small>${m.comp[c.id]>1?`<span class="stars">${'★'.repeat(m.comp[c.id])}</span>`:''}`:''}${goal(c)}${o?`<button class="btn ${on?'':'w'}" data-cact="${c.id}">${on?'Begleiter':'Mitnehmen'}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
 
 /* ---------- Ausrüstung ---------- */
 function gearTab(){const m=me(),R=rnk(m);
@@ -1401,7 +1458,7 @@ function bossFx(o){const s=bossState(),B=s.B,img=BIMG[B.id],el=document.createEl
  const hp0=o.hp0,hp1=s.tot-s.got;
  el.innerHTML=`<div class="bfxin"><div class="bfxk">${o.hit?(o.crit?'Kritischer Treffer!':'Treffer!'):'Verfehlt!'}</div>
  <div class="bfxst" style="--bc:${B.c}"><div class="bfxboss">${img?`<img src="${img}" alt="${B.n}">`:`<svg viewBox="0 0 240 240">${B.svg}</svg>`}</div>
- <div class="bfxshot"></div><div class="bfxslash"></div><div class="bfxdmg">${o.hit?'−'+o.d:'MISS'}</div>${o.down?'<div class="bfxzone">Zone zerstört!</div>':''}</div>
+ <div class="bfxshot"></div><div class="bfxslash"></div><div class="bfxdmg">${o.hit?'−'+o.d:'MISS'}</div>${o.down?'<div class="bfxzone">Etappe geschafft!</div>':''}</div>
  <div class="hp"><i style="width:${hp0/s.tot*100}%"></i><b>${o.hit?hp1:hp0} / ${s.tot}</b></div><p class="bfxt">${o.hit?esc(o.zn)+' getroffen'+(o.won?' · Der Boss ist besiegt!':''):'Ab 60 % richtig triffst du. Gleich nochmal versuchen!'}</p><button class="btn p" data-bfxclose>Weiter</button></div>`;
  document.body.appendChild(el);const bar=el.querySelector('.hp i');
  sfx('whoosh');setTimeout(()=>{sfx(o.hit?(o.crit?'crit':'hit'):'miss');if(o.hit)bar.style.width=(hp1/s.tot*100)+'%';if(o.down)setTimeout(()=>sfx('zone'),400)},620);
@@ -2075,10 +2132,10 @@ function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(S.mode==='t'){teacher();sndIc();drawWk();return}
  if(!me()){S.reg?register():login();sndIc();return}
- const m=mig(me()),L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
+ const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
  const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
  const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1)};if(!TF[S.tab])S.tab='quests';
- const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0);
+ const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
  <div class="box hud"><div class="hl"><span class="hlv" title="Level">${L.l}</span><div><b>${esc(m.tag)}</b><small>${esc(m.title)}</small></div></div>
@@ -2215,7 +2272,7 @@ function shop(){
   return `<article class="box q">${pic}<span class="chip" style="align-self:flex-start">${it.k==='real'?'Echte Belohnung':'Kosmetik'}</span><h3>${it.n}</h3>
   <p>${it.k==='real'?'Wird von der Lehrkraft eingelöst':(it.k==='col'?'Färbt die Kleidung deiner Figur, auf allen Stufen':it.k==='hair'?'Färbt die Haare deiner Figur, auf allen Stufen':it.k==='fx'?'Erscheint bei jedem Aufstieg':it.k==='afx'?'Erscheint bei richtigen Antworten':'Für deine Charakter-Bühne')}${pend?` · ${pend} offen`:''}</p>
   <div class="row" style="justify-content:space-between;margin-top:auto"><b>${own&&it.k!=='real'?'Freigeschaltet':it.p+' Münzen'}</b>${it.k!=='real'&&own?`<button class="btn ${on?'':'w'}" data-wear="${it.id}">${on?'Aktiv':'Benutzen'}</button>`:`<button class="btn" data-buy="${it.id}" ${m.coins<it.p?'disabled':''}>Kaufen</button>`}</div></article>`};
- return `<div class="grid"><article class="box q"><div class="thumb" style="display:grid;place-items:center;background:radial-gradient(circle,rgba(62,232,255,.35),transparent 70%)">${eggArt('n','egg')}</div><span class="chip" style="align-self:flex-start">Begleiter</span><h3>Begleiter-Ei</h3><p>Brüte im Reiter Begleiter einen neuen Begleiter aus.</p><div class="row" style="justify-content:space-between;margin-top:auto"><b>150 Münzen</b><button class="btn" data-buyegg="1" ${m.coins<150?'disabled':''}>Kaufen</button></div></article>${SHOP.map(card).join('')}</div>`;
+ return `<div class="grid">${SHOP.map(card).join('')}</div>`;
 }
 function titles(){
  const m=me();
@@ -2327,15 +2384,40 @@ function edSync(){ed.t=$('#nT').value;ed.st=$('#nStory').value;ed.s=$('#nS').val
 const O='stroke="#0a0f2c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 const BOSSES=[
  {id:'ignaris',n:'Ignaris, der Chaosdrache',c:'#d63a2f',d:'Ignaris stürzt alles ins Chaos: Formeln, Vokabeln, Hefte. Trefft ihn an Kopf, Flügeln und Herz, bevor er am Freitag davonfliegt.',
-  z:[{n:'Kopf',x:50,y:47,q:'atom-experte-kurz',k:.6},{n:'Linker Flügel',x:14,y:30,q:'deu-mittel-kurz',k:.5},{n:'Rechter Flügel',x:86,y:30,q:'atom-mittel-kurz',k:.5},{n:'Herz',x:50,y:84,q:'t1',g:4}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="84" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M40 120 Q10 70 34 30 Q60 70 84 84 Z M200 120 Q230 70 206 30 Q180 70 156 84 Z" fill="#ff7a45"/><path d="M60 220 Q48 150 70 110 Q120 60 170 110 Q192 150 180 220 Z" fill="#ff5a4a"/><path d="M78 96 L66 52 L96 84 Z M162 96 L174 52 L144 84 Z" fill="#ffd23f"/><path d="M76 120 Q120 104 164 120 Q160 160 120 168 Q80 160 76 120 Z" fill="#ff8a6a"/><path d="M90 116 l16 8 l-16 6 Z M150 116 l-16 8 l16 6 Z" fill="#ffd23f" stroke-width="3"/><path d="M100 150 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke-width="3"/><path d="M96 190 Q120 176 144 190 Q132 214 120 204 Q108 214 96 190 Z" fill="#ffd23f"/></g>`},
+  mech:'Montag und Dienstag holt ihr ihn mit den Flügeln vom Himmel, am Mittwoch trefft ihr den Kopf. Am Donnerstag müsst ihr seinen Feueratem an einem einzigen Tag mit drei verschiedenen Fächern löschen. Am Freitag stürmen eure Teams sein Herz.',team:"Ignaris' Herz glüht nur noch schwach. Jedes Team löst zusammen eine Experten-Quest seiner Wahl.",
+  z:[{n:'Linker Flügel',day:1,x:14,y:30,k:.5,h0:'Holt ihn vom Himmel! Ein Flügel braucht viele verschiedene Kinder.',q:['deu-mittel-kurz','deu-experte-kurz','deu-mittel-mittel']},
+  {n:'Rechter Flügel',day:2,x:86,y:30,k:.5,h0:'Jetzt der zweite Flügel, dann kann er nicht mehr fliehen.',q:['atom-mittel-kurz','atom-experte-kurz','mat-experte-kurz']},
+  {n:'Kopf',day:3,x:50,y:40,k:.55,h0:'Er liegt am Boden: Trefft ihn am Kopf.',q:['mathe-experte-kurz','mathe-mittel-mittel','mat-experte-mittel']},
+  {n:'Feueratem',day:4,x:50,y:64,k:.4,today:1,mix:3,h0:'Löscht den Feueratem an einem Tag mit Treffern aus mindestens drei verschiedenen Fächern. Sprecht euch ab, wer welches Fach nimmt!',q:['mathe-mittel-kurz','deu-mittel-kurz','eng-mittel-kurz','atom-mittel-kurz']},
+  {n:'Herz',day:5,x:50,y:84,g:4,h0:'Team-Finale: Jedes Team löst gemeinsam eine Experten-Quest.',q:['mathe-experte-kurz','atom-experte-kurz','deu-experte-kurz','eng-experte-kurz']}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="84" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M40 120 Q10 70 34 30 Q60 70 84 84 Z M200 120 Q230 70 206 30 Q180 70 156 84 Z" fill="#ff7a45"/><path d="M60 220 Q48 150 70 110 Q120 60 170 110 Q192 150 180 220 Z" fill="#ff5a4a"/><path d="M78 96 L66 52 L96 84 Z M162 96 L174 52 L144 84 Z" fill="#ffd23f"/><path d="M76 120 Q120 104 164 120 Q160 160 120 168 Q80 160 76 120 Z" fill="#ff8a6a"/><path d="M90 116 l16 8 l-16 6 Z M150 116 l-16 8 l16 6 Z" fill="#ffd23f" stroke-width="3"/><path d="M100 150 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke-width="3"/><path d="M96 190 Q120 176 144 190 Q132 214 120 204 Q108 214 96 190 Z" fill="#ffd23f"/></g>`},
  {id:'gorrak',n:'Gorrak, der Titangolem',c:'#5b6b8c',d:'Ein Koloss aus uraltem Stein, der alles vergessen lässt, was ihr gelernt habt. Seine Rune und seine Steinarme halten nur, bis ihr sie mit Wissen sprengt.',
-  z:[{n:'Stirn-Rune',x:50,y:22,q:'atom-experte-kurz',k:.6},{n:'Linker Steinarm',x:14,y:66,q:'mat-leicht-mittel',k:.6},{n:'Rechter Steinarm',x:86,y:66,q:'eng-mittel-kurz',k:.6},{n:'Kern',x:50,y:60,q:'t1',g:4}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="78" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M62 220 L70 160 L58 112 L84 70 L156 70 L182 112 L170 160 L178 220 Z" fill="#7d8db0"/><path d="M84 70 L96 36 L144 36 L156 70 Z" fill="#94a3c4"/><path d="M58 112 L22 150 L30 186 L62 172 Z M182 112 L218 150 L210 186 L178 172 Z" fill="#6a7a9c"/><path d="M100 96 L112 118 L104 140 M150 150 L138 170 L146 196 M76 180 L90 196" fill="none" stroke-width="4"/><path d="M104 50 l12 6 l-12 6 Z M136 50 l-12 6 l12 6 Z" fill="#38f0ff" stroke-width="3"/><rect x="104" y="86" width="32" height="8" rx="4" fill="#38f0ff" stroke-width="3"/><circle cx="34" cy="60" r="10" fill="#94a3c4"/><circle cx="206" cy="44" r="7" fill="#94a3c4"/></g>`},
+  mech:'Die Stirn-Rune bricht nur, wenn am Montag Mathe, NuT und Englisch getroffen werden, von drei verschiedenen Kindern am selben Tag. Dann zerschlagt ihr Dienstag und Mittwoch seine Steinarme, sprengt am Donnerstag den Brustpanzer und am Freitag im Team den Kern.',team:'Gorraks Kern liegt frei. Jedes Team löst zusammen eine Experten-Quest seiner Wahl.',
+  z:[{n:'Stirn-Rune',day:1,x:50,y:20,k:.4,today:1,mix:3,h0:'Die Rune bricht nur, wenn heute Mathe, NuT und Englisch getroffen werden. Drei Fächer, drei verschiedene Kinder!',q:['mathe-mittel-kurz','mat-mittel-kurz','eng-mittel-kurz']},
+  {n:'Linker Steinarm',day:2,x:14,y:66,k:.55,h0:'Ohne Rune ist der Stein spröde: Zerschlagt den linken Arm.',q:['mat-experte-kurz','mat-mittel-mittel','atom-experte-kurz']},
+  {n:'Rechter Steinarm',day:3,x:86,y:66,k:.55,h0:'Jetzt der rechte Arm.',q:['eng-experte-kurz','eng-mittel-mittel','deu-experte-kurz']},
+  {n:'Brustpanzer',day:4,x:50,y:37,k:.55,h0:'Sprengt den Panzer, damit der Kern frei liegt.',q:['mathe-experte-kurz','mathe-experte-mittel','atom-experte-mittel']},
+  {n:'Kern',day:5,x:50,y:62,g:4,h0:'Team-Finale: Jedes Team löst gemeinsam eine Experten-Quest.',q:['mathe-experte-kurz','mat-experte-kurz','eng-experte-kurz','deu-experte-kurz']}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="78" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M62 220 L70 160 L58 112 L84 70 L156 70 L182 112 L170 160 L178 220 Z" fill="#7d8db0"/><path d="M84 70 L96 36 L144 36 L156 70 Z" fill="#94a3c4"/><path d="M58 112 L22 150 L30 186 L62 172 Z M182 112 L218 150 L210 186 L178 172 Z" fill="#6a7a9c"/><path d="M100 96 L112 118 L104 140 M150 150 L138 170 L146 196 M76 180 L90 196" fill="none" stroke-width="4"/><path d="M104 50 l12 6 l-12 6 Z M136 50 l-12 6 l12 6 Z" fill="#38f0ff" stroke-width="3"/><rect x="104" y="86" width="32" height="8" rx="4" fill="#38f0ff" stroke-width="3"/><circle cx="34" cy="60" r="10" fill="#94a3c4"/><circle cx="206" cy="44" r="7" fill="#94a3c4"/></g>`},
  {id:'hydrax',n:'Hydrax, die Bruch-Hydra',c:'#1f9e6a',d:'Drei Köpfe, drei Probleme. Schlagt ihr einen ab, wachsen Rechenfehler nach, außer ihr trefft alle drei und zum Schluss ihr Herz.',
-  z:[{n:'Linker Kopf',x:19,y:29,q:'mathe-mittel-kurz',k:.7},{n:'Mittlerer Kopf',x:50,y:20,q:'mat-mittel-kurz',k:.6},{n:'Rechter Kopf',x:81,y:29,q:'atom-experte-kurz',k:.5},{n:'Herz',x:50,y:78,q:'t1',g:4}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="80" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M58 222 Q50 160 120 150 Q190 160 182 222 Z" fill="#2fbf7f"/><path d="M92 160 Q70 110 50 80 M120 152 Q120 100 120 60 M148 160 Q170 110 190 80" fill="none" stroke-width="22"/><path d="M92 160 Q70 110 50 80 M120 152 Q120 100 120 60 M148 160 Q170 110 190 80" fill="none" stroke="#2fbf7f" stroke-width="12"/><g fill="#3fd68f"><ellipse cx="46" cy="70" rx="24" ry="18"/><ellipse cx="120" cy="48" rx="26" ry="20"/><ellipse cx="194" cy="70" rx="24" ry="18"/></g><g fill="#ffd23f" stroke-width="3"><circle cx="38" cy="66" r="5"/><circle cx="54" cy="66" r="5"/><circle cx="111" cy="44" r="5"/><circle cx="129" cy="44" r="5"/><circle cx="186" cy="66" r="5"/><circle cx="202" cy="66" r="5"/></g><path d="M36 80 l6 -4 l6 4 l6 -4 M110 58 l5 -4 l5 4 l5 -4 l5 4 M184 80 l6 -4 l6 4 l6 -4" fill="none" stroke-width="3"/><text x="120" y="205" text-anchor="middle" font-family="Dela Gothic One,Impact" font-size="34" fill="#fff" stroke-width="3">½ ¾</text></g>`},
+  mech:'Montag bis Mittwoch schlagt ihr jeden Tag einen Kopf ab. Am Donnerstag müsst ihr alle Hälse an einem einzigen Tag versiegeln: Schafft ihr das nicht, wachsen die Köpfe nach und ihr fangt am nächsten Tag von vorn an. Am Freitag trifft jedes Team ihr Herz.',team:'Die Hälse sind versiegelt, das Herz liegt frei. Jedes Team löst zusammen eine Experten-Quest seiner Wahl.',
+  z:[{n:'Linker Kopf',day:1,x:19,y:29,k:.5,h0:'Der erste Kopf. Er rechnet besonders gern falsch mit Brüchen.',q:['mathe-mittel-kurz','mathe-mittel-mittel','mat-mittel-kurz']},
+  {n:'Mittlerer Kopf',day:2,x:50,y:20,k:.5,h0:'Der größte Kopf: Hier braucht es Experten.',q:['mathe-experte-kurz','mat-experte-kurz','atom-mittel-mittel']},
+  {n:'Rechter Kopf',day:3,x:81,y:29,k:.5,h0:'Der letzte Kopf.',q:['atom-experte-kurz','mathe-experte-mittel','eng-experte-kurz']},
+  {n:'Hälse versiegeln',day:4,x:50,y:52,k:.45,today:1,h0:'Alle Treffer müssen am selben Tag kommen. Sonst wachsen die Köpfe nach und der Zähler startet morgen wieder bei null.',q:['mathe-mittel-kurz','mathe-experte-kurz','mat-mittel-kurz','deu-mittel-kurz','eng-mittel-kurz']},
+  {n:'Herz',day:5,x:50,y:78,g:4,h0:'Team-Finale: Jedes Team löst gemeinsam eine Experten-Quest.',q:['mathe-experte-kurz','mathe-experte-mittel','mat-experte-kurz','atom-experte-kurz']}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="80" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M58 222 Q50 160 120 150 Q190 160 182 222 Z" fill="#2fbf7f"/><path d="M92 160 Q70 110 50 80 M120 152 Q120 100 120 60 M148 160 Q170 110 190 80" fill="none" stroke-width="22"/><path d="M92 160 Q70 110 50 80 M120 152 Q120 100 120 60 M148 160 Q170 110 190 80" fill="none" stroke="#2fbf7f" stroke-width="12"/><g fill="#3fd68f"><ellipse cx="46" cy="70" rx="24" ry="18"/><ellipse cx="120" cy="48" rx="26" ry="20"/><ellipse cx="194" cy="70" rx="24" ry="18"/></g><g fill="#ffd23f" stroke-width="3"><circle cx="38" cy="66" r="5"/><circle cx="54" cy="66" r="5"/><circle cx="111" cy="44" r="5"/><circle cx="129" cy="44" r="5"/><circle cx="186" cy="66" r="5"/><circle cx="202" cy="66" r="5"/></g><path d="M36 80 l6 -4 l6 4 l6 -4 M110 58 l5 -4 l5 4 l5 -4 l5 4 M184 80 l6 -4 l6 4 l6 -4" fill="none" stroke-width="3"/><text x="120" y="205" text-anchor="middle" font-family="Dela Gothic One,Impact" font-size="34" fill="#fff" stroke-width="3">½ ¾</text></g>`},
  {id:'leviaxa',n:'Leviaxa, die Tiefenkrake',c:'#7b3fe4',d:'Aus der Tiefe verknotet sie Sätze und klaut Verben aus der Vergangenheit. Befreit ihre Tentakel und trefft sie mitten ins Auge.',
-  z:[{n:'Augen',x:50,y:43,q:'deu-mittel-kurz',k:.6},{n:'Linke Tentakel',x:12,y:82,q:'eng-mittel-kurz',k:.7},{n:'Rechte Tentakel',x:88,y:82,q:'eng-mittel-kurz',k:.7},{n:'Schattenkern',x:50,y:20,q:'t1',g:4}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="86" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M66 150 Q30 170 26 214 M90 160 Q70 200 84 224 M150 160 Q170 200 156 224 M174 150 Q210 170 214 214" fill="none" stroke-width="20"/><path d="M66 150 Q30 170 26 214 M90 160 Q70 200 84 224 M150 160 Q170 200 156 224 M174 150 Q210 170 214 214" fill="none" stroke="#a774ff" stroke-width="10"/><path d="M58 150 Q50 40 120 30 Q190 40 182 150 Q120 176 58 150 Z" fill="#9b5cff"/><ellipse cx="98" cy="104" rx="16" ry="20" fill="#fff"/><ellipse cx="142" cy="104" rx="16" ry="20" fill="#fff"/><circle cx="102" cy="108" r="7" fill="#0a0f2c" stroke="none"/><circle cx="138" cy="108" r="7" fill="#0a0f2c" stroke="none"/><path d="M104 138 Q120 128 136 138" fill="none"/><circle cx="96" cy="62" r="6" fill="#c9a6ff" stroke-width="3"/><circle cx="146" cy="56" r="8" fill="#c9a6ff" stroke-width="3"/><text x="24" y="120" font-family="Dela Gothic One,Impact" font-size="30" fill="#ffd23f" stroke-width="3">?</text><text x="200" y="118" font-family="Dela Gothic One,Impact" font-size="30" fill="#ffd23f" stroke-width="3">!</text></g>`},
+  mech:'Leviaxa hat acht Tentakel. Jeden Tag befreit ihr zwei davon: Montag 1 und 2, Dienstag 3 und 4, Mittwoch 5 und 6, Donnerstag 7 und 8. Am Freitag trefft ihr im Team ihre Augen und ihren Schattenkern.',team:'Alle acht Tentakel sind frei. Jedes Team löst zusammen eine Experten-Quest seiner Wahl und trifft Augen und Schattenkern.',
+  z:[{n:'Tentakel 1 und 2',day:1,p:[[8,77],[17,88]],lb:['1','2'],k:.6,h0:'Zwei Tentakel auf einmal: Dafür braucht es viele verschiedene Kinder.',q:['eng-mittel-kurz','eng-mittel-mittel','eng-experte-kurz']},
+  {n:'Tentakel 3 und 4',day:2,p:[[28,91],[41,92]],lb:['3','4'],k:.6,h0:'Sie verknotet Sätze: Befreit die nächsten zwei.',q:['deu-mittel-kurz','deu-mittel-mittel','deu-experte-kurz']},
+  {n:'Tentakel 5 und 6',day:3,p:[[59,92],[72,91]],lb:['5','6'],k:.6,h0:'Halbzeit! Jetzt die rechte Seite.',q:['eng-experte-kurz','eng-experte-mittel','eng-mittel-mittel']},
+  {n:'Tentakel 7 und 8',day:4,p:[[83,88],[92,77]],lb:['7','8'],k:.6,h0:'Die letzten zwei Tentakel.',q:['deu-experte-kurz','deu-experte-mittel','deu-mittel-mittel']},
+  {n:'Augen und Schattenkern',day:5,p:[[50,43],[50,18]],g:4,h0:'Team-Finale: Jedes Team löst gemeinsam eine Experten-Quest.',q:['eng-experte-kurz','deu-experte-kurz','eng-experte-mittel','deu-experte-mittel']}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="86" ry="9" fill="#0a0f2c" opacity=".25" stroke="none"/><path d="M70 146 Q24 150 12 196 M76 154 Q40 180 34 222 M90 160 Q70 196 64 228 M104 164 Q98 200 98 230 M136 164 Q142 200 142 230 M150 160 Q170 196 176 228 M164 154 Q200 180 206 222 M170 146 Q216 150 228 196" fill="none" stroke-width="16"/><path d="M70 146 Q24 150 12 196 M76 154 Q40 180 34 222 M90 160 Q70 196 64 228 M104 164 Q98 200 98 230 M136 164 Q142 200 142 230 M150 160 Q170 196 176 228 M164 154 Q200 180 206 222 M170 146 Q216 150 228 196" fill="none" stroke="#a774ff" stroke-width="8"/><path d="M58 150 Q50 40 120 30 Q190 40 182 150 Q120 176 58 150 Z" fill="#9b5cff"/><ellipse cx="98" cy="104" rx="16" ry="20" fill="#fff"/><ellipse cx="142" cy="104" rx="16" ry="20" fill="#fff"/><circle cx="102" cy="108" r="7" fill="#0a0f2c" stroke="none"/><circle cx="138" cy="108" r="7" fill="#0a0f2c" stroke="none"/><path d="M104 138 Q120 128 136 138" fill="none"/><circle cx="96" cy="62" r="6" fill="#c9a6ff" stroke-width="3"/><circle cx="146" cy="56" r="8" fill="#c9a6ff" stroke-width="3"/><text x="24" y="120" font-family="Dela Gothic One,Impact" font-size="30" fill="#ffd23f" stroke-width="3">?</text><text x="200" y="118" font-family="Dela Gothic One,Impact" font-size="30" fill="#ffd23f" stroke-width="3">!</text></g>`},
  {id:'morvain',n:'Morvain, das Nebelphantom',c:'#3a4a7a',d:'Morvain flüstert „Mach das später …“ und lässt die Zeit verrinnen. Zerbrecht seine Uhr und vertreibt den Nebel, bevor die Woche um ist.',
-  z:[{n:'Augen',x:50,y:43,q:'atom-mittel-kurz',k:.6},{n:'Zeitenuhr',x:79,y:23,q:'mat-mittel-kurz',k:.6},{n:'Nebelschleier',x:50,y:82,q:'t1',g:4}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="70" ry="8" fill="#0a0f2c" opacity=".2" stroke="none"/><path d="M52 210 Q40 120 70 70 Q120 10 170 70 Q200 120 188 210 Q172 196 158 212 Q144 196 130 212 Q116 196 102 212 Q88 196 74 212 Q62 196 52 210 Z" fill="#dfe6ff"/><path d="M88 104 Q100 96 112 104 M128 104 Q140 96 152 104" fill="none"/><ellipse cx="120" cy="140" rx="14" ry="10" fill="#0a0f2c" stroke="none"/><circle cx="190" cy="56" r="26" fill="#ffd23f"/><path d="M190 40 V56 L202 62" fill="none" stroke-width="4"/><text x="34" y="60" font-family="Dela Gothic One,Impact" font-size="22" fill="#2f5bff" stroke-width="2">z</text><text x="50" y="40" font-family="Dela Gothic One,Impact" font-size="16" fill="#2f5bff" stroke-width="2">z</text></g>`}
+  mech:'Morvain spielt mit der Zeit: Jeder Tag, an dem eine Etappe liegen bleibt, dreht seine Uhr zurück und kostet zwei Treffer mehr. Montag lichtet ihr den Nebel, Dienstag und Mittwoch zerbrecht ihr die Uhr, am Donnerstag haltet ihr die Zeitkette, am Freitag vertreiben eure Teams den Nebelschleier.',team:'Die Uhr ist zerbrochen. Jedes Team löst zusammen eine Experten-Quest seiner Wahl und vertreibt den Schleier.',
+  z:[{n:'Nebel lichten',day:1,x:50,y:62,k:.5,late:2,h0:'Macht es nicht später! Jeder Tag Verspätung kostet zwei Treffer mehr.',q:['atom-mittel-kurz','mat-mittel-kurz','mathe-mittel-kurz']},
+  {n:'Uhr anknacksen',day:2,x:72,y:17,k:.5,late:2,h0:'Ein Riss im Glas der Zeitenuhr.',q:['mat-mittel-mittel','mathe-mittel-mittel','deu-mittel-mittel']},
+  {n:'Uhr zerbrechen',day:3,x:87,y:29,k:.55,late:2,h0:'Jetzt zerbricht die Uhr ganz.',q:['eng-experte-kurz','mathe-experte-kurz','atom-experte-kurz']},
+  {n:'Zeitkette halten',day:4,x:50,y:43,k:.45,late:2,today:1,h0:'Haltet die Kette einen ganzen Tag: Alle Treffer müssen heute kommen.',q:['deu-experte-kurz','eng-mittel-mittel','mat-experte-kurz','mathe-experte-kurz']},
+  {n:'Nebelschleier',day:5,x:50,y:85,g:4,h0:'Team-Finale: Jedes Team löst gemeinsam eine Experten-Quest.',q:['atom-experte-kurz','mathe-experte-kurz','deu-experte-kurz','eng-experte-kurz']}],svg:`<g ${O}><ellipse cx="120" cy="228" rx="70" ry="8" fill="#0a0f2c" opacity=".2" stroke="none"/><path d="M52 210 Q40 120 70 70 Q120 10 170 70 Q200 120 188 210 Q172 196 158 212 Q144 196 130 212 Q116 196 102 212 Q88 196 74 212 Q62 196 52 210 Z" fill="#dfe6ff"/><path d="M88 104 Q100 96 112 104 M128 104 Q140 96 152 104" fill="none"/><ellipse cx="120" cy="140" rx="14" ry="10" fill="#0a0f2c" stroke="none"/><circle cx="190" cy="56" r="26" fill="#ffd23f"/><path d="M190 40 V56 L202 62" fill="none" stroke-width="4"/><text x="34" y="60" font-family="Dela Gothic One,Impact" font-size="22" fill="#2f5bff" stroke-width="2">z</text><text x="50" y="40" font-family="Dela Gothic One,Impact" font-size="16" fill="#2f5bff" stroke-width="2">z</text></g>`}
 ];
 const monday=(d=new Date())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const wkKey=()=>{const x=monday();return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
@@ -2347,73 +2429,99 @@ function bossCfg(){return S.bossCfg=S.bossCfg||{prize:'Alle bekommen +100 XP und
 function ensureBoss(){
  bossCfg();S.bossHist=S.bossHist||[];
  const k=wkKey();
+ if(S.boss&&S.boss.wk===k&&S.boss.v!==2)Object.assign(S.boss,{v:2,hits:{},grp:{},by:{},hl:[],dn:{},log:[],won:0});
  if(!S.boss||S.boss.wk!==k){
   if(S.boss)S.bossHist.unshift({wk:S.boss.wk,i:S.boss.i,won:!!S.boss.won});
-  S.boss={wk:k,i:S.boss?(S.boss.i+1)%BOSSES.length:0,hits:{},grp:{},by:{},log:[],paid:{},won:0};
+  S.boss={v:2,wk:k,i:S.boss?(S.boss.i+1)%BOSSES.length:0,hits:{},grp:{},by:{},hl:[],dn:{},log:[],paid:{},won:0};
  }
  return S.boss;
 }
 const kills=()=>(S.bossHist||[]).filter(h=>h.won).length+(S.boss&&S.boss.won?1:0);
-const zq=(b,j)=>S.quests.find(q=>q.id===((S.bossCfg.zq||{})[BOSSES[b.i].id+':'+j]||BOSSES[b.i].z[j].q));
-const zNeed=z=>z.g||Math.max(3,Math.round(everyone().length*z.k));
-/* Simulierte Mitschüler:innen treffen im Prototyp jeden Schultag ein paar Mal, lassen aber den letzten Treffer übrig */
-function zSim(b,j){const z=BOSSES[b.i].z[j],n=zNeed(z),d=Math.min(5,wday()),h=hsh(j+1,(+b.wk.split('-').join(''))%997);return Math.floor((n-1)*Math.min(1,(.45+h*.55)*d/5))}
-function zHits(b,j){return Math.min(zNeed(BOSSES[b.i].z[j]),zSim(b,j)+(b.hits[j]||0)+(b.grp[j]||0))}
-function bossState(){const b=ensureBoss(),B=BOSSES[b.i],zs=B.z.map((z,j)=>({...z,j,need:zNeed(z),h:zHits(b,j),q:zq(b,j)}));zs.forEach(z=>z.down=z.h>=z.need);
+const WD=['','Mo','Di','Mi','Do','Fr'],DNL=['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];
+/* Quests einer Etappe: Lehrkraft-Auswahl oder die Standard-Liste */
+function zqs(b,j){const z=BOSSES[b.i].z[j],o=(S.bossCfg.zq||{})[BOSSES[b.i].id+':'+j],ids=o?[o]:(z.q||[]);return ids.map(id=>S.quests.find(q=>q.id===id)).filter(Boolean)}
+const zq=(b,j)=>zqs(b,j)[0];
+/* Bedarf: verschiedene Kinder (Anteil der Klasse), beim Finale Anzahl Teams; Morvain: jeder Tag Verspätung kostet extra */
+function zNeed(z,b){if(z.g)return z.g;let n=Math.max(3,Math.round(everyone().length*z.k));
+ if(z.late&&b){const d=b.dn&&b.dn[z.j]!=null?b.dn[z.j]:Math.min(wday(),5);n+=z.late*Math.max(0,d-z.day)}return n}
+/* Simulierte Mitschüler:innen treffen offene Etappen, lassen aber den letzten Treffer übrig */
+function zSim(b,j,n){return n-1}
+const simSubs=z=>[...new Set((z.q||[]).map(id=>(S.quests.find(q=>q.id===id)||{}).s).filter(Boolean))].slice(0,Math.max(0,(z.mix||1)-1));
+function bossState(){const b=ensureBoss(),B=BOSSES[b.i],D=wday(),zs=[];let prev=true;
+ B.z.forEach((z0,j)=>{const z={...z0,j};z.dayOk=D>=z.day;z.open=z.dayOk&&prev;z.need=zNeed(z,b);z.qs=zqs(b,j);z.q=z.qs[0];
+  const real=b.hl.filter(x=>x.j===j&&(!z.today||x.day===D)),sim=z.open&&!z.g&&!b.dn[j]?zSim(b,j,z.need):0;
+  z.h=Math.min(z.need,sim+real.reduce((a,x)=>a+x.d,0)+(b.grp[j]||0));
+  if(z.mix){const ss=new Set(real.map(x=>x.s));if(sim)simSubs(z0).forEach(s=>ss.add(s));z.subs=[...ss]}
+  z.down=b.dn[j]!=null;
+  if(!z.down&&z.open&&z.h>=z.need&&(!z.mix||z.subs.length>=z.mix)){b.dn[j]=D;z.down=true;save()}
+  if(z.down){z.h=z.need;z.open=false}
+  prev=z.down;zs.push(z)});
  const tot=zs.reduce((a,z)=>a+z.need,0),got=zs.reduce((a,z)=>a+z.h,0);
- if(zs.every(z=>z.down)&&!b.won){b.won=Date.now();save()}
- return{b,B,zs,tot,got,won:!!b.won,over:!b.won&&wday()>5&&!b.manual}}
-/* Treffer nach einer Boss-Quest: ab 60 % richtig, pro Kind und Zone einmal pro Woche */
-function bossHit(u,j,ok,label,mult){
- const s=bossState();if(s.won||s.over||!ok)return 0;const z=s.zs[j];if(!z||z.down||z.g)return 0;
+ if(zs.every(z=>z.down)&&!b.won){b.won=Date.now();
+  Object.values(S.users).forEach(u=>{if(Object.keys(b.by).some(x=>x.startsWith(u.tag+':'))){u.bw=u.bw||[];if(!u.bw.includes(b.wk))u.bw.push(b.wk)}});save()}
+ const cur=zs.find(z=>z.open)||null;
+ return{b,B,zs,tot,got,cur,won:!!b.won,over:!b.won&&D>5&&!b.manual}}
+/* Treffer nach einer Boss-Quest: ab 60 % richtig, pro Kind und Etappe einmal pro Woche */
+function bossHit(u,j,ok,label,mult,sub){
+ const s=bossState();if(s.won||s.over||!ok)return 0;const z=s.zs[j];if(!z||z.down||z.g)return 0;if(!z.open)return -2;
  const key=u.tag+':'+j;if(s.b.by[key])return -1;
- const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;s.b.hits[j]=(s.b.hits[j]||0)+d;s.b.log.unshift({w:u.tag,t:z.n+(label?' · '+label:''),d,ts:Date.now()});s.b.log=s.b.log.slice(0,30);
+ const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;s.b.hl.push({w:u.tag,j,d,day:wday(),s:sub||''});
+ s.b.log.unshift({w:u.tag,t:z.n+(sub&&z.mix?' · '+sub:'')+(label?' · '+label:''),d,ts:Date.now()});s.b.log=s.b.log.slice(0,30);
  bossState();return d;
 }
 function bossArt(s,big){const{B,zs}=s,img=BIMG[B.id];
  return `<div class="bstage ${big?'':'sm'}">${img?`<img class="bsv${s.won?' down':''}" src="${img}" alt="${B.n}">`:`<svg class="bsv${s.won?' down':''}" viewBox="0 0 240 240" role="img" aria-label="${B.n}">${B.svg}</svg>`}
- ${big?zs.map(z=>`<button class="zone ${z.down?'down':''} ${z.g?'grp':''}" style="left:${z.x}%;top:${z.y}%" data-zone="${z.j}" aria-label="${z.n}">${z.down?'✕':z.g?'G':z.j+1}</button>`).join(''):''}
+ ${big?zs.map(z=>(z.p||[[z.x,z.y]]).map((p,i)=>`<button class="zone ${z.down?'down':z.open?'':'lock'} ${z.g?'grp':''}" style="left:${p[0]}%;top:${p[1]}%" data-zone="${z.j}" aria-label="${DNL[z.day]}: ${z.n}">${z.down?'✕':z.lb?z.lb[i]:WD[z.day]}</button>`).join('')).join(''):''}
  ${s.won?'<span class="bstamp">Besiegt!</span>':s.over?'<span class="bstamp esc">Entkommen</span>':''}</div>`}
 function ladder(){const k=kills();return `<div class="lad">${S.bossCfg.ladder.map(([n,p])=>`<div class="${k>=n?'on':''}"><b>${n}</b><span>${esc(p)}</span></div>`).join('')}</div><p class="muted" style="margin:6px 0 0">Besiegte Bosse bisher: <b>${k}</b></p>`}
+/* Zustandstext einer Etappe */
+function zStat(z,s){if(z.down)return 'geschafft';if(s.won||s.over)return '';if(!z.dayOk)return 'ab '+DNL[z.day];if(!z.open)return 'erst nach '+s.zs[z.j-1].n;const f=z.need-z.h,lt=z.late?z.need-zNeed({...z,late:0}):0;if(z.mix&&!f&&z.subs.length<z.mix)return 'Es fehlt noch ein Fach: '+[...new Set(z.qs.map(q=>q.s))].filter(x=>!z.subs.includes(x)).join(' oder ');return (z.g?(f===1?'1 Team fehlt':f+' Teams fehlen'):(f===1?'1 Treffer fehlt':f+' Treffer fehlen'))+(lt?' · Uhr zurückgedreht: +'+lt:'')}
+function zMix(z){if(!z.mix)return '';const all=[...new Set(z.qs.map(q=>q.s))];return `<div class="row zmix">${all.map(x=>`<span class="chip ${z.subs.includes(x)?'ok':''}">${z.subs.includes(x)?'✓ ':''}${x}</span>`).join('')}<span class="muted" style="font-size:13px">${z.subs.length}/${z.mix} Fächer heute</span></div>`}
 function bossTab(){
  const m=me(),s=bossState(),{b,B,zs}=s,days=Math.max(0,5-wday()+1);
  const canLoot=s.won&&!b.paid[m.tag];
  return `<div class="box boss" style="--bc:${B.c}">${bossArt(s,1)}
   <div class="binfo"><span class="chip">Wochen-Boss</span><h2 style="font-size:28px;margin:4px 0">${B.n}</h2><p style="margin:0">${B.d}</p>
+   <p class="bmech"><b>So besiegt ihr ${B.n.split(',')[0]}:</b> ${B.mech}</p>
    <div class="hp"><i style="width:${(1-s.got/s.tot)*100}%"></i><b>${s.tot-s.got} / ${s.tot} Lebenspunkte</b></div>
-   <div class="row"><span class="chip">${s.won?'Geschafft!':s.over?'Die Woche ist vorbei':days>1?`Noch ${days} Schultage`:days===1?'Letzter Tag!':''}</span>${evOn('crit')?'<span class="chip" style="background:var(--xp)">Kritische Treffer heute</span>':''}</div>
+   <div class="row"><span class="chip">${s.won?'Geschafft!':s.over?'Die Woche ist vorbei':days>1?`Noch ${days} Schultage`:days===1?'Letzter Tag!':''}</span>${s.cur&&!s.won?`<span class="chip" style="background:var(--xp);color:#2a1600">Jetzt dran: ${s.cur.n}</span>`:''}${evOn('crit')?'<span class="chip" style="background:var(--xp)">Kritische Treffer heute</span>':''}</div>
    <p style="margin:0"><b>Belohnung bei Sieg:</b> ${esc(S.bossCfg.prize)}</p>
    ${canLoot?'<button class="btn p" id="bLoot">Beute abholen: +100 XP, +60 Münzen, Trophäe</button>':''}
   </div></div>
- <div class="box sec"><h2>Trefferzonen</h2><p class="muted" style="margin-top:0">Jede Zone ist eine schwere Aufgabe. Wer sie mit mindestens 60 % schafft, landet einen Treffer. Jede Zone kannst du einmal pro Woche treffen. Gruppen-Zonen löst ihr im Team.</p>
- <div class="zl">${zs.map(z=>{const hit=b.by[m.tag+':'+z.j];return `<div class="zr ${z.down?'down':''}"><span class="zn">${z.down?'✕':z.g?'G':z.j+1}</span><div style="flex:1;min-width:0"><b>${z.n}</b>${z.g?' <span class="chip">Gruppenaufgabe</span>':''}<br><span class="muted">${z.q?esc(z.q.t)+' · '+z.q.s+' · '+z.q.d:'Noch keine Aufgabe'}</span>
-  <div class="hp sm"><i style="width:${(1-z.h/z.need)*100}%"></i><b>${z.down?'zerstört':(z.need-z.h)+' Treffer fehlen'}</b></div></div>
-  ${z.down||s.won||s.over?'':z.g?'<span class="muted" style="max-width:150px;font-size:14px">Bildet Teams. Die Lehrkraft bestätigt jede Gruppe.</span>':hit?'<span class="chip">Getroffen</span>':z.q?`<button class="btn" data-zone="${z.j}">Angreifen</button>`:''}</div>`}).join('')}</div></div>
+ <div class="box sec"><h2>Etappen der Woche</h2><p class="muted" style="margin-top:0">Jeden Tag ist eine neue Etappe dran. Sie öffnet sich erst, wenn die vorige geschafft ist. Was liegen bleibt, könnt ihr nachholen. Jede Etappe kannst du einmal pro Woche treffen (ab 60 % richtig). Zusammen braucht ihr viele verschiedene Kinder, allein geht es nicht.</p>
+ <div class="zl">${zs.map(z=>{const hit=b.by[m.tag+':'+z.j],st=zStat(z,s);return `<div class="zr ${z.down?'down':z.open?'cur':'lock'}"><span class="zn">${z.down?'✕':WD[z.day]}</span><div style="flex:1;min-width:0"><b>${z.n}</b>${z.g?' <span class="chip">Team-Finale</span>':''}${z.today?' <span class="chip">an einem Tag</span>':''}${z.late?' <span class="chip">Zeitdruck</span>':''}<br><span class="muted">${esc(z.h0||'')}</span>
+  ${z.open&&!z.g?`<div class="muted" style="font-size:14px">Aufgaben: ${z.qs.map(q=>esc(q.t)+' ('+q.s+', '+q.d+')').join(' · ')}</div>`:''}${z.open?zMix(z):''}
+  <div class="hp sm"><i style="width:${(1-z.h/z.need)*100}%"></i><b>${st}</b></div></div>
+  ${z.down||s.won||s.over||!z.open?'':z.g?`<button class="btn" data-zone="${z.j}">Team-Aufgabe</button>`:hit?'<span class="chip">Getroffen</span>':z.qs.length?`<button class="btn" data-zone="${z.j}">Angreifen</button>`:''}</div>`}).join('')}</div></div>
  <div class="box sec"><h2>Echte Belohnungen</h2><p class="muted" style="margin-top:0">Je mehr Bosse die Klasse besiegt, desto größer die Belohnung.</p>${ladder()}</div>
- <div class="box sec"><h2>Letzte Treffer</h2>${b.log.length?`<ul class="feed">${b.log.slice(0,8).map(x=>`<li><b>${esc(x.w)}</b> · ${esc(x.t)} <span class="dmg">${x.d>1?'Kritisch! ':''}Treffer</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Noch keine Treffer von echten Konten. Wähl eine Zone und greif an!</p>'}
+ <div class="box sec"><h2>Letzte Treffer</h2>${b.log.length?`<ul class="feed">${b.log.slice(0,8).map(x=>`<li><b>${esc(x.w)}</b> · ${esc(x.t)} <span class="dmg">${x.d>1?'Kritisch! ':''}Treffer</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Noch keine Treffer von echten Konten. Greif die Etappe von heute an!</p>'}
  ${S.bossHist.length?`<h3 style="margin:16px 0 6px">Frühere Bosse</h3><div class="row">${S.bossHist.slice(0,8).map(h=>`<span class="chip">${BOSSES[h.i].n.split(',')[0]}: ${h.won?'besiegt':'entkommen'}</span>`).join('')}</div>`:''}
  ${(m.troph||[]).length?`<h3 style="margin:16px 0 6px">Deine Trophäen</h3><div class="row">${m.troph.map(i=>`<span class="chip" style="background:var(--xp)">${BOSSES[i].n.split(',')[0]}</span>`).join('')}</div>`:''}</div>`;
 }
+/* Auswahl der Aufgabe für eine Etappe */
+function bossPick(z,s){const B=s.B;
+ if(z.g)return open(`<h2>Team-Finale: ${esc(z.n)}</h2><p>${esc(B.team)}</p><p class="muted">Bildet Teams mit 3 bis 4 Kindern. Jedes Team löst seine Aufgabe zusammen an einem Tablet: Eine Person liest vor, alle denken mit, ihr einigt euch auf jede Antwort. Danach erklärt ihr der Lehrkraft eine Lösung. Die Lehrkraft bestätigt jedes Team. Es braucht <b>${z.need} Teams</b>.</p><button class="btn p" data-close>Verstanden</button>`);
+ open(`<h2>${esc(z.n)}</h2><p class="muted" style="margin-top:0">${esc(z.h0||'')}</p>${zMix(z)}<div class="zl" style="margin-top:10px">${z.qs.map(q=>`<div class="zr"><div style="flex:1;min-width:0"><b>${esc(q.t)}</b><br><span class="muted">${q.s} · ${q.d} · ${q.len}</span></div>${z.mix&&z.subs.includes(q.s)?'<span class="chip">Fach heute schon dabei</span>':''}<button class="btn" data-bq="${z.j}:${q.id}">Los</button></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn w" data-close>Zurück</button></div>`)}
 function bossTeacher(){
  const s=bossState(),{b,B,zs}=s;
  return `<section class="box sec"><h2>Wochen-Boss: ${B.n}</h2>
  <div class="row" style="align-items:flex-start;gap:18px">${bossArt(s,0)}<div style="flex:1 1 280px;display:grid;gap:8px">
  <div class="hp"><i style="width:${(1-s.got/s.tot)*100}%"></i><b>${s.tot-s.got} / ${s.tot} Lebenspunkte</b></div>
- ${zs.map(z=>`<div class="row" style="justify-content:space-between"><span><b>${z.n}</b> · ${z.h}/${z.need}${z.q?' · '+esc(z.q.t):''}</span>${z.g&&!z.down&&!s.won?`<button class="btn g" data-grp="${z.j}">Gruppe hat es geschafft</button>`:z.down?'<span class="chip">zerstört</span>':''}</div>`).join('')}
+ <p class="muted" style="margin:0"><b>Mechanik:</b> ${B.mech}</p>
+ ${zs.map(z=>`<div class="row" style="justify-content:space-between"><span><b>${WD[z.day]} · ${z.n}</b> · ${z.h}/${z.need}${z.mix&&z.open?' · Fächer heute: '+(z.subs.join(', ')||'keine'):''} · <span class="muted">${zStat(z,s)}</span></span>${z.g&&z.open&&!s.won?`<button class="btn g" data-grp="${z.j}">Ein Team hat es geschafft</button>`:''}</div>`).join('')}
  <p class="muted" style="margin:0">${s.won?'Besiegt! Alle können ihre Beute im Boss-Reiter abholen.':s.over?'Entkommen. Am Montag kommt ein neuer Boss.':'Die Treffer der 19 simulierten Kinder sind Beispieldaten.'}</p></div></div>
  <h3 style="margin:16px 0 6px">Events für heute</h3><p class="muted" style="margin:0 0 8px">Gut für Tage, an denen ihr extra Schwung braucht, zum Beispiel vor einer Probe.</p>
  <div class="row"><button class="btn ${evOn('xp2')?'':'w'}" data-ev="xp2">Doppel-XP-Tag</button><button class="btn ${evOn('crit')?'':'w'}" data-ev="crit">Kritische Treffer (Boss)</button>${S.event&&S.event.day===today()?'<button class="btn w" data-ev="">Event beenden</button>':''}</div></section>`;
 }
 function bossSettings(){
  const s=bossState(),{B,zs}=s,c=S.bossCfg;
- return `<section class="box sec"><h2>Wochen-Boss</h2><p class="muted" style="margin-top:0">Lege für jede Trefferzone fest, welche Quest sie ist. Am besten eignen sich schwere Quests aus dem Quest-Baukasten. Für Gruppen-Zonen passt eine Aufgabe, die Teams gemeinsam lösen.</p>
+ return `<section class="box sec"><h2>Wochen-Boss</h2><p class="muted" style="margin-top:0">Jeden Tag von Montag bis Freitag ist eine Etappe dran. Standardmäßig dürfen die Kinder aus mehreren schweren Quests wählen. Du kannst für eine Etappe auch eine einzige Quest festlegen. Das Finale am Freitag lösen Teams, du bestätigst jedes Team.</p>
  <h3 style="margin:6px 0">${B.n}</h3>
- <div class="row">${zs.map(z=>`<div style="flex:1 1 220px"><label for="zq${z.j}">${z.n}${z.g?' (Gruppe)':''}</label><select id="zq${z.j}">${S.quests.map(q=>`<option value="${q.id}" ${z.q&&z.q.id===q.id?'selected':''}>${esc(q.t)} · ${q.s} · ${q.d}</option>`).join('')}</select></div>`).join('')}</div>
+ <div class="row">${zs.filter(z=>!z.g).map(z=>{const o=(c.zq||{})[B.id+':'+z.j];return `<div style="flex:1 1 220px"><label for="zq${z.j}">${DNL[z.day]}: ${z.n}</label><select id="zq${z.j}"><option value="">Standard: ${(z.q?BOSSES[s.b.i].z[z.j].q.length:0)} Quests zur Wahl</option>${S.quests.map(q=>`<option value="${q.id}" ${o===q.id?'selected':''}>${esc(q.t)} · ${q.s} · ${q.d}</option>`).join('')}</select></div>`}).join('')}</div>
  <div class="row" style="margin-top:12px"><div style="flex:2 1 260px"><label for="bPz">Belohnung bei Sieg (digital)</label><input id="bPz" value="${esc(c.prize)}"></div>
  <div style="flex:2 1 260px"><label for="bLad">Echte Belohnungen (Anzahl Bosse: Belohnung, eine pro Zeile)</label><textarea id="bLad" rows="3">${c.ladder.map(([n,p])=>n+': '+p).join('\n')}</textarea></div></div>
- <div class="row" style="margin-top:12px"><button class="btn" id="bBoss">Speichern</button><button class="btn w" id="bNext">Nächsten Boss sofort starten</button><button class="btn w" id="bHit">Demo: Klasse trifft jede Zone 2×</button></div></section>`;
+ <div class="row" style="margin-top:12px"><button class="btn" id="bBoss">Speichern</button><button class="btn w" id="bNext">Nächsten Boss sofort starten</button><button class="btn w" id="bHit">Demo: Klasse schafft die offene Etappe</button></div></section>`;
 }
-
 function teacher(){
  const all=everyone().sort((a,b)=>b.xp-a.xp),ib=S.inbox,us=Object.values(S.users);
  const tt=S.ttab||'uebersicht';
@@ -2448,6 +2556,7 @@ ${bossSettings()}
  <section class="box sec"><h2>Klassenziel</h2><div class="row"><div style="flex:1 1 140px"><label for="gL">Level für alle</label><input id="gL" type="number" min="2" max="30" value="${S.goal.lvl}"></div><div style="flex:3 1 240px"><label for="gP">Belohnung</label><input id="gP" value="${esc(S.goal.prize)}"></div></div><button class="btn" id="bGoal" style="margin-top:12px">Speichern</button></section>
  <section class="box sec"><h2>Demo-Werkzeuge</h2><div class="row"><button class="btn" id="bXp">+150 XP fürs eingeloggte Konto</button><button class="btn" id="bXp2">+2000 XP</button><button class="btn" id="bRk">Nächster Rang</button><button class="btn" id="bEgg">+3 Eier</button><button class="btn" id="bBp">+300 Pass-Punkte</button><button class="btn w" id="bReset">Prototyp zurücksetzen</button></div></section>`:''}`;
 }
+
 
 /* ---------- Dialoge ---------- */
 const open=h=>{$('#md').classList.remove('bigq');$('#md').innerHTML=h;$('#ov').hidden=false};
@@ -2544,15 +2653,15 @@ function finish(){
   if(run.ab==='nitro'){let b=0,c=0;run.sc.forEach(v=>{c=v>=.999?c+1:0;b=Math.max(b,c)});run.nb=Math.min(6,b);xp=Math.round(xp*(1+run.nb/10))}
   if(run.ab==='xp')xp=Math.round(xp*1.5);if(run.ab==='anthem')xp=Math.round(xp*1.25);
   if(xp)gain(m,xp);run.coins=coinOf(m,xp);if(run.ab==='coins'){m.coins+=run.coins;run.coins*=2}
-  if(run.bz!=null){const s0=bossState(),z0=s0.zs[run.bz],can=!s0.won&&!s0.over&&z0&&!z0.down&&!s0.b.by[m.tag+':'+run.bz];run.bd=bossHit(m,run.bz,!na||auto/na>=.6,'',run.ab==='anthem'?2:1);
+  if(run.bz!=null){const s0=bossState(),z0=s0.zs[run.bz],can=!s0.won&&!s0.over&&z0&&z0.open&&!z0.down&&!s0.b.by[m.tag+':'+run.bz];run.bd=bossHit(m,run.bz,!na||auto/na>=.6,'',run.ab==='anthem'?2:1,q.s);
    if(can){const s1=bossState();run.bfx={hit:run.bd>0,crit:run.bd>1,d:run.bd,hp0:s0.tot-s0.got,zn:z0.n,down:run.bd>0&&s1.zs[run.bz].down,won:run.bd>0&&s1.won}}}
-  run.bp=bpAdd(m,20+(perfect?10:0)+(qSince(m,dayStart()).length===1?15:0)+(run.bd>0?25:0));
+  sbCheck(m);run.bp=bpAdd(m,20+(perfect?10:0)+(qSince(m,dayStart()).length===1?15:0)+(run.bd>0?25:0));
  }
  open(`<h2>${na&&perfect?'Perfekt!':'Quest geschafft!'}</h2>
  ${na?`<p style="font-size:19px"><b>${Math.round(auto/na*100)} %</b> der automatisch geprüften Aufgaben richtig</p>`:''}
  <p style="font-size:19px">${run.pr?'Übungsmodus: keine XP, aber gut für dein Gehirn.':`<b>+${xp} XP</b> · <b>+${run.coins} Münzen</b>`}</p>${run.bp&&!run.pr?`<p class="muted" style="margin-top:-6px">❄️ +${run.bp} Pass-Punkte</p>`:''}${run.ab&&!run.pr?`<p class="muted">✦ ${ABIL[m.cls].n} war aktiv${run.ab==='nitro'?` (${run.nb||0} richtige in Folge: +${(run.nb||0)*10} %)`:''}</p>`:''}
  ${run.rv.length&&!run.pr?`<p>${run.rv.length} ${run.rv.length>1?'Aufgaben werden':'Aufgabe wird'} von deiner Lehrkraft geprüft: bis zu <b>+${calcXp(q,run.rv.length/n)} XP</b> extra.</p>`:''}
- ${run.bz!=null?(run.bd>0?`<p style="font-size:19px"><b>${run.bd>1?'Kritischer Treffer!':'Treffer!'}</b> ${esc(BOSSES[S.boss.i].z[run.bz].n)} von ${esc(BOSSES[S.boss.i].n.split(',')[0])} wankt.</p>`:run.bd<0?'<p>Diese Zone hast du diese Woche schon getroffen.</p>':`<p style="font-size:18px"><b>Kein Treffer.</b> Ab 60 % richtig triffst du. Versuch es gleich nochmal!</p>`):''}${perkOk(m.cls,q)&&!run.pr?'<p class="muted">Klassen-Bonus aktiv: +10 %</p>':''}${evOn('xp2')&&!run.pr?'<p class="muted">Doppel-XP-Tag aktiv</p>':''}<button class="btn p" data-close>Weiter</button>`);
+ ${run.bz!=null?(run.bd>0?`<p style="font-size:19px"><b>${run.bd>1?'Kritischer Treffer!':'Treffer!'}</b> ${esc(BOSSES[S.boss.i].z[run.bz].n)} von ${esc(BOSSES[S.boss.i].n.split(',')[0])} wankt.</p>`:run.bd===-2?'<p>Diese Etappe ist gerade nicht offen.</p>':run.bd<0?'<p>Diese Etappe hast du diese Woche schon getroffen.</p>':`<p style="font-size:18px"><b>Kein Treffer.</b> Ab 60 % richtig triffst du. Versuch es gleich nochmal!</p>`):''}${perkOk(m.cls,q)&&!run.pr?'<p class="muted">Klassen-Bonus aktiv: +10 %</p>':''}${evOn('xp2')&&!run.pr?'<p class="muted">Doppel-XP-Tag aktiv</p>':''}<button class="btn p" data-close>Weiter</button>`);
  save();render();if(run.bfx)setTimeout(()=>bossFx(run.bfx),200);
 }
 function photoIn(f){
@@ -2560,7 +2669,7 @@ function photoIn(f){
 }
 function gain(m,xp){
  mig(m);const b=lv(m.xp).l,rb0=rnk(m),c0=cxp(m);m.xp+=xp;m.cx=m.cx||{};m.cx[m.cls]=c0+xp;m.coins+=coinOf(m,xp);const a=lv(m.xp).l,ra=rnk(m),c=CL[m.cls];
- if(a>b){let co=0,eg=0;for(let l=b+1;l<=a;l++){co+=l*5;if(l%2===0)eg++}m.coins+=co;m.eggs.n+=eg;const rw=[card(coinSVG(),'+'+co+' Münzen','Level-Belohnung','c')];if(eg)rw.push(card(eggArt('n','egg'),eg>1?eg+'× Begleiter-Ei':'Begleiter-Ei','Level-Belohnung','r'));
+ if(a>b){let co=0;for(let l=b+1;l<=a;l++)co+=l*5+(l%2===0?30:0);m.coins+=co;const rw=[card(coinSVG(),'+'+co+' Münzen','Level-Belohnung','c')];
   for(let l=b+1;l<=a;l++){const f=LVFX[l];if(f&&!m.owned.includes(f[0]+'-'+f[1])){m.owned.push(f[0]+'-'+f[1]);const D=f[0]==='fx'?FXS:AFX;rw.push(card(`<span class="eqi big">${D[f[1]].ic}</span>`,D[f[1]].n,f[0]==='fx'?'Neuer Aufstiegs-Effekt':'Neuer Antwort-Effekt','e'))}}
   celQ(m,{k:'level',kick:'Level-Aufstieg!',big:'Level '+a,sub:a-b>1?'+'+(a-b)+' Level auf einmal!':'',rw})}
  if(ra>rb0){let bonus=0;const rw=[];for(let r=rb0+1;r<=ra;r++){bonus+=r*10;rw.push(...rankCards(m,m.cls,r))}m.coins+=bonus;rw.push(card(coinSVG(),'+'+bonus+' Münzen','Rang-Bonus','c'));
@@ -2627,8 +2736,9 @@ document.addEventListener('click',e=>{
   if(d.afxtest){ansFx('ok');return}
   if(d.afxtog){m.afxOff=m.afxOff?0:1;save();return render()}
   if(d.mis){const x=MIS.find(y=>y.id===d.mis),b=bpOf(m);if(x&&!b.cl[misKey(x)]&&x.f(m)>=x.g){b.cl[misKey(x)]=1;const p=bpAdd(m,x.pts);sfx('coin');save();toast('+'+p+' Pass-Punkte');render()}return}
-  if(d.hatch){hatch(m,d.hatch);return}
-  if(d.buyegg){if(m.coins<150)return;m.coins-=150;m.eggs.n++;sfx('coin');save();toast('Ei gekauft!');return render()}
+  if(d.hatch){hatchC(m,d.hatch);return}
+  if(d.wahl){wahlModal(d.wahl);return}
+  if(d.pick){const [t,id]=d.pick.split(':');pickComp(m,t,id);return}
   if(d.cact){m.cAct=m.cAct===d.cact?null:d.cact;sfx('tap');save();return render()}
   if(d.equip){const it=EQM[d.equip];if(!it||!m.items.includes(it.id))return;m.eq[it.sl]=m.eq[it.sl]===it.id?null:it.id;sfx('tap');save();return render()}
   if(d.buyeq){const it=EQM[d.buyeq];if(!it||it.bp||m.coins<it.p||(it.rk&&rnk(m)<it.rk)||m.items.includes(it.id))return;m.coins-=it.p;m.items.push(it.id);m.eq[it.sl]=it.id;sfx('unlock');save();toast(it.n+' ausgerüstet!');return render()}
@@ -2699,13 +2809,14 @@ document.addEventListener('click',e=>{
  if(t.id==='bAdd'){edSync();if(!ed.t.trim())return toast('Bitte einen Titel eingeben');if(!ed.steps.length)return toast('Füge mindestens eine Aufgabe hinzu');
   S.quests.unshift({id:'u'+Date.now(),t:ed.t.trim(),st:ed.st.trim(),s:ed.s,len:ed.len,d:ed.d,tag:ed.tag,steps:ed.steps});ed={steps:[]};save();toast('Quest ist auf dem Board');return render()}
  if(d.ev!==undefined){S.event=d.ev?{k:d.ev,day:today()}:null;save();toast(d.ev?'Event gestartet':'Event beendet');return render()}
- if(d.zone!==undefined&&S.mode==='s'&&m){const st=bossState(),z=st.zs[+d.zone];if(!z||z.down||st.won||st.over)return;if(z.g)return toast('Gruppenaufgabe: Bildet Teams, die Lehrkraft bestätigt');if(st.b.by[m.tag+':'+z.j])return toast('Diese Zone hast du diese Woche schon getroffen');if(!z.q)return;startQuest(z.q,false);run.bz=z.j;return}
- if(d.grp!==undefined){const st=bossState();st.b.grp[+d.grp]=(st.b.grp[+d.grp]||0)+1;st.b.log.unshift({w:'Team',t:st.zs[+d.grp].n+' · Gruppenaufgabe',d:1,ts:Date.now()});bossState();save();toast('Gruppen-Treffer!');return render()}
+ if(d.zone!==undefined&&S.mode==='s'&&m){const st=bossState(),z=st.zs[+d.zone];if(!z||z.down||st.won||st.over)return;if(!z.open)return toast(zStat(z,st)==='ab '+DNL[z.day]?'Diese Etappe ist erst am '+DNL[z.day]+' dran':'Erst muss „'+st.zs[z.j-1].n+'“ fallen');if(z.g)return bossPick(z,st);if(st.b.by[m.tag+':'+z.j])return toast('Diese Etappe hast du diese Woche schon getroffen');if(!z.qs.length)return;return bossPick(z,st)}
+ if(d.bq&&S.mode==='s'&&m){const [j,qid]=d.bq.split(':'),q=S.quests.find(x=>x.id===qid);if(!q)return;$('#ov').hidden=true;startQuest(q,false);run.bz=+j;return}
+ if(d.grp!==undefined){const st=bossState(),z=st.zs[+d.grp];if(!z||!z.open)return;st.b.grp[+d.grp]=(st.b.grp[+d.grp]||0)+1;st.b.log.unshift({w:'Team',t:z.n+' · Team-Finale',d:1,ts:Date.now()});bossState();save();toast('Team bestätigt!');return render()}
  if(t.id==='bLoot'){const b=ensureBoss();if(b.won&&!b.paid[m.tag]){b.paid[m.tag]=1;m.coins+=60;m.bosses=(m.bosses||0)+1;(m.troph=m.troph||[]).push(b.i);gain(m,100);save();toast('Beute: +100 XP, +60 Münzen, Trophäe!')}return render()}
- if(t.id==='bBoss'){const st=bossState(),c=S.bossCfg;c.zq=c.zq||{};st.zs.forEach(z=>{const v=$('#zq'+z.j).value;c.zq[st.B.id+':'+z.j]=v});c.prize=$('#bPz').value.trim()||c.prize;
+ if(t.id==='bBoss'){const st=bossState(),c=S.bossCfg;c.zq=c.zq||{};st.zs.forEach(z=>{const el=$('#zq'+z.j);if(!el)return;if(el.value)c.zq[st.B.id+':'+z.j]=el.value;else delete c.zq[st.B.id+':'+z.j]});c.prize=$('#bPz').value.trim()||c.prize;
   const L=$('#bLad').value.split('\n').map(l=>l.match(/^\s*(\d+)\s*[:.)-]?\s*(.+)$/)).filter(Boolean).map(x=>[+x[1],x[2].trim()]).sort((a,b)=>a[0]-b[0]);if(L.length)c.ladder=L;save();toast('Boss gespeichert');return render()}
  if(t.id==='bNext'){ensureBoss();S.boss.wk='alt';ensureBoss();S.boss.manual=1;save();toast('Neuer Boss: '+BOSSES[S.boss.i].n);return render()}
- if(t.id==='bHit'){const st=bossState();if(!st.won&&!st.over){st.zs.forEach(z=>{if(z.g)st.b.grp[z.j]=(st.b.grp[z.j]||0)+1;else st.b.hits[z.j]=(st.b.hits[z.j]||0)+2});st.b.log.unshift({w:'Klasse',t:'Demo-Angriff auf alle Zonen',d:2,ts:Date.now()});bossState();save()}toast('Die Klasse greift an!');return render()}
+ if(t.id==='bHit'){const st=bossState(),z=st.cur;if(!st.won&&!st.over&&z){if(z.g)st.b.grp[z.j]=z.need;else{const subs=[...new Set(z.qs.map(q=>q.s))];for(let i=0;i<z.need;i++)st.b.hl.push({w:'Demo'+i,j:z.j,d:1,day:wday(),s:subs[i%subs.length]})}st.b.log.unshift({w:'Klasse',t:'Demo: '+z.n,d:1,ts:Date.now()});bossState();save();toast('Die Klasse schafft: '+z.n)}else toast(z?'Der Boss ist schon erledigt':'Heute ist keine Etappe offen');return render()}
  if(t.id==='bGoal'){S.goal.lvl=Math.max(2,+$('#gL').value||5);S.goal.prize=$('#gP').value.trim()||S.goal.prize;save();toast('Klassenziel gespeichert');return render()}
  if(d.ncls){const m=me(),[k,f]=d.ncls.split(':');if(rnk(m)<10)return;m.cx=m.cx||{};m.cx[m.cls]=cxp(m);m.cls=k;m.fig=+f;m.wear=null;m.col='';if(m.cx[k]==null)m.cx[k]=0;save();toast(`Neue Klasse: ${CL[k].n}!`);return render()}
  if(t.id==='bStage'){S.rkMul=+$('#rkm').value||1;S.xpw=Math.max(20,+$('#xw').value||200);save();toast('Tempo gespeichert');return render()}
