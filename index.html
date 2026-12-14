@@ -419,9 +419,10 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-420px);opacity:0}}
 .trs{display:flex;gap:6px;flex-wrap:wrap}.trs .tro{width:40px;height:50px}
 .stage.f-frost{box-shadow:inset 0 0 0 3px #bfe9ff,inset 0 0 34px rgba(143,227,255,.6)}
+.stage.f-nordlicht{box-shadow:inset 0 0 0 3px #b9fff0,inset 0 0 30px rgba(46,229,157,.55),inset 0 0 60px rgba(180,107,255,.4)}
 .stage.f-frostfeuer{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #8fe3ff,inset 0 0 40px rgba(255,138,61,.7);animation:ffr 3s ease-in-out infinite}
 @keyframes ffr{50%{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #ff8a3d,inset 0 0 40px rgba(143,227,255,.8)}}
-.rfr{width:70px;height:70px;border-radius:8px;margin:auto;background:rgba(255,255,255,.06)}.rfr.f-frost{box-shadow:inset 0 0 0 4px #bfe9ff,inset 0 0 18px #8fe3ff}.rfr.f-frostfeuer{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #ff8a3d,inset 0 0 20px #8fe3ff}.rfr.f-gold{box-shadow:inset 0 0 0 4px #ffd84a}.rfr.f-rainbow{border:5px solid transparent;background:linear-gradient(#1a1450,#1a1450) padding-box,linear-gradient(90deg,#ff3d7f,#ffd23f,#38d9ff,#18b86e) border-box}
+.rfr{width:70px;height:70px;border-radius:8px;margin:auto;background:rgba(255,255,255,.06)}.rfr.f-nordlicht{box-shadow:inset 0 0 0 4px #b9fff0,inset 0 0 14px #2ee59d,inset 0 0 26px #b46bff}.rfr.f-frost{box-shadow:inset 0 0 0 4px #bfe9ff,inset 0 0 18px #8fe3ff}.rfr.f-frostfeuer{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 7px #ff8a3d,inset 0 0 20px #8fe3ff}.rfr.f-gold{box-shadow:inset 0 0 0 4px #ffd84a}.rfr.f-rainbow{border:5px solid transparent;background:linear-gradient(#1a1450,#1a1450) padding-box,linear-gradient(90deg,#ff3d7f,#ffd23f,#38d9ff,#18b86e) border-box}
 /* Belohnungs-Karten */
 .rwc{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--rc) 70%,transparent);border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 20%,transparent),rgba(255,255,255,.03));text-align:left;min-width:0}
 .rwc b{display:block;line-height:1.2}.rwc small{color:var(--mute);font-weight:700;font-size:12px}
@@ -516,6 +517,7 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .bptier{display:grid;justify-items:center;padding:8px 16px;border:2px solid #8fe3ff;border-radius:14px;background:rgba(143,227,255,.12);box-shadow:0 0 18px rgba(143,227,255,.4)}
 .bptier b{font-family:"Dela Gothic One";font-size:40px;line-height:1}.bptier small{font-weight:800;color:#cdefff;font-size:12px}
 .bpbar i{background:linear-gradient(90deg,#8fe3ff,#fff,#b46bff)!important}
+.misic{font-size:24px;width:34px;text-align:center;flex:none}
 .bptrack{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
 .bpc{flex:none;width:136px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:10px 8px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 14%,transparent),rgba(0,0,0,.2));position:relative;opacity:.72}
 .bpc.big{width:156px;border-width:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 28%,transparent),rgba(0,0,0,.2))}
@@ -1132,9 +1134,12 @@ function clsScene(k,i,an){
  return `<svg class="scene" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</defs>${b}${tierFx(i,id,an)}</svg>`;
 }
 /* Saison-Hintergründe aus dem Battle Pass */
-const SBG={'sb-1':'Frostfeuer-Gipfel','sb-2':'Nordlicht-Palast'};
+const SBG={'sb-1':'Frostfeuer-Gipfel','sb-2':'Nordlicht-Palast','sb-3':'Eiskristall-Höhle'};
 function seasonScene(v,an){const id='s'+v.slice(3);let d='',b='';
- if(v==='sb-1'){d=lg(id+'s','#0a1438','#3a2a7a','#ff7a5a');b=`<rect width="400" height="440" fill="url(#${id}s)"/>`+SX.stars(50,61,200)+`<path d="M0 300L80 150L130 220L210 80L290 230L340 160L400 250V440H0Z" fill="#cfe6ff"/><path d="M210 80L250 150L230 140L212 170L196 144L176 156Z M80 150L104 196L88 188L74 206L62 188Z" fill="#fff"/><path d="M0 340L90 260L170 320L250 250L330 320L400 290V440H0Z" fill="#8fb8e8"/>`+SX.glow(210,80,80,60,'#ff8a3d',.7,id+'g')+`<path d="M210 40q12 20 0 40q-12-20 0-40Z" fill="#ff8a3d"/><path d="M210 52q6 12 0 24q-6-12 0-24Z" fill="#ffd84a"/>`+SX.twk(14,8,'#bfe6ff',300,an)}
+ if(v==='sb-3'){d=lg(id+'s','#06142e','#0e3a5e','#1d6f8f');let cr='';[[40,440,60,250],[100,440,40,300],[300,440,70,220],[360,440,45,280],[190,440,30,340],[250,440,36,320]].forEach(([x,y,w,h],i)=>{cr+=`<path d="M${x-w/2} ${y}L${x-w/3} ${y-h*.7}L${x} ${y-h}L${x+w/3} ${y-h*.72}L${x+w/2} ${y}Z" fill="${i%2?'#7fd8ff':'#b9ecff'}" opacity=".85" stroke="#e8fbff" stroke-width="2"/><path d="M${x} ${y-h}L${x+w/3} ${y-h*.72}L${x+w/6} ${y}Z" fill="#fff" opacity=".35"/>`});
+  let st='';[[60,0,50,150],[150,0,34,110],[240,0,44,170],[330,0,40,120]].forEach(([x,y,w,h])=>{st+=`<path d="M${x-w/2} 0L${x} ${h}L${x+w/2} 0Z" fill="#9fdcf5" opacity=".7" stroke="#e8fbff" stroke-width="2"/>`});
+  b=`<rect width="400" height="440" fill="url(#${id}s)"/>`+SX.glow(200,250,170,120,'#5ef0ff',.45,id+'g')+st+cr+SX.twk(16,9,'#dffbff',400,an)}
+ else if(v==='sb-1'){d=lg(id+'s','#0a1438','#3a2a7a','#ff7a5a');b=`<rect width="400" height="440" fill="url(#${id}s)"/>`+SX.stars(50,61,200)+`<path d="M0 300L80 150L130 220L210 80L290 230L340 160L400 250V440H0Z" fill="#cfe6ff"/><path d="M210 80L250 150L230 140L212 170L196 144L176 156Z M80 150L104 196L88 188L74 206L62 188Z" fill="#fff"/><path d="M0 340L90 260L170 320L250 250L330 320L400 290V440H0Z" fill="#8fb8e8"/>`+SX.glow(210,80,80,60,'#ff8a3d',.7,id+'g')+`<path d="M210 40q12 20 0 40q-12-20 0-40Z" fill="#ff8a3d"/><path d="M210 52q6 12 0 24q-6-12 0-24Z" fill="#ffd84a"/>`+SX.twk(14,8,'#bfe6ff',300,an)}
  else {d=lg(id+'s','#020a1e','#0a2a4a','#123a5a');b=`<rect width="400" height="440" fill="url(#${id}s)"/>`+SX.stars(70,71,260)+`<path d="M0 120Q100 40 200 110T400 80V170Q300 200 200 160T0 200Z" fill="#2ee59d" opacity=".35">${an?'<animate attributeName="opacity" values=".2;.5;.2" dur="5s" repeatCount="indefinite"/>':''}</path><path d="M0 90Q120 20 220 90T400 50V110Q300 150 200 120T0 150Z" fill="#b46bff" opacity=".3">${an?'<animate attributeName="opacity" values=".35;.15;.35" dur="6s" repeatCount="indefinite"/>':''}</path><g fill="#dff2ff" stroke="#8fc8f0" stroke-width="2"><path d="M120 300V200L140 170L160 200V300Z"/><path d="M240 300V200L260 170L280 200V300Z"/><path d="M150 300V150L200 90L250 150V300Z"/></g><rect x="185" y="240" width="30" height="60" rx="15" fill="#5aa0e0"/><rect y="300" width="400" height="140" fill="#e8f4ff"/><rect y="300" width="400" height="4" fill="#bfe6ff"/>`+SX.twk(16,9,'#fff',300,an)}
  return `<svg class="scene" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${d}</defs>${b}</svg>`}
 
@@ -1270,6 +1275,11 @@ const EQ=[
  {id:'klee',n:'Glücksklee',sl:'charm',ic:'🍀',r:'c',bp:4,ab:{k:'pass',v:.06}},
  {id:'stern',n:'Sternensplitter',sl:'charm',ic:'🌟',r:'r',p:180,ab:{k:'coin',v:.08}},
  {id:'mondstein',n:'Mondstein',sl:'charm',ic:'🌙',r:'e',bp:16,ab:{k:'hint',v:1}},
+ {id:'schneeflocke',n:'Ewige Schneeflocke',sl:'charm',ic:'❄️',r:'r',bp:23,ab:{k:'pass',v:.05}},
+ {id:'polarschal',n:'Polar-Schal',sl:'acc',ic:'🧣',r:'r',bp:27,ab:{k:'len',s:'kurz',v:.06}},
+ {id:'eiszapfenstab',n:'Eiszapfen-Stab',sl:'hand',ic:'🧊',r:'e',bp:32,ab:{k:'diff',s:'experte',v:.08}},
+ {id:'nordlichtamulett',n:'Nordlicht-Amulett',sl:'charm',ic:'🔮',r:'e',bp:35,ab:{k:'coin',v:.10}},
+ {id:'gletscherfluegel',n:'Gletscher-Flügel',sl:'acc',ic:'🪽',r:'l',bp:39,ab:{k:'xp',v:.06}},
  {id:'phoenix',n:'Phönixfeder',sl:'charm',ic:'🔥',r:'l',p:450,ab:{k:'xp',v:.06}}
 ];
 const CEQ={fussball:[['Trainingsball','⚽'],['Goldene Kickschuhe','👟'],['Meteor-Ball','☄️']],influencer:[['Selfie-Stick','🤳'],['Ringlicht','💡'],['Goldenes Handy','📱']],fashion:[['Maßband','📏'],['Diamant-Schere','✂️'],['Goldene Nähnadel','🧵']],schauspiel:[['Drehbuch','📜'],['Regie-Klappe','🎬'],['Masken der Legende','🎭']],gamer:[['Controller','🎮'],['Pro-Headset','🎧'],['Goldener Arcade-Stick','🕹️']],musik:[['Mikrofon','🎤'],['E-Gitarre','🎸'],['Goldene Schallplatte','📀']],adventurer:[['Kompass','🧭'],['Fernglas','🔭'],['Uralte Schatzkarte','🗺️']],racer:[['Schraubenschlüssel','🔧'],['Zielflagge','🏁'],['Goldener Turbo-Bolide','🏎️']],tiere:[['Leckerli-Beutel','🦴'],['Pfoten-Pfeife','📯'],['Krone der Wildnis','👑']],scientist:[['Lupe','🔍'],['Reagenzglas','🧪'],['Goldenes Atom','⚛️']]};
@@ -1372,13 +1382,15 @@ function rankCards(m,k,r){const w=RWD[r],fig=k===m.cls?m.fig:0;if(r===1)return [
  if(w[0]==='b')return [card(sceneIc(bgKey(k,w[1])),CBG[k][w[1]],'Hintergrund',['r','e','l'][w[1]])];
  return [card(trophyArt(k,'tro'),TRO[k],'Legendäre Trophäe','l'),card(compArt('m-'+k,'cmp'),CMAP['m-'+k].n+', '+CMAP['m-'+k].t,'Mythischer Begleiter','m'),card(sceneIc(bgKey(k,2)),CBG[k][2],'Hintergrund','l'),card(auraIc(),'Legenden-Aura','Bühnen-Effekt','l')]}
 
-/* ---------- Battle Pass ---------- */
-const BPT=100,BPN=20;
+/* ---------- Battle Pass: 40 Stufen, tägliche + wöchentliche Aufträge aus einem großen Pool ---------- */
+const BPT=150,BPN=40;
 const BPR=[{k:'coins',v:50},{k:'egg',v:'n'},{k:'title',v:'Frostfunke'},{k:'item',v:'klee'},{k:'bg',v:'sb-1'},{k:'fx',v:'herzen'},{k:'egg',v:'n'},{k:'frame',v:'frost'},{k:'item',v:'zylinder'},{k:'comp',v:'frosti'},
- {k:'afx',v:'blitz'},{k:'title',v:'Eissturm-Champion'},{k:'egg',v:'n'},{k:'item',v:'frostklingen'},{k:'bg',v:'sb-2'},{k:'item',v:'mondstein'},{k:'egg',v:'g'},{k:'fx',v:'schnee'},{k:'item',v:'frostkrone'},{k:'multi',v:[{k:'title',v:'Frostfeuer-Legende'},{k:'egg',v:'l'},{k:'frame',v:'frostfeuer'}]}];
-const FRN={'':'Ohne',gold:'Gold',rainbow:'Regenbogen',frost:'Eiskristall',frostfeuer:'Frostfeuer'};
+ {k:'afx',v:'blitz'},{k:'title',v:'Eissturm-Champion'},{k:'egg',v:'n'},{k:'item',v:'frostklingen'},{k:'bg',v:'sb-2'},{k:'item',v:'mondstein'},{k:'egg',v:'g'},{k:'fx',v:'schnee'},{k:'item',v:'frostkrone'},{k:'multi',n:'Halbzeit-Paket',s:'Titel und Wahl-Ei',r:'e',v:[{k:'title',v:'Frostfeuer-Held'},{k:'egg',v:'g'}]},
+ {k:'coins',v:80},{k:'title',v:'Gletscher-Genie'},{k:'item',v:'schneeflocke'},{k:'egg',v:'n'},{k:'bg',v:'sb-3'},{k:'coins',v:100},{k:'item',v:'polarschal'},{k:'title',v:'Nordlicht-Held'},{k:'egg',v:'g'},{k:'frame',v:'nordlicht'},
+ {k:'coins',v:120},{k:'item',v:'eiszapfenstab'},{k:'title',v:'Polarstern'},{k:'egg',v:'n'},{k:'item',v:'nordlichtamulett'},{k:'coins',v:150},{k:'egg',v:'g'},{k:'title',v:'Frost-Ikone'},{k:'item',v:'gletscherfluegel'},{k:'multi',n:'Legenden-Paket',s:'Titel, Wahl-Ei und Rahmen',r:'l',v:[{k:'title',v:'Frostfeuer-Legende'},{k:'egg',v:'l'},{k:'frame',v:'frostfeuer'}]}];
+const FRN={'':'Ohne',gold:'Gold',rainbow:'Regenbogen',frost:'Eiskristall',nordlicht:'Nordlicht',frostfeuer:'Frostfeuer'};
 const frameIc=v=>`<div class="rfr f-${v}"></div>`;
-function bpCard(r){if(r.k==='multi')return card(eggArt('l','egg'),'Legenden-Paket','Titel, Wahl-Ei und Rahmen','l');
+function bpCard(r){if(r.k==='multi')return card(eggArt(r.v.find(x=>x.k==='egg').v,'egg'),r.n,r.s,r.r);
  if(r.k==='coins')return card(coinSVG(),r.v+' Münzen','Münzen','c');
  if(r.k==='egg')return card(eggArt(r.v,'egg'),EGG[r.v].n,'Du wählst selbst',{n:'r',g:'e',l:'l'}[r.v]);
  if(r.k==='title')return card(titleIc(),r.v,'Saison-Titel','e');
@@ -1401,27 +1413,71 @@ const bpS=()=>S.season=S.season||{id:1,n:'Frostfeuer',end:'2027-02-26'};
 function bpOf(m){const s=bpS();if(!m.bp||m.bp.sid!==s.id)m.bp={sid:s.id,pts:0,tier:0,cl:{},bonus:0};return m.bp}
 function bpAdd(m,pts){if(!pts)return 0;const b=bpOf(m);pts=Math.round(pts*(1+bExtra(m,'pass')));b.pts+=pts;const t=Math.min(BPN,Math.floor(b.pts/BPT)),rw=[];
  while(b.tier<t){b.tier++;rw.push(...grantBP(m,BPR[b.tier-1]))}
- if(b.tier>=BPN){const ex=Math.floor((b.pts-BPN*BPT)/BPT);while(b.bonus<ex){b.bonus++;m.coins+=30;rw.push(card(coinSVG(),'Bonus-Truhe: +30 Münzen','Nach Stufe 20','r'))}}
+ if(b.tier>=BPN){const ex=Math.floor((b.pts-BPN*BPT)/BPT);while(b.bonus<ex){b.bonus++;m.coins+=30;rw.push(card(coinSVG(),'Bonus-Truhe: +30 Münzen','Nach Stufe '+BPN,'r'))}}
  if(rw.length)celQ(m,{k:'pass',kick:'Battle Pass',big:'Stufe '+b.tier,sub:'Saison: '+bpS().n,rw});return pts}
 const DAYMS=864e5,dayStart=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
 const qSince=(m,t)=>tLog(m).filter(e=>e.t>=t);
+/* Ereignis-Tagebuch für Aufträge (Arena, Boss, Wissen, Schlüpfen); hält 15 Tage */
+function evAdd(m,k){if(!m)return;const t=Date.now();m.ev=(m.ev||[]).filter(e=>e[0]>t-15*DAYMS);m.ev.push([t,k])}
+const pStart=per=>per==='d'?dayStart():monday().getTime();
+const evN=(m,k,per)=>{const t0=pStart(per);return (m.ev||[]).filter(e=>e[0]>=t0&&e[1]===k).length};
+const qOf=e=>S.quests.find(q=>q.id===e.q)||{};
+const qPer=(m,per,f)=>qSince(m,pStart(per)).filter(e=>{const q=qOf(e);return !q.mini&&(!f||f(q,e))});
+const ePerf=e=>e.sc.some(x=>x!=null)&&e.sc.every(x=>x==null||x>=.999);
+const eOk=e=>e.sc.filter(x=>x!=null&&x>=.999).length;
+const bossOpenToday=()=>{try{const s=bossState();return !s.won&&!s.over&&s.zs.some(z=>z.open&&!z.down&&!z.g)}catch(e){return false}};
+const bossWeek=()=>{try{const s=bossState();return !s.won&&!s.over}catch(e){return false}};
+const MSUB=[['Mathe','🔢'],['Deutsch','📖'],['Englisch','🇬🇧'],['NuT','⚛️']];
+/* fix: immer dabei · ok: darf heute/diese Woche gezogen werden */
 const MIS=[
- {id:'d1',per:'d',n:'Schließe heute 1 Quest ab',g:1,pts:30,f:m=>qSince(m,dayStart()).length},
- {id:'d2',per:'d',n:'Schließe heute 3 Quests ab',g:3,pts:50,f:m=>qSince(m,dayStart()).length},
- {id:'w1',per:'w',n:'Schließe diese Woche 5 Quests ab',g:5,pts:100,f:m=>qSince(m,monday().getTime()).length},
- {id:'w2',per:'w',n:'Quests in 3 verschiedenen Fächern',g:3,pts:80,f:m=>new Set(qSince(m,monday().getTime()).map(e=>(S.quests.find(q=>q.id===e.q)||{}).s).filter(s=>s&&s!=='Team')).size},
- {id:'w3',per:'w',n:'Eine Quest ganz ohne Fehler',g:1,pts:60,f:m=>qSince(m,monday().getTime()).filter(e=>e.sc.some(x=>x!=null)&&e.sc.every(x=>x==null||x>=.999)).length},
- {id:'w4',per:'w',n:'Lande einen Treffer am Wochen-Boss',g:1,pts:60,f:m=>S.boss&&S.boss.wk===wkKey()?Object.keys(S.boss.by).filter(x=>x.startsWith(m.tag+':')).length:0},
- {id:'w5',per:'w',n:'Hilf jemandem (von der Lehrkraft bestätigt)',g:1,pts:80,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length}];
+ {id:'d1',per:'d',fix:1,ic:'🎯',n:'Schließe heute 1 Quest ab',g:1,pts:20,f:m=>qPer(m,'d').length},
+ {id:'d2',per:'d',ic:'🎯',n:'Schließe heute 2 Quests ab',g:2,pts:30,f:m=>qPer(m,'d').length},
+ ...MSUB.map(([s,ic])=>({id:'ds-'+s,per:'d',ic,n:`Schließe heute eine ${s==='NuT'?'NuT':s}-Quest ab`,g:1,pts:25,f:m=>qPer(m,'d',q=>q.s===s).length})),
+ {id:'d3',per:'d',ic:'✅',n:'Löse heute 10 Aufgaben richtig',g:10,pts:25,f:m=>qPer(m,'d').reduce((a,e)=>a+eOk(e),0)},
+ {id:'d4',per:'d',ic:'💎',n:'Eine Quest heute ganz ohne Fehler',g:1,pts:30,f:m=>qPer(m,'d',(q,e)=>ePerf(e)).length},
+ {id:'d5',per:'d',ic:'📈',n:'Eine Quest auf Fortgeschritten oder Experte',g:1,pts:25,f:m=>qPer(m,'d',q=>q.d!=='leicht').length},
+ {id:'d6',per:'d',ic:'🛡️',n:'Gewinne heute einen Arena-Kampf',g:1,pts:25,f:m=>evN(m,'arw','d')},
+ {id:'d7',per:'d',ic:'⚔️',n:'Kämpfe heute 2-mal in der Arena',g:2,pts:20,f:m=>evN(m,'arf','d')},
+ {id:'d8',per:'d',ic:'💥',n:'Triff in der Arena 2-mal sehr effektiv',g:2,pts:20,f:m=>evN(m,'ars','d')},
+ {id:'d9',per:'d',ic:'🧱',n:'Wehre in der Arena eine Spezial-Attacke ab',g:1,pts:25,f:m=>evN(m,'arb','d')},
+ {id:'d10',per:'d',ic:'🐉',n:'Lande heute einen Treffer am Wochen-Boss',g:1,pts:30,ok:bossOpenToday,f:m=>evN(m,'boss','d')},
+ {id:'d11',per:'d',ic:'📚',n:'Lies heute einen Wissen-Text',g:1,pts:15,f:m=>evN(m,'read','d')},
+ {id:'d12',per:'d',ic:'⚡',n:'Schließe heute eine kurze Quest ab',g:1,pts:20,f:m=>qPer(m,'d',q=>q.len==='kurz').length},
+ {id:'w1',per:'w',fix:1,ic:'🏆',n:'Schließe diese Woche 5 Quests ab',g:5,pts:90,f:m=>qPer(m,'w').length},
+ {id:'w5',per:'w',fix:1,ic:'🤝',n:'Hilf jemandem (von der Lehrkraft bestätigt)',g:1,pts:80,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length},
+ {id:'w6',per:'w',ic:'🏆',n:'Schließe diese Woche 10 Quests ab',g:10,pts:150,f:m=>qPer(m,'w').length},
+ {id:'w2',per:'w',ic:'🌈',n:'Quests in 3 verschiedenen Fächern',g:3,pts:80,f:m=>new Set(qPer(m,'w').map(e=>qOf(e).s).filter(s=>s&&s!=='Team')).size},
+ {id:'w7',per:'w',ic:'🌍',n:'Quests in allen 4 Fächern',g:4,pts:120,f:m=>new Set(qPer(m,'w').map(e=>qOf(e).s).filter(s=>s&&s!=='Team')).size},
+ ...MSUB.map(([s,ic])=>({id:'ws-'+s,per:'w',ic,n:`Schließe 3 ${s==='NuT'?'NuT':s}-Quests ab`,g:3,pts:80,f:m=>qPer(m,'w',q=>q.s===s).length})),
+ {id:'w3',per:'w',ic:'💎',n:'2 Quests ganz ohne Fehler',g:2,pts:100,f:m=>qPer(m,'w',(q,e)=>ePerf(e)).length},
+ {id:'w8',per:'w',ic:'✅',n:'Löse diese Woche 50 Aufgaben richtig',g:50,pts:120,f:m=>qPer(m,'w').reduce((a,e)=>a+eOk(e),0)},
+ {id:'w9',per:'w',ic:'🧠',n:'Schaffe 2 Experten-Quests',g:2,pts:110,f:m=>qPer(m,'w',q=>q.d==='experte').length},
+ {id:'w10',per:'w',ic:'📜',n:'Schaffe eine lange Quest (20 Aufgaben)',g:1,pts:90,f:m=>qPer(m,'w',q=>q.len==='lang').length},
+ {id:'w11',per:'w',ic:'📅',n:'Mach an 3 verschiedenen Tagen eine Quest',g:3,pts:100,f:m=>new Set(qPer(m,'w').map(e=>new Date(e.t).toDateString())).size},
+ {id:'w4',per:'w',ic:'🐉',n:'Lande 2 Treffer am Wochen-Boss',g:2,pts:110,ok:bossWeek,f:m=>evN(m,'boss','w')},
+ {id:'w12',per:'w',ic:'🛡️',n:'Gewinne 5 Arena-Kämpfe',g:5,pts:100,f:m=>evN(m,'arw','w')},
+ {id:'w13',per:'w',ic:'🏴‍☠️',n:'Besiege einen Arena-Gegner ab „Mittel“',g:1,pts:90,f:m=>evN(m,'arh','w')},
+ {id:'w14',per:'w',ic:'💥',n:'10 sehr effektive Treffer in der Arena',g:10,pts:80,f:m=>evN(m,'ars','w')},
+ {id:'w15',per:'w',ic:'🤝',n:'Hilf 2-mal (von der Lehrkraft bestätigt)',g:2,pts:130,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length},
+ {id:'w16',per:'w',ic:'👥',n:'Schließe eine Team-Quest ab',g:1,pts:80,f:m=>qPer(m,'w',q=>q.s==='Team').length},
+ {id:'w17',per:'w',ic:'📚',n:'Lies 3 Wissen-Texte',g:3,pts:60,f:m=>evN(m,'read','w')}];
+const MISN={d:4,w:7};
+/* Auswahl: gleich für die ganze Klasse, wechselt täglich bzw. montags; einmal gezogen bleibt sie stehen */
+function misNow(per){const key=per==='d'?today():wkKey();S.misSel=S.misSel||{};const c=S.misSel[per];
+ if(c&&c.key===key&&c.ids.every(id=>MIS.some(x=>x.id===id)))return c.ids.map(id=>MIS.find(x=>x.id===id));
+ const all=MIS.filter(x=>x.per===per),fix=all.filter(x=>x.fix),rest=all.filter(x=>!x.fix&&(!x.ok||x.ok())).map(x=>[hstr(key+x.id),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+ const ids=[...fix,...rest].slice(0,MISN[per]).map(x=>x.id);S.misSel[per]={key,ids};return ids.map(id=>MIS.find(x=>x.id===id))}
+const misAct=()=>[...misNow('d'),...misNow('w')];
 const misKey=x=>x.id+'@'+(x.per==='d'?today():wkKey());
 const bpDays=()=>{const e=new Date(bpS().end+'T23:59:59');return Math.max(0,Math.ceil((e-Date.now())/DAYMS))};
 function bpTab(){const m=me(),b=bpOf(m),s=bpS(),t=b.tier,into=t>=BPN?(b.pts-BPN*BPT)%BPT:b.pts-t*BPT;
- const open=MIS.filter(x=>!b.cl[misKey(x)]&&x.f(m)>=x.g).length;
+ const open=misAct().filter(x=>!b.cl[misKey(x)]&&x.f(m)>=x.g).length;
+ setTimeout(()=>{const tr=document.querySelector('.bptrack'),n=tr&&tr.querySelector('.bpc.next');if(n)tr.scrollLeft=n.offsetLeft-tr.offsetLeft-24},0);
  return `<div class="box bpban"><div class="bpbg">${seasonScene('sb-1',1)}</div><div class="bpin"><span class="chip">Saison · noch ${bpDays()} Tage</span><h2 class="bpt">${esc(s.n)}</h2>
  <div class="row" style="align-items:flex-end;gap:16px"><div class="bptier"><small>Stufe</small><b>${t}</b><small>von ${BPN}</small></div><div style="flex:1 1 200px"><div class="row" style="justify-content:space-between"><b>${t>=BPN?'Bonus-Truhe':'Stufe '+(t+1)}</b><span class="muted"><b>${into}</b> / ${BPT} Pass-Punkte</span></div><div class="bar bpbar"><i style="width:${into/BPT*100}%"></i></div></div></div>
- <p class="muted" style="margin:8px 0 0">Pass-Punkte gibt es für jede Quest (+20, ohne Fehler +10 extra), den ersten Quest des Tages (+15), Boss-Treffer (+25), bestätigte Hilfe (+20) und Aufträge.</p></div></div>
- <div class="box sec"><h2>Belohnungen</h2><div class="bptrack">${BPR.map((r,j)=>{const n=j+1,c=bpCard(r),st=n<=t?'got':n===t+1?'next':'';return `<div class="bpc r-${c.r} ${st} ${n%5===0?'big':''}"><span class="bpn">${n}</span><div class="bpic">${c.ic}</div><b>${esc(c.n)}</b><small>${esc(c.s)}</small>${st==='got'?'<span class="bpok">✓</span>':''}</div>`}).join('')}</div><p class="muted" style="margin:6px 0 0">Nach Stufe 20 gibt es alle 100 Pass-Punkte eine Bonus-Truhe mit 30 Münzen.</p></div>
- <div class="box sec"><h2>Aufträge${open?` <span class="chip" style="background:var(--pink);color:#fff">${open} abholbereit</span>`:''}</h2>${['d','w'].map(per=>`<h3 style="margin:10px 0 6px">${per==='d'?'Heute':'Diese Woche'}</h3>${MIS.filter(x=>x.per===per).map(x=>{const v=Math.min(x.g,x.f(m)),done=b.cl[misKey(x)];return `<div class="mis ${done?'done':''}"><div style="flex:1 1 200px"><b>${x.n}</b><div class="bar" style="height:10px;margin-top:6px"><i style="width:${v/x.g*100}%"></i></div></div><span class="chip">+${x.pts}</span>${done?'<span class="chip">Abgeholt</span>':v>=x.g?`<button class="btn p" data-mis="${x.id}">Abholen</button>`:`<span class="muted">${v} / ${x.g}</span>`}</div>`}).join('')}`).join('')}</div>`}
+ <p class="muted" style="margin:8px 0 0">Pass-Punkte gibt es für jede Quest (+20, ohne Fehler +10 extra), den ersten Quest des Tages (+15), Boss-Treffer (+25), bestätigte Hilfe (+20), Arena-Siege und vor allem für Aufträge.</p></div></div>
+ <div class="box sec"><h2>Aufträge${open?` <span class="chip" style="background:var(--pink);color:#fff">${open} abholbereit</span>`:''}</h2>${['d','w'].map(per=>`<h3 style="margin:10px 0 6px">${per==='d'?'Heute <span class="muted" style="font-weight:500;font-size:14px">· morgen gibt es neue</span>':'Diese Woche <span class="muted" style="font-weight:500;font-size:14px">· neue ab Montag, bringen mehr Punkte</span>'}</h3>${misNow(per).map(x=>{const v=Math.min(x.g,x.f(m)),done=b.cl[misKey(x)];return `<div class="mis ${done?'done':''}"><span class="misic" aria-hidden="true">${x.ic}</span><div style="flex:1 1 200px"><b>${x.n}</b><div class="bar" style="height:10px;margin-top:6px"><i style="width:${v/x.g*100}%"></i></div></div><span class="chip">+${x.pts}</span>${done?'<span class="chip">Abgeholt</span>':v>=x.g?`<button class="btn p" data-mis="${x.id}">Abholen</button>`:`<span class="muted">${v} / ${x.g}</span>`}</div>`}).join('')}`).join('')}</div>
+ <div class="box sec"><h2>Belohnungen <span class="muted" style="font-weight:500;font-size:15px">· ${BPN} Stufen</span></h2><div class="bptrack">${BPR.map((r,j)=>{const n=j+1,c=bpCard(r),st=n<=t?'got':n===t+1?'next':'';return `<div class="bpc r-${c.r} ${st} ${n%5===0?'big':''}"><span class="bpn">${n}</span><div class="bpic">${c.ic}</div><b>${esc(c.n)}</b><small>${esc(c.s)}</small>${st==='got'?'<span class="bpok">✓</span>':''}</div>`}).join('')}</div><p class="muted" style="margin:6px 0 0">Wische zur Seite, um alle Stufen zu sehen. Nach Stufe ${BPN} gibt es alle ${BPT} Pass-Punkte eine Bonus-Truhe mit 30 Münzen.</p></div>`}
 
 /* ---------- Klassenweg ---------- */
 function roadTab(){const m=me(),k=S.roadK&&CL[S.roadK]?S.roadK:m.cls,c=CL[k],R=rnk(m,k),cx=cxp(m,k);
@@ -2360,9 +2416,9 @@ function arPop(side,txt,cls){const f=$('#arm-'+side),d=$('#ardmg');if(!f||!d)ret
 function arCheck(q,v){if(q.type==='mc')return +v===0;if(q.type==='tf')return (v==='t')===!!q.a;const x=parseFloat(String(v).trim().replace(',','.').replace('−','-'));return !isNaN(x)&&Math.abs(x-q.a)<.011}
 function arSol(q){return q.type==='mc'?q.o[0]:q.type==='tf'?(q.a?'Richtig':'Falsch'):String(q.a).replace('.',',')+(q.u?' '+q.u:'')}
 function arAnswer(v){const q=AR.q,ok=arCheck(q,v);AR.tot++;if(ok)AR.ok++;sfx(ok?'hit':'miss');
- if(AR.ph==='block'){const F=AR.foe[AR.f];arEnemyHit(1.6*(ok?.5:1),ok?'Abgewehrt! Nur halber Schaden.':'Nicht abgewehrt!');AR.fb={ok,sol:ok?'':arSol(q),e:ok?'':q.e};AR.after='pick';AR.ph='fb';return arDraw2()}
+ if(AR.ph==='block'){const F=AR.foe[AR.f];if(ok)evAdd(me(),'arb');arEnemyHit(1.6*(ok?.5:1),ok?'Abgewehrt! Nur halber Schaden.':'Nicht abgewehrt!');AR.fb={ok,sol:ok?'':arSol(q),e:ok?'':q.e};AR.after='pick';AR.ph='fb';return arDraw2()}
  const A=AR.me[AR.a],F=AR.foe[AR.f],mu=elMul(A.el,F.el),pw=AR.att?1.6:1,dmg=Math.max(1,Math.round(A.at*pw*mu*(ok?1:.3)));
- F.hp=Math.max(0,F.hp-dmg);AR.log.push(`${CMAP[A.id].n} setzt <b>${EL[A.el].a[AR.att]}</b> ein: ${dmg} Schaden${ok?'':' (falsche Antwort, schwacher Treffer)'}${mu>1?' · sehr effektiv!':mu<1?' · wenig effektiv':''}`);
+ if(ok&&mu>1)evAdd(me(),'ars');F.hp=Math.max(0,F.hp-dmg);AR.log.push(`${CMAP[A.id].n} setzt <b>${EL[A.el].a[AR.att]}</b> ein: ${dmg} Schaden${ok?'':' (falsche Antwort, schwacher Treffer)'}${mu>1?' · sehr effektiv!':mu<1?' · wenig effektiv':''}`);
  AR.fb={ok,sol:ok?'':arSol(q),e:ok?'':q.e};AR.pend={side:'foe',txt:'−'+dmg,cls:(mu>1&&ok?'crit':'')+(ok?'':' weak')};
  if(F.hp<=0){AR.log.push(`${CMAP[F.id].n} ist erschöpft!`)}AR.after=F.hp<=0?'foeKO':'enemy';AR.ph='fb';arDraw2()}
 function arDraw2(){arDraw();if(AR.pend){const p=AR.pend;AR.pend=null;setTimeout(()=>arPop(p.side,p.txt,p.cls),30)}}
@@ -2375,7 +2431,7 @@ function arAfterEnemy(){const A=AR.me[AR.a];if(A.hp<=0){if(!arAlive(AR.me).lengt
 function arFoeNext(){const al=AR.foe.map((x,i)=>[x,i]).filter(([x])=>x.hp>0);if(!al.length)return arEnd(1);
  let pick=al[0][1];if(AR.L.smart){const A=AR.me[AR.a],best=al.find(([x])=>elMul(x.el,A.el)>1);if(best)pick=best[1]}
  AR.f=pick;AR.log.push(`${AR.L.n} schickt ${CMAP[AR.foe[pick].id].n} in den Kampf.`);AR.ph='pick';arDraw()}
-function arEnd(win){const m=me(),a=arOf(m);AR.ph='end';AR.win=win;AR.rw=null;
+function arEnd(win){const m=me(),a=arOf(m);AR.ph='end';AR.win=win;AR.rw=null;evAdd(m,'arf');if(win){evAdd(m,'arw');if(AR.li>=2)evAdd(m,'arh')}
  if(win){const first=a.best<=AR.li,paid=a.dw<ARDAY;a.wins++;if(first)a.best=AR.li+1;
   AR.me.forEach(x=>{a.cw[x.id]=(a.cw[x.id]||0)+1});
   if(paid){a.dw++;const co=AR.L.co*(first?2:1);m.coins+=co;const bp=bpAdd(m,AR.L.bp);AR.rw={co,bp,first}}
@@ -2421,7 +2477,7 @@ function render(){
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
  const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
  const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
- const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=MIS.some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
+ const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
  <div class="box hud"><div class="hl"><span class="hlv" title="Level">${L.l}</span><div><b>${esc(m.tag)}</b><small>${esc(m.title)}</small></div></div>
@@ -2461,7 +2517,7 @@ function wardrobe(){
  const m=me(),st=stOf(m),ws=wst(m),c=CL[m.cls],R=rnk(m);
  const cols=[{id:'',n:'Original'},...SHOP.filter(x=>x.k==='col')];
  const bgs=[...CK.flatMap(k=>[0,1,2].map(i=>bgKey(k,i))).filter(v=>cbOwn(m,v)),...Object.keys(SBG).filter(v=>m.owned.includes('bg-'+v)),...Object.keys(BGN).filter(v=>v===c.bg||m.owned.includes('bg-'+v))];
- const frs=['',...['gold','rainbow','frost','frostfeuer'].filter(v=>m.owned.includes('fr-'+v))];
+ const frs=['',...['gold','rainbow','frost','nordlicht','frostfeuer'].filter(v=>m.owned.includes('fr-'+v))];
  const sw=it=>it.id===''?'conic-gradient(var(--soft) 0 100%)':it.dark?'#1b1b24':`hsl(${it.h} 80% 50%)`;
  return `${BK.W?bkEditor(m):''}<div class="box sec"><h2>Outfit</h2><p class="muted" style="margin-top:0">Jede erreichte Stufe bleibt freigeschaltet. Du kannst jederzeit ein früheres Outfit tragen.</p>
  <div class="cls">${c.st.map((n,i)=>`<button class="cc ${ws===i?'on':''}" data-wst="${i}" ${i>st?'disabled style="opacity:.45"':''}><div class="pic" style="--pc:${c.c}">${i>st?'<svg viewBox="0 0 100 140" style="height:120px"><text x="50" y="80" text-anchor="middle" font-size="60" fill="#fff">?</text></svg>':figure(m.cls,m.fig,i,'x',look(m))}</div><span>${n}<small>${i>st?'ab Rang '+RIMG[i]:'freigeschaltet'}${IMG[`${m.cls}-${'ab'[m.fig]}-${i+1}`]?'':i===3&&figSrc(m.cls,m.fig,3)?' · mit Legenden-Glanz':' · Bild folgt'}</small></span></button>`).join('')}</div></div>
@@ -2753,7 +2809,7 @@ function bossState(){const b=ensureBoss(),B=BOSSES[b.i],D=wday(),zs=[];let prev=
 function bossHit(u,j,ok,label,mult,sub){
  const s=bossState();if(s.won||s.over||!ok)return 0;const z=s.zs[j];if(!z||z.down||z.g)return 0;if(!z.open)return -2;
  const key=u.tag+':'+j;if(s.b.by[key])return -1;
- const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;u.bh=(u.bh||0)+d;s.b.hl.push({w:u.tag,j,d,day:wday(),s:sub||''});
+ const d=(evOn('crit')?2:1)*(mult||1);s.b.by[key]=1;u.bh=(u.bh||0)+d;evAdd(u,'boss');s.b.hl.push({w:u.tag,j,d,day:wday(),s:sub||''});
  s.b.log.unshift({w:u.tag,t:z.n+(sub&&z.mix?' · '+sub:'')+(label?' · '+label:''),d,ts:Date.now()});s.b.log=s.b.log.slice(0,30);
  bossState();return d;
 }
@@ -2840,7 +2896,7 @@ ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <p style="font-weight:800">Rang 5: etwa ${Math.ceil(rxp(5)/S.xpw)} Wochen · Rang 10 (Klasse gemeistert): ${rxp(10)} Klassen-XP, etwa ${Math.ceil(rxp(10)/S.xpw)} Wochen</p>
  <p class="muted" style="font-size:14px">Richtwert: 5 Quests pro Woche ergeben etwa 200 XP. Ein Schuljahr hat rund 38 Unterrichtswochen.</p><button class="btn" id="bStage">Speichern</button></section>
 ${bossSettings()}
- <section class="box sec"><h2>Battle Pass (Saison)</h2><p class="muted" style="margin-top:0">Eine Saison läuft einige Wochen. Die Kinder sammeln Pass-Punkte durch Aktivität und schalten 20 Stufen frei. Eine neue Saison setzt nur die Pass-Stufen zurück, freigeschaltete Belohnungen bleiben.</p>
+ <section class="box sec"><h2>Battle Pass (Saison)</h2><p class="muted" style="margin-top:0">Eine Saison läuft einige Wochen. Die Kinder sammeln Pass-Punkte durch Aktivität und schalten ${BPN} Stufen frei. Jeden Tag gibt es 4 neue Tagesaufträge, jeden Montag 7 Wochenaufträge aus einem Pool von über 30 (Fächer, Arena, Wochen-Boss, Helfen, Wissen). Eine neue Saison setzt nur die Pass-Stufen zurück, freigeschaltete Belohnungen bleiben.</p>
  <div class="row"><div style="flex:2 1 220px"><label for="sN">Name der Saison</label><input id="sN" value="${esc(bpS().n)}"></div><div style="flex:1 1 160px"><label for="sE">Saisonende</label><input id="sE" type="date" value="${bpS().end}"></div></div>
  <div class="row" style="margin-top:12px"><button class="btn" id="bSeason">Speichern</button><button class="btn w" id="bSeasonNew">${S.snConfirm?'Wirklich? Nochmal tippen':'Neue Saison starten'}</button></div></section>
  <section class="box sec"><h2>Klassenziel</h2><div class="row"><div style="flex:1 1 140px"><label for="gL">Level für alle</label><input id="gL" type="number" min="2" max="30" value="${S.goal.lvl}"></div><div style="flex:3 1 240px"><label for="gP">Belohnung</label><input id="gP" value="${esc(S.goal.prize)}"></div></div><button class="btn" id="bGoal" style="margin-top:12px">Speichern</button></section>
@@ -3018,14 +3074,14 @@ document.addEventListener('click',e=>{
   if(d.wch){S.wch=d.wch;S.wlv=null;return render()}
   if(d.wlv){S.wlv=d.wlv;return render()}
   if(d.wgo){const [c,l]=d.wgo.split(':');S.tab='wissen';S.wch=c;S.wlv=l;render();return document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}
-  if(d.read){m.read=m.read||{};if(!m.read[d.read]){m.read[d.read]=1;const p=bpAdd(m,10);sfx('unlock');save();toast('+'+p+' Pass-Punkte');render()}return}
+  if(d.read){m.read=m.read||{};if(!m.read[d.read]){m.read[d.read]=1;evAdd(m,'read');const p=bpAdd(m,10);sfx('unlock');save();toast('+'+p+' Pass-Punkte');render()}return}
   if(d.fd){S.fd=d.fd;return render()}
   if(d.fx){if(fxOwn(m,'fx',d.fx)){m.fx=d.fx;sfx('tap');save();render()}return}
   if(d.afx){if(fxOwn(m,'afx',d.afx)){m.afx=d.afx;save();render();ansFx('ok')}return}
   if(d.fxtest){celShow({k:'level',kick:'Vorschau',big:'Level '+lv(m.xp).l,sub:FXS[m.fx||'fw'].n,rw:[]});return}
   if(d.afxtest){ansFx('ok');return}
   if(d.afxtog){m.afxOff=m.afxOff?0:1;save();return render()}
-  if(d.mis){const x=MIS.find(y=>y.id===d.mis),b=bpOf(m);if(x&&!b.cl[misKey(x)]&&x.f(m)>=x.g){b.cl[misKey(x)]=1;const p=bpAdd(m,x.pts);sfx('coin');save();toast('+'+p+' Pass-Punkte');render()}return}
+  if(d.mis){const x=misAct().find(y=>y.id===d.mis),b=bpOf(m);if(x&&!b.cl[misKey(x)]&&x.f(m)>=x.g){b.cl[misKey(x)]=1;const p=bpAdd(m,x.pts);sfx('coin');save();toast('+'+p+' Pass-Punkte');render()}return}
   if(d.hatch){hatchC(m,d.hatch);return}
   if(d.wahl){wahlModal(d.wahl);return}
   if(d.pick){const [t,id]=d.pick.split(':');pickComp(m,t,id);return}
