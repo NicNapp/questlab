@@ -7,6 +7,9 @@
 <title>School Quest</title>
 <meta name="claude:search" content="Lern-App im Anime-Gaming-Stil für eine 7. Klasse: Quests in NuT (Materie und Atome) und Grundwissen Mathe, Deutsch, Englisch in drei Stufen und mit 5, 10 oder 20 Aufgaben, ein Wissen-Reiter zum Nachlesen mit Vorlesefunktion. Klassen mit 10 Rängen, Begleiter aus Eiern, Ausrüstung, Battle Pass, Wochen-Boss und freischaltbare Effekte. Animierter Startbildschirm mit Kirschblüten. Lehrkräfte sehen pro Kind eine Statistik mit Stärken und Schwächen je Fach, Wochenverlauf und häufigsten Fehlern.">
 <style>/* Schriften liegen in der App selbst (kein Abruf bei Google, datenschutzfreundlich) */
+@font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/RussoOne-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/LilitaOne-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Audiowide';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Audiowide-400-latin.woff2) format('woff2')}
 @font-face{font-family:'Sedgwick Ave Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/SedgwickAveDisplay-400-latin.woff2) format('woff2');unicode-range:U+0000-00DE,U+00E0-00FF,U+2000-206F,U+20AC}
 @font-face {
   font-family: 'Dela Gothic One';
@@ -1396,6 +1399,32 @@ nav.dock button.on small{color:#2a1600!important}
 .vbi b{display:block;font-size:15px}.vbi small{display:block;font-size:12.5px;opacity:.85}.vbi em{font-style:normal;font-size:12px;font-weight:800;opacity:.8}.vbi.on em{color:#2fbf6a;opacity:1}
 
 .cqnote{margin:8px 0 0;font-weight:800;font-size:14.5px;line-height:1.35;color:#5a2bd0;background:#f1ebff;border-radius:12px;padding:6px 10px;animation:cqpop .4s cubic-bezier(.3,1.6,.5,1)}
+
+/* ===== Sammelkarte (Probelauf Design-Überholung) ===== */
+.stage.cf{border:0!important;clip-path:none!important;border-radius:14px!important;box-shadow:0 18px 40px rgba(5,2,20,.65)!important}
+.stage .cfo{position:absolute;inset:0;z-index:6;pointer-events:none;border:40px solid transparent;border-image-slice:40;border-image-width:40px;border-image-repeat:round;border-radius:14px}
+.stage.cf>svg.scene{border-radius:2px}
+.stage.cf::before{border-radius:0}
+.stage.cft1{filter:drop-shadow(0 0 10px rgba(127,231,255,.25))}.stage.cft2{filter:drop-shadow(0 0 14px rgba(255,210,63,.35))}.stage.cft3{animation:cfdia 3s ease-in-out infinite}
+@keyframes cfdia{50%{filter:drop-shadow(0 0 22px rgba(155,77,255,.6)) drop-shadow(0 0 8px rgba(138,233,255,.6))}}
+.stage .sttag{top:6px!important;gap:0!important}
+.stage .cfplq{padding:3px;background:linear-gradient(180deg,#fff6b0,#f5b700 50%,#7a4e00);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);filter:drop-shadow(0 4px 0 rgba(10,4,30,.6));max-width:94%}
+.stage.cft0 .cfplq{background:linear-gradient(180deg,#ffe0b8,#d0843f 50%,#6b3415)}.stage.cft1 .cfplq{background:linear-gradient(180deg,#fff,#b4c0d4 50%,#4e5a73)}.stage.cft3 .cfplq{background:linear-gradient(180deg,#f2feff,#8ae9ff 50%,#3157d6)}
+.stage .gft{display:block;font-family:'Russo One','M PLUS Rounded 1c',sans-serif!important;font-size:clamp(22px,4.6vw,32px)!important;letter-spacing:.02em!important;line-height:1.1!important;transform:none!important;animation:none!important;padding:8px 30px 9px;background:radial-gradient(120% 140% at 50% 0%,#3b2290,#160b3d 70%);clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,15px 100%,0 50%);color:#fff!important;-webkit-text-fill-color:#fff;text-shadow:0 2px 0 #0b0420,0 0 14px rgba(255,214,90,.55)!important;white-space:normal;text-align:center}
+.stage .gft::before,.stage .gft::after{display:none!important}
+.stage .gfs{font-family:'Russo One','M PLUS Rounded 1c',sans-serif!important;text-wrap:balance;max-width:min(92%,440px);transform:none!important;font-size:clamp(11.5px,2.6vw,14px)!important;letter-spacing:.06em;text-transform:uppercase;margin-top:-2px;padding:5px 22px 6px!important;border-radius:0!important;background:linear-gradient(180deg,rgba(14,8,40,.92),rgba(40,20,100,.92))!important;border:2px solid rgba(255,255,255,.18)!important;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);color:#ffe9a8!important;text-shadow:0 1px 0 #000!important;box-shadow:none!important;max-width:92%}
+.stage .cfname{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:0;filter:drop-shadow(0 5px 0 rgba(10,4,30,.6))}
+.stage .cfname b{font-family:'Russo One',sans-serif;font-weight:400;font-size:clamp(17px,3.6vw,22px);color:#fff;background:linear-gradient(180deg,#2c1873,#120838);padding:7px 22px 7px 30px;margin-left:-14px;border:3px solid #f5b700;border-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);text-shadow:0 2px 0 #000;letter-spacing:.03em}
+.stage .cflv{position:relative;z-index:1;width:56px;height:56px;display:grid;place-items:center;align-content:center;font-family:'Russo One',sans-serif;font-size:22px;line-height:1;color:#2a1400;background:linear-gradient(160deg,#fff6b0,#f5b700 55%,#a86d00);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.stage .cflv small{font-size:10px;letter-spacing:.1em}
+.stage .cftier{font-family:'Russo One',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1a0b3a;background:linear-gradient(180deg,#fff6b0,#f5b700);padding:3px 10px;margin-left:-8px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.stage.cft0 .cflv,.stage.cft0 .cftier{background:linear-gradient(160deg,#ffe0b8,#d0843f 55%,#7a3c14)}.stage.cft0 .cfname b{border-color:#d0843f}
+.stage.cft1 .cflv,.stage.cft1 .cftier{background:linear-gradient(160deg,#fff,#b4c0d4 55%,#5a6680)}.stage.cft1 .cfname b{border-color:#b4c0d4}
+.stage.cft3 .cflv,.stage.cft3 .cftier{background:linear-gradient(160deg,#fff,#8ae9ff 55%,#6b3fe0)}.stage.cft3 .cfname b{border-color:#8ae9ff}
+.hero{padding-bottom:22px}
+.stage.cf .fig{margin-top:120px!important;margin-bottom:34px!important}
+@media(max-width:640px){.stage .cfo{border-width:30px;border-image-width:30px}.stage .cflv{width:48px;height:48px;font-size:19px}}
+@media(prefers-reduced-motion:reduce){.stage.cft3{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -4603,6 +4632,31 @@ function vbPanel(m){const I=spIn(m),on=new Set(I.on.map(x=>x[0])),B=spBonus(m),L
  ${L.filter(x=>x[4]).length?`<div class="vbg">${L.filter(x=>x[4]).map(([a,b,t,d])=>`<div class="vbi on"><span class="vbft">${a}<i>➜</i>${b}</span><div><b>${esc(t)}</b><small>${esc(d)}</small><em>✔ aktiv</em></div></div>`).join('')}</div>`:''}
  <details class="vbd"><summary>Alle ${L.length} Verbindungen anzeigen, auch die gesperrten</summary><div class="vbg">${L.map(([a,b,t,d,ok,how])=>`<div class="vbi ${ok?'on':''}"><span class="vbft">${a}<i>➜</i>${b}</span><div><b>${esc(t)}</b><small>${esc(d)}</small><em>${ok?'✔ aktiv':'🔒 '+esc(how)}</em></div></div>`).join('')}</div></details></div>`}
 
+
+/* ---------- Sammelkarten-Rahmen der Charakterkachel: Farbe wächst mit dem Rang ---------- */
+const CFT=[['Bronze',['#ffe0b8','#d0843f','#6b3415'],['#ffb08a','#b8381a']],['Silber',['#ffffff','#b4c0d4','#4e5a73'],['#9feeff','#1b6dff']],['Gold',['#fff6b0','#f5b700','#7a4e00'],['#ff8fc8','#b0125a']],['Diamant',['#f2feff','#8ae9ff','#3157d6'],['#ffffff','#9b4dff']]];
+const cfTier=R=>R>=10?3:R>=7?2:R>=4?1:0;
+function cfSrc(t){const [,c,g]=CFT[t],D='#140a26';
+ /* 120x120, 9-Slice 40: Kante = 24px Metallband, Ecken = große Ornamente bis 40px */
+ const band=[[1.5,3,D],[4.5,3,c[0]],[8.5,5,c[1]],[12.5,3,c[2]],[14.75,1.5,D],[17.5,4,c[1]],[20.25,1.5,c[0]],[22.25,2.5,D]]
+  .map(([i,w,col])=>`<rect x='${i}' y='${i}' width='${120-2*i}' height='${120-2*i}' rx='${Math.max(1,12-i*.45)}' fill='none' stroke='${col}' stroke-width='${w}'/>`).join('');
+ const rivet=(x,y)=>t>=3?`<path d='M${x} ${y-4} L${x+3.2} ${y} L${x} ${y+4} L${x-3.2} ${y}Z' fill='url(#g)' stroke='${D}' stroke-width='1'/>`:`<circle cx='${x}' cy='${y}' r='2.6' fill='url(#m)' stroke='${D}' stroke-width='1.2'/><circle cx='${x-.8}' cy='${y-.9}' r='.8' fill='white' opacity='.9'/>`;
+ const leaf=t>=2?`<path d='M27 5.5 Q33 8.5 39 5.5 Q35 12 29 10.5Z M5.5 27 Q8.5 33 5.5 39 Q12 35 10.5 29Z' fill='url(#m)' stroke='${D}' stroke-width='1.2'/>`:'';
+ const spike=t>=1?`<path d='M2 2 L15 8 L8 15Z' fill='${c[0]}' stroke='${D}' stroke-width='1.4'/>`:'';
+ const tw=t>=3?`<animate attributeName='opacity' values='.2;1;.2' dur='2.4s' repeatCount='indefinite'/>`:`<animate attributeName='opacity' values='0;0;1;0' dur='5s' repeatCount='indefinite'/>`;
+ const corner=`<g id='c'>${spike}${leaf}<path d='M21 4 A17 17 0 1 1 4 21 L4 12 Q4 4 12 4Z' fill='url(#m)' stroke='${D}' stroke-width='2.2'/>`
+  +`<circle cx='21' cy='21' r='12.5' fill='none' stroke='${c[2]}' stroke-width='2'/><circle cx='21' cy='21' r='10.5' fill='${D}'/>`
+  +`<path d='M21 11.5 L28.5 18 L26 28 L16 28 L13.5 18Z' fill='url(#g)' stroke='${D}' stroke-width='1'/><path d='M21 11.5 L21 21 L13.5 18Z' fill='white' opacity='.55'/><path d='M21 21 L26 28 L16 28Z' fill='black' opacity='.25'/>`
+  +`<path d='M17 14.5 l1.2 2.4 2.4 1.2 -2.4 1.2 -1.2 2.4 -1.2 -2.4 -2.4 -1.2 2.4 -1.2Z' fill='white'>${tw}</path>`
+  +`<path d='M38 9 Q34 6 30 9 M9 38 Q6 34 9 30' stroke='${c[0]}' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>`;
+ const s=`<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='120' height='120' viewBox='0 0 120 120'><defs>`
+  +`<linearGradient id='m' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${c[0]}'/><stop offset='.5' stop-color='${c[1]}'/><stop offset='1' stop-color='${c[2]}'/></linearGradient>`
+  +`<linearGradient id='l' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='white' stop-opacity='.45'/><stop offset='.5' stop-color='white' stop-opacity='0'/><stop offset='1' stop-color='black' stop-opacity='.3'/></linearGradient>`
+  +`<radialGradient id='g' cx='.38' cy='.3' r='.85'><stop offset='0' stop-color='white'/><stop offset='.3' stop-color='${g[0]}'/><stop offset='1' stop-color='${g[1]}'/></radialGradient>${corner}</defs>`
+  +band
+  +rivet(60,10.5)+rivet(60,109.5)+rivet(10.5,60)+rivet(109.5,60)
+  +`<use xlink:href='#c'/><use xlink:href='#c' transform='matrix(-1 0 0 1 120 0)'/><use xlink:href='#c' transform='matrix(1 0 0 -1 0 120)'/><use xlink:href='#c' transform='matrix(-1 0 0 -1 120 120)'/></svg>`;
+ return 'url(data:image/svg+xml,'+encodeURIComponent(s).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+')'}
 function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
  if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
  if(S.game==='nut')return `<div class="box sec labbox"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="labRoot" style="margin-top:10px">${labBody(m)}</div></div>`;
@@ -4704,7 +4758,7 @@ function render(){
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  const heroH=` <section class="hero">
-  <div class="box stage ${m.fr?'f-'+m.fr:''} ${ws===3&&!bkOn(m)?'lgd':''}">${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<div class="sttag"><b class="gft" data-t="${esc(m.title)}">${esc(m.title)}</b><span class="gfs">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div></div>
+  <div class="box stage cf cft${cfTier(R)} ${m.fr?'f-'+m.fr:''} ${ws===3&&!bkOn(m)?'lgd':''}"><i class="cfo" style="border-image-source:${cfSrc(cfTier(R))}"></i>${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<div class="sttag"><div class="cfplq"><b class="gft" data-t="${esc(m.title)}">${esc(m.title)}</b></div><span class="gfs">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div><div class="cfname"><span class="cflv"><small>LV</small>${L.l}</span><b>${esc(m.tag)}</b><span class="cftier">${CFT[cfTier(R)][0]}</span></div></div>
   <div class="box who">
    <div class="row"><span class="ttl">${esc(m.title)}</span>${boost?'<span class="boost">Helfer-Boost: +25 % XP heute</span>':''}</div>
    <h1>${esc(m.tag)}</h1>
