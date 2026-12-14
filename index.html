@@ -1456,6 +1456,86 @@ body.wrd-on{overflow:hidden}
 .werrch{cursor:pointer;border:0;font:inherit;font-size:13px}
 @media(max-width:640px){.wrdh .btn{padding:8px 10px;font-size:14px}.wrdt b{font-size:17px}.wrdask>p{font-size:16px}.werrb{width:100%}.werrb .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.wrd,.wsec.hit{animation:none}}
+
+/* ---------- Ziehen (Sortieren, Paare) ---------- */
+.ordlad .ordrow{grid-template-columns:auto auto minmax(0,1fr)!important;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:background .2s,border-color .2s}
+.grip{width:22px;height:34px;flex:none;touch-action:none;cursor:grab;border-radius:6px;background:radial-gradient(circle,rgba(255,255,255,.75) 2px,transparent 2.6px) 0 0/11px 11px;opacity:.7}
+.ordrow.osel{border-color:#ffd23f!important;background:rgba(255,210,63,.16)!important;box-shadow:0 0 0 3px rgba(255,210,63,.3);animation:osel 1s ease-in-out infinite}
+@keyframes osel{50%{box-shadow:0 0 0 6px rgba(255,210,63,.15)}}
+.ordlad .ordrow:focus-visible{outline:3px solid #3ee8ff}
+.ordrow.press{animation:dpress .26s linear forwards}
+@keyframes dpress{to{transform:scale(.97);border-color:#ffd23f;background:rgba(255,210,63,.12)}}
+.ordrow.drg{position:relative;z-index:6;cursor:grabbing;background:linear-gradient(160deg,#4a35c0,#2a1d80)!important;border-color:#ffd23f!important;box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 0 3px rgba(255,210,63,.35);transition:none!important}
+.ordlad.dragging .ordrow:not(.drg){transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+.ordlad.dragging{cursor:grabbing}
+.dropped{animation:ddrop .45s ease}
+@keyframes ddrop{0%{box-shadow:0 0 0 4px rgba(255,210,63,.8);background:rgba(255,210,63,.3)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.mt [data-ml]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mt [data-ml].mdrag{opacity:.55;outline:3px solid #ffd23f}
+.mt [data-mr].dz{outline:2px dashed rgba(255,210,63,.55);outline-offset:2px}
+.mt [data-mr].dzon{outline:3px solid #ffd23f;background:rgba(255,210,63,.25)!important;transform:scale(1.04)}
+.mghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-130%) rotate(-3deg);padding:8px 14px;border-radius:10px;background:#ffd23f;color:#2a1400;font-weight:900;font-size:16px;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtline{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:89;pointer-events:none}.mtline line{animation:mtl .5s linear infinite}
+@keyframes mtl{to{stroke-dashoffset:-11}}
+.dndhint{display:flex;gap:8px;align-items:flex-start}.dndic{display:inline-block;animation:dndw 2.2s ease-in-out infinite;font-size:18px}
+@keyframes dndw{0%,100%{transform:translateY(0)}30%{transform:translateY(-3px) rotate(-8deg)}60%{transform:translateY(4px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.dndic,.mtline line{animation:none}}
+
+/* ---------- Freischalten & Tutorials ---------- */
+.toast{z-index:130!important}
+.dock button.lock{opacity:.5;position:relative;filter:grayscale(.7)}
+.dock .lk{position:absolute;top:2px;right:50%;margin-right:-26px;font-size:14px;filter:drop-shadow(0 1px 2px #000)}
+.dock button.lkshake{animation:lkshake .4s}
+@keyframes lkshake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.tuthelp{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,210,63,.7);background:rgba(255,210,63,.12);color:#ffd23f;font:900 18px 'Russo One',sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.tuthelp:hover{background:rgba(255,210,63,.25)}
+.ulban{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 14px;border-color:rgba(255,210,63,.55)!important;background:linear-gradient(120deg,rgba(255,210,63,.14),rgba(140,90,255,.14))!important}
+.ulbi{display:flex;gap:6px}.ulic{position:relative;font-size:30px;width:50px;height:50px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.3);filter:grayscale(.5)}.ulic i{position:absolute;right:-6px;bottom:-6px;font-size:16px;font-style:normal}
+.ulbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ulbt small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffd23f;font-weight:900}.ulbt>b{font-size:18px;color:#fff}.ulbt span{font-size:14px;color:#d7d3ff}
+.ulbar{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:4px}.ulbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff8fc8);border-radius:4px}
+#tut{position:fixed;inset:0;z-index:120;pointer-events:auto;cursor:default}
+.tutx,#tut.out,div.out>.tspot{}
+div.out:has(>.tspot){opacity:0;transition:opacity .2s}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(6,4,26,.68);transition:left .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1),width .35s,height .35s;pointer-events:none}
+#tut.nodim .tspot{box-shadow:0 0 0 200vmax rgba(6,4,26,.4)}
+.tring{position:fixed;border-radius:14px;border:3px solid #ffd23f;box-shadow:0 0 18px rgba(255,210,63,.8),inset 0 0 12px rgba(255,210,63,.35);animation:tring 1.2s ease-in-out infinite;transition:left .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1),width .35s,height .35s;pointer-events:none}
+#tut.ttap .tring{animation:tring .7s ease-in-out infinite;border-width:4px}
+@keyframes tring{50%{box-shadow:0 0 36px rgba(255,210,63,1),inset 0 0 22px rgba(255,210,63,.55);border-color:#fff6b0}}
+.tring.shake{animation:tshake .4s}
+@keyframes tshake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.tarr{position:fixed;width:48px;height:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));animation:tarr .75s ease-in-out infinite;transition:left .35s,top .35s,opacity .2s;pointer-events:none;opacity:0}
+.tarr.up{animation-name:tarru}
+@keyframes tarr{0%,100%{translate:0 0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6)) brightness(1)}50%{translate:0 12px;filter:drop-shadow(0 0 14px rgba(255,210,63,.9)) brightness(1.25)}}
+@keyframes tarru{0%,100%{translate:0 0}50%{translate:0 -12px;filter:drop-shadow(0 0 14px rgba(255,210,63,.9)) brightness(1.25)}}
+.tbub{position:fixed;display:flex;gap:12px;align-items:flex-start;padding:14px 16px 12px;border-radius:16px;background:#fffdf4;color:#1d1240;border:3px solid #ffd23f;box-shadow:0 14px 34px rgba(0,0,0,.55);transition:top .35s cubic-bezier(.2,.8,.3,1),left .35s cubic-bezier(.2,.8,.3,1)}
+#tut.tpopa .tbub{animation:tpop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tpop{from{scale:.85;opacity:0}to{scale:1;opacity:1}}
+.tbca{width:62px;height:62px;flex:none;animation:tbob 2.4s ease-in-out infinite}.tbca>*{width:100%;height:100%}
+@keyframes tbob{50%{translate:0 -4px}}
+.tbtx{flex:1;min-width:0}.tbtx p{margin:2px 0 10px;font-size:19px;font-weight:800;line-height:1.35;font-family:'Russo One','M PLUS Rounded 1c',sans-serif;font-weight:400}
+.tbft{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}.tbft .tgo{flex-basis:100%;order:-1}
+.tdots{display:flex;gap:4px;flex-wrap:wrap}.tdots i{width:8px;height:8px;border-radius:4px;background:#d8d2ee}.tdots i.d{background:#9f8cff}.tdots i.c{background:#ff4f8b;width:18px}
+.tgo{font-weight:900;color:#c2185b;font-size:15px;animation:tblink 1s ease-in-out infinite}
+@keyframes tblink{50%{opacity:.35}}
+.tskip{display:block;margin:0 0 0 auto;border:0;background:none;color:#7a6aa8;font:700 13px inherit;text-decoration:underline;cursor:pointer;padding:2px 0}
+.ulnew{position:fixed;inset:0;z-index:125;display:grid;place-items:center;padding:16px;background:rgba(6,4,26,.78);backdrop-filter:blur(6px);animation:ulin .3s ease}
+.ulnew.out{opacity:0;transition:opacity .25s}
+@keyframes ulin{from{opacity:0}}
+.ulcard{position:relative;overflow:hidden;width:min(480px,100%);text-align:center;padding:26px 20px 20px;border-radius:20px;background:linear-gradient(170deg,#3a2a9a,#160d4a);border:3px solid #ffd23f;box-shadow:0 0 60px rgba(255,210,63,.35),0 20px 50px rgba(0,0,0,.6);animation:ulpop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ulpop{from{scale:.6;opacity:0}}
+.ulrays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.13) 0 10deg,transparent 10deg 24deg);animation:ulspin 14s linear infinite;pointer-events:none}
+@keyframes ulspin{to{rotate:360deg}}
+.ulcard>*{position:relative}
+.ulkick{display:block;font:400 26px 'Russo One',sans-serif;color:#ffd23f;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.ulicons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.ulit{flex:1 1 150px;max-width:200px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);animation:ulit .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes ulit{from{scale:0;rotate:-12deg}}
+.ulbig{display:block;font-size:52px;line-height:1.1;animation:ulbig 1.8s ease-in-out infinite}
+@keyframes ulbig{50%{translate:0 -5px;scale:1.06}}
+.ulit b{display:block;font:400 19px 'Russo One',sans-serif;color:#fff;margin-top:4px}.ulit small{display:block;color:#d7d3ff;font-size:14px;margin-top:2px}
+.ulbud{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 14px}.ulbud>:first-child{width:56px;height:56px;flex:none}.ulbud p{margin:0;background:#fffdf4;color:#1d1240;font-weight:800;padding:8px 12px;border-radius:12px;font-size:15px}
+@media(max-width:640px){.tbtx p{font-size:17px}.tbca{width:52px;height:52px}.ulban{padding:10px 12px}.ulic{width:42px;height:42px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.tring,.tarr,.tbca,.ulrays,.ulbig,.tgo{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3038,7 +3118,7 @@ function qBoard(){const m=me(),fs=S.filt&&S.filt!=='Alle'?S.filt:'NuT',fd=S.fd||
   return `<article class="box q qc ${dn?'done':''}"><div class="row"><span class="diff ${q.d}">${DN[q.d]}</span><span class="chip">${esc(q.s)}</span><span class="chip">${q.len==='lang'?'lang':q.len==='mittel'?'mittel':'kurz'}</span></div>
   <h3>${esc(q.t)}</h3><p>${esc(q.st||'')}</p><p style="font-size:13px"><b>${LENL(q)}</b><br>${ty.join(' · ')}</p>${qr?`<div class="qcprog"><small>Angefangen: ${Math.min(qr.at,qr.n)} von ${qr.n} Aufgaben erledigt${qr.pr?' (Übung)':''}</small><div class="steps">${Array.from({length:qr.n},(x,k)=>`<i class="${k<qr.at?'y '+qDot((qr.res||[])[k]):''}"></i>`).join('')}</div></div>`:''}
   <div class="row" style="justify-content:space-between;margin-top:auto"><b>+${calcXp(q,1)} XP</b><span class="row" style="gap:6px">${q.ch&&WMAP[q.ch]?`<button class="btn w" data-wgo="${q.ch}:${q.d}" title="Nachlesen">📖</button>`:''}${pend?'<span class="chip">Wird geprüft</span>':qr?`<button class="btn p" data-q="${q.id}" ${qr.pr?'data-pr="1"':''}>▶ Weiter</button>`:dn?`<button class="btn w" data-q="${q.id}" data-pr="1">Üben</button>`:`<button class="btn" data-q="${q.id}">Starten</button>`}</span></div></article>`};
- return `<div class="filt">${subs.map(s=>`<button data-filt="${esc(s)}" class="${fs===s?'on':''}">${esc(s)}</button>`).join('')}</div>
+ return ulBanner(m)+`<div class="filt">${subs.map(s=>`<button data-filt="${esc(s)}" class="${fs===s?'on':''}">${esc(s)}</button>`).join('')}</div>
  <div class="filt">${['Alle','leicht','mittel','experte'].map(d=>`<button data-fd="${d}" class="${fd===d?'on':''}">${d==='Alle'?'Jede Stufe':DN[d]}</button>`).join('')}<span style="width:10px"></span>${['Alle','kurz','mittel','lang'].map(l=>`<button data-flen="${l}" class="${fl===l?'on':''}">${l==='Alle'?'Jede Länge':l==='kurz'?'Kurz · 5':l==='mittel'?'Mittel · 10':'Lang · 20'}</button>`).join('')}</div>
  ${Object.keys(groups).length?Object.entries(groups).map(([g,L])=>`<h2 class="qgh">${g}${L[0].s!=='Team'&&L[0].id[0]!=='u'&&L[0].s!=='NuT'?' <span class="chip">Grundwissen bis Klasse 6</span>':''}</h2><div class="grid">${L.map(card).join('')}</div>`).join(''):'<p style="color:#fff">Keine Quests für diese Auswahl.</p>'}`}
 
@@ -4738,6 +4818,103 @@ function cfSrc(t){const [,c,g]=CFT[t],D='#140a26';
   +rivet(60,10.5)+rivet(60,109.5)+rivet(10.5,60)+rivet(109.5,60)
   +`<use xlink:href='#c'/><use xlink:href='#c' transform='matrix(-1 0 0 1 120 0)'/><use xlink:href='#c' transform='matrix(1 0 0 -1 0 120)'/><use xlink:href='#c' transform='matrix(-1 0 0 -1 120 120)'/></svg>`;
  return 'url(data:image/svg+xml,'+encodeURIComponent(s).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+')'}
+/* ---------- Schrittweise Freischalten: nicht alles auf einmal, sondern nach und nach ---------- */
+/* [Reiter, nötige Quests, Symbol, Name, kurzer Satz] */
+const UNL=[['quests',0,'📜','Quests','Löse Aufgaben und sammle XP.'],['me',0,'🧑','Profil','Deine Sammelkarte.'],
+ ['wissen',1,'📖','Wissen','Lerntexte zum Nachlesen.'],['wardrobe',1,'👗','Garderobe','Gestalte deinen Charakter.'],
+ ['comp',2,'🐾','Begleiter','Such dir einen Begleiter aus.'],['spiele',3,'🎲','Spiele','Lern-Spiele für jedes Fach.'],['bp',3,'❄️','Battle Pass','Aufträge und Belohnungen.'],
+ ['stats',4,'📊','Statistik','Deine Stärken und Schwächen.'],['kreativ',4,'🎨','Kreativ','Aufgaben zum Malen und Bewegen.'],
+ ['shop',5,'🛒','Shop','Kaufe Sachen mit Münzen.'],['titles',5,'🏷️','Titel','Zeig, was du geschafft hast.'],
+ ['arena',6,'🛡️','Arena','Begleiter-Kämpfe gegen den Computer.'],['gear',6,'⚔️','Ausrüstung','Mach deine Figur stärker.'],
+ ['boss',7,'🐉','Wochen-Boss','Die ganze Klasse kämpft zusammen.'],['goal',7,'🎯','Klassenziel','Ein Ziel für alle.'],
+ ['road',8,'🛤️','Klassenweg','Alle Ränge deiner Klasse.'],['podium',8,'🥇','Siegertreppchen','Die Besten der Woche.']];
+const UNLM=Object.fromEntries(UNL.map(u=>[u[0],u]));
+const qnOf=m=>Object.keys((m&&m.done)||{}).length;
+const TESTM=(()=>{try{return localStorage.getItem('questlab_test')==='1'}catch(e){return false}})();
+function ulHas(m,k){if(S.ulOff||TESTM||!m)return true;const u=UNLM[k];if(!u)return true;return qnOf(m)>=u[1]}
+function ulNext(m){const n=qnOf(m);return UNL.filter(u=>u[1]>n).sort((a,b)=>a[1]-b[1])}
+function ulBanner(m){if(S.ulOff)return '';const nx=ulNext(m);if(!nx.length)return '';const need=nx[0][1],grp=nx.filter(u=>u[1]===need),n=qnOf(m),prev=Math.max(0,...UNL.filter(u=>u[1]<=n).map(u=>u[1]));
+ const pct=Math.round((n-prev)/(need-prev)*100),left=need-n;
+ return `<div class="box ulban"><div class="ulbi">${grp.map(u=>`<span class="ulic">${u[2]}<i>🔒</i></span>`).join('')}</div><div class="ulbt"><small>Als Nächstes freischalten</small><b>${grp.map(u=>esc(u[3])).join(' + ')}</b><span>Noch <b>${left}</b> ${left>1?'Quests':'Quest'} schaffen</span><i class="ulbar"><i style="width:${pct}%"></i></i></div></div>`}
+function ulCheck(){const m=me();if(!m||S.mode!=='s'||S.ulOff||TESTM||TUT||celOpen||!$('#ov').hidden||document.querySelector('.cel,.bfx,.ulnew')||($('#wrd')&&!$('#wrd').hidden))return;
+ m.uls=m.uls||{};const nw=UNL.filter(u=>u[1]>0&&ulHas(m,u[0])&&!m.uls[u[0]]);if(!nw.length)return;
+ /* bestehende Konten: was schon lange offen ist, nicht nochmal feiern */
+ if(!m.ulInit){m.ulInit=1;const n=qnOf(m);UNL.forEach(u=>{if(u[1]>0&&u[1]<n)m.uls[u[0]]=1});save();return ulCheck()}
+ nw.forEach(u=>m.uls[u[0]]=1);save();ulShow(m,nw)}
+function ulShow(m,nw){const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi',el=document.createElement('div');el.className='ulnew';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+ el.innerHTML=`<div class="ulcard"><div class="ulrays"></div><small class="ulkick">Neu freigeschaltet!</small><div class="ulicons">${nw.map((u,i)=>`<div class="ulit" style="animation-delay:${.25+i*.18}s"><span class="ulbig">${u[2]}</span><b>${esc(u[3])}</b><small>${esc(u[4])}</small></div>`).join('')}</div>
+ <div class="ulbud">${compArt(ca,'cmp')}<p>${nw.length>1?'Ich zeig dir, wo du sie findest!':'Ich zeig dir, wo du es findest!'}</p></div><div class="row" style="justify-content:center"><button class="btn p" data-ulgo="${nw[0][0]}">Zeig es mir!</button><button class="btn w" data-ulno="1">Später</button></div></div>`;
+ document.body.appendChild(el);sfx('unlock');setTimeout(()=>sfx('fanfare'),350);
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();el.classList.add('out');setTimeout(()=>el.remove(),260);
+  if(b.dataset.ulgo)setTimeout(()=>tutGo(b.dataset.ulgo,1,nw.slice(1).map(u=>u[0]).filter(k=>TUTS[k])),300)})}
+
+/* ---------- Tutorials: Spotlight, blinkender Pfeil, Begleiter mit wenigen Worten ---------- */
+let TUT=null;
+const tutSecBtn=k=>k==='bp'?'.hud .bpbtn':`.dock [data-sec="${(secOf(k)||[])[0]}"]`;
+/* Schritte je Reiter. el: wohin zeigen · t: Text · tap: Kind muss genau das antippen */
+const TUTS={
+ quests:[{t:'Hallo! Ich zeige dir kurz, wie alles geht.'},{el:'.qc',t:'Das ist eine Quest. Darin löst du Aufgaben und sammelst XP.'},{el:'.filt',t:'Hier wählst du das Fach.'},
+  {el:'.qc [data-q]',t:'Tippe auf Starten!',tap:1},{el:'#qGo',t:'Los geht es!',tap:1,wait:1},{el:'.cqb',t:'Hier steht die Frage.',wait:1},{el:'#qBody',t:'Hier gibst du deine Antwort.'},
+  {el:'#qConf',t:'Sag ehrlich, wie sicher du bist.'},{el:'#qCheck',t:'Dann tippst du auf Prüfen.'},{el:'#qBtns [data-wrd]',t:'Unsicher? Hier liest du nach.'},{el:'[data-qpause]',t:'Pause speichert alles. Jetzt bist du dran!'}],
+ me:[{el:'.stage',t:'Das bist du! Deine Sammelkarte.'},{el:'.rkb',t:'Mit XP steigst du im Rang auf. Der Rahmen wird wertvoller.'},{el:'#bHelp',t:'Du hast jemandem geholfen? Dann tipp hier.'}],
+ wissen:[{el:'.wsec',t:'Hier stehen Lerntexte. Lies sie in Ruhe.'},{el:'.filt',t:'Wähle ein Kapitel.'},{el:'.werr',t:'Hier warten deine Fehler zum Nachlesen.'},{el:'.wsec [data-read]',t:'Fertig gelesen? Tipp hier für Pass-Punkte.'}],
+ wardrobe:[{el:'.segbar',t:'Wähle, was du ändern willst.'},{el:'.pg>.box:not(.segoff)',t:'Hier baust du deinen Charakter.'},{el:'.hud .hl',t:'Dein neuer Look ist dann überall zu sehen.'}],
+ comp:[{el:'.pg .split',t:'Dein Begleiter hilft dir bei Quests.'},{el:'[data-wahl]',t:'Such dir hier einen aus!'},{el:'.hud .hpill[data-tab="comp"]',t:'Eier bekommst du für Quests. Sie schlüpfen hier.'}],
+ spiele:[{el:'.pg>.box.sec',t:'Hier sind Lern-Spiele für jedes Fach.'},{el:'.pg [data-game]:not([data-game=""])',t:'Tippe auf Spielen, um zu starten.'},{el:'.vbbox',t:'Was du in einem Spiel schaffst, hilft dir in den anderen!'}],
+ bp:[{el:'.bpban',t:'Der Battle Pass: Sammle Pass-Punkte.'},{el:'.pg>.box.sec:not(.segoff)',t:'Aufträge bringen Punkte. Jeden Tag gibt es neue.'},{el:'.segbar',t:'Hier siehst du alle Belohnungen.'}],
+ stats:[{el:'.kp',t:'Hier siehst du, wie gut du bist.'},{el:'.segbar',t:'Schau dir auch Stärken und Schwächen an.'}],
+ kreativ:[{el:'.pg>.box.sec',t:'Kreativ und Bewegung: Aufgaben im Unterricht.'},{el:'[data-kre]',t:'Gemacht? Dann meldest du dich hier.'}],
+ shop:[{el:'.segbar',t:'Wähle eine Abteilung.'},{el:'[data-buy]',t:'Mit Münzen kaufst du hier neue Sachen.'},{el:'.hud .hpill',t:'Hier siehst du deine Münzen.'}],
+ titles:[{el:'.pg .grid:not(.segoff),.pg>.box:not(.segoff)',t:'Titel zeigen, was du geschafft hast. Tipp einen an, um ihn zu tragen.'}],
+ arena:[{el:'.arena-tab',t:'Kämpfe mit Begleitern gegen den Computer.'},{el:'[data-arteam]',t:'Wähle dein Team.'},{el:'[data-arsub]',t:'Wähle das Fach für die Fragen.'}],
+ gear:[{el:'.pg .split',t:'Ausrüstung macht deine Figur im Dungeon stärker.'},{el:'.segbar',t:'Hier findest du alle Teile.'}],
+ boss:[{el:'.box.boss',t:'Der Wochen-Boss! Die ganze Klasse kämpft zusammen.'},{el:'[data-zone]',t:'Jeden Tag gibt es eine Etappe.'}],
+ goal:[{el:'.box.goal',t:'Das Klassenziel: Schafft es alle zusammen!'}],
+ road:[{el:'.pg>.box.sec',t:'Hier siehst du alle Ränge und Belohnungen deiner Klasse.'}],
+ podium:[{el:'.podbox',t:'Die Besten der Woche. Wähle ein Fach.'}]};
+function tutEl(sel){if(!sel)return null;for(const e of document.querySelectorAll(sel)){if(e.closest('.segoff')||e.closest('#tut'))continue;const r=e.getBoundingClientRect();if(r.width>4&&r.height>4)return e}return null}
+/* Tutorial starten. lead=1: erst zum Bereich führen (nach dem Freischalten) */
+function tutGo(k,lead,q){const m=me();if(!m||!TUTS[k])return;let st=[];
+ if(lead&&S.tab!==k){const sec=secOf(k),sb=tutSecBtn(k);const nm=(UNLM[k]||[])[3]||'';st.push({el:sb,t:k==='bp'?'Tippe hier oben auf den Battle Pass!':`Tippe auf ${(secOf(k)||[])[2]||'hier'}!`,tap:1,skip:()=>k!=='bp'&&secOf(S.tab)===sec});
+  if(sec&&k!=='bp')st.push({el:`.subtabs [data-tab="${k}"]`,t:`Und jetzt auf ${nm}!`,tap:1,skip:()=>S.tab===k,wait:1})}
+ st=st.concat(TUTS[k].map(x=>({...x})));st[st.length-1].last=1;TUT={k,st,i:0,m,q:q||[]};m.tut=m.tut||{};m.tut[k]=1;save();tutDraw(1)}
+function tutAuto(){const m=me();if(!m||S.mode!=='s'||S.tutOff||TESTM||TUT||celOpen||document.querySelector('.cel,.bfx,.ulnew')||!$('#ov').hidden||($('#wrd')&&!$('#wrd').hidden))return;
+ m.tut=m.tut||{};const k=S.tab;if(!TUTS[k]||m.tut[k]||!ulHas(m,k))return;
+ /* Kinder, die schon viel gespielt haben, bekommen nur kurze Hinweise beim ersten Besuch: trotzdem anzeigen, Überspringen ist immer möglich */
+ tutGo(k,0)}
+function tutEnd(done){const el=$('#tut'),nq=done&&TUT&&TUT.q.length?TUT.q:null;if(el){el.id='';el.classList.add('out');el.style.pointerEvents='none';setTimeout(()=>el.remove(),220)}if(TUT&&done)sfx('right');TUT=null;
+ if(nq){setTimeout(()=>tutGo(nq[0],1,nq.slice(1)),450);return}cancelAnimationFrame(tutRaf);setTimeout(()=>{ulCheck();tutAuto()},400)}
+let tutRaf=0;
+function tutDraw(first){const T=TUT;if(!T)return;let s=T.st[T.i];
+ while(s&&s.skip&&s.skip()){T.i++;s=T.st[T.i]}
+ if(!s)return tutEnd(1);
+ let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';el.innerHTML=`<div class="tspot"></div><div class="tring"></div><svg class="tarr" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 76 L6 46 H20 V4 H40 V46 H54Z" fill="#ffd23f" stroke="#2a1400" stroke-width="4" stroke-linejoin="round"/><path d="M24 10 V48" stroke="#fff6b0" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg><div class="tbub" role="dialog" aria-live="polite"></div>`;document.body.appendChild(el);
+  el.addEventListener('click',tutClick,true)}
+ const m=T.m,ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi',n=T.st.length;
+ el.querySelector('.tbub').innerHTML=`<div class="tbca">${compArt(ca,'cmp')}</div><div class="tbtx"><p>${esc(s.t)}</p><div class="tbft"><span class="tdots">${T.st.map((x,j)=>`<i class="${j<T.i?'d':j===T.i?'c':''}"></i>`).join('')}</span>
+  <button class="tskip" data-tutx="1" aria-label="Tutorial überspringen">Überspringen</button>${s.tap?`<span class="tgo">👆 Tippe auf das Leuchtende</span>`:`<button class="btn p sm" data-tutn="1">${s.last?'Fertig!':'Weiter'}</button>`}</div></div>`;
+ el.classList.toggle('ttap',!!s.tap);el.classList.remove('tpopa');void el.offsetWidth;el.classList.add('tpopa');
+ T.t0=Date.now();T.seen=0;const tg=tutEl(s.el);if(tg){const r=tg.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-110)tg.scrollIntoView({block:'center',behavior:first?'auto':'smooth'})}
+ cancelAnimationFrame(tutRaf);const si=T.i,loop=()=>{if(TUT!==T||T.i!==si)return;tutPos(el,s);if(TUT!==T||T.i!==si)return;tutRaf=requestAnimationFrame(loop)};loop()}
+function tutPos(el,s){const T=TUT,tg=tutEl(s.el),sp=el.querySelector('.tspot'),rg=el.querySelector('.tring'),ar=el.querySelector('.tarr'),bb=el.querySelector('.tbub');
+ if(!tg){/* Ziel (noch) nicht da: kurz warten, sonst überspringen */
+  if(s.el&&Date.now()-T.t0>(s.wait?3200:600)){T.i++;return tutDraw()}
+  sp.style.cssText=`left:50%;top:50%;width:0;height:0`;rg.style.opacity=0;ar.style.opacity=0;const bw0=Math.min(innerWidth-24,460);bb.style.cssText=`left:${(innerWidth-bw0)/2}px;top:${Math.max(12,(innerHeight-(bb.offsetHeight||150))/2)}px;width:${bw0}px`;el.classList.toggle('nodim',!!s.el);return}
+ el.classList.remove('nodim');const r=tg.getBoundingClientRect(),p=8,W=innerWidth,H=innerHeight;
+ const x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),w=Math.min(W-8,r.width+2*p),h=Math.min(H-8,r.height+2*p);
+ sp.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;rg.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:1`;
+ const low=r.top+r.height/2>H*.5,bh=bb.offsetHeight||120,bw=Math.min(W-24,460);
+ let by=low?Math.max(10,y-bh-78):Math.min(H-bh-10,y+h+78);if(!low&&by<y+h+70)by=Math.max(10,y-bh-78);
+ if(low&&by+bh>y-60)by=Math.min(H-bh-10,y+h+78);
+ const bx=Math.min(W-bw-12,Math.max(12,r.left+r.width/2-bw/2));bb.style.cssText=`left:${bx}px;top:${by}px;width:${bw}px`;
+ const ax=Math.min(W-40,Math.max(10,r.left+r.width/2-24)),ay=low||by<y?y-74:y+h+6;ar.style.cssText=`left:${ax}px;top:${ay}px;opacity:1;transform:${low||by<y?'':'rotate(180deg)'}`;
+ ar.classList.toggle('up',!(low||by<y))}
+function tutClick(e){const T=TUT;if(!T)return;const b=e.target.closest('button');e.stopPropagation();e.preventDefault();
+ if(b&&b.dataset.tutx!==undefined)return tutEnd(0);
+ const s=T.st[T.i];if(b&&b.dataset.tutn!==undefined){sfx('tap');T.i++;return tutDraw()}
+ if(s&&s.tap){const tg=tutEl(s.el);if(!tg)return;const r=tg.getBoundingClientRect();
+  if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6){T.i++;const el=$('#tut');el.style.pointerEvents='none';tg.click();setTimeout(()=>{if(el)el.style.pointerEvents='';if(TUT===T)tutDraw()},420);return}
+  const rg=$('#tut .tring');if(rg){rg.classList.remove('shake');void rg.offsetWidth;rg.classList.add('shake')}sfx('miss')}}
 function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
  if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
  if(S.game==='nut')return `<div class="box sec labbox"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="labRoot" style="margin-top:10px">${labBody(m)}</div></div>`;
@@ -4824,7 +5001,7 @@ function segGo(i){const pg=document.querySelector('section.pg');if(!pg||!pg._seg
  const bar=pg.querySelector('.segbar'),bt=bar.children[i];bt.scrollIntoView({block:'nearest',inline:'center'});
  if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'});if(S.tab==='stats'&&typeof drawWk==='function')drawWk();sfx('tap')}
 const secOf=t=>SECS.find(s=>s[3].some(x=>x[0]===t));
-let RLAST='';
+let RLAST='',tutTm=0;
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(!gateOk()){$('#mS').parentElement.style.visibility='hidden';return gateScreen()}
@@ -4834,8 +5011,8 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const subs=SECS.map(x=>[x[0],x[1],x[2],x[3].filter(t=>!(t[0]==='podium'&&S.podOff))]);
- const TF={me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
+ const subs=SECS.map(x=>[x[0],x[1],x[2],x[3].filter(t=>!(t[0]==='podium'&&S.podOff)&&ulHas(m,t[0]))]);
+ const TF={me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab]||!ulHas(m,S.tab))S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  const heroH=` <section class="hero">
@@ -4861,17 +5038,17 @@ function render(){
  $('#app').innerHTML=`
  <div class="box hud"><button class="hl" data-tab="me" title="Dein Profil"><span class="hav">${mini}<span class="hlv" title="Level">${L.l}</span></span><span class="hlt"><b>${esc(m.tag)}</b><small>${esc(m.title)}</small><i class="hxp" title="${L.r} / ${L.n} XP"><i style="width:${L.r/L.n*100}%"></i></i></span></button>
   <span class="hpill" title="Münzen">${coinSVG()}<b>${m.coins}</b></span>
-  <button class="hpill" data-tab="comp" title="Begleiter-Eier">${eggArt('n','egg')}<b>${eggs}</b>${eggs?'<span class="dot"></span>':''}</button>
-  <button class="bpbtn ${S.tab==='bp'?'on':''}" data-tab="bp" title="Battle Pass"><span class="bpi">❄️</span><span class="bpt"><b>Battle Pass</b><small>Stufe ${bp.tier}</small><i class="mb"><i style="width:${bpInto}%"></i></i></span>${misOpen?'<span class="dot"></span>':''}</button>
+  ${ulHas(m,'comp')?`<button class="hpill" data-tab="comp" title="Begleiter-Eier">${eggArt('n','egg')}<b>${eggs}</b>${eggs?'<span class="dot"></span>':''}</button>`:''}
+  ${ulHas(m,'bp')?`<button class="bpbtn ${S.tab==='bp'?'on':''}" data-tab="bp" title="Battle Pass"><span class="bpi">❄️</span><span class="bpt"><b>Battle Pass</b><small>Stufe ${bp.tier}</small><i class="mb"><i style="width:${bpInto}%"></i></i></span>${misOpen?'<span class="dot"></span>':''}</button>`:''}
   <button class="hpill hout" id="bOut" title="Abmelden" aria-label="Abmelden">⏻</button></div>
  ${S.event&&S.event.day===today()?`<div class="evb">Event heute: ${EVN[S.event.k]}</div>`:''}
- ${cur?`<div class="sechead"><h2 class="sect"><span>${cur[1]}</span>${cur[2]}</h2>${cur[3].length>1?`<nav class="subtabs" role="tablist">${cur[3].map(([k,i,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${i}</span> ${n}</button>`).join('')}</nav>`:''}</div>`:''}
+ ${cur?`<div class="sechead"><h2 class="sect"><span>${cur[1]}</span>${cur[2]}</h2>${TUTS[S.tab]?`<button class="tuthelp" data-tutp="${S.tab}" aria-label="Zeig mir, wie es geht" title="Zeig mir, wie es geht">?</button>`:''}${cur[3].length>1?`<nav class="subtabs" role="tablist">${cur[3].map(([k,i,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${i}</span> ${n}</button>`).join('')}</nav>`:''}</div>`:''}
  <section class="pg ${chg?'enter':''}">${TF[S.tab]()}</section>
- <nav class="dock" aria-label="Bereiche">${subs.map(([k,i,n])=>`<button data-sec="${k}" class="${cs&&cs[0]===k?'on':''}" aria-label="${n}"><span class="di">${i}</span><small>${n}</small>${dots[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`;
+ <nav class="dock" aria-label="Bereiche">${subs.map(([k,i,n,ts])=>ts.length?`<button data-sec="${k}" class="${cs&&cs[0]===k?'on':''}" aria-label="${n}"><span class="di">${i}</span><small>${n}</small>${dots[k]?'<span class="dot"></span>':''}</button>`:`<button data-seclock="${k}" class="lock" aria-label="${n}: noch gesperrt"><span class="di">${i}</span><small>${n}</small><span class="lk" aria-hidden="true">🔒</span></button>`).join('')}</nav>`;
  if(chg){RLAST=S.tab;scrollTo(0,0)}
  if(m.gen)$('#app').innerHTML=G($('#app').innerHTML,m.gen);
  segPage();
- applyColors();sndIc();celCheck();if(S.tab==='stats')drawWk();
+ applyColors();sndIc();celCheck();if(S.tab==='stats')drawWk();clearTimeout(tutTm);tutTm=setTimeout(()=>{ulCheck();tutAuto()},550);
  const nx=document.querySelector('.bpc.next');if(nx)nx.parentElement.scrollLeft=Math.max(0,nx.offsetLeft-nx.parentElement.offsetLeft-24);
 }
 function clsSwitch(m,R){
@@ -5265,6 +5442,10 @@ ${tmClass()}
  <div class="row"><div style="flex:1 1 180px"><label for="rkm">Tempo der Ränge</label><select id="rkm">${[[.6,'Schnell (×0,6)'],[.8,'Etwas schneller (×0,8)'],[1,'Normal'],[1.25,'Etwas langsamer (×1,25)'],[1.5,'Langsam (×1,5)']].map(([v,n])=>`<option value="${v}" ${S.rkMul==v?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1 1 140px"><label for="xw">XP pro Woche (ca.)</label><input id="xw" type="number" min="20" max="2000" value="${S.xpw}"></div></div>
  <p style="font-weight:800">Rang 5: etwa ${Math.ceil(rxp(5)/S.xpw)} Wochen · Rang 10 (Klasse gemeistert): ${rxp(10)} Klassen-XP, etwa ${Math.ceil(rxp(10)/S.xpw)} Wochen</p>
  <p class="muted" style="font-size:14px">Richtwert: 5 Quests pro Woche ergeben etwa 200 XP. Ein Schuljahr hat rund 38 Unterrichtswochen.</p><button class="btn" id="bStage">Speichern</button></section>
+<section class="box sec"><h2>Einstieg &amp; Tutorials</h2><p class="muted" style="margin-top:0">Neue Kinder sehen am Anfang nur die Quests. Mit jeder geschafften Quest schaltet sich ein neuer Bereich frei (Wissen, Garderobe, Begleiter, Spiele …). Beim ersten Besuch jedes Bereichs zeigt ein kurzes Tutorial mit Pfeilen, was man dort tun kann. Über das ? oben kann man es jederzeit wiederholen.</p>
+ <div class="row"><label class="chk"><input type="checkbox" id="ulOn" ${S.ulOff?'':'checked'}> Bereiche schrittweise freischalten</label><label class="chk"><input type="checkbox" id="tutOn" ${S.tutOff?'':'checked'}> Tutorials automatisch zeigen</label></div>
+ <details class="muted" style="margin-top:8px"><summary>Reihenfolge ansehen</summary><p>${UNL.map(u=>`${u[2]} ${u[3]}: ${u[1]?'nach '+u[1]+' '+(u[1]>1?'Quests':'Quest'):'sofort'}`).join(' · ')}</p></details>
+ <button class="btn" id="bUl" style="margin-top:10px">Speichern</button></section>
 <section class="box sec"><h2>Bildschirmzeit &amp; Spiele</h2><p class="muted" style="margin-top:0">Die Zeit jedes Kindes siehst du in der Rangliste und im Lernstand. Gezählt wird nur aktive Zeit.</p>
  <div class="row"><div style="flex:1 1 200px"><label for="rdMax">Random Dungeon pro Tag</label><select id="rdMax">${[15,20,25,30].map(v=>`<option value="${v}" ${(S.rdMax||30)==v?'selected':''}>${v} Minuten</option>`).join('')}</select></div>
  <div style="flex:1 1 200px"><label for="brk">Pausen-Hinweis nach … am Stück</label><select id="brk">${[[0,'Aus'],[20,'20 Minuten'],[30,'30 Minuten'],[45,'45 Minuten'],[60,'60 Minuten']].map(([v,n])=>`<option value="${v}" ${(S.brk||0)==v?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1 1 200px"><label for="tmWarn">Richtwert pro Woche (für Hinweise)</label><select id="tmWarn">${[[0,'Aus'],[60,'60 Minuten'],[90,'90 Minuten'],[120,'2 Stunden'],[180,'3 Stunden'],[240,'4 Stunden'],[300,'5 Stunden']].map(([v,n])=>`<option value="${v}" ${(S.tmWarn===undefined?180:S.tmWarn)==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
@@ -5292,7 +5473,7 @@ const tOk=()=>{try{return sessionStorage.getItem('questlab_t')===TPIN}catch(e){r
 function gateScreen(){$('#app').innerHTML=`${startBg()}<section class="box sec gatebox" style="max-width:460px;margin:8vh auto 40px"><h2>Willkommen bei School Quest</h2><p class="muted" style="margin-top:0">Gib den Klassen-Code ein, den du von deiner Lehrkraft bekommen hast.</p>
  <label for="gCode">Klassen-Code</label><input id="gCode" inputmode="numeric" autocomplete="off" maxlength="20"><p class="err" id="gErr"></p><button class="btn p" id="bGate">Weiter</button></section>`;setTimeout(()=>$('#gCode')?.focus(),50)}
 function pinModal(){open(`<h2>Lehrkraft-Bereich</h2><p class="muted" style="margin-top:0">Bitte gib die Lehrkraft-PIN ein.</p><label for="tPin">PIN</label><input id="tPin" type="password" inputmode="numeric" autocomplete="off" maxlength="20"><p class="err" id="tErr"></p><div class="row"><button class="btn p" id="bPin">Öffnen</button><button class="btn w" data-close>Abbrechen</button></div>`);setTimeout(()=>$('#tPin')?.focus(),50)}
-const close=()=>{$('#ov').hidden=true;if($('#notes'))notesShow(false);celCheck()};
+const close=()=>{$('#ov').hidden=true;if($('#notes'))notesShow(false);celCheck();clearTimeout(tutTm);tutTm=setTimeout(()=>{ulCheck();tutAuto()},550)};
 let run;
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const norm=v=>String(v).toLowerCase().replace(/\s+/g,' ').trim();
@@ -5362,6 +5543,7 @@ function qStep(){
  <div id="qHintBox"></div><div id="qFb"></div>
  <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''} ${wch?'<button class="btn w" data-wrd="" title="Im Lerntext nachlesen">📖 Nachlesen</button>':''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-qpause="1" title="Fortschritt wird gespeichert">⏸ Pause</button></div></div>`);
  $('#md').classList.toggle('bigq',!!s.big);DP=s.type==='photo'?mkPad($('#dcv'),{bg:'#fff',w:3}):null;if(q.mini)setTimeout(()=>say(s.say||s.p),250);
+ dndInit();
  if(rs&&(run.hint||run.fh)&&s.h){$('#qHint')?.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>Tipp:</b> ${esc(s.h)}</div>`}
  qrSave();
 }
@@ -5373,15 +5555,54 @@ function qBody(s){
   case 'tf':return `<div class="row">${(s.big?['👍 Stimmt','👎 Stimmt nicht']:['Wahr','Falsch']).map((n,j)=>`<button class="opt" style="flex:1 1 140px" data-tf="${j}" ${dis}>${n}</button>`).join('')}</div>`;
   case 'num':return `<div class="row"><input id="aNum" inputmode="decimal" autocomplete="off" style="max-width:220px" placeholder="Deine Lösung">${s.u?`<b>${esc(s.u)}</b>`:''}</div>`;
   case 'cloze':{let k=0;return `<p class="cloze">${s.t.split(/\[([^\]]+)\]/).map((x,j)=>j%2?`<input class="gap" data-g="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${k}">`:esc(x)).join('')}</p>${s.nowb?'':`<div class="wb"><small class="muted" style="width:100%">Wörterkasten:</small>${shuf([...s.t.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1].split('|')[0])).map(w=>`<span>${esc(w)}</span>`).join('')}</div>`}`}
-  case 'match':return `<p class="muted" style="margin:0 0 6px">Tippe links einen Begriff an und dann rechts den passenden Partner.</p><div class="mt"><div>${(st.l||s.pairs.map((p,k)=>k)).map(k=>{const p=s.pairs[k];return `<button class="opt ${st.sl===k?'sel':''} ${k in st.pair?'pd':''}" data-ml="${k}" ${dis}>${esc(p[0])}${k in st.pair?` <span class="pn">→ ${esc(s.pairs[st.pair[k]][1])}</span>`:''}</button>`}).join('')}</div><div>${st.r.map(k=>{const used=Object.values(st.pair).includes(k);return `<button class="opt ${used?'pd':''}" data-mr="${k}" ${dis}>${esc(s.pairs[k][1])}</button>`}).join('')}</div></div>`;
-  case 'order':{const [tp,bt]=ordEnds(s);return `<p class="muted" style="margin:0 0 8px">Verschiebe die Karten mit ▲ und ▼. <b>Oben</b> steht ${esc(tp)}, <b>unten</b> ${esc(bt)}.</p><div class="ordlad"><div class="ordcap top"><span>⬆ OBEN</span><b>${esc(tp)}</b></div>`+st.list.map((x,k)=>`<div class="ordrow"><b>${k+1}.</b><span>${esc(x)}</span><button class="mini" data-up="${k}" aria-label="Nach oben" ${k&&!run.done?'':'disabled'}>▲</button><button class="mini" data-dn="${k}" aria-label="Nach unten" ${k<st.list.length-1&&!run.done?'':'disabled'}>▼</button></div>`).join('')+`<div class="ordcap bot"><span>⬇ UNTEN</span><b>${esc(bt)}</b></div></div>`}
+  case 'match':return `<p class="muted dndhint" style="margin:0 0 6px"><span class="dndic" aria-hidden="true">✋</span> Zieh einen Begriff von links auf seinen Partner rechts. Oder tippe erst links, dann rechts.</p><div class="mt"><div>${(st.l||s.pairs.map((p,k)=>k)).map(k=>{const p=s.pairs[k];return `<button class="opt ${st.sl===k?'sel':''} ${k in st.pair?'pd':''}" data-ml="${k}" ${dis}>${esc(p[0])}${k in st.pair?` <span class="pn">→ ${esc(s.pairs[st.pair[k]][1])}</span>`:''}</button>`}).join('')}</div><div>${st.r.map(k=>{const used=Object.values(st.pair).includes(k);return `<button class="opt ${used?'pd':''}" data-mr="${k}" ${dis}>${esc(s.pairs[k][1])}</button>`}).join('')}</div></div>`;
+  case 'order':{const [tp,bt]=ordEnds(s);return `<p class="muted dndhint" style="margin:0 0 8px"><span class="dndic" aria-hidden="true">✋</span> Halte eine Karte gedrückt und zieh sie an die richtige Stelle. Oder tippe eine Karte und dann ihren neuen Platz an. <b>Oben</b> steht ${esc(tp)}, <b>unten</b> ${esc(bt)}.</p><div class="ordlad"><div class="ordcap top"><span>⬆ OBEN</span><b>${esc(tp)}</b></div>`+st.list.map((x,k)=>`<div class="ordrow ${st.osel===k&&!run.done?'osel':''}" data-ok="${k}" role="button" tabindex="0" aria-label="${esc(x)}, Platz ${k+1}"><i class="grip" aria-hidden="true"></i><b>${k+1}.</b><span>${esc(x)}</span></div>`).join('')+`<div class="ordcap bot"><span>⬇ UNTEN</span><b>${esc(bt)}</b></div></div>`}
   case 'cat':return (st.ci||s.items.map((x,k)=>k)).map(k=>{const it=s.items[k];return `<div class="ordrow catrow"><span>${esc(it[0])}</span>${s.cats.map((c,j)=>`<button class="mini wide ${st.ass[k]===j?'on':''}" data-ci="${k}:${j}" ${dis}>${esc(c)}</button>`).join('')}</div>`}).join('');
   case 'free':return '<textarea id="aFree" rows="5" placeholder="Deine Antwort"></textarea>';
   case 'photo':return `<div class="dpad"><div class="nbar">${NCOL.map(([c,l],j)=>`<button class="ncol ${j?'':'on'}" data-dcol="${c}" style="background:${c}" aria-label="Farbe ${l}"></button>`).join('')}<button class="btn w sm" data-der="1">🧽 Radierer</button><button class="btn w sm" data-dclr="1">Leeren</button></div><canvas id="dcv" aria-label="Zeichenfläche"></canvas></div>`;
   case 'task':return '<p>Erledige die Aufgabe im Unterricht und tippe danach auf „Abgeben“.</p>';
  }
 }
-const rb=()=>{$('#qBody').innerHTML=qBody(run.q.steps[run.i])};
+/* ---------- Ziehen mit Gedrückthalten: Sortier-Karten und Paare (Tippen geht weiterhin) ---------- */
+let DG=null,DGsup=0;
+function dndInit(){if(!run||run.done)return;const q=$('#qBody');if(!q)return;
+ q.querySelectorAll('.ordlad .ordrow').forEach(r=>dndBind(r,'ord'));q.querySelectorAll('.mt [data-ml]').forEach(b=>dndBind(b,'ml'))}
+function dndBind(el,kind){if(kind==='ord'){el.addEventListener('click',()=>{if(Date.now()-DGsup<350||!run||run.done)return;const st=run.st,k=+el.dataset.ok;
+  if(st.osel==null||st.osel===k){st.osel=st.osel===k?null:k;sfx('tap');return rb()}const l=st.list,[x]=l.splice(st.osel,1);l.splice(k,0,x);st.osel=null;sfx('coin');rb();const nr=document.querySelectorAll('.ordlad .ordrow')[k];if(nr)nr.classList.add('dropped')});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})}
+ el.addEventListener('pointerdown',e=>{if((e.button||0)>0||!run||run.done||DG)return;if(e.target.closest('[data-up],[data-dn]'))return;
+ const touch=e.pointerType==='touch',grip=!!e.target.closest('.grip'),g={el,kind,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,t:0,touch};DG=g;
+ if(touch&&!grip){el.classList.add('press');g.t=setTimeout(()=>{if(DG===g)dndStart(g)},260)}else if(grip)dndStart(g)})}
+function dndScP(el){while(el&&el!==document.body){const s=getComputedStyle(el).overflowY;if((s==='auto'||s==='scroll')&&el.scrollHeight>el.clientHeight+2)return el;el=el.parentElement}return document.scrollingElement}
+function dndStart(g){g.on=true;g.el.classList.remove('press');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}sfx('tap');g.sc=dndScP(g.el);g.sc0=g.sc.scrollTop;
+ if(g.kind==='ord'){const lad=g.el.parentElement;g.lad=lad;g.rows=[...lad.querySelectorAll('.ordrow')];g.from=g.rows.indexOf(g.el);g.to=g.from;g.tops=g.rows.map(r=>r.offsetTop);g.hs=g.rows.map(r=>r.offsetHeight);
+  const gap=g.rows.length>1?g.tops[1]-g.tops[0]-g.hs[0]:12;g.step=g.hs[g.from]+gap;lad.classList.add('dragging');g.el.classList.add('drg')}
+ else{const L=document.createElement('div');L.className='mghost';L.textContent=g.el.firstChild?g.el.firstChild.textContent.trim():g.el.textContent;document.body.appendChild(L);g.gh=L;
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','mtline');sv.innerHTML='<line stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><circle r="7" fill="#ffd23f"/>';document.body.appendChild(sv);g.sv=sv;
+  g.el.classList.add('mdrag');document.querySelectorAll('.mt [data-mr]').forEach(b=>b.classList.add('dz'))}
+ const loop=()=>{if(DG!==g||!g.on)return;const r=g.sc===document.scrollingElement?{top:0,bottom:innerHeight}:g.sc.getBoundingClientRect();
+  if(g.y<r.top+56)g.sc.scrollTop-=9;else if(g.y>r.bottom-56)g.sc.scrollTop+=9;dndMove(g);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+function dndMove(g){if(g.kind==='ord'){const dy=(g.y-g.y0)+(g.sc.scrollTop-g.sc0);g.el.style.transform=`translateY(${dy}px) scale(1.03)`;
+  const c=g.tops[g.from]+g.hs[g.from]/2+dy;let to=0;g.rows.forEach((r,j)=>{if(j!==g.from&&g.tops[j]+g.hs[j]/2<c)to++});
+  if(to!==g.to){g.to=to;sfx('tap');try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}}
+  g.rows.forEach((r,j)=>{if(j===g.from)return;const s=g.from<j&&j<=g.to?-g.step:g.to<=j&&j<g.from?g.step:0;r.style.transform=s?`translateY(${s}px)`:''})}
+ else{g.gh.style.left=g.x+'px';g.gh.style.top=g.y+'px';const a=g.el.getBoundingClientRect(),ln=g.sv.querySelector('line'),ci=g.sv.querySelector('circle');
+  ln.setAttribute('x1',a.right-6);ln.setAttribute('y1',a.top+a.height/2);ln.setAttribute('x2',g.x);ln.setAttribute('y2',g.y);ci.setAttribute('cx',a.right-6);ci.setAttribute('cy',a.top+a.height/2);
+  const hit=document.elementFromPoint(g.x,g.y),t=hit&&hit.closest('.mt [data-mr]');document.querySelectorAll('.mt .dzon').forEach(b=>b!==t&&b.classList.remove('dzon'));if(t&&!t.classList.contains('dzon')){t.classList.add('dzon');try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}}g.tg=t}}
+function dndEnd(g,ok){DGsup=Date.now();const st=run&&run.st;
+ if(g.kind==='ord'){g.rows.forEach(r=>r.style.transform='');g.lad.classList.remove('dragging');g.el.classList.remove('drg');
+  if(st)st.osel=null;if(ok&&st&&g.to!==g.from){const l=st.list,[x]=l.splice(g.from,1);l.splice(g.to,0,x);sfx('coin');rb();const nr=document.querySelectorAll('.ordlad .ordrow')[g.to];if(nr)nr.classList.add('dropped')}}
+ else{g.gh.remove();g.sv.remove();g.el.classList.remove('mdrag');document.querySelectorAll('.mt .dz').forEach(b=>b.classList.remove('dz','dzon'));
+  if(ok&&st&&g.tg){const k=+g.el.dataset.ml,r=+g.tg.dataset.mr;delete st.pair[k];for(const j in st.pair)if(st.pair[j]===r)delete st.pair[j];st.pair[k]=r;st.sl=null;sfx('coin');rb();
+   const nb=document.querySelector(`.mt [data-ml="${k}"]`);if(nb)nb.classList.add('dropped')}}}
+document.addEventListener('pointermove',e=>{const g=DG;if(!g||e.pointerId!==g.id)return;g.x=e.clientX;g.y=e.clientY;
+ if(!g.on){if(Math.hypot(g.x-g.x0,g.y-g.y0)>8){if(g.touch){clearTimeout(g.t);g.el.classList.remove('press');DG=null}else dndStart(g)}return}e.preventDefault()},{passive:false});
+document.addEventListener('pointerup',e=>{const g=DG;if(!g||e.pointerId!==g.id)return;clearTimeout(g.t);g.el.classList.remove('press');DG=null;if(g.on)dndEnd(g,true)});
+document.addEventListener('pointercancel',e=>{const g=DG;if(!g)return;clearTimeout(g.t);g.el.classList.remove('press');DG=null;if(g.on)dndEnd(g,false)});
+document.addEventListener('touchmove',e=>{if(DG&&DG.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(DG)e.preventDefault()});
+document.addEventListener('click',e=>{if(Date.now()-DGsup<350&&e.target.closest&&e.target.closest('.ordlad,.mt')){e.stopPropagation();e.preventDefault()}},true);
+const rb=()=>{$('#qBody').innerHTML=qBody(run.q.steps[run.i]);dndInit()};
 function qCheck(){
  const s=run.q.steps[run.i],st=run.st;let sc=null,sol='';
  if(s.type==='mc'){if(st.pick==null)return toast('Wähle eine Antwort');sc=st.o[st.pick]===s.o[0]?1:0;sol=s.o[0]}
@@ -5522,9 +5743,12 @@ document.addEventListener('click',e=>{
   S.users[tag]={tag,pw:draft.pw,gen:draft.gen,cls:draft.cls,fig:draft.fig,owned:[],bg:'',fr:'',title:'Neuling',xp:0,cx:{[draft.cls]:0},coins:20,helps:0,expert:0,done:{},boost:''};
   mig(S.users[tag]);S.cur=tag;S.reg=0;S.tab='quests';draft=null;save();toast('Willkommen, '+tag+'!');return render()}
  if(t.id==='bOut'){S.cur=null;save();return render()}
- if(d.tab){S.tab=d.tab;save();return render()}
+ if(d.tab){if(m&&S.mode==='s'&&!ulHas(m,d.tab)){const u=UNLM[d.tab];return toast('🔒 '+u[3]+': noch '+(u[1]-qnOf(m))+' Quests')}S.tab=d.tab;save();return render()}
+ if(d.seclock&&m){const s=SECS.find(x=>x[0]===d.seclock),nx=s[3].map(t=>UNLM[t[0]]).filter(Boolean).sort((a,b)=>a[1]-b[1])[0];sfx('miss');t.classList.remove('lkshake');void t.offsetWidth;t.classList.add('lkshake');
+  return toast(nx?`🔒 ${s[2]}: noch ${nx[1]-qnOf(m)} ${nx[1]-qnOf(m)>1?'Quests':'Quest'} bis ${nx[3]}`:'🔒 Noch gesperrt')}
+ if(d.tutp){tutGo(d.tutp,0);return}
  if(d.seg!=null&&t.closest('.segbar')){segGo(+d.seg);return}
- if(d.sec){const s=SECS.find(x=>x[0]===d.sec);if(!s)return;const ts=s[3].map(x=>x[0]).filter(k=>!(k==='podium'&&S.podOff)),last=(S.secT||{})[d.sec];S.tab=secOf(S.tab)===s?ts[0]:(ts.includes(last)?last:ts[0]);sfx('tap');save();return render()}
+ if(d.sec){const s=SECS.find(x=>x[0]===d.sec);if(!s)return;const ts=s[3].map(x=>x[0]).filter(k=>!(k==='podium'&&S.podOff)&&ulHas(m,k));if(!ts.length)return;const last=(S.secT||{})[d.sec];S.tab=secOf(S.tab)===s?ts[0]:(ts.includes(last)?last:ts[0]);sfx('tap');save();return render()}
  if(m&&bkClick(t,d,m))return;
  if(m&&S.mode==='s'){
   if(d.road){S.roadK=d.road;return render()}
@@ -5679,6 +5903,7 @@ document.addEventListener('click',e=>{
  if(t.id==='bHit'){const st=bossState(),z=st.cur;if(!st.won&&!st.over&&z){if(z.g)st.b.grp[z.j]=z.need;else{const subs=[...new Set(z.qs.map(q=>q.s))];for(let i=0;i<z.need;i++)st.b.hl.push({w:'Demo'+i,j:z.j,d:1,day:wday(),s:subs[i%subs.length]})}st.b.log.unshift({w:'Klasse',t:'Demo: '+z.n,d:1,ts:Date.now()});bossState();save();toast('Die Klasse schafft: '+z.n)}else toast(z?'Der Boss ist schon erledigt':'Heute ist keine Etappe offen');return render()}
  if(t.id==='bGoal'){S.goal.lvl=Math.max(2,+$('#gL').value||5);S.goal.prize=$('#gP').value.trim()||S.goal.prize;save();toast('Klassenziel gespeichert');return render()}
  if(d.ncls){const m=me(),[k,f]=d.ncls.split(':');if(rnk(m)<10)return;m.cx=m.cx||{};m.cx[m.cls]=cxp(m);m.cls=k;m.fig=+f;m.wear=null;m.col='';if(m.cx[k]==null)m.cx[k]=0;save();toast(`Neue Klasse: ${CL[k].n}!`);return render()}
+ if(t.id==='bUl'){S.ulOff=$('#ulOn').checked?0:1;S.tutOff=$('#tutOn').checked?0:1;save();toast('Gespeichert');return render()}
  if(t.id==='bTime'){S.rdMax=+$('#rdMax').value||30;S.brk=+$('#brk').value||0;S.tmWarn=+$('#tmWarn').value||0;save();toast('Gespeichert');return render()}
  if(t.id==='bStage'){S.rkMul=+$('#rkm').value||1;S.xpw=Math.max(20,+$('#xw').value||200);save();toast('Tempo gespeichert');return render()}
  if(t.id==='bSeason'){bpS();S.season.n=$('#sN').value.trim()||S.season.n;S.season.end=$('#sE').value||S.season.end;save();toast('Saison gespeichert');return render()}
