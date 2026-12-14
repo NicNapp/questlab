@@ -109,6 +109,33 @@
 .arfb{padding:10px 12px;border-radius:10px;margin-bottom:10px}.arfb.ok{background:rgba(46,229,157,.18);border:1px solid #2ee59d}.arfb.no{background:rgba(255,79,163,.15);border:1px solid #ff4fa3}
 .arend{text-align:center}.arend h2{font-size:34px;margin:4px 0}.arend.win h2{color:#ffd84a;text-shadow:0 0 18px rgba(255,216,74,.7)}
 @media(prefers-reduced-motion:reduce){.arfig{animation:none}}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.kcard{border:1px solid color-mix(in srgb,var(--kc) 55%,transparent);border-radius:14px;padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--kc) 16%,transparent),rgba(0,0,0,.15));display:flex;flex-direction:column}
+.khead{display:flex;gap:10px;align-items:center}.khead h3{margin:4px 0 0;font-size:20px}.kic{font-size:40px;line-height:1}
+.kmeta{gap:6px;margin-top:8px}.kst{margin:6px 0;padding-left:22px;line-height:1.45}.kst li{margin:3px 0}
+.kv{margin:6px 0 0;font-weight:700;color:var(--kc)}.kcard>.row:last-child{margin-top:auto!important;padding-top:10px}
+.kpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;max-height:190px;overflow:auto}
+.btn.sm{padding:6px 10px;font-size:14px}
+.kprev{display:block;max-width:240px;max-height:200px;margin:6px 0;border:2px solid var(--line);border-radius:10px}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:8px 2px}
+.pin{background:#fffaf0;color:#2a2440;border-radius:6px;padding:12px;transform:rotate(var(--rot));box-shadow:0 6px 16px rgba(0,0,0,.35);position:relative;display:flex;flex-direction:column;gap:5px;border-top:6px solid var(--kc)}
+.pin::before{content:'';position:absolute;top:-12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--kc) 60%);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.pin small{color:#5a5470}.pin p{margin:0;font-size:14px;line-height:1.35}.pin .chip{align-self:flex-start;background:#efe8ff;color:#2a2440;border-color:#d6ccf5}.pin .pcm{color:#6a3fd0;font-weight:600}
+.pin .btn.w{background:#ece6fb;color:#2a2440}
+.pimg{padding:0;border:0;background:none;cursor:zoom-in}.pimg img{width:100%;max-height:200px;object-fit:cover;border-radius:4px;display:block}
+.pnoimg{font-size:54px;text-align:center;padding:10px 0;background:color-mix(in srgb,var(--kc) 14%,#fff);border-radius:4px}
+#notes{position:fixed;left:0;right:0;bottom:0;height:44vh;z-index:12;background:#fdfdf8;border-top:4px solid var(--pink,#ff4fa0);box-shadow:0 -8px 30px rgba(0,0,0,.45);display:flex;flex-direction:column}
+#notes[hidden]{display:none}
+.nbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;background:#ecebf7;color:#2a2440}
+.nbar .btn.w{background:#fff;color:#2a2440}.nbar .btn.w.on{background:#2a2440;color:#fff}
+.ncol{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #9993b5;cursor:pointer;padding:0}.ncol.on{box-shadow:0 0 0 3px #ff4fa0}
+#ncv{flex:1;width:100%;touch-action:none;cursor:crosshair;background-color:#fdfdf8;background-image:linear-gradient(#d8e4f2 1px,transparent 1px),linear-gradient(90deg,#d8e4f2 1px,transparent 1px);background-size:24px 24px}
+body.notes-on .ov{align-items:flex-start;padding-top:8px;bottom:44vh}
+body.notes-on .md{max-height:calc(56vh - 20px)}
+[data-notes].on{outline:3px solid #ff4fa0}
+.dpad{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.dpad .nbar{padding:6px}
+#dcv{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair;background:#fff}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -1460,6 +1487,7 @@ const MIS=[
  {id:'w14',per:'w',ic:'💥',n:'10 sehr effektive Treffer in der Arena',g:10,pts:80,f:m=>evN(m,'ars','w')},
  {id:'w15',per:'w',ic:'🤝',n:'Hilf 2-mal (von der Lehrkraft bestätigt)',g:2,pts:130,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length},
  {id:'w16',per:'w',ic:'👥',n:'Schließe eine Team-Quest ab',g:1,pts:80,f:m=>qPer(m,'w',q=>q.s==='Team').length},
+ {id:'w18',per:'w',ic:'🎨',n:'Schafft eine Kreativ-Aufgabe in der Gruppe (Sport, Kunst oder Musik)',g:1,pts:100,f:m=>evN(m,'kre','w')},
  {id:'w17',per:'w',ic:'📚',n:'Lies 3 Wissen-Texte',g:3,pts:60,f:m=>evN(m,'read','w')}];
 const MISN={d:4,w:7};
 /* Auswahl: gleich für die ganze Klasse, wechselt täglich bzw. montags; einmal gezogen bleibt sie stehen */
@@ -2466,6 +2494,120 @@ function arenaTab(){const m=me(),a=arOf(m),{own,leih}=arPool(m),team=arTeam(m);
  <details class="arel"><summary><b>Elemente: wer ist stark gegen wen?</b></summary><div class="arelg">${Object.keys(EL).map(k=>`<div><span class="archip" style="--ec:${EL[k].c}">${EL[k].ic} ${EL[k].n}</span> stark gegen ${ELS[k].map(x=>EL[x].ic+' '+EL[x].n).join(', ')}</div>`).join('')}</div><p class="muted">Stark: 1,5-facher Schaden. Schwach: nur 0,7-facher Schaden.</p></details>
  <p class="muted">Arena-Sterne für jeden Begleiter: ★ nach 3, ★★ nach 10, ★★★ nach 25 Siegen im Team.</p></div>`}
 
+/* ---------- Kreativ & Bewegung: Sport, Kunst, Musik als Wochen-Gruppenaufgaben. Kinder melden per Text, nur die Lehrkraft lädt Fotos von Werken hoch ---------- */
+const KSUB={Sport:{ic:'⚽',c:'#18b86e'},Kunst:{ic:'🎨',c:'#ff5fa2'},Musik:{ic:'🎵',c:'#38a8ff'}};
+const KRW={xp:40,co:25,bp:60};
+/* s Fach · n Titel · ic · g Gruppengröße · min Minuten · mat Material · a Anleitung · v Messwert [Frage, Einheit] · w Werk (Foto durch Lehrkraft sinnvoll) */
+const KRE=[
+ {id:'sp1',s:'Sport',n:'Pass-Dreieck',ic:'⚽',g:'3–4',min:15,mat:'1 Ball, 3 Hütchen',a:['Stellt die Hütchen als Dreieck auf, etwa 6 Schritte Abstand.','Passt euch den Ball 2 Minuten lang flach mit der Innenseite zu, immer im Kreis.','Zählt laut mit. Springt der Ball weg, beginnt ihr bei 0.','Ihr habt 3 Versuche. Der beste zählt.'],v:['Wie viele Pässe am Stück habt ihr geschafft?','Pässe']},
+ {id:'sp2',s:'Sport',n:'Koordinations-Parcours',ic:'🏃',g:'3–4',min:25,mat:'Hütchen, Seil, Reifen, Matte',a:['Baut einen Parcours mit 5 Stationen: Slalom, Seil-Balance, Reifen-Hüpfer, Rolle auf der Matte, Sprint zurück.','Jedes Gruppenmitglied läuft zweimal. Die anderen stoppen die Zeit und achten auf Fehler.','Überlegt gemeinsam: Wie kommt ihr beim zweiten Mal schneller durch?'],v:['Um wie viele Sekunden hat sich eure Gruppe im Schnitt verbessert?','Sekunden']},
+ {id:'sp3',s:'Sport',n:'Synchron-Seilspringen',ic:'🪢',g:'2–4',min:15,mat:'Springseile',a:['Stellt euch nebeneinander auf, jede:r mit eigenem Seil.','Einer zählt „3, 2, 1, los“ und alle springen gleichzeitig.','Schafft ihr es, genau im selben Takt zu bleiben? Zählt die Sprünge, bis jemand aus dem Takt kommt.'],v:['Wie viele Sprünge gleichzeitig am Stück?','Sprünge']},
+ {id:'sp4',s:'Sport',n:'Staffel-Wechsel',ic:'🏁',g:'4',min:20,mat:'Staffelstab oder Papierrolle',a:['Markiert eine Wechselzone von etwa 10 Schritten.','Übt die Stabübergabe: Der nächste Läufer läuft schon los und streckt die Hand nach hinten.','Lauft danach 4 × 50 m und stoppt die Gesamtzeit.'],v:['Eure beste Staffelzeit','Sekunden']},
+ {id:'sp5',s:'Sport',n:'Eigener Fitness-Zirkel',ic:'💪',g:'3–4',min:30,mat:'Papier, Stifte, Uhr',a:['Erfindet 6 Übungen: 2 für die Beine, 2 für die Arme, 2 für den Bauch oder Rücken.','Schreibt jede Übung mit kleiner Strichzeichnung auf eine Karte.','Turnt den Zirkel selbst: 30 Sekunden Übung, 30 Sekunden Pause. Was war am anstrengendsten?'],w:1},
+ {id:'sp6',s:'Sport',n:'Jonglier-Schule',ic:'🤹',g:'2–4',min:20,mat:'3 Tücher oder weiche Bälle pro Person',a:['Beginnt mit einem Tuch: von rechts nach links werfen, auf Augenhöhe.','Dann zwei Tücher, dann drei (die „Kaskade“).','Helft euch gegenseitig mit Tipps. Wer schafft die meisten Würfe am Stück?'],v:['Die meisten Würfe am Stück in eurer Gruppe','Würfe']},
+ {id:'sp7',s:'Sport',n:'Korbleger-Challenge',ic:'🏀',g:'3–4',min:20,mat:'Basketball, Korb',a:['Übt den Korbleger: rechts, links, Wurf mit der rechten Hand vom Brett.','Jede:r hat danach 10 Versuche.','Zählt alle Treffer der Gruppe zusammen.'],v:['Treffer der ganzen Gruppe (von 10 pro Person)','Treffer']},
+ {id:'sp8',s:'Sport',n:'Warm-up-Tanz',ic:'💃',g:'3–4',min:30,mat:'Musik (über die Lehrkraft)',a:['Erfindet eine Aufwärm-Choreo aus 4 Achter-Takten (4 × „1 bis 8“ zählen).','Jeder Achter bekommt eine andere Bewegung: Arme, Beine, Drehung, Sprung.','Führt euren Tanz der Klasse vor und lasst alle mitmachen.']},
+ {id:'ku1',s:'Kunst',n:'Farbkreis aus Fundstücken',ic:'🌈',g:'3–4',min:40,mat:'Papierschnipsel, Naturmaterial, Kleber, Karton',a:['Zeichnet einen Kreis mit 12 Feldern.','Ordnet die Grundfarben Gelb, Rot und Blau mit gleichem Abstand an.','Füllt die Felder dazwischen mit Mischfarben aus gesammelten Schnipseln und Fundstücken.','Erklärt: Welche Farben liegen sich gegenüber (Komplementärfarben)?'],w:1},
+ {id:'ku2',s:'Kunst',n:'Musik sehen wie Kandinsky',ic:'🎼',g:'2–4',min:40,mat:'Großes Papier, Wasser- oder Wachsfarben',a:['Die Lehrkraft spielt ein Musikstück vor. Hört zu und malt dabei nur Formen und Farben, keine Gegenstände.','Laute Stellen: kräftige Farben und Zacken. Leise Stellen: helle Farben und Wellen.','Malt gemeinsam auf einem Bogen. Gebt eurem Bild einen Titel.'],w:1},
+ {id:'ku3',s:'Kunst',n:'Pop-Art-Gegenstand',ic:'🥫',g:'2–4',min:45,mat:'Papier, Filzstifte oder Deckfarben, Lineal',a:['Wählt einen Alltagsgegenstand: Dose, Schuh, Banane oder Schere.','Teilt ein Blatt in 4 Felder und zeichnet den Gegenstand in jedes Feld gleich groß.','Malt jedes Feld in anderen, knalligen Farben wie in der Pop-Art. Jede:r übernimmt ein Feld.'],w:1},
+ {id:'ku4',s:'Kunst',n:'Comic in 4 Bildern',ic:'💬',g:'2–4',min:45,mat:'Papier, Bleistift, Fineliner',a:['Denkt euch eine kurze Geschichte aus: Anfang, Problem, Wendung, Ende.','Zeichnet sie in 4 Bildern mit Sprechblasen.','Nutzt mindestens eine Nahaufnahme und eine Totale (ganze Szene).'],w:1},
+ {id:'ku5',s:'Kunst',n:'Fluchtpunkt-Flur',ic:'📐',g:'2–4',min:40,mat:'Papier, Bleistift, Lineal',a:['Setzt einen Fluchtpunkt in die Blattmitte.','Zieht vom Punkt aus Linien in die Ecken: So entsteht ein langer Flur.','Ergänzt Türen, Fenster und Bodenfliesen. Alle Tiefenlinien laufen zum Fluchtpunkt.'],w:1},
+ {id:'ku6',s:'Kunst',n:'Licht und Schatten',ic:'🌗',g:'2–4',min:35,mat:'Bleistifte (HB, 2B, 6B), Becher, Taschenlampe',a:['Stellt einen Becher auf und beleuchtet ihn mit der Taschenlampe von der Seite.','Zeichnet ihn und schraffiert 5 Stufen von Hell nach Dunkel.','Vergleicht eure Bilder: Wo ist der Schlagschatten?'],w:1},
+ {id:'ku7',s:'Kunst',n:'Gemeinschafts-Mosaik',ic:'🧩',g:'3–4',min:45,mat:'Buntpapier, Schere, Kleber, Karton',a:['Einigt euch auf ein Motiv, zum Beispiel ein Tier oder eine Jahreszeit.','Zeichnet die Umrisse groß vor.','Füllt die Flächen mit kleinen Papierquadraten. Lasst schmale Fugen frei.'],w:1},
+ {id:'ku8',s:'Kunst',n:'Gruppen-Wappen',ic:'🛡️',g:'3–4',min:35,mat:'Papier, Farben',a:['Entwerft ein Wappen für eure Gruppe mit höchstens 3 Farben.','Jedes Symbol bedeutet etwas, zum Beispiel ein Baum für Ruhe oder ein Blitz für Tempo.','Schreibt auf die Rückseite, was eure Symbole bedeuten.'],w:1},
+ {id:'mu1',s:'Musik',n:'Bodypercussion-Groove',ic:'👏',g:'3–4',min:25,mat:'Nichts außer euch',a:['Baut einen Rhythmus über 4 Takte aus Stampfen, Patschen (Oberschenkel), Klatschen und Schnipsen.','Schreibt ihn mit Symbolen auf, zum Beispiel S P K K.','Übt, bis ihr ihn 4-mal hintereinander ohne Fehler schafft, und führt ihn vor.'],v:['Wie viele Durchläufe am Stück ohne Fehler?','Durchläufe']},
+ {id:'mu2',s:'Musik',n:'Becher-Rhythmus',ic:'🥤',g:'3–4',min:25,mat:'1 Plastikbecher pro Person',a:['Lernt ein Becher-Muster: klatschen, Becher klopfen, Becher heben und abstellen.','Spielt es zuerst langsam, dann schneller.','Schafft ihr es alle gleichzeitig im Kreis?'],v:['Fehlerfreie Durchgänge am Stück','Durchgänge']},
+ {id:'mu3',s:'Musik',n:'Klassen-Jingle',ic:'🎤',g:'2–4',min:30,mat:'Papier, Stift',a:['Dichtet 4 Zeilen über eure Klasse oder School Quest mit Reim (Kreuzreim abab oder Paarreim aabb).','Erfindet eine einfache Melodie oder sprecht sie als Rap im Takt.','Tragt euren Jingle der Klasse vor.'],w:1},
+ {id:'mu4',s:'Musik',n:'Geräusch-Geschichte',ic:'🎧',g:'3–4',min:35,mat:'Alltagsgegenstände',a:['Schreibt eine Mini-Geschichte, zum Beispiel „Ein Gewitter im Wald“.','Sucht für jede Stelle ein Geräusch: Papier rascheln für Wind, Trommeln auf dem Tisch für Regen.','Führt die Geschichte mit geschlossenen Augen der Zuhörer vor.']},
+ {id:'mu5',s:'Musik',n:'Rhythmus aus Notenwerten',ic:'🎶',g:'2–4',min:25,mat:'Papier, Stift',a:['Wiederholt die Notenwerte: ganze, halbe, Viertel- und Achtelnote.','Schreibt einen Rhythmus über 2 Takte im 4/4-Takt. Jeder Takt muss genau 4 Viertel ergeben.','Klatscht ihn und lasst eine andere Gruppe ihn nachklatschen.'],w:1},
+ {id:'mu6',s:'Musik',n:'Instrument selbst bauen',ic:'🎸',g:'2–4',min:45,mat:'Schachtel, Gummibänder, Flaschen, Wasser',a:['Baut eine Gummiband-Gitarre oder ein Flaschen-Xylofon.','Findet heraus: Wann wird der Ton höher, wann tiefer?','Spielt darauf eine kurze Melodie, zum Beispiel „Alle meine Entchen“.'],w:1},
+ {id:'mu7',s:'Musik',n:'Schul-Rap',ic:'🎙️',g:'2–4',min:35,mat:'Papier, Stift, Klatsch-Beat',a:['Schreibt 8 Zeilen Rap über ein Schulthema, zum Beispiel Atome oder Brüche.','Achtet auf Reime am Zeilenende und gleich viele Silben.','Einer klatscht den Beat, die anderen rappen.'],w:1},
+ {id:'mu8',s:'Musik',n:'Dynamik-Dirigenten',ic:'🎼',g:'3–4',min:25,mat:'Ein bekanntes Lied',a:['Lernt die Zeichen: p (leise), mf (mittel), f (laut), crescendo (lauter werden), decrescendo (leiser werden).','Erfindet Handzeichen dafür.','Dirigiert die Klasse beim Singen oder Klatschen durch alle Stufen.']}];
+const KMAP=Object.fromEntries(KRE.map(k=>[k.id,k]));
+/* Pro Woche eine Aufgabe je Fach (gleich für die Klasse); die Lehrkraft kann eine andere festlegen */
+function kreWeek(){const w=wkKey();S.kreSel=S.kreSel&&S.kreSel.wk===w?S.kreSel:{wk:w,ids:{}};return Object.keys(KSUB).map(s=>{const id=S.kreSel.ids[s];if(id&&KMAP[id])return KMAP[id];const l=KRE.filter(k=>k.s===s);return l[hstr(w+s)%l.length]})}
+const kreLog=()=>S.kreLog=S.kreLog||[];
+const krePend=(id,tag)=>S.inbox.find(i=>i.kind==='kreativ'&&i.k===id&&i.wk===wkKey()&&i.grp.includes(tag));
+const kreDone=(id,tag)=>kreLog().find(x=>x.k===id&&x.wk===wkKey()&&x.grp.includes(tag));
+let KG=null;
+function kreTab(){const m=me(),ws=kreWeek(),pins=S.pins||[],pf=S.pinF||'Alle';
+ const back=m.kreBack;if(back)setTimeout(()=>{delete m.kreBack;save()},0);
+ return `<div class="box sec"><h2>Kreativ &amp; Bewegung</h2><p class="muted" style="margin-top:0">Jede Woche gibt es drei Gruppenaufgaben für Sport, Kunst und Musik. Macht sie zu zweit bis zu viert. Danach meldet <b>ein</b> Kind das Ergebnis für die ganze Gruppe. Bestätigt die Lehrkraft, bekommt jede:r <b>+${KRW.xp} XP, +${KRW.co} Münzen und +${KRW.bp} Pass-Punkte</b>.</p>
+ ${back?`<div class="fb part" style="margin-bottom:10px">Die Lehrkraft hat eure Abgabe zu „${esc(back)}“ zurückgegeben. Sprecht mit ihr und versucht es noch einmal.</div>`:''}
+ <div class="kgrid">${ws.map(k=>{const S0=KSUB[k.s],dn=kreDone(k.id,m.tag),pd=krePend(k.id,m.tag);
+  return `<article class="kcard" style="--kc:${S0.c}"><div class="khead"><span class="kic">${k.ic}</span><div><span class="chip" style="background:${S0.c};color:#fff;border:0">${S0.ic} ${k.s}</span><h3>${esc(k.n)}</h3></div></div>
+  <div class="row kmeta"><span class="chip">👥 ${k.g} Kinder</span><span class="chip">⏱️ ca. ${k.min} Min.</span></div><p class="muted" style="margin:6px 0"><b>Material:</b> ${esc(k.mat)}</p>
+  <ol class="kst">${k.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${k.v?`<p class="kv">📏 ${esc(k.v[0])}</p>`:''}${k.w?'<p class="muted" style="margin:4px 0 0">🖼️ Euer Werk kann die Lehrkraft fotografieren und an die Pinnwand hängen.</p>':''}
+  <div class="row" style="margin-top:10px">${dn?'<span class="chip" style="background:var(--green);color:#fff;border:0">✓ Geschafft und bestätigt</span>':pd?`<span class="chip">⏳ Gemeldet von ${esc(pd.who)}, wartet auf die Lehrkraft</span>`:`<button class="btn p" data-kre="${k.id}">Als Gruppe melden</button>`}</div></article>`}).join('')}</div></div>
+ <div class="box sec"><h2>Pinnwand</h2><p class="muted" style="margin-top:0">Hier hängen alle bestätigten Ergebnisse der Klasse. Fotos von Werken lädt nur die Lehrkraft hoch.</p>
+ <div class="filt">${['Alle',...Object.keys(KSUB)].map(f=>`<button data-pinf="${f}" class="${pf===f?'on':''}">${f==='Alle'?'Alle':KSUB[f].ic+' '+f}</button>`).join('')}</div>
+ ${pinGrid(pins.filter(p=>pf==='Alle'||p.s===pf),0)}</div>`}
+function pinGrid(l,tch){if(!l.length)return '<p class="muted">Noch nichts angepinnt. Das erste bestätigte Ergebnis landet hier.</p>';
+ return `<div class="pins">${l.map((p,j)=>`<div class="pin" style="--kc:${KSUB[p.s].c};--rot:${[-1.5,1,-.5,1.5,0][j%5]}deg">${p.img?`<button class="pimg" data-pinbig="${p.id}" aria-label="Foto groß anzeigen"><img src="${p.img}" alt="Werk: ${esc(p.n)}"></button>`:`<div class="pnoimg">${p.ic}</div>`}
+ <b>${p.ic} ${esc(p.n)}</b><small>${esc(p.name||'Gruppe')} · ${p.grp.map(esc).join(', ')}</small>${p.val?`<span class="chip">📏 ${esc(p.val)} ${esc(p.u||'')}</span>`:''}${p.txt?`<p>${esc(p.txt)}</p>`:''}${p.cm?`<p class="pcm">💬 ${esc(p.cm)}</p>`:''}
+ ${tch?`<div class="row" style="gap:6px"><label class="btn w sm">📷 ${p.img?'Foto ändern':'Foto hinzufügen'}<input type="file" accept="image/*" data-pinph="${p.id}" hidden></label><button class="btn w sm" data-pindel="${p.id}">Abnehmen</button></div>`:''}</div>`).join('')}</div>`}
+function kreModal(id){const k=KMAP[id],m=me();KG=KG&&KG.k===id?KG:{k:id,sel:[]};
+ const busy=t=>!!(krePend(id,t)||kreDone(id,t)),others=everyone().filter(x=>x.tag!==m.tag);
+ open(`<span class="chip" style="background:${KSUB[k.s].c};color:#fff;border:0">${KSUB[k.s].ic} ${k.s}</span><h2 style="margin-top:8px">${k.ic} ${esc(k.n)}</h2>
+ <p class="muted" style="margin-top:0">Wähle aus, wer in deiner Gruppe war (1 bis 3 weitere Kinder). Du bist automatisch dabei.</p>
+ <div class="kpick">${others.map(x=>{const b=busy(x.tag),on=KG.sel.includes(x.tag);return `<button class="btn ${on?'g':'w'} sm" data-kmem="${esc(x.tag)}" ${b?'disabled title="Ist diese Woche schon in einer Gruppe"':''} aria-pressed="${on}">${on?'✓ ':''}${esc(x.tag)}</button>`}).join('')}</div>
+ <label for="kName">Gruppenname (freiwillig)</label><input id="kName" maxlength="30" placeholder="z. B. Team Blitz" value="${esc(KG.name||'')}">
+ ${k.v?`<label for="kVal">${esc(k.v[0])}</label><div class="row" style="align-items:center"><input id="kVal" inputmode="decimal" style="max-width:140px" value="${esc(KG.val||'')}"><span class="muted">${esc(k.v[1])}</span></div>`:''}
+ <label for="kTxt">Was habt ihr gemacht? Was hat gut geklappt, was war schwierig?</label><textarea id="kTxt" rows="3" maxlength="400" placeholder="2 bis 3 Sätze">${esc(KG.txt||'')}</textarea>
+ <p class="muted" style="font-size:14px">Bitte keine echten Namen, nur Gamertags. Fotos macht nur die Lehrkraft.</p>
+ <div class="row" style="margin-top:12px"><button class="btn p" id="kSend">An die Lehrkraft senden</button><button class="btn w" data-close>Abbrechen</button></div>`)}
+const kreKeep=()=>{if(!KG)return;const g=id=>{const e=$('#'+id);return e?e.value:''};KG.name=g('kName');KG.val=g('kVal');KG.txt=g('kTxt')};
+function kreSend(){const m=me(),k=KMAP[KG.k];kreKeep();if(!KG.sel.length)return toast('Wähle mindestens ein weiteres Gruppenmitglied');if(KG.sel.length>3)return toast('Höchstens 4 Kinder pro Gruppe');
+ if(k.v&&!String(KG.val).trim())return toast('Tragt euer Ergebnis ein');if(String(KG.txt).trim().length<10)return toast('Schreibt bitte 2 bis 3 Sätze dazu');
+ S.inbox.push({id:Date.now(),kind:'kreativ',k:k.id,wk:wkKey(),who:m.tag,grp:[m.tag,...KG.sel],name:KG.name.trim(),val:String(KG.val).trim(),txt:KG.txt.trim()});KG=null;save();close();sfx('unlock');toast('Gesendet! Die Lehrkraft bestätigt.');render()}
+function kreInbox(i){const k=KMAP[i.k];return `<div class="inbox kin"><div style="flex:1 1 260px"><span class="chip" style="background:${KSUB[k.s].c};color:#fff;border:0">${KSUB[k.s].ic} ${k.s}</span> <b>${esc(k.n)}</b><br>
+ <b>${esc(i.name||'Gruppe')}</b>: ${i.grp.map(esc).join(', ')} <span class="muted">(gemeldet von ${esc(i.who)})</span>${i.val?`<br>📏 ${esc(k.v?k.v[0]:'Ergebnis')}: <b>${esc(i.val)} ${esc(k.v?k.v[1]:'')}</b>`:''}<p style="margin:6px 0;white-space:pre-wrap">${esc(i.txt)}</p>
+ ${i.img?`<img src="${i.img}" alt="Foto vom Werk" class="kprev">`:''}
+ <div class="row" style="gap:6px;align-items:center"><label class="btn w sm">📷 ${i.img?'Foto ändern':'Foto vom Werk hinzufügen'}<input type="file" accept="image/*" data-kreph="${i.id}" hidden></label>${i.img?`<button class="btn w sm" data-krephx="${i.id}">Foto entfernen</button>`:''}<span class="muted" style="font-size:13px">Nur das Werk fotografieren, keine Personen.</span></div>
+ <label for="kcm-${i.id}" style="margin-top:6px">Kommentar für die Pinnwand (freiwillig)</label><input id="kcm-${i.id}" maxlength="120" placeholder="z. B. Tolle Farbwahl!"></div>
+ <button class="btn g" data-kreok="${i.id}">Bestätigen und anpinnen</button><button class="btn w" data-kreno="${i.id}">Zurückgeben</button></div>`}
+function kreOk(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;const k=KMAP[i.k],cm=($('#kcm-'+id)||{}).value||'';S.inbox=S.inbox.filter(x=>x.id!==id);
+ i.grp.forEach(tag=>{const u=S.users[tag];if(u){gain(u,KRW.xp);u.coins+=KRW.co;bpAdd(u,KRW.bp);evAdd(u,'kre');u.kre=(u.kre||0)+1}else{const x=S.mates.find(y=>y.tag===tag);if(x)x.xp+=KRW.xp}});
+ kreLog().push({k:i.k,wk:i.wk,grp:i.grp,t:Date.now()});
+ (S.pins=S.pins||[]).unshift({id:Date.now(),k:i.k,s:k.s,n:k.n,ic:k.ic,grp:i.grp,name:i.name,val:i.val,u:k.v?k.v[1]:'',txt:i.txt,img:i.img||'',cm:cm.trim(),t:Date.now()});
+ if(!trySave()){S.pins[0].img='';save();toast('Gerätespeicher voll: Foto nicht gespeichert, Ergebnis schon')}else toast('Bestätigt und angepinnt');render()}
+function kreNo(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;S.inbox=S.inbox.filter(x=>x.id!==id);i.grp.forEach(tag=>{const u=S.users[tag];if(u)u.kreBack=KMAP[i.k].n});save();toast('Zurückgegeben');render()}
+const trySave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+/* Foto der Lehrkraft verkleinern (max. 900 px, JPEG) und an Abgabe oder Pin hängen */
+function kPhoto(f,set){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ const old=set(c.toDataURL('image/jpeg',.72));if(!trySave()){set(old);save();toast('Gerätespeicher voll. Nimm alte Fotos von der Pinnwand ab.')}else toast('Foto gespeichert');render()};im.src=r.result};r.readAsDataURL(f)}
+function kreTeacher(){const ws=kreWeek(),pins=S.pins||[];
+ return `<section class="box sec"><h2>Kreativ &amp; Bewegung</h2><p class="muted" style="margin-top:0">Diese Woche (jedes Fach hat ${KRE.length/3} Aufgaben, sie wechseln montags). Du kannst eine andere Aufgabe festlegen:</p>
+ <div class="row">${ws.map(k=>`<div style="flex:1 1 200px"><label for="ksel-${k.s}">${KSUB[k.s].ic} ${k.s}</label><select id="ksel-${k.s}" data-ksel="${k.s}">${KRE.filter(x=>x.s===k.s).map(x=>`<option value="${x.id}" ${x.id===k.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>`).join('')}</div>
+ <h3 style="margin:16px 0 6px">Pinnwand (${pins.length})</h3><p class="muted" style="margin-top:0">Fotos bleiben nur auf diesem Gerät. Bitte nur Werke fotografieren, keine Kinder.</p>${pinGrid(pins,1)}</section>`}
+
+/* ---------- Notizblock: mit Stift oder Finger rechnen, liegt unter dem Quest-Fenster ---------- */
+function mkPad(cv,o){o=o||{};const P={col:o.col||'#1b1b3a',w:o.w||3,er:0,pen:0,dirty:0};let x,dn=null,last=null;
+ const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.max(1,Math.round(r.width*d)),H=Math.max(1,Math.round(r.height*d));if(cv.width===W&&cv.height===H)return;
+  let keep=null;if(P.dirty&&cv.width>1){keep=document.createElement('canvas');keep.width=cv.width;keep.height=cv.height;keep.getContext('2d').drawImage(cv,0,0)}
+  cv.width=W;cv.height=H;x=cv.getContext('2d');x.lineCap=x.lineJoin='round';if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}if(keep)x.drawImage(keep,0,0);P.d=d};
+ P.fit=fit;fit();
+ const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*P.d,(e.clientY-r.top)*P.d]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')P.pen=1;if(P.pen&&e.pointerType==='touch')return;/* Handballen ignorieren, sobald ein Stift benutzt wurde */
+  fit();dn=e.pointerId;last=pt(e);cv.setPointerCapture(e.pointerId);dot(last,e);e.preventDefault()});
+ const lw=e=>P.w*P.d*(P.er?4:1)*(e.pointerType==='pen'&&e.pressure?(.5+e.pressure):1);
+ const style=()=>{x.globalCompositeOperation=P.er&&!o.bg?'destination-out':'source-over';x.strokeStyle=x.fillStyle=P.er&&o.bg?o.bg:P.col};
+ const dot=(p,e)=>{style();x.beginPath();x.arc(p[0],p[1],lw(e)/2,0,7);x.fill();P.dirty=1};
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==dn)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];style();for(const ev of evs){const p=pt(ev);x.lineWidth=lw(ev);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p}P.dirty=1;e.preventDefault()});
+ const up=e=>{if(e.pointerId===dn)dn=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ P.clear=()=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,cv.width,cv.height);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,cv.width,cv.height)}P.dirty=0};
+ P.img=()=>{const k=Math.min(1,900/Math.max(cv.width,cv.height)),c=document.createElement('canvas');c.width=cv.width*k;c.height=cv.height*k;const y=c.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,c.width,c.height);y.drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
+ return P}
+const NCOL=[['#1b1b3a','Schwarz'],['#1f6fe0','Blau'],['#e0303f','Rot'],['#18a05e','Grün']];
+let NP=null;
+function notesEl(){let n=$('#notes');if(n)return n;n=document.createElement('div');n.id='notes';n.hidden=true;n.setAttribute('role','region');n.setAttribute('aria-label','Notizblock');
+ n.innerHTML=`<div class="nbar"><b>✏️ Notizblock</b>${NCOL.map(([c,l],j)=>`<button class="ncol ${j?'':'on'}" data-ncol="${c}" style="background:${c}" aria-label="Farbe ${l}"></button>`).join('')}<button class="btn w sm" data-nw="3">dünn</button><button class="btn w sm" data-nw="6">dick</button><button class="btn w sm" data-ner="1">🧽 Radierer</button><button class="btn w sm" data-nclr="1">Leeren</button><span style="flex:1"></span><button class="btn w sm" data-notes="0">Zuklappen</button></div><canvas id="ncv"></canvas>`;
+ document.body.appendChild(n);NP=mkPad($('#ncv'));return n}
+function notesShow(on){const n=notesEl();n.hidden=!on;document.body.classList.toggle('notes-on',!!on);if(on)requestAnimationFrame(()=>NP.fit());document.querySelectorAll('[data-notes]').forEach(b=>{if(b.closest('#notes'))return;b.setAttribute('aria-pressed',!!on);b.classList.toggle('on',!!on)})}
+function notesReset(){if(NP)NP.clear();notesShow(false)}
+/* Zeichen-Aufgabe (ersetzt Foto-Abgabe): Kinder zeichnen in der App statt zu fotografieren */
+let DP=null;
+
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(!gateOk()){$('#mS').parentElement.style.visibility='hidden';return gateScreen()}
@@ -2475,8 +2617,8 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
+ const tabs=[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
+ const TF={quests:qBoard,kreativ:kreTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
@@ -2560,7 +2702,7 @@ const clsCards=()=>CK.map(k=>`<button class="cc ${draft.cls===k?'on':''}" data-c
 const figCards=()=>[0,1].map(i=>`<button class="cc ${draft.fig===i?'on':''}" data-fig="${i}"><div class="pic" style="--pc:#8b5cff">${figure(draft.cls,i,0,'x')}</div><span>Figur ${'AB'[i]}<small>${CL[draft.cls].fig[i]}</small></span></button>`).join('');
 
 const LENN={kurz:'kurz',mittel:'mittel',lang:'lang'};
-const TYN={mc:'Multiple Choice',multi:'Mehrfachauswahl',tf:'Wahr oder falsch',num:'Zahl eingeben',cloze:'Lückentext',match:'Zuordnen',order:'Reihenfolge',cat:'Sortieren',free:'Freitext',photo:'Foto-Abgabe',task:'Praxis-Aufgabe'};
+const TYN={mc:'Multiple Choice',multi:'Mehrfachauswahl',tf:'Wahr oder falsch',num:'Zahl eingeben',cloze:'Lückentext',match:'Zuordnen',order:'Reihenfolge',cat:'Sortieren',free:'Freitext',photo:'Zeichnung',task:'Praxis-Aufgabe'};
 const REV=['free','photo','task'];
 const qTot=q=>q.steps.length*(XPS[q.d]||5);
 const perkOk=(c,q)=>{const p=CL[c].perk;return p.startsWith('len:')?q.len===p.slice(4):p.startsWith('sub:')?q.s===p.slice(4):p===q.tag};
@@ -2678,7 +2820,7 @@ function kidModal(tag){
 
 /* ---------- Lehrkraft ---------- */
 let ed={steps:[]};
-const EDH={mc:'Erste Zeile: richtige Antwort\nWeitere Zeilen: falsche Antworten',multi:'Eine Antwort pro Zeile, richtige mit * davor:\n*2x = 8\n3x = 8\n*x + 5 = 9',tf:'wahr oder falsch',num:'Lösung als Zahl, z. B. 37,5 (Einheit optional dahinter: 37,5 €)',cloze:'Text mit Lücken in eckigen Klammern:\nYesterday I [went] to school.\nMehrere richtige Antworten mit |: [color|colour]',match:'Ein Paar pro Zeile:\nThermometer = Temperatur\nBarometer = Luftdruck',order:'Einträge in der richtigen Reihenfolge, einer pro Zeile',cat:'Erste Zeile: Kategorien mit | getrennt\nDann: Begriff = Kategorie\nSimple Past | Present Perfect\nyesterday = Simple Past',free:'Kein Inhalt nötig. Du bewertest die Antwort selbst.',photo:'Kein Inhalt nötig. Die Kinder laden ein Foto hoch, du bewertest es.',task:'Kein Inhalt nötig. Die Kinder melden die Erledigung, du bestätigst.'};
+const EDH={mc:'Erste Zeile: richtige Antwort\nWeitere Zeilen: falsche Antworten',multi:'Eine Antwort pro Zeile, richtige mit * davor:\n*2x = 8\n3x = 8\n*x + 5 = 9',tf:'wahr oder falsch',num:'Lösung als Zahl, z. B. 37,5 (Einheit optional dahinter: 37,5 €)',cloze:'Text mit Lücken in eckigen Klammern:\nYesterday I [went] to school.\nMehrere richtige Antworten mit |: [color|colour]',match:'Ein Paar pro Zeile:\nThermometer = Temperatur\nBarometer = Luftdruck',order:'Einträge in der richtigen Reihenfolge, einer pro Zeile',cat:'Erste Zeile: Kategorien mit | getrennt\nDann: Begriff = Kategorie\nSimple Past | Present Perfect\nyesterday = Simple Past',free:'Kein Inhalt nötig. Du bewertest die Antwort selbst.',photo:'Kein Inhalt nötig. Die Kinder zeichnen in der App (Skizze, Diagramm, Rechenweg), du bewertest es. Fotos laden Kinder nicht hoch.',task:'Kein Inhalt nötig. Die Kinder melden die Erledigung, du bestätigst.'};
 function parseStep(ty,p,c,h,e){
  const L=c.split('\n').map(x=>x.trim()).filter(Boolean),s={type:ty,p};if(h)s.h=h;if(e)s.e=e;
  if(!p)return 'Bitte die Aufgabenstellung eingeben';
@@ -2875,11 +3017,12 @@ function teacher(){
 
 ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <section class="box sec"><h2>Zu bestätigen (${ib.length})</h2>
- ${ib.length?ib.map(i=>i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
+ ${ib.length?ib.map(i=>i.kind==='kreativ'?kreInbox(i):i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
   <button class="btn g" data-rv="${i.id}:1">Gut</button><button class="btn" data-rv="${i.id}:0.5">Teilweise</button><button class="btn w" data-rv="${i.id}:0">Nicht erfüllt</button></div>`:`<div class="inbox"><div><b>${esc(i.who)}</b> · ${i.kind==='help'?`hat <b>${esc(i.to)}</b> geholfen: ${esc(i.what)}`:`möchte einlösen: <b>${esc(i.n)}</b>`}</div>
-  <button class="btn g" data-ok="${i.id}">${i.kind==='reward'?'Eingelöst':'Bestätigen'}</button><button class="btn w" data-no="${i.id}">Ablehnen</button></div>`).join(''):'<p class="muted">Alles erledigt. Hier landen Hilfe-Meldungen, Abgaben zum Bewerten und Belohnungen zum Einlösen.</p>'}
+  <button class="btn g" data-ok="${i.id}">${i.kind==='reward'?'Eingelöst':'Bestätigen'}</button><button class="btn w" data-no="${i.id}">Ablehnen</button></div>`).join(''):'<p class="muted">Alles erledigt. Hier landen Hilfe-Meldungen, Kreativ-Gruppen, Abgaben zum Bewerten und Belohnungen zum Einlösen.</p>'}
  <div class="row" style="margin-top:10px"><select id="hWho" aria-label="Schüler:in" style="max-width:240px">${all.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select><button class="btn p" id="bAward">Hilfe-Bonus direkt vergeben</button></div>
  </section>
+ ${kreTeacher()}
  <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th></tr></thead><tbody>
  ${all.map((x,i)=>`<tr${x.real?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${esc(x.tag)}</b></td><td>${x.gen?x.gen.toUpperCase():'–'}</td><td>${G(CL[x.cls].n,x.gen)}</td><td>${rnk(x)}/10${x.cx?' · '+CK.filter(k=>rnk(x,k)>=10).length+' gemeistert':''}</td><td>${lv(x.xp).l}</td><td>${x.xp}</td><td>${x.helps}</td></tr>`).join('')}
  </tbody></table></div></section>
@@ -2918,13 +3061,13 @@ const tOk=()=>{try{return sessionStorage.getItem('questlab_t')===TPIN}catch(e){r
 function gateScreen(){$('#app').innerHTML=`${startBg()}<section class="box sec gatebox" style="max-width:460px;margin:8vh auto 40px"><h2>Willkommen bei School Quest</h2><p class="muted" style="margin-top:0">Gib den Klassen-Code ein, den du von deiner Lehrkraft bekommen hast.</p>
  <label for="gCode">Klassen-Code</label><input id="gCode" inputmode="numeric" autocomplete="off" maxlength="20"><p class="err" id="gErr"></p><button class="btn p" id="bGate">Weiter</button></section>`;setTimeout(()=>$('#gCode')?.focus(),50)}
 function pinModal(){open(`<h2>Lehrkraft-Bereich</h2><p class="muted" style="margin-top:0">Bitte gib die Lehrkraft-PIN ein.</p><label for="tPin">PIN</label><input id="tPin" type="password" inputmode="numeric" autocomplete="off" maxlength="20"><p class="err" id="tErr"></p><div class="row"><button class="btn p" id="bPin">Öffnen</button><button class="btn w" data-close>Abbrechen</button></div>`);setTimeout(()=>$('#tPin')?.focus(),50)}
-const close=()=>{$('#ov').hidden=true;celCheck()};
+const close=()=>{$('#ov').hidden=true;if($('#notes'))notesShow(false);celCheck()};
 let run;
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const norm=v=>String(v).toLowerCase().replace(/\s+/g,' ').trim();
 const fmt=n=>String(n).replace('.',',');
 function startQuest(q,pr){
- run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};
+ run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};notesReset();
  open(`<span class="diff ${q.d}">${q.d}</span> <span class="chip">${LENN[q.len]||''}</span><h2 style="margin-top:10px">${esc(q.t)}</h2><p style="font-size:18px">${esc(q.st||'')}</p>
  <p class="muted">${q.steps.length} ${q.steps.length>1?'Aufgaben':'Aufgabe'} · ${pr?'Übungsmodus ohne XP':'bis zu +'+calcXp(q,1)+' XP'}</p><button class="btn p" id="qGo">Quest starten</button> <button class="btn w" data-close>Später</button>`);
 }
@@ -2940,8 +3083,8 @@ function qStep(){
  <span class="chip" style="margin-top:10px">${TYN[s.type]}</span>
  <p class="qp ${s.big?'big':''}">${esc(s.p)}</p><div id="qBody">${qBody(s)}</div>
  <div id="qHintBox"></div><div id="qFb"></div>
- <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''}${abBtn(s)}<button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-close>Abbrechen</button></div>`);
- $('#md').classList.toggle('bigq',!!s.big);if(q.mini)setTimeout(()=>say(s.say||s.p),250);
+ <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-close>Abbrechen</button></div>`);
+ $('#md').classList.toggle('bigq',!!s.big);DP=s.type==='photo'?mkPad($('#dcv'),{bg:'#fff',w:3}):null;if(q.mini)setTimeout(()=>say(s.say||s.p),250);
 }
 function qBody(s){
  const st=run.st,dis=run.done?'disabled':'';
@@ -2955,7 +3098,7 @@ function qBody(s){
   case 'order':return st.list.map((x,k)=>`<div class="ordrow"><b>${k+1}.</b><span>${esc(x)}</span><button class="mini" data-up="${k}" aria-label="Nach oben" ${k&&!run.done?'':'disabled'}>▲</button><button class="mini" data-dn="${k}" aria-label="Nach unten" ${k<st.list.length-1&&!run.done?'':'disabled'}>▼</button></div>`).join('');
   case 'cat':return s.items.map((it,k)=>`<div class="ordrow"><span>${esc(it[0])}</span>${s.cats.map((c,j)=>`<button class="mini wide ${st.ass[k]===j?'on':''}" data-ci="${k}:${j}" ${dis}>${esc(c)}</button>`).join('')}</div>`).join('');
   case 'free':return '<textarea id="aFree" rows="5" placeholder="Deine Antwort"></textarea>';
-  case 'photo':return `<label class="btn w" style="display:inline-block;cursor:pointer">Foto aufnehmen oder auswählen<input id="aPhoto" type="file" accept="image/*" capture="environment" hidden></label><div id="phPrev">${st.img?`<img src="${st.img}" alt="Vorschau" style="max-width:100%;max-height:260px;margin-top:10px;border:3px solid var(--line);border-radius:12px">`:''}</div>`;
+  case 'photo':return `<div class="dpad"><div class="nbar">${NCOL.map(([c,l],j)=>`<button class="ncol ${j?'':'on'}" data-dcol="${c}" style="background:${c}" aria-label="Farbe ${l}"></button>`).join('')}<button class="btn w sm" data-der="1">🧽 Radierer</button><button class="btn w sm" data-dclr="1">Leeren</button></div><canvas id="dcv" aria-label="Zeichenfläche"></canvas></div>`;
   case 'task':return '<p>Erledige die Aufgabe im Unterricht und tippe danach auf „Abgeben“.</p>';
  }
 }
@@ -2971,7 +3114,7 @@ function qCheck(){
  if(s.type==='order'){const ok=st.list.filter((x,k)=>x===s.items[k]).length;sc=ok===s.items.length?1:ok/s.items.length*.8;sol=s.items.join(' → ')}
  if(s.type==='cat'){if(Object.keys(st.ass).length<s.items.length)return toast('Sortiere alle Begriffe');const ok=s.items.filter((it,k)=>st.ass[k]===it[1]).length;sc=ok/s.items.length;sol=s.cats.map((c,j)=>c+': '+s.items.filter(it=>it[1]===j).map(it=>it[0]).join(', ')).join(' · ')}
  if(s.type==='free'){const v=$('#aFree').value.trim();if(v.length<10)return toast('Schreib bitte etwas mehr');st.ans=v}
- if(s.type==='photo'&&!st.img)return toast('Bitte zuerst ein Foto auswählen');
+ if(s.type==='photo'){st.img=DP&&DP.dirty?DP.img():'';if(!st.img)return toast('Bitte zuerst etwas zeichnen')}
  run.done=1;
  if(REV.includes(s.type)){(run.an=run.an||[])[run.i]=st.ans||'';run.res[run.i]=null;run.hn[run.i]=false;run.rv.push({k:run.i,ans:st.ans||'',img:st.img||''});$('#qFb').innerHTML='<div class="fb part"><b>Abgegeben!</b> Deine Lehrkraft schaut sich das an und vergibt danach die XP.</div>';const ta=$('#aFree');if(ta)ta.disabled=true}
  else{
@@ -3042,11 +3185,32 @@ document.addEventListener('submit',e=>{
  if(!u||u.pw!==pw){$('#lErr').textContent='Gamertag oder Passwort stimmt nicht. Frag sonst deine Lehrkraft.';return}
  S.cur=u.tag;S.tab='quests';save();toast('Willkommen zurück, '+u.tag+'!');render();
 });
-document.addEventListener('change',e=>{if(e.target.id==='kidSel'){S.kidV=e.target.value;render();return}if(e.target.id==='lsub'){S.lsub=e.target.value;return render()}if(e.target.id==='eTy')$('#eC').placeholder=EDH[e.target.value];if(e.target.id==='aPhoto'&&e.target.files[0])photoIn(e.target.files[0])});
+document.addEventListener('change',e=>{if(e.target.id==='kidSel'){S.kidV=e.target.value;render();return}if(e.target.id==='lsub'){S.lsub=e.target.value;return render()}if(e.target.id==='eTy')$('#eC').placeholder=EDH[e.target.value];if(e.target.id==='aPhoto'&&e.target.files[0])photoIn(e.target.files[0]);
+ const ds=e.target.dataset||{};
+ if(ds.kreph&&e.target.files[0]){const i=S.inbox.find(x=>x.id===+ds.kreph);if(i)kPhoto(e.target.files[0],v=>{const o=i.img;i.img=v;return o})}
+ if(ds.pinph&&e.target.files[0]){const p=(S.pins||[]).find(x=>x.id===+ds.pinph);if(p)kPhoto(e.target.files[0],v=>{const o=p.img;p.img=v;return o})}
+ if(ds.ksel){kreWeek();S.kreSel.ids[ds.ksel]=e.target.value;save();toast('Aufgabe für diese Woche geändert');render()}});
 document.addEventListener('input',e=>{if(!draft)return;if(e.target.id==='rTag')draft.tag=e.target.value;if(e.target.id==='rPw')draft.pw=e.target.value});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;const m=me();
  if(d.say!==undefined){say(d.say);return}
+ if(d.notes!==undefined){notesShow(d.notes==='1'&&$('#notes')?$('#notes').hidden:d.notes==='1');return}
+ if(d.ncol&&NP){NP.col=d.ncol;NP.er=0;document.querySelectorAll('#notes .ncol').forEach(b=>b.classList.toggle('on',b===t));$('#notes [data-ner]').classList.remove('on');return}
+ if(d.nw&&NP){NP.w=+d.nw;return toast(d.nw==='3'?'Dünner Stift':'Dicker Stift')}
+ if(d.ner&&NP){NP.er=NP.er?0:1;t.classList.toggle('on',!!NP.er);return}
+ if(d.nclr&&NP){NP.clear();return}
+ if(d.dcol&&DP){DP.col=d.dcol;DP.er=0;document.querySelectorAll('.dpad .ncol').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(d.der&&DP){DP.er=DP.er?0:1;t.classList.toggle('on',!!DP.er);return}
+ if(d.dclr&&DP){DP.clear();return}
+ if(d.pinbig){const p=(S.pins||[]).find(x=>x.id===+d.pinbig);if(p)open(`<h2>${p.ic} ${esc(p.n)}</h2><p class="muted" style="margin-top:0">${esc(p.name||'Gruppe')} · ${p.grp.map(esc).join(', ')}</p><img src="${p.img}" alt="Werk: ${esc(p.n)}" style="width:100%;border-radius:10px"><div class="row" style="margin-top:12px"><button class="btn w" data-close>Schließen</button></div>`);return}
+ if(d.pinf){S.pinF=d.pinf;save();return render()}
+ if(d.kre&&m){KG=null;return kreModal(d.kre)}
+ if(d.kmem&&KG){kreKeep();const x=d.kmem,i=KG.sel.indexOf(x);if(i>=0)KG.sel.splice(i,1);else{if(KG.sel.length>=3)return toast('Höchstens 4 Kinder pro Gruppe');KG.sel.push(x)}return kreModal(KG.k)}
+ if(t.id==='kSend'&&m&&KG)return kreSend();
+ if(d.kreok)return kreOk(+d.kreok);
+ if(d.kreno)return kreNo(+d.kreno);
+ if(d.krephx){const i=S.inbox.find(x=>x.id===+d.krephx);if(i){i.img='';save();render()}return}
+ if(d.pindel){if(!confirm('Diesen Eintrag von der Pinnwand nehmen?'))return;S.pins=(S.pins||[]).filter(x=>x.id!==+d.pindel);save();toast('Abgenommen');return render()}
  if(d.start){try{localStorage.setItem('questlab_start',d.start)}catch(e){}sfx('tap');return render()}
  if(t.id==='bSnd'){try{localStorage.setItem('questlab_snd',sndOn()?'0':'1')}catch(e){}sndIc();if(sndOn())sfx('unlock');return}
  if(t.id==='mS'){S.mode='s';save();return render()}
