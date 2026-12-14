@@ -1493,7 +1493,7 @@ body.wrd-on{overflow:hidden}
 .ulbi{display:flex;gap:6px}.ulic{position:relative;font-size:30px;width:50px;height:50px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.3);filter:grayscale(.5)}.ulic i{position:absolute;right:-6px;bottom:-6px;font-size:16px;font-style:normal}
 .ulbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ulbt small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#ffd23f;font-weight:900}.ulbt>b{font-size:18px;color:#fff}.ulbt span{font-size:14px;color:#d7d3ff}
 .ulbar{display:block;height:8px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:4px}.ulbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff8fc8);border-radius:4px}
-#tut{position:fixed;inset:0;z-index:120;pointer-events:auto;cursor:default}
+#tut{position:fixed;inset:0;z-index:170;pointer-events:auto;cursor:default}
 .tutx,#tut.out,div.out>.tspot{}
 div.out:has(>.tspot){opacity:0;transition:opacity .2s}
 .tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(6,4,26,.68);transition:left .35s cubic-bezier(.2,.8,.3,1),top .35s cubic-bezier(.2,.8,.3,1),width .35s,height .35s;pointer-events:none}
@@ -3319,7 +3319,7 @@ function arDraw(){const el=$('#arena');if(!el||!AR)return;const m=me(),A=AR.me[A
  el.innerHTML=`<div class="arin"><div class="arhead"><b>${AR.L.ic} ${AR.L.n}</b><span class="chip">${AR.L.lv}</span><button class="btn sm" data-arquit="1">${AR.ph==='end'?'Schließen':'Aufgeben'}</button></div>
  <div class="arfield">${arBench(AR.foe,AR.f,'foe')}${arMonHtml(F,'foe')}${arMonHtml(A,'me')}${arBench(AR.me,AR.a,'me')}<div class="ardmg" id="ardmg"></div></div>
  <div class="arlog">${AR.log.slice(-2).map(x=>`<div>${x}</div>`).join('')}</div><div class="arpanel">${panel}</div></div>`;
- applyColors();const n=$('#arNum');if(n)n.focus()}
+ applyColors();const n=$('#arNum');if(n)n.focus();tutSoon()}
 function arPop(side,txt,cls){const f=$('#arm-'+side),d=$('#ardmg');if(!f||!d)return;f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');
  const r=f.getBoundingClientRect(),R=d.parentElement.getBoundingClientRect();d.className='ardmg show '+(cls||'');d.textContent=txt;d.style.left=(r.left-R.left+r.width*.62)+'px';d.style.top=(r.top-R.top+r.height*.35)+'px'}
 function arCheck(q,v){if(q.type==='mc')return +v===0;if(q.type==='tf')return (v==='t')===!!q.a;const x=parseFloat(String(v).trim().replace(',','.').replace('−','-'));return !isNaN(x)&&Math.abs(x-q.a)<.011}
@@ -3878,7 +3878,7 @@ function rdBody(m){const g=rdOf(m),R=g.run,st=rdStats(m),tl=rdTimeLeft(m);if(R&&
  <div class="ghloot">${opts.map(t=>t==='boss'?`<button class="ghli boss" data-rdroom="boss"><span class="rdbig">${RMON[R.boss].ic}</span><b>${RMON[R.boss].n}</b><small>Der Endgegner. Kündigt jeden 3. Zug einen Großangriff an.</small></button>`:`<button class="ghli" data-rdroom="${t}"><span class="rdbig">${RROOM[t].ic}</span><b>${RROOM[t].n}</b><small>${RROOM[t].d}</small></button>`).join('')}</div>
  ${hpb}<details class="rdmore" ${lvUp?'open':''}><summary>Deine Werte und Fähigkeit</summary>${rdSheet(m,st)}</details>${rdRules()}</div>`}
 let RDPH='';
-function rdDraw(){const el=$('#ghRoot');if(!el)return render();if(RDBUSY)return;el.innerHTML=rdBody(me());applyColors();const R=rdOf(me()).run,ph=R?R.ph:'';if(ph!==RDPH){RDPH=ph;const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.45)el.scrollIntoView({block:'start',behavior:rdFast()?'auto':'smooth'})}}
+function rdDraw(){const el=$('#ghRoot');if(!el)return render();if(RDBUSY)return;el.innerHTML=rdBody(me());applyColors();tutSoon();const R=rdOf(me()).run,ph=R?R.ph:'';if(ph!==RDPH){RDPH=ph;const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.45)el.scrollIntoView({block:'start',behavior:rdFast()?'auto':'smooth'})}}
 /* ---------- Geschichtenschmiede (Deutsch-Spiel) ---------- */
 const STW={fantasy:{n:'Fantasy',ic:'🐉',c:'#b46bff',d:'Magie, Drachen, alte Burgen'},real:{n:'Realität',ic:'🏙️',c:'#2ec4a6',d:'Alltag, Schule, Abenteuer um die Ecke'},scifi:{n:'Science-Fiction',ic:'🚀',c:'#38a8ff',d:'Weltraum, Roboter, Zukunft'}};
 const STK=[['ort','📍','Ort'],['beg','🐾','Begleiter'],['ding','🎁','Gegenstand'],['prob','⚠️','Problem'],['wend','🔀','Wendung']];
@@ -3992,7 +3992,7 @@ function stOk(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;const d=i.d,g=
  (S.lib=S.lib||[]).unshift({id,w:d.w,title:d.title,grp:i.grp,parts:d.parts.map(p=>({who:p.who||'',h:p.h,txt:p.txt})),cm,app:{},t:Date.now()});delete STG[id];
  if(!trySave()){toast('Gerätespeicher voll');return}toast('Bestätigt und in der Bibliothek');render()}
 function stNo(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;const cm=(($('#stcm-'+id)||{}).value||'').trim();S.inbox=S.inbox.filter(x=>x.id!==id);const u=S.users[i.who];if(u){const s=stoOf(u);s.fb={t:i.d.title,cm,d:i.d}}save();toast('Zur Überarbeitung zurückgegeben');render()}
-function stDraw(){const el=$('#stRoot');if(!el)return render();el.innerHTML=stBody(me());applyColors()}
+function stDraw(){const el=$('#stRoot');if(!el)return render();el.innerHTML=stBody(me());applyColors();tutSoon()}
 function stLive(m,f,v){const d=stoOf(m).d;if(!d)return;if(f==='hero'){d.hero=v;const b=document.querySelector('[data-stgo="cards"]');if(b)b.disabled=!(d.tr.length===3&&d.weak&&String(v).trim())}else if(f==='title')d.title=v;else if(f[0]==='p')d.parts[+f.slice(1)].txt=v;
  if(d.ph==='write'){const ck=stCheck(d);$('#stChk').innerHTML=stChkHtml(ck);$('#stPts').textContent=ck.pts+'/'+ck.max;$('#stWc').textContent=ck.wc+' Wörter';$('#stSend').disabled=!ck.ok}
  clearTimeout(stLive.t);stLive.t=setTimeout(save,600)}
@@ -4716,7 +4716,7 @@ function spMapCard(m,s,P){const here=P.k===s.at,cost=here?0:spFuel(m,s.at,P.k),l
 /* ---------- Space Trader: Steuerung ---------- */
 function spDraw(part){const el=$('#spRoot');if(!el)return render();const m=me();if(!m)return;
  if(part==='tab'&&$('#spTab')){$('#spTab').innerHTML=spTabHtml(m);const h=$('#spHud');if(h)h.outerHTML=spHud(m);document.querySelectorAll('#spRoot .sptabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===SPV.tab));return}
- el.innerHTML=spBody(m);SPV.arr=0;applyColors()}
+ el.innerHTML=spBody(m);SPV.arr=0;applyColors();tutSoon()}
 function spTop(){const r=$('#spRoot');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}
 function spFloat(t,el){const h=el||$('#spCrN')||$('#spRoot');if(!h)return;const r=h.getBoundingClientRect(),d=document.createElement('div');d.className='spfloat';d.textContent=t;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+window.scrollY)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1600);const c=$('#spHud .spst.cr');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
 function spOv(h,cls){const o=document.createElement('div');o.className='spov '+(cls||'');o.innerHTML=`<div class="spovc">${h}</div>`;document.body.appendChild(o);return o}
@@ -4872,6 +4872,29 @@ const TUTS={
  goal:[{el:'.box.goal',t:'Das Klassenziel: Schafft es alle zusammen!'}],
  road:[{el:'.pg>.box.sec',t:'Hier siehst du alle Ränge und Belohnungen deiner Klasse.'}],
  podium:[{el:'.podbox',t:'Die Besten der Woche. Wähle ein Fach.'}]};
+/* Spiel-Tutorials: starten beim ersten Mal, sobald der passende Spiel-Bildschirm zu sehen ist */
+const TUTW=[
+ ['g_rd0','spiele',()=>S.game==='mathe'&&!!$('#ghRoot [data-rdstart]')],
+ ['g_rdmap','spiele',()=>S.game==='mathe'&&!!$('#ghRoot [data-rdroom]')],
+ ['g_rdfight','spiele',()=>S.game==='mathe'&&!!$('#ghRoot .rdacts')&&!RDBUSY],
+ ['g_st0','spiele',()=>S.game==='deutsch'&&!!$('#stRoot [data-stnew]')],
+ ['g_stw','spiele',()=>S.game==='deutsch'&&!!$('#stRoot .stwrite')],
+ ['g_sp','spiele',()=>S.game==='englisch'&&!!$('#spRoot .spland')&&!$('.spov')],
+ ['g_lab0','spiele',()=>S.game==='nut'&&!!$('#labRoot .lnode')],
+ ['g_labp','spiele',()=>S.game==='nut'&&!!$('#labRoot .ldcap')],
+ ['g_ar','',()=>!!$('#arena [data-ara]')]];
+Object.assign(TUTS,{
+ g_rd0:[{el:'#ghRoot .rdfig',t:'Das ist deine Figur im Kampf-Look.'},{el:'#ghRoot .rdattr',t:'Deine Werte. Mit jedem Level wirst du stärker.'},{el:'#ghRoot .rdab',t:'Deine Fähigkeit: ein Spezial-Angriff. Er kostet Energie ⚡.',opt:1},{el:'#ghRoot .rdtorch',t:'Die Fackel zeigt, wie lange du heute spielen kannst.',opt:1},{el:'#ghRoot [data-rdstart]',t:'Tippe auf Abenteuer starten!',tap:1}],
+ g_rdmap:[{el:'#ghRoot .ghsteps',t:'Dein Weg durch den Dungeon. Ganz am Ende wartet der Endgegner 👑.'},{el:'#ghRoot .ghloot',t:'Wähle einen Gang. Jeder Raum ist anders.'},{el:'#ghRoot .rdhp',t:'Deine Lebenspunkte. Pass gut auf sie auf!'}],
+ g_rdfight:[{el:'#ghRoot .rdmon .ghint',t:'Hier kündigt das Monster an, was es vorhat. Rechne mit!'},{el:'#ghRoot [data-rda="atk"]',t:'Angreifen: Waffe + Wert + Würfel.'},{el:'#ghRoot [data-rda="def"]',t:'Verteidigen: +4 Rüstung und +1 Energie ⚡.'},{el:'#ghRoot .rdep',t:'Energie ⚡ sammelst du für deine Fähigkeit.'},{el:'#ghRoot [data-rda="ab"]',t:'Genug ⚡? Dann setzt du hier deine Fähigkeit ein.'},{el:'#ghRoot .rdinv',t:'Tränke und Bomben: einer pro Runde, kostet keinen Zug.'},{el:'#rdCalc',t:'Hier siehst du jede Rechnung Schritt für Schritt.'},{el:'#ghRoot [data-rda="atk"]',t:'Los! Tippe auf Angreifen und dann auf ein Monster.',tap:1}],
+ g_st0:[{el:'#stRoot [data-stnew="solo"]',t:'Schreib eine Geschichte. Deine Figur ist die Heldin oder der Held.'},{el:'#stRoot [data-stnew="grp"]',t:'Oder schreibt zusammen: reihum auf einem Tablet.'},{el:'#stRoot [class^="stleg"]',t:'Zeigt deine Figur eine Stärke, wird sie hier zum Legenden-Merkmal.',opt:1}],
+ g_stw:[{el:'#stRoot .stside',t:'Deine Karten: Diese Dinge müssen in die Geschichte.'},{el:'#stChk',t:'Die Checkliste füllt sich, während du schreibst.'},{el:'#stP0',t:'Schreib hier, Abschnitt für Abschnitt.'},{el:'#stSend',t:'Fertig? Dann schickst du sie an die Lehrkraft.'}],
+ g_sp:[{el:'#spRoot .sploc',t:'Hier bist du gelandet.'},{el:'#spRoot .sptabs',t:'Markt, Aufträge, Verhandeln: Hier wählst du.'},{el:'#spRoot .spgoods',t:'Kauf, was hier billig ist ⬇. Verkauf, was gesucht ist 🔥.',opt:1},{el:'#spRoot .spfuel',t:'Ohne Treibstoff kein Flug! Tank rechtzeitig.',opt:1},{el:'#spRoot .sptabs [data-v="orders"]',t:'Aufträge der Aliens auf Englisch. Lies genau!'},{el:'#spRoot [data-sp="map"]',t:'Mit der Sternkarte fliegst du los.'}],
+ g_lab0:[{el:'#labRoot .lact.main',t:'Hier startest du deinen nächsten Auftrag.'},{el:'#labRoot .lnode',t:'Jeder Punkt ist ein Auftrag. 🔒 öffnet sich nach und nach.'},{el:'#labRoot [data-lab="album"]',t:'Jedes neue Element kommt ins Periodensystem.'},{el:'#labRoot [data-lab="free"]',t:'Im freien Labor baust du, was du willst.'}],
+ g_labp:[{el:'#labRoot .ldcap.ldp',t:'Tippe ein Proton an oder zieh es auf das Atom. Es fliegt in den Kern.'},{el:'#labRoot .ldcap.lde',t:'Elektronen fliegen in die Hülle.'},{el:'#labRoot .ldminus',t:'Eins zu viel? Mit − nimmst du es wieder weg.'},{el:'#labRoot [data-lab="check"]',t:'Fertig gebaut? Dann tippe auf Analysieren.'},{el:'#labRoot [data-lab="hint"]',t:'Du kommst nicht weiter? Hol dir einen Tipp.'}],
+ g_ar:[{el:'#arena .arhint',t:'Hier steht, ob dein Element stark oder schwach ist.'},{el:'#arena [data-ara="0"]',t:'Sicherer Angriff.'},{el:'#arena [data-ara="1"]',t:'Starker Angriff: mehr Schaden. Darunter steht, wie schwer die Aufgabe ist.'},{el:'#arena [data-arsw]',t:'Wechseln: Ein anderer Begleiter kämpft. Das kostet deinen Zug.'},{el:'#arena .arfield',t:'Löst du die Aufgabe richtig, gibt es einen Volltreffer!'}]});
+const tutGW=()=>{const m=me();return TUTW.filter(([k,t,w])=>(!t||t===S.tab)&&w())};
+let tutSm=0;function tutSoon(){clearTimeout(tutSm);tutSm=setTimeout(tutAuto,500)}
 function tutEl(sel){if(!sel)return null;for(const e of document.querySelectorAll(sel)){if(e.closest('.segoff')||e.closest('#tut'))continue;const r=e.getBoundingClientRect();if(r.width>4&&r.height>4)return e}return null}
 /* Tutorial starten. lead=1: erst zum Bereich führen (nach dem Freischalten) */
 function tutGo(k,lead,q){const m=me();if(!m||!TUTS[k])return;let st=[];
@@ -4879,14 +4902,15 @@ function tutGo(k,lead,q){const m=me();if(!m||!TUTS[k])return;let st=[];
   if(sec&&k!=='bp')st.push({el:`.subtabs [data-tab="${k}"]`,t:`Und jetzt auf ${nm}!`,tap:1,skip:()=>S.tab===k,wait:1})}
  st=st.concat(TUTS[k].map(x=>({...x})));st[st.length-1].last=1;TUT={k,st,i:0,m,q:q||[]};m.tut=m.tut||{};m.tut[k]=1;save();tutDraw(1)}
 function tutAuto(){const m=me();if(!m||S.mode!=='s'||S.tutOff||TESTM||TUT||celOpen||document.querySelector('.cel,.bfx,.ulnew')||!$('#ov').hidden||($('#wrd')&&!$('#wrd').hidden))return;
- m.tut=m.tut||{};const k=S.tab;if(!TUTS[k]||m.tut[k]||!ulHas(m,k))return;
+ m.tut=m.tut||{};const gw=tutGW();if(gw.length){const u=gw.find(x=>!m.tut[x[0]]);if(u)tutGo(u[0],0);return}if(S.tab==='spiele'&&S.game||$('#arena'))return;
+ const k=S.tab;if(!TUTS[k]||m.tut[k]||!ulHas(m,k))return;
  /* Kinder, die schon viel gespielt haben, bekommen nur kurze Hinweise beim ersten Besuch: trotzdem anzeigen, Überspringen ist immer möglich */
  tutGo(k,0)}
 function tutEnd(done){const el=$('#tut'),nq=done&&TUT&&TUT.q.length?TUT.q:null;if(el){el.id='';el.classList.add('out');el.style.pointerEvents='none';setTimeout(()=>el.remove(),220)}if(TUT&&done)sfx('right');TUT=null;
  if(nq){setTimeout(()=>tutGo(nq[0],1,nq.slice(1)),450);return}cancelAnimationFrame(tutRaf);setTimeout(()=>{ulCheck();tutAuto()},400)}
 let tutRaf=0;
 function tutDraw(first){const T=TUT;if(!T)return;let s=T.st[T.i];
- while(s&&s.skip&&s.skip()){T.i++;s=T.st[T.i]}
+ while(s&&(s.skip&&s.skip()||s.opt&&!tutEl(s.el))){T.i++;s=T.st[T.i]}
  if(!s)return tutEnd(1);
  let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';el.innerHTML=`<div class="tspot"></div><div class="tring"></div><svg class="tarr" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 76 L6 46 H20 V4 H40 V46 H54Z" fill="#ffd23f" stroke="#2a1400" stroke-width="4" stroke-linejoin="round"/><path d="M24 10 V48" stroke="#fff6b0" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg><div class="tbub" role="dialog" aria-live="polite"></div>`;document.body.appendChild(el);
   el.addEventListener('click',tutClick,true)}
@@ -5746,7 +5770,7 @@ document.addEventListener('click',e=>{
  if(d.tab){if(m&&S.mode==='s'&&!ulHas(m,d.tab)){const u=UNLM[d.tab];return toast('🔒 '+u[3]+': noch '+(u[1]-qnOf(m))+' Quests')}S.tab=d.tab;save();return render()}
  if(d.seclock&&m){const s=SECS.find(x=>x[0]===d.seclock),nx=s[3].map(t=>UNLM[t[0]]).filter(Boolean).sort((a,b)=>a[1]-b[1])[0];sfx('miss');t.classList.remove('lkshake');void t.offsetWidth;t.classList.add('lkshake');
   return toast(nx?`🔒 ${s[2]}: noch ${nx[1]-qnOf(m)} ${nx[1]-qnOf(m)>1?'Quests':'Quest'} bis ${nx[3]}`:'🔒 Noch gesperrt')}
- if(d.tutp){tutGo(d.tutp,0);return}
+ if(d.tutp){const gw=tutGW();tutGo(gw.length?gw[0][0]:d.tutp,0);return}
  if(d.seg!=null&&t.closest('.segbar')){segGo(+d.seg);return}
  if(d.sec){const s=SECS.find(x=>x[0]===d.sec);if(!s)return;const ts=s[3].map(x=>x[0]).filter(k=>!(k==='podium'&&S.podOff)&&ulHas(m,k));if(!ts.length)return;const last=(S.secT||{})[d.sec];S.tab=secOf(S.tab)===s?ts[0]:(ts.includes(last)?last:ts[0]);sfx('tap');save();return render()}
  if(m&&bkClick(t,d,m))return;
