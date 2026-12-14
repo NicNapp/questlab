@@ -262,6 +262,41 @@ body.rdbusy #ghRoot button{pointer-events:none}body.rdbusy .rdacts,body.rdbusy .
 .ghprice .rdpr{display:block;font-weight:600;color:#fff;opacity:.9;margin-top:4px;line-height:1.45}.ghprice .rdpr b{color:#ffd84a}
 .ghroom .rdcl{animation:none}
 .rdsk .rdab{padding:12px;border-radius:14px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.55)}.rdsk .rdab>p{font-size:15px}
+/* ---------- App-Navigation: Kopfleiste, Bereichs-Leiste unten, Unterreiter ---------- */
+body{padding-bottom:104px}
+.hud{position:sticky;top:6px;z-index:30;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(18,14,40,.82)!important;gap:8px}
+.hud .hl{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left}
+.hav{position:relative;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.25),rgba(124,92,255,.35));border:2px solid var(--gold);box-shadow:0 0 14px rgba(255,216,74,.35)}
+.hav .mfig{position:absolute;left:50%;top:4%;height:330%;width:auto;max-width:none;transform:translateX(-50%)}
+.hav svg.mfig{height:330%}
+.hav .hlv{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;font-size:12px;filter:none;border:0}
+.hud .hl{overflow:visible}.hud .hl .hav{overflow:hidden}
+.hlt{display:flex;flex-direction:column;min-width:0;gap:2px}.hlt b{font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}.hlt small{color:var(--xp);font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.hxp{display:block;width:120px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}.hxp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fff3a8)}
+.bpbtn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:14px;border:2px solid #9fe7ff;background:linear-gradient(135deg,#1d6fd8,#7c5cff 60%,#c86bff);color:#fff;cursor:pointer;font:inherit;box-shadow:0 0 18px rgba(124,180,255,.45);overflow:hidden;min-height:48px}
+.bpbtn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 60%);transform:translateX(-120%);animation:bpshine 3.5s ease-in-out infinite}
+@keyframes bpshine{60%,100%{transform:translateX(120%)}}
+.bpbtn .bpi{font-size:24px}.bpbtn .bpt{display:flex;flex-direction:column;line-height:1.1;text-align:left}.bpbtn .bpt b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:14px;letter-spacing:.02em}.bpbtn .bpt small{font-weight:800;font-size:12px;opacity:.95}
+.bpbtn i.mb{display:block;width:84px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:2px}.bpbtn i.mb i{display:block;height:100%;background:#fff}
+.bpbtn.on{border-color:var(--gold)}.bpbtn .dot{position:absolute;top:4px;right:4px}
+.hout{padding:4px 12px;font-size:18px}
+.sechead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 14px}
+.sect{margin:0;font-size:26px;display:flex;align-items:center;gap:10px}.sect span{font-size:28px}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--edge);scrollbar-width:none;max-width:100%}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:none;border:0;border-radius:12px;padding:9px 16px;font:800 15px inherit;font-family:inherit;color:var(--mute);background:transparent;cursor:pointer;min-height:44px;transition:background .2s,color .2s,transform .1s;white-space:nowrap}
+.subtabs button:hover{color:#fff;background:rgba(255,255,255,.08)}.subtabs button:active{transform:scale(.96)}
+.subtabs button.on{background:var(--gold);color:#2a1600;box-shadow:0 4px 14px rgba(255,216,74,.35)}
+.pg.enter{animation:pgin .35s ease-out}@keyframes pgin{from{opacity:0;transform:translateY(14px)}}
+.dock{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:6px;border-radius:24px;background:rgba(16,12,36,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.55),0 0 0 1px rgba(124,92,255,.25);width:min(560px,calc(100% - 16px))}
+.dock button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;border:0;border-radius:18px;background:transparent;color:var(--mute);font:inherit;cursor:pointer;min-height:58px;transition:background .25s,color .25s}
+.dock .di{font-size:24px;line-height:1;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.dock small{font-weight:800;font-size:12px}
+.dock button.on{color:#2a1600;background:var(--gold);box-shadow:0 4px 18px rgba(255,216,74,.45)}
+.dock button.on .di{transform:translateY(-3px) scale(1.15)}
+.dock button:not(.on):hover{color:#fff;background:rgba(255,255,255,.08)}.dock button:active .di{transform:scale(.85)}
+.dock .dot{position:absolute;top:6px;right:calc(50% - 18px)}
+@media(max-width:640px){.hud{padding:8px 10px}.hlt small,.hxp{display:none}.hlt b{max-width:96px;font-size:15px}.bpbtn .bpt b{font-size:12px}.bpbtn i.mb{width:60px}.bpbtn{padding:5px 10px 5px 6px}.hpill{padding:3px 8px 3px 4px;min-height:36px}.hpill svg,.hpill .coin{width:22px;height:22px}.sect{font-size:21px}.sechead{margin:12px 0 10px}}
+@media(max-width:400px){.hud .hpill[title="Begleiter-Eier"]{display:none}.hlt{display:none}}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -840,6 +875,47 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .kidnav{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.kidnav select{flex:1 1 160px}.kidnav .btn{padding:8px 16px;flex:none}
 
 @media(prefers-reduced-motion:reduce){.stcomp,.cstage .cmp,.eggc .egg,.aura::before,.aura i,.celrays,.hegg,.stage.lgd .fig,.bfxboss{animation:none!important}}
+
+/* NAV-FIX */
+.hud{flex-wrap:nowrap!important}
+.hud .hl{flex:1 1 auto;min-width:0}
+nav.dock button.on{color:#2a1600!important;background:var(--gold)!important}
+nav.dock button.on small{color:#2a1600!important}
+@media(max-width:640px){
+ header{padding:8px 0;gap:8px;flex-wrap:nowrap}
+ header .logo{font-size:18px;white-space:nowrap}
+ header .sw button{white-space:nowrap}
+ .bpbtn .bpt b{white-space:nowrap}
+ header .logo::before{font-size:14px}
+ header .sw{padding:2px;gap:2px}
+ header .sw button{padding:4px 7px;min-height:34px;font-size:12px}
+ header .sndb{min-width:36px;min-height:36px;font-size:15px}
+ .filt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding-bottom:2px}
+ .filt::-webkit-scrollbar{display:none}
+ .filt button{flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:13px}
+ .grid:has(> article.qc),.grid.shopg{grid-template-columns:1fr 1fr!important;gap:10px}
+ article.qc,article.sc{padding:12px!important}
+ article.qc h3,article.sc h3{font-size:15px;margin:6px 0 4px}
+ article.qc p,article.sc p{display:none}
+ article.qc .diff,article.qc .chip,article.sc .chip{font-size:11px;padding:2px 6px}
+ article.qc .row .chip:nth-child(3),article.sc>.chip{display:none}
+ article.qc .btn,article.sc .btn{min-height:38px;padding:6px 12px;font-size:14px}
+ .qgh{font-size:18px;margin:14px 0 8px}
+ .ggrid{grid-template-columns:1fr 1fr!important;gap:8px}
+ .gcard{grid-template-columns:1fr!important;text-align:center;justify-items:center;padding:8px!important}
+ .gcard .gpic{width:52px;height:52px}
+ .gcard .gtx b{font-size:14px}.gcard .gtx small{font-size:11px}
+ .gcard .gact{grid-column:1!important;width:100%}.gcard .gact .btn{width:100%;min-height:36px;font-size:13px;padding:4px 6px}
+ .box.sec>p.muted{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ article.sc .thumb{height:90px!important}
+ article.sc .row{flex-wrap:wrap;gap:6px}
+}
+.segbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding-bottom:2px}
+.segbar::-webkit-scrollbar{display:none}
+.segbar button{flex:0 0 auto;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:14px;min-height:38px;cursor:pointer}
+.segbar button.on{background:linear-gradient(180deg,#9fefff,#3ee8ff);color:#0b1640;border-color:transparent}
+.shopcat .grid{padding-bottom:10px}
+.segoff{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2369,7 +2445,7 @@ function qBoard(){const m=me(),fs=S.filt&&S.filt!=='Alle'?S.filt:'NuT',fd=S.fd||
  const list=S.quests.filter(q=>!q.mini&&(fs==='Alle Fächer'||(fs==='Eigene'?q.id[0]==='u':q.s===fs&&q.id[0]!=='u'))&&(fd==='Alle'||q.d===fd)&&(fl==='Alle'||q.len===fl));
  const groups={};list.forEach(q=>{const g=q.th?TOP[q.th].n:q.id[0]==='u'?'Eigene Quests':'Team';(groups[g]=groups[g]||[]).push(q)});
  const card=q=>{const dn=q.id in m.done,pend=S.inbox.some(i=>i.kind==='review'&&i.qid===q.id&&i.who===m.tag),ty=[...new Set(q.steps.map(s=>TYN[s.type]))];
-  return `<article class="box q ${dn?'done':''}"><div class="row"><span class="diff ${q.d}">${DN[q.d]}</span><span class="chip">${esc(q.s)}</span><span class="chip">${q.len==='lang'?'lang':q.len==='mittel'?'mittel':'kurz'}</span></div>
+  return `<article class="box q qc ${dn?'done':''}"><div class="row"><span class="diff ${q.d}">${DN[q.d]}</span><span class="chip">${esc(q.s)}</span><span class="chip">${q.len==='lang'?'lang':q.len==='mittel'?'mittel':'kurz'}</span></div>
   <h3>${esc(q.t)}</h3><p>${esc(q.st||'')}</p><p style="font-size:13px"><b>${LENL(q)}</b><br>${ty.join(' · ')}</p>
   <div class="row" style="justify-content:space-between;margin-top:auto"><b>+${calcXp(q,1)} XP</b><span class="row" style="gap:6px">${q.ch&&WMAP[q.ch]?`<button class="btn w" data-wgo="${q.ch}:${q.d}" title="Nachlesen">📖</button>`:''}${pend?'<span class="chip">Wird geprüft</span>':dn?`<button class="btn w" data-q="${q.id}" data-pr="1">Üben</button>`:`<button class="btn" data-q="${q.id}">Starten</button>`}</span></div></article>`};
  return `<div class="filt">${subs.map(s=>`<button data-filt="${esc(s)}" class="${fs===s?'on':''}">${esc(s)}</button>`).join('')}</div>
@@ -3319,6 +3395,27 @@ function timeBox(u,self){if(!u)return '';const L=tmDays(u,7),wk=L.reduce((a,x)=>
  <div class="tmchart" role="img" aria-label="Minuten pro Tag, letzte 7 Tage">${L.map(x=>`<div><span style="height:${Math.round(x.s/mx*100)}%" title="${tmFmt(x.s)}"></span><small>${WD2[x.d.getDay()]}</small><em>${Math.round(x.s/60)}</em></div>`).join('')}</div>
  ${ar.length?`<p style="margin:10px 0 4px"><b>Heute nach Bereichen</b></p><div class="tmareas">${ar.map(([a,s])=>`<span class="chip">${TMAREA[a]||a}: ${tmFmt(s)}</span>`).join('')}</div>`:''}${tmWeekBox(u,self)}</section>`}
 
+/* Navigation: 5 Bereiche (untere Leiste) mit Unterreitern; der Battle Pass hat einen eigenen Knopf oben */
+const SECS=[['schule','🏫','Schule',[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['wissen','📖','Wissen']]],
+ ['games','🎮','Games',[['spiele','🎲','Spiele'],['arena','🛡️','Arena']]],
+ ['sammeln','🎒','Sammeln',[['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel']]],
+ ['klasse','🏆','Klasse',[['boss','🐉','Wochen-Boss'],['goal','🎯','Klassenziel'],['road','🛤️','Klassenweg'],['podium','🥇','Siegertreppchen']]],
+ ['ich','🙂','Ich',[['me','🧑','Profil'],['stats','📊','Statistik']]]];
+const SEGT={gear:0,wardrobe:0,stats:0,comp:0,titles:0,shop:0,bp:1,boss:1};
+function segPage(){const t=S.tab,k=SEGT[t],pg=document.querySelector('section.pg');if(k==null||!pg)return;const segs=[];
+ [...pg.children].forEach((e,i)=>{if(i<k)return;const hd=e.matches('h2')?e:e.querySelector('h2');let l=hd?hd.textContent.replace(/\s*\d+\s*\/\s*\d+.*$/,'').replace(/\bBeta\b/,'').replace(/:.*$/,'').replace(/^[^A-Za-zÄÖÜäöü0-9]+/,'').trim():'';
+  if(l.length>24)l=l.slice(0,22)+'…';if(l||!segs.length)segs.push({l:l||'Übersicht',els:[e]});else segs[segs.length-1].els.push(e)});
+ if(segs.length<2)return;S.seg=S.seg||{};let c=S.seg[t]|0;if(c>=segs.length)c=0;
+ const bar=document.createElement('div');bar.className='segbar';bar.setAttribute('role','tablist');
+ bar.innerHTML=segs.map((s,i)=>`<button role="tab" data-seg="${i}" aria-selected="${i===c}" class="${i===c?'on':''}">${esc(s.l)}</button>`).join('');
+ pg.insertBefore(bar,segs[0].els[0]);segs.forEach((s,i)=>s.els.forEach(e=>e.classList.toggle('segoff',i!==c)));pg._segs=segs}
+function segGo(i){const pg=document.querySelector('section.pg');if(!pg||!pg._segs||!pg._segs[i])return;S.seg=S.seg||{};S.seg[S.tab]=i;save();
+ pg._segs.forEach((s,j)=>s.els.forEach(e=>e.classList.toggle('segoff',j!==i)));
+ pg.querySelectorAll('.segbar button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+ const bar=pg.querySelector('.segbar'),bt=bar.children[i];bt.scrollIntoView({block:'nearest',inline:'center'});
+ if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'});if(S.tab==='stats'&&typeof drawWk==='function')drawWk();sfx('tap')}
+const secOf=t=>SECS.find(s=>s[3].some(x=>x[0]===t));
+let RLAST='';
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(!gateOk()){$('#mS').parentElement.style.visibility='hidden';return gateScreen()}
@@ -3328,16 +3425,11 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['spiele','🎲','Spiele'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
+ const subs=SECS.map(x=>[x[0],x[1],x[2],x[3].filter(t=>!(t[0]==='podium'&&S.podOff))]);
+ const TF={me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
- $('#app').innerHTML=`
- <div class="box hud"><div class="hl"><span class="hlv" title="Level">${L.l}</span><div><b>${esc(m.tag)}</b><small>${esc(m.title)}</small></div></div>
-  <span class="hpill" title="Münzen">${coinSVG()}<b>${m.coins}</b></span>
-  <button class="hpill" data-tab="comp" title="Begleiter-Eier">${eggArt('n','egg')}<b>${eggs}</b>${eggs?'<span class="dot"></span>':''}</button>
-  <button class="hpill" data-tab="bp" title="Battle Pass">❄️ <b>Stufe ${bp.tier}</b><i class="mb"><i style="width:${bpInto}%"></i></i>${misOpen?'<span class="dot"></span>':''}</button></div>
- <section class="hero">
+ const heroH=` <section class="hero">
   <div class="box stage ${m.fr?'f-'+m.fr:''} ${ws===3&&!bkOn(m)?'lgd':''}">${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<span class="tag">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div>
   <div class="box who">
    <div class="row"><span class="ttl">${esc(m.title)}</span>${boost?'<span class="boost">Helfer-Boost: +25 % XP heute</span>':''}</div>
@@ -3351,13 +3443,25 @@ function render(){
    <small class="muted">${R<10?`Nächster Rang: „${c.rk[R]}“ · Belohnung: ${rankCards(m,m.cls,R+1).map(x=>x.n).join(', ')}`:'Klasse gemeistert! Du kannst jetzt in der Garderobe eine neue Klasse wählen.'}</small></div>
    ${ms.length?`<div class="trs" title="Meister-Trophäen">${ms.map(k=>trophyArt(k,'tro')).join('')}</div>`:''}
    <div class="stats"><div class="stat"><b>${m.coins}</b><small>Münzen</small></div><div class="stat"><b>${Object.keys(m.done).length}</b><small>Quests</small></div><div class="stat"><b>${m.helps}</b><small>Hilfen</small></div></div>
-   <div class="row"><button class="btn p" id="bHelp">Ich habe geholfen</button><button class="btn w" id="bOut">Abmelden</button></div>
+   <div class="row"><button class="btn p" id="bHelp">Ich habe geholfen</button></div>
   </div>
- </section>
+ </section>`;
+ const cs=secOf(S.tab),cur=cs&&subs.find(x=>x[0]===cs[0]);if(cs){S.secT=S.secT||{};S.secT[cs[0]]=S.tab}
+ const mini=bkOn(m)?bkFig(m,'mfig'):figure(m.cls,m.fig,ws,'mfig',look(m)),chg=S.tab!==RLAST;
+ const dots={sammeln:eggs>0,klasse:false};
+ $('#app').innerHTML=`
+ <div class="box hud"><button class="hl" data-tab="me" title="Dein Profil"><span class="hav">${mini}<span class="hlv" title="Level">${L.l}</span></span><span class="hlt"><b>${esc(m.tag)}</b><small>${esc(m.title)}</small><i class="hxp" title="${L.r} / ${L.n} XP"><i style="width:${L.r/L.n*100}%"></i></i></span></button>
+  <span class="hpill" title="Münzen">${coinSVG()}<b>${m.coins}</b></span>
+  <button class="hpill" data-tab="comp" title="Begleiter-Eier">${eggArt('n','egg')}<b>${eggs}</b>${eggs?'<span class="dot"></span>':''}</button>
+  <button class="bpbtn ${S.tab==='bp'?'on':''}" data-tab="bp" title="Battle Pass"><span class="bpi">❄️</span><span class="bpt"><b>Battle Pass</b><small>Stufe ${bp.tier}</small><i class="mb"><i style="width:${bpInto}%"></i></i></span>${misOpen?'<span class="dot"></span>':''}</button>
+  <button class="hpill hout" id="bOut" title="Abmelden" aria-label="Abmelden">⏻</button></div>
  ${S.event&&S.event.day===today()?`<div class="evb">Event heute: ${EVN[S.event.k]}</div>`:''}
- <nav class="tabs">${tabs.map(([k,i,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${i}</span> ${n}${(k==='bp'&&misOpen)||(k==='comp'&&eggs)?' <span class="dot" style="display:inline-block"></span>':''}</button>`).join('')}</nav>
- <section>${TF[S.tab]()}</section>`;
+ ${cur?`<div class="sechead"><h2 class="sect"><span>${cur[1]}</span>${cur[2]}</h2>${cur[3].length>1?`<nav class="subtabs" role="tablist">${cur[3].map(([k,i,n])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${i}</span> ${n}</button>`).join('')}</nav>`:''}</div>`:''}
+ <section class="pg ${chg?'enter':''}">${TF[S.tab]()}</section>
+ <nav class="dock" aria-label="Bereiche">${subs.map(([k,i,n])=>`<button data-sec="${k}" class="${cs&&cs[0]===k?'on':''}" aria-label="${n}"><span class="di">${i}</span><small>${n}</small>${dots[k]?'<span class="dot"></span>':''}</button>`).join('')}</nav>`;
+ if(chg){RLAST=S.tab;scrollTo(0,0)}
  if(m.gen)$('#app').innerHTML=G($('#app').innerHTML,m.gen);
+ segPage();
  applyColors();sndIc();celCheck();if(S.tab==='stats')drawWk();
  const nx=document.querySelector('.bpc.next');if(nx)nx.parentElement.scrollLeft=Math.max(0,nx.offsetLeft-nx.parentElement.offsetLeft-24);
 }
@@ -3464,10 +3568,11 @@ function shop(){
  const m=me();
  const card=it=>{const own=m.owned.includes(it.id)||(it.k==='bg'&&it.v===CL[m.cls].bg),on=(it.k==='bg'&&(m.bg||CL[m.cls].bg)===it.v)||(it.k==='fr'&&m.fr===it.v)||(it.k==='col'&&m.col===it.id)||(it.k==='hair'&&m.hc===it.id)||(it.k==='fx'&&m.fx===it.v)||(it.k==='afx'&&m.afx===it.v),pend=S.inbox.filter(i=>i.kind==='reward'&&i.item===it.id&&i.who===m.tag).length;
   const pic=it.k==='bg'?`<div class="thumb">${scene(it.v,0)}</div>`:it.k==='fr'?`<div class="thumb" style="${it.v==='gold'?'border:6px solid #ffd23f':'border:6px solid transparent;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(90deg,#ff3d7f,#ffd23f,#38d9ff,#18b86e) border-box'}"></div>`:it.k==='col'?`<div class="thumb" style="background:${it.dark?'#1b1b24':`hsl(${it.h} 80% 50%)`}"></div>`:it.k==='hair'?`<div class="thumb" style="background:${grad(HAIR.find(h=>h.id===it.id))}"></div>`:it.k==='fx'||it.k==='afx'?`<div class="thumb" style="display:grid;place-items:center;font-size:54px;background:radial-gradient(circle,rgba(255,216,74,.3),transparent 70%)">${(it.k==='fx'?FXS:AFX)[it.v].ic}</div>`:'';
-  return `<article class="box q">${pic}<span class="chip" style="align-self:flex-start">${it.k==='real'?'Echte Belohnung':'Kosmetik'}</span><h3>${it.n}</h3>
+  return `<article class="box q sc">${pic}<span class="chip" style="align-self:flex-start">${it.k==='real'?'Echte Belohnung':'Kosmetik'}</span><h3>${it.n}</h3>
   <p>${it.k==='real'?'Wird von der Lehrkraft eingelöst':(it.k==='col'?'Färbt die Kleidung deiner Figur, auf allen Stufen':it.k==='hair'?'Färbt die Haare deiner Figur, auf allen Stufen':it.k==='fx'?'Erscheint bei jedem Aufstieg':it.k==='afx'?'Erscheint bei richtigen Antworten':'Für deine Charakter-Bühne')}${pend?` · ${pend} offen`:''}</p>
   <div class="row" style="justify-content:space-between;margin-top:auto"><b>${own&&it.k!=='real'?'Freigeschaltet':it.p+' Münzen'}</b>${it.k!=='real'&&own?`<button class="btn ${on?'':'w'}" data-wear="${it.id}">${on?'Aktiv':'Benutzen'}</button>`:`<button class="btn" data-buy="${it.id}" ${m.coins<it.p?'disabled':''}>Kaufen</button>`}</div></article>`};
- return `<div class="grid">${SHOP.map(card).join('')}</div>`;
+ const SC=[['Hintergründe',['bg']],['Farben & Haare',['col','hair']],['Effekte & Rahmen',['fx','afx','fr']],['Echte Belohnungen',['real']]];
+ return SC.map(([n,ks])=>{const L=SHOP.filter(it=>ks.includes(it.k));return L.length?`<div class="shopcat"><h2 class="qgh">${n}</h2><div class="grid shopg">${L.map(card).join('')}</div></div>`:''}).join('');
 }
 function titles(){
  const m=me();
@@ -3949,12 +4054,14 @@ document.addEventListener('click',e=>{
   mig(S.users[tag]);S.cur=tag;S.reg=0;S.tab='quests';draft=null;save();toast('Willkommen, '+tag+'!');return render()}
  if(t.id==='bOut'){S.cur=null;save();return render()}
  if(d.tab){S.tab=d.tab;save();return render()}
+ if(d.seg!=null&&t.closest('.segbar')){segGo(+d.seg);return}
+ if(d.sec){const s=SECS.find(x=>x[0]===d.sec);if(!s)return;const ts=s[3].map(x=>x[0]).filter(k=>!(k==='podium'&&S.podOff)),last=(S.secT||{})[d.sec];S.tab=secOf(S.tab)===s?ts[0]:(ts.includes(last)?last:ts[0]);sfx('tap');save();return render()}
  if(m&&bkClick(t,d,m))return;
  if(m&&S.mode==='s'){
   if(d.road){S.roadK=d.road;return render()}
   if(d.wch){S.wch=d.wch;S.wlv=null;return render()}
   if(d.wlv){S.wlv=d.wlv;return render()}
-  if(d.wgo){const [c,l]=d.wgo.split(':');S.tab='wissen';S.wch=c;S.wlv=l;render();return document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}
+  if(d.wgo){const [c,l]=d.wgo.split(':');S.tab='wissen';S.wch=c;S.wlv=l;render();return (document.querySelector('.sechead')||document.body).scrollIntoView({behavior:'smooth'})}
   if(d.read){m.read=m.read||{};if(!m.read[d.read]){m.read[d.read]=1;evAdd(m,'read');const p=bpAdd(m,10);sfx('unlock');save();toast('+'+p+' Pass-Punkte');render()}return}
   if(d.fd){S.fd=d.fd;return render()}
   if(d.fx){if(fxOwn(m,'fx',d.fx)){m.fx=d.fx;sfx('tap');save();render()}return}
