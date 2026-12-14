@@ -194,6 +194,16 @@ body.notes-on .md{max-height:calc(56vh - 20px)}
 .tmchart.wk>div.cur span{opacity:.55;background:repeating-linear-gradient(45deg,#38d9ff,#38d9ff 4px,#b46bff 4px,#b46bff 8px)}.tmchart.wk em{font-style:normal;font-size:11px;opacity:.85}
 .tr-up{background:rgba(255,138,61,.18)!important;color:#ffb27a!important}.tr-down{background:rgba(46,229,157,.15)!important;color:#7df0c0!important}.tr-eq{background:rgba(56,217,255,.14)!important;color:#9ee9ff!important}.tr-flag{background:rgba(255,79,163,.2)!important;color:#ff9ccc!important}
 .tmspark{display:inline-flex;align-items:flex-end;gap:2px;height:24px}.tmspark i{display:block;width:6px;background:#38d9ff;border-radius:2px}.tmspark i.cur{opacity:.5}
+.stcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.stcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}.stcard small{opacity:.8}.stcard b{line-height:1.3}
+.stwrite{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.stwrite textarea{width:100%;font-size:17px;line-height:1.55}.stside{position:sticky;top:10px;background:rgba(255,255,255,.04);border-radius:14px;padding:12px}.stside h3{margin:12px 0 6px;font-size:16px}.stside h3:first-child{margin-top:0}.stside .stcards{grid-template-columns:1fr}.stside .stcard{padding:6px 8px}
+@media(max-width:820px){.stwrite{grid-template-columns:1fr}.stside{position:static}}
+.stchk{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;font-size:14px}.stchk li{opacity:.75}.stchk li.ok{opacity:1}.stchk small{opacity:.7;margin-left:4px}
+.sthelp{margin-top:8px;font-size:14px}.sthelp summary{cursor:pointer;font-weight:700}.sthelp p{margin:6px 0 0;line-height:1.5}
+.stherow{display:grid;grid-template-columns:200px 1fr;gap:16px}.stherow .rdfig{height:260px}@media(max-width:640px){.stherow{grid-template-columns:1fr}.stherow .rdfig{height:200px}}
+.stleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.stleg>div{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;opacity:.6}.stleg>div.on{opacity:1;border-style:solid;border-color:#ffd84a;background:rgba(255,216,74,.08)}.stleg span{font-size:22px}.stleg em{font-style:normal;font-size:12px;opacity:.75}
+.stlib{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.stbook{border-left:6px solid var(--kc);background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.stbook b{font-size:17px}
+.stread p{line-height:1.6;margin:4px 0 12px}.ststars{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.ststars>div{display:flex;align-items:center;gap:2px}.ststars span{margin-right:6px;font-weight:700}.stst{background:none;border:0;font-size:24px;color:rgba(255,255,255,.25);cursor:pointer;padding:0 2px}.stst.on{color:#ffd84a}
+.sttr{margin:10px 0}.stw b{font-size:18px}.rdleg{margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,216,74,.06);border:1px solid rgba(255,216,74,.25)}.rdleg .kpick{margin:6px 0}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -1548,6 +1558,7 @@ const MIS=[
  {id:'w16',per:'w',ic:'👥',n:'Schließe eine Team-Quest ab',g:1,pts:80,f:m=>qPer(m,'w',q=>q.s==='Team').length},
  {id:'w18',per:'w',ic:'🎨',n:'Schafft eine Kreativ-Aufgabe in der Gruppe (Sport, Kunst oder Musik)',g:1,pts:100,f:m=>evN(m,'kre','w')},
  {id:'w19',per:'w',ic:'👹',n:'Besiege einen Endgegner im Random Dungeon',g:1,pts:100,f:m=>evN(m,'gobw','w')},
+ {id:'w20',per:'w',ic:'✍️',n:'Schreibe eine Geschichte in der Geschichtenschmiede (von der Lehrkraft bestätigt)',g:1,pts:100,f:m=>evN(m,'story','w')},
  {id:'w17',per:'w',ic:'📚',n:'Lies 3 Wissen-Texte',g:3,pts:60,f:m=>evN(m,'read','w')}];
 const MISN={d:4,w:7};
 /* Auswahl: gleich für die ganze Klasse, wechselt täglich bzw. montags; einmal gezogen bleibt sie stehen */
@@ -2723,20 +2734,20 @@ function rdOf(m){const g=m.rd=m.rd||{lv:1,xp:0,pts:0,ad:{},sk:[],day:'',dr:0,win
 function rdStats(m){const g=rdOf(m),C=RDC[g.cls],R=g.run,ru=(R&&R.runes)||[],cnt=k=>ru.filter(x=>x===k).length;
  const wid=(m.gw||{}).hand&&GB[m.gw.hand]&&GB[m.gw.hand].id,aid=(m.gw||{}).armor&&GB[m.gw.armor]&&GB[m.gw.armor].id,bid=(m.gw||{}).back&&GB[m.gw.back]&&GB[m.gw.back].id;
  const back=bid&&RDB[bid]?{id:bid,g:GM[bid],k:RDB[bid][0],v:RDB[bid][1],d:RDB[bid][2]}:null;
- const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});
+ const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});const LG=rdLeg(m);[['klug','in'],['geschickt','ge'],['entschlossen','st'],['freundlich','ch']].forEach(([x,k])=>{if(LG[x])a[k]+=LG[x]});
  let w;if(wid&&RDW[wid]){const G=GM[wid],r=RRAR[G.r];w={id:wid,n:G.n,ic:G.ic,atk:2+r,die:6+2*r,typ:RDW[wid][0],el:RDW[wid][1]}}else{const ty=Object.keys(RWT).sort((x,y)=>C.a[RWT[y].a]-C.a[RWT[x].a])[0];w={n:'Übungswaffe',ic:'🪵',atk:2,die:6,typ:ty,el:'erde'}}
  const er=['feuer','wasser','erde','luft'].filter(k=>cnt(k));if(er.length)w.el=ru.filter(k=>GEL[k]).slice(-1)[0];
  if(R&&R.el)w.el=R.el;w.atk+=2*cnt('atk')+((R&&R.wb)||0);w.attr=RWT[w.typ].a;w.av=a[w.attr];
  let ar;const gh=Math.floor(a.ge/2);
  if(aid&&RDA[aid]){const G=GM[aid],t=RDA[aid],base=2+RRAR[G.r]+RARMV[t]-1,heavy=RARMV[t]>RARMV[C.ar],gb=t==='leicht'?gh:t==='mittel'?Math.min(2,gh):0,b2=heavy?Math.floor(base/2):base;
   ar={id:aid,n:G.n,ic:G.ic,typ:t,base,heavy,b2,gb,rus:b2+gb}}else ar={n:'Alltagskleidung',ic:'👕',typ:'leicht',base:0,b2:0,gb:gh,rus:gh,heavy:false};
- const rus=ar.rus+(back&&back.k==='rus'?back.v:0)+2*cnt('rus');
- const hp=20+a.au*3+(g.lv-1)*4+(g.sk.includes('zaeh')?20:0)+10*cnt('hp');
- return {g,C,a,w,ar,back,rus,hp,cha:Math.min(40,Math.max(0,(a.ch-2)*5)+(g.sk.includes('feilschen')?15:0))}}
+ const rus=ar.rus+(back&&back.k==='rus'?back.v:0)+2*cnt('rus')+(LG.mutig&&R&&R.f&&R.f.type!=='kampf'?LG.mutig:0);
+ const hp=20+a.au*3+(g.lv-1)*4+(g.sk.includes('zaeh')?20:0)+10*cnt('hp')+4*(LG.ausdauernd||0);
+ return {g,C,a,w,ar,back,rus,hp,cha:Math.min(40,Math.max(0,(a.ch-2)*5)+(g.sk.includes('feilschen')?15:0))+5*(LG.witzig||0),LG,potp:40+5*(LG.hilfsbereit||0),goldm:1+.1*(LG.neugierig||0),breath:15+5*(LG.gelassen||0)}}
 /* ---------- Abenteuer erzeugen ---------- */
 function rdGenMap(){const n=7,map=[];for(let i=0;i<n;i++){const w={kampf:4,ereignis:2,schatz:1.2,haendler:i>0?1:0,rast:i>=2?1.2:0,elite:i>=2?1.6:0},k=i===0?2:2+rnd(2),o=new Set();let tr=0;while(o.size<k&&tr++<40)o.add(wpick(w));map.push([...o])}return map}
 function rdStart(m){const g=rdOf(m);if(rdTimeLeft(m)<=0)return toast('Die Fackel ist für heute erloschen');const st=rdStats(m);
- g.run={step:0,gold:10,pot:2,runes:[],hp:st.hp,map:rdGenMap(),boss:pickR(g.lv>=5?['koenig','kspinne','drache']:['koenig','kspinne']),ph:'map',xp:0,msg:'Die Fackel flackert. Vor dir teilt sich der Gang. Wohin gehst du?',ph2:0};g.runs++;
+ g.run={step:0,gold:10,pot:2+(rdLeg(m).kreativ?(rdLeg(m).kreativ<3?1:2):0),runes:[],hp:st.hp,map:rdGenMap(),boss:pickR(g.lv>=5?['koenig','kspinne','drache']:['koenig','kspinne']),ph:'map',xp:0,msg:'Die Fackel flackert. Vor dir teilt sich der Gang. Wohin gehst du?',ph2:0};g.runs++;
  const rs=rdStats(m);g.run.hp=rs.hp;save();sfx('whoosh');rdDraw()}
 function rdMon(t,lv){const b=RMON[t],k=lv-1;return {t,n:b.n,ic:b.ic,el:b.el,hp:Math.round(b.hp*(1+.18*k)),mx:Math.round(b.hp*(1+.18*k)),rus:b.rus+Math.floor(k/3),atk:b.atk+Math.floor(k/2),xp:Math.round(b.xp*(1+.1*k)),g:b.g+k,boss:b.boss,elite:b.elite,heal:b.heal,charge:b.charge,shield:b.shield,ps:0}}
 function rdFight(m,type){const g=rdOf(m),R=g.run,lv=g.lv;let l;
@@ -2765,7 +2776,7 @@ function rdAct(m,a,t){const g=rdOf(m),R=g.run,f=R.f,st=rdStats(m),L=[],me=`🧑 
  const tg=()=>E&&E.hp>0?E:rdAl(f.en)[0];
  if(a==='atk'){rdApply(m,tg(),rdHit(m,st,tg(),{el:f.elc}),me,L)}
  else if(a==='def'){f.def=g.sk.includes('eisen')?8:4;L.push(`🛡️ Du verteidigst dich: +${f.def} Rüstung in dieser Runde`)}
- else if(a==='pot'){if(R.pot<=0)return toast('Keine Tränke mehr');R.pot--;const v=Math.floor(st.hp*40/100),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);L.push(`🧪 Heiltrank: 40 % von ${st.hp} = ${v} · ${b} → ${R.hp}`)}
+ else if(a==='pot'){if(R.pot<=0)return toast('Keine Tränke mehr');R.pot--;const v=Math.floor(st.hp*st.potp/100),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);L.push(`🧪 Heiltrank: ${st.potp} % von ${st.hp} = ${v} · ${b} → ${R.hp}`)}
  else{if(f.used[a])return toast('Diese Fähigkeit hast du in diesem Kampf schon benutzt');if(a==='meteor'&&R.meteor)return toast('Meteor gibt es nur einmal pro Abenteuer');f.used[a]=1;const C=st.C,cls=g.cls;
   if(a==='sp'){const n=C.sp.n;
    if(cls==='fussball'){const d1=rdRoll(st,st.w.die),d2=rdRoll(st,st.w.die);rdApply(m,tg(),rdHit(m,st,tg(),{d:d1+d2,el:f.elc}),`⚽ ${n} (🎲${d1} + 🎲${d2})`,L)}
@@ -2803,11 +2814,11 @@ function rdAct(m,a,t){const g=rdOf(m),R=g.run,f=R.f,st=rdStats(m),L=[],me=`🧑 
  f.log=L;if(R.hp<=0)return rdEnd(m,0);if(!rdAl(f.en).length)return rdWin(m);
  rdRound(m);save();sfx('hit');rdDraw()}
 function rdGainXp(m,x){const g=rdOf(m),out=[];g.xp+=x;while(g.lv<RMAXL&&g.xp>=RDXP(g.lv)){g.xp-=RDXP(g.lv);g.lv++;g.pts++;out.push(g.lv)}return out}
-function rdWin(m){const g=rdOf(m),R=g.run,f=R.f,go=Math.round(f.en.reduce((a,E)=>a+E.g,0)*(rdStats(m).back&&rdStats(m).back.k==='gold'?1.25:1)),xp=f.en.reduce((a,E)=>a+E.xp,0);R.gold+=go;R.xp+=xp;const up=rdGainXp(m,xp);sfx('fanfare');
+function rdWin(m){const g=rdOf(m),R=g.run,f=R.f,go=Math.round(f.en.reduce((a,E)=>a+E.g,0)*(rdStats(m).back&&rdStats(m).back.k==='gold'?1.25:1)*rdStats(m).goldm),xp=f.en.reduce((a,E)=>a+E.xp,0);R.gold+=go;R.xp+=xp;const up=rdGainXp(m,xp);sfx('fanfare');
  if(up.length){R.hp+=4*up.length;celQ(m,{k:'level',kick:'Random Dungeon',big:'Level '+g.lv,sub:'Neuer Attributpunkt'+(RSK.some(s=>up.includes(s.lv))?' und eine neue Fähigkeit':''),rw:[]})}
  if(f.type==='boss')return rdEnd(m,1);
- const mh=rdStats(m).hp,hb=R.hp,he=Math.floor(mh*15/100);R.hp=Math.min(mh,R.hp+he);
- R.last=f.log;if(!f.ns)R.step++;R.f=null;R.msg=`Sieg! +${go} Gold, +${xp} Erfahrung.${up.length?' <b>Level-Aufstieg auf '+g.lv+'!</b>':''} Verschnaufpause: 15 % von ${mh} = +${he} Lebenspunkte (${hb} → ${R.hp}).`;
+ const mh=rdStats(m).hp,bp=rdStats(m).breath,hb=R.hp,he=Math.floor(mh*bp/100);R.hp=Math.min(mh,R.hp+he);
+ R.last=f.log;if(!f.ns)R.step++;R.f=null;R.msg=`Sieg! +${go} Gold, +${xp} Erfahrung.${up.length?' <b>Level-Aufstieg auf '+g.lv+'!</b>':''} Verschnaufpause: ${bp} % von ${mh} = +${he} Lebenspunkte (${hb} → ${R.hp}).`;
  if(f.type==='elite'){R.ph='loot';R.loot=rdTreasure(m,1)}else R.ph='map';save();rdDraw();setTimeout(celCheck,300)}
 function rdEnd(m,win){const g=rdOf(m),R=g.run;R.ph='end';R.win=win;R.rw=null;evAdd(m,'gob');
  if(win){g.wins++;evAdd(m,'gobw')}g.best=Math.max(g.best,R.step+(win?1:0));
@@ -2863,7 +2874,7 @@ function rdSheet(m,st){const g=st.g,lvl=g.lv,C=CL[g.cls],sk=g.sk.map(id=>RSKM[id
  <div>${st.ar.ic} <b>${esc(st.ar.n)}</b> <small>${RARMN[st.ar.typ]}: 🛡️ ${st.ar.heavy?`${st.ar.base} : 2 = ${st.ar.b2} (zu schwer für deine Klasse!)`:st.ar.b2}${st.ar.gb?` + ${st.ar.gb} (halbes Geschick)`:''}</small></div>
  ${st.back?`<div>${st.back.g.ic} <b>${esc(st.back.g.n)}</b> <small>${esc(st.back.d)}</small></div>`:'<div class="muted"><small>Kein Rücken-Teil angelegt</small></div>'}
  <div class="rdsum">❤️ ${st.hp} Lebenspunkte · 🛡️ ${st.rus} Rüstung · Deine Klasse trägt bis zu: ${RARMN[st.C.ar]}</div></div>
- <div class="rdsk"><b>Spezialfähigkeit:</b> ${esc(st.C.sp.n)} <small>${esc(st.C.sp.d)}</small>${sk.map(s=>`<br><b>${esc(s.n)}:</b> <small>${esc(s.d)}</small>`).join('')}</div></div></div>`}
+ ${rdLegHtml(m)}<div class="rdsk"><b>Spezialfähigkeit:</b> ${esc(st.C.sp.n)} <small>${esc(st.C.sp.d)}</small>${sk.map(s=>`<br><b>${esc(s.n)}:</b> <small>${esc(s.d)}</small>`).join('')}</div></div></div>`}
 function rdSkillPick(g){const due=RSK.find(s=>s.lv<=g.lv&&!s.o.some(o=>g.sk.includes(o.id)));if(!due)return '';
  return `<div class="rdpick"><h3>🌟 Neue Fähigkeit (Level ${due.lv}): Wähle eine</h3><div class="ghloot">${due.o.map(o=>`<button class="ghli" data-rdsk="${o.id}"><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('')}</div></div>`}
 const rdRules=()=>`<details class="ghrules"><summary>📜 Regeln und Element-Kreis</summary><p><b>Dein Schaden</b> = (Waffe + Attribut + Würfel − Rüstung des Monsters) × Element. Abgerundet, mindestens 1.<br><b>Schaden der Monster</b> = ihr Angriff − deine Rüstung, mindestens 0.<br><b>Element:</b> stark = × 2, schwach = × ½. <b>Verteidigen:</b> +4 Rüstung für eine Runde.</p>
@@ -2897,9 +2908,132 @@ function rdBody(m){const g=rdOf(m),R=g.run,st=rdStats(m),tl=rdTimeLeft(m);
  <div class="ghloot">${opts.map(t=>t==='boss'?`<button class="ghli boss" data-rdroom="boss"><b>${RMON[R.boss].ic} ${RMON[R.boss].n}</b><small>Der Endgegner. Kündigt jeden 3. Zug einen Großangriff an.</small></button>`:`<button class="ghli" data-rdroom="${t}"><b>${RROOM[t].ic} ${RROOM[t].n}</b><small>${RROOM[t].d}</small></button>`).join('')}</div>
  ${hpb}<details class="rdmore" ${g.pts||rdSkillPick(g)?'open':''}><summary>Deine Werte</summary>${rdSheet(m,st)}${rdSkillPick(g)}</details>${rdRules()}</div>`}
 function rdDraw(){const el=$('#ghRoot');if(!el)return render();el.innerHTML=rdBody(me());applyColors()}
+/* ---------- Geschichtenschmiede (Deutsch-Spiel) ---------- */
+const STW={fantasy:{n:'Fantasy',ic:'🐉',c:'#b46bff',d:'Magie, Drachen, alte Burgen'},real:{n:'Realität',ic:'🏙️',c:'#2ec4a6',d:'Alltag, Schule, Abenteuer um die Ecke'},scifi:{n:'Science-Fiction',ic:'🚀',c:'#38a8ff',d:'Weltraum, Roboter, Zukunft'}};
+const STK=[['ort','📍','Ort'],['beg','🐾','Begleiter'],['ding','🎁','Gegenstand'],['prob','⚠️','Problem'],['wend','🔀','Wendung']];
+/* Karte: [Text, Suchwörter (Wortanfänge, klein)] */
+const STC={
+ fantasy:{ort:[['eine verlassene Zwergenmine',['mine']],['ein Turm aus Glas',['turm']],['der Nebelwald',['nebel','wald']],['ein schwimmender Marktplatz',['markt']],['eine Höhle im Drachengebirge',['höhle','gebirge']],['eine Burgruine am See',['burg','ruine']]],
+  beg:[['ein sprechender Rabe',['rabe']],['ein kleiner Feuerdrache',['drache','drach']],['ein vergesslicher Zauberer',['zauber']],['eine Waldelfe',['elfe']],['ein mürrischer Zwerg',['zwerg']],['eine Katze mit Flügeln',['katze','kater']]],
+  ding:[['ein zerbrochener Kompass',['kompass']],['eine Karte, die sich verändert',['karte']],['ein Trank des Vergessens',['trank']],['ein singender Schlüssel',['schlüssel']],['ein Spiegel, der lügt',['spiegel']],['eine Laterne voller Glühwürmchen',['laterne','glühwürm']]],
+  prob:[['Der Ausgang stürzt ein.',['ausgang','stürz','einsturz']],['Ein Fluch macht alle müde.',['fluch','verflucht']],['Das Dorf hat kein Wasser mehr.',['wasser','dorf']],['Ein Riese versperrt die Brücke.',['riese','brücke']],['Der Zauberstab wurde gestohlen.',['zauberstab','gestohl','dieb']],['Ein magischer Sturm zieht auf.',['sturm']]],
+  wend:[['Der Begleiter hat die ganze Zeit gelogen.',['gelog','lüge','log ']],['Der Bösewicht braucht selbst Hilfe.',['bösewicht','hilfe']],['Ein alter Feind hilft plötzlich.',['feind']],['Hinter einer Wand liegt ein geheimer Gang.',['geheim','gang']],['Aus dem Schatz schlüpft ein Wesen.',['schlüpf','wesen']],['Plötzlich taucht ein Zwilling auf.',['zwilling']]]},
+ real:{ort:[['eine Klassenfahrt in die Berge',['klassenfahrt','berg']],['ein Bahnhof bei Nacht',['bahnhof','gleis']],['der Zoo in der Großstadt',['zoo']],['ein verlassenes Freibad',['freibad','schwimmbad']],['der Bauernhof der Großeltern',['bauernhof','hof']],['ein riesiges Einkaufszentrum',['einkaufszentrum','laden']]],
+  beg:[['ein entlaufener Hund',['hund']],['eine neue Mitschülerin',['mitschüler','neue']],['ein schrulliger Nachbar',['nachbar']],['der kleine Bruder',['bruder']],['eine freundliche Busfahrerin',['busfahrer']],['ein frecher Papagei',['papagei']]],
+  ding:[['ein altes Tagebuch',['tagebuch']],['ein Fahrrad mit Platten',['fahrrad','platten','rad']],['ein Handy mit 1 % Akku',['handy','akku']],['ein Geldbeutel ohne Namen',['geldbeutel','portemonnaie','geldbörse']],['ein Fußball mit Unterschrift',['fußball','ball','unterschrift']],['ein fremder Schlüsselbund',['schlüssel']]],
+  prob:[['Der letzte Bus ist weg.',['bus']],['Zwei Freunde haben Streit.',['streit']],['Ein Gewitter auf dem Rückweg.',['gewitter','blitz','donner']],['Ein Tier ist verletzt.',['verletz']],['Die Generalprobe geht schief.',['probe','auftritt']],['Etwas Wertvolles ist verschwunden.',['verschwund','weg']]],
+  wend:[['Eine alte Zeitung verrät ein Geheimnis.',['zeitung','geheimnis']],['Der Hund gehört jemand Berühmtem.',['berühmt']],['Ein Missverständnis klärt sich auf.',['missverständnis','verwechsel']],['Plan B klappt besser als Plan A.',['plan']],['Ein Fremder hilft.',['fremd']],['Ein Brief taucht auf.',['brief']]]},
+ scifi:{ort:[['eine Raumstation am Jupiter',['raumstation','station','jupiter']],['eine Stadt unter Wasser',['unterwasser','wasser','stadt']],['eine Roboterfabrik',['fabrik']],['die Mars-Kolonie',['mars','kolonie']],['der Frachtraum eines Raumschiffs',['frachtraum','raumschiff']],['eine Stadt im Jahr 2300',['2300','zukunft']]],
+  beg:[['ein Putzroboter mit Gefühlen',['roboter','putzrob']],['ein Alien-Kind',['alien']],['ein Hologramm-Lehrer',['hologramm']],['eine Weltraum-Katze',['katze','kater']],['eine Androidin',['android']],['eine schwebende Drohne',['drohne']]],
+  ding:[['eine Uhr, die die Zeit anhält',['uhr','zeit']],['ein Übersetzer-Chip',['chip','übersetz']],['ein Laserseil',['seil','laser']],['eine Sternkarte',['sternkarte','karte']],['ein Energiekristall',['kristall','energie']],['ein Teleporter-Knopf',['teleport','knopf']]],
+  prob:[['Der Sauerstoff wird knapp.',['sauerstoff','luft']],['Der Bordcomputer spielt verrückt.',['computer','bordcomp']],['Ein Meteoritenschauer kommt.',['meteor']],['Die Funkverbindung ist tot.',['funk','verbindung']],['Ein Virus legt alle Roboter lahm.',['virus']],['Die Schwerkraft fällt aus.',['schwerkraft','schweb']]],
+  wend:[['Die Aliens wollen nur spielen.',['spiel']],['Das Signal kommt von der Erde.',['signal','erde']],['Der Roboter ist ein verkleideter Mensch.',['verkleid','mensch']],['Eine Zeitreise ändert alles.',['zeitreise','zukunft','vergangenheit']],['Ein Klon taucht auf.',['klon']],['Die Mission war nur ein Test.',['test']]]}};
+/* Stärken = spätere Legenden-Merkmale. Stufe I/II/III ab 1/3/6-mal von der Lehrkraft als „gezeigt“ bestätigt */
+const STR={mutig:{ic:'🦁',n:'mutig',e:l=>`+${l} Rüstung in Elite- und Endgegner-Kämpfen`},klug:{ic:'🧠',n:'klug',e:l=>`+${l} Intelligenz`},geschickt:{ic:'🎯',n:'geschickt',e:l=>`+${l} Geschick`},
+ entschlossen:{ic:'💪',n:'entschlossen',e:l=>`+${l} Stärke`},freundlich:{ic:'💬',n:'freundlich',e:l=>`+${l} Charisma`},witzig:{ic:'😄',n:'witzig',e:l=>`+${5*l} % Rabatt beim Händler`},
+ hilfsbereit:{ic:'🤝',n:'hilfsbereit',e:l=>`Heiltränke heilen ${40+5*l} % statt 40 %`},ausdauernd:{ic:'🏃',n:'ausdauernd',e:l=>`+${4*l} Lebenspunkte`},neugierig:{ic:'🔍',n:'neugierig',e:l=>`+${10*l} % Gold aus Kämpfen`},
+ gelassen:{ic:'🍃',n:'gelassen',e:l=>`Verschnaufpause heilt ${15+5*l} % statt 15 %`},kreativ:{ic:'🎨',n:'kreativ',e:l=>`+${l<3?1:2} Heiltrank zum Start`}};
+const STWEAK=['ungeduldig','ängstlich im Dunkeln','tollpatschig','vergesslich','stur','schüchtern','schnell wütend','angeberisch'];
+const STHELP=[['Satzanfänge','Plötzlich · Auf einmal · Kurz darauf · In diesem Moment · Zögernd · Ohne lange zu überlegen · Währenddessen · Am nächsten Morgen · Erleichtert · Völlig außer Atem'],
+ ['Wortfeld „sagen“','flüsterte · rief · murmelte · schrie · stotterte · fragte · antwortete · erklärte · jubelte · seufzte · brummte · zischte · flehte · lachte'],
+ ['Spannung','Mein Herz klopfte · wie erstarrt · ein leises Knacken · mit zitternden Händen · Totenstille · im letzten Moment · ein Schatten huschte · hielt den Atem an'],
+ ['Stärken zeigen','Nicht: „Sie war mutig.“ Besser: „Ohne zu zögern sprang sie als Erste über den Graben.“ Zeige die Stärke durch eine Tat!']];
+const STWF=['flüster','rief','murmel','schrie','stotter','fragte','antwort','erklärt','jubel','seufz','brumm','zisch','fleh','lachte','plötzlich','auf einmal','herz klopf','erstarrt','knack','zitter','stille','im letzten moment','schatten','atem'];
+const STLEN=[150,300];const legLv=c=>c>=6?3:c>=3?2:c>=1?1:0;const legSlots=g=>g.lv>=15?5:g.lv>=8?4:3;
+function stoOf(m){return m.story=m.story||{d:null,n:0,leg:{}}}
+const stWords=s=>(String(s||'').match(/[A-Za-zÄÖÜäöüß0-9]+/g)||[]).length;
+const stHas=(txt,k)=>{const t=' '+String(txt).toLowerCase().replace(/[^a-zäöüß0-9 ]+/g,' ')+' ';return k.some(w=>t.includes(' '+w))};
+function stCards(d){return STK.map(([k])=>STC[d.w][k][d.c[k]])}
+function stCheck(d){const txt=d.parts.map(p=>p.txt).join('\n'),wc=stWords(txt),n=d.parts.length,cards=stCards(d),cu=cards.filter(c=>stHas(txt+' '+d.title,c[1])).length;
+ const sent=txt.split(/[.!?…]+[\s"“”»«']*/).map(s=>s.replace(/^[\s„"»«‚'–-]+/,'').trim()).filter(s=>s.length>2),fw=sent.map(s=>(s.split(/\s+/)[0]||'').toLowerCase()),dist=new Set(fw).size,dann=fw.filter(w=>w==='dann'||w==='und').length;
+ const low=txt.toLowerCase(),wf=STWF.filter(w=>low.includes(w)).length,names=(d.mode==='grp'?d.grp:[d.hero]).filter(Boolean),nm=names.every(x=>low.includes(String(x).toLowerCase()));
+ const minPart=d.mode==='grp'?30:20,max=d.mode==='grp'?STLEN[1]+50*(n-2):STLEN[1];
+ const C=[{k:'len',ok:wc>=STLEN[0]&&wc<=max+30,t:`Länge ${STLEN[0]}–${max} Wörter (jetzt ${wc})`,p:10},{k:'parts',ok:d.parts.every(p=>stWords(p.txt)>=minPart),t:d.mode==='grp'?`Jeder Abschnitt hat mindestens ${minPart} Wörter`:`Einleitung, Hauptteil und Schluss sind geschrieben`,p:10},
+  {k:'cards',ok:cu===5,t:`Alle 5 Karten kommen vor (${cu} von 5)`,p:2*cu,max:10},{k:'name',ok:nm&&names.length>0,t:d.mode==='grp'?'Alle Figuren kommen mit Namen vor':`Der Name deiner Figur (${esc(d.hero||'?')}) kommt vor`,p:10},
+  {k:'rede',ok:/[„"»«‚“]/.test(txt),t:'Es gibt wörtliche Rede („…“)',p:10},{k:'anf',ok:sent.length>=5&&dist/sent.length>=.7&&dann<=2,t:'Abwechslungsreiche Satzanfänge (nicht ständig „Dann …“)',p:10},
+  {k:'wf',ok:wf>=3,t:`Mindestens 3 Wörter aus den Schreibhilfen (${wf})`,p:10},{k:'title',ok:String(d.title||'').trim().length>=3,t:'Die Geschichte hat einen Titel',p:10}];
+ C.forEach(c=>{if(c.k!=='cards')c.p=c.ok?c.p:0});return {C,wc,pts:C.reduce((a,c)=>a+c.p,0),max:80,ok:wc>=STLEN[0]&&d.parts.every(p=>stWords(p.txt)>=10)}}
+function stNew(m,mode){const s=stoOf(m);s.d={mode,ph:mode==='grp'?'grp':'world',grp:mode==='grp'?[m.tag]:[m.tag],hero:m.tag,tr:[],weak:'',trs:{},w:'',c:{},jk:1,title:'',parts:[]};save();stDraw()}
+function stDeal(d){d.c={};STK.forEach(([k])=>d.c[k]=rnd(STC[d.w][k].length))}
+function stParts(d){const n=d.mode==='grp'?d.grp.length:3;d.parts=d.mode==='grp'?d.grp.map((t,i)=>({who:t,h:i===0?'Einleitung':i===n-1?'Schluss':'Hauptteil',txt:''})):[{h:'Einleitung',txt:''},{h:'Hauptteil (mit Höhepunkt)',txt:''},{h:'Schluss',txt:''}]}
+function stCardHtml(d,j){return `<div class="stcards">${STK.map(([k,ic,n])=>{const c=STC[d.w][k][d.c[k]];return `<div class="stcard"><small>${ic} ${n}</small><b>${esc(c[0])}</b>${j&&d.jk?`<button class="btn w sm" data-stjk="${k}">🃏 Joker</button>`:''}</div>`}).join('')}</div>`}
+function stBody(m){const s=stoOf(m),d=s.d,me0=m.tag;
+ const head=`<div class="ghhead"><b>✍️ Geschichtenschmiede</b><span style="flex:1"></span>${d?'<button class="btn w sm" data-stx="1">Entwurf verwerfen</button>':''}</div>`;
+ if(!d){const mine=(S.inbox||[]).filter(i=>i.kind==='story'&&i.grp.includes(me0)),lib=S.lib||[],own=lib.filter(x=>x.grp.includes(me0));
+  return head+`<p class="muted" style="margin-top:0">Erfinde Geschichten mit deiner eigenen Figur als Held:in. Zeigt deine Figur in der Geschichte ihre Stärken, wird jede bestätigte Stärke zu einem <b>Legenden-Merkmal</b>. Davon kannst du im Random Dungeon bis zu ${legSlots(rdOf(m))} ausrüsten.</p>
+  ${s.fb?`<div class="rdnote">💬 Die Lehrkraft hat deine Geschichte „${esc(s.fb.t)}“ zurückgegeben: ${esc(s.fb.cm||'Bitte überarbeite sie noch einmal.')} <button class="btn sm p" data-stfb="1">Weiter bearbeiten</button></div>`:''}
+  <div class="row" style="gap:10px;margin:10px 0"><button class="btn p" data-stnew="solo">Neue Geschichte (allein)</button><button class="btn w" data-stnew="grp">Kettengeschichte (Gruppe, 2–4 Kinder)</button></div>
+  ${mine.length?`<p>${mine.map(i=>`<span class="chip">⏳ „${esc(i.d.title)}“ wartet auf die Lehrkraft</span>`).join(' ')}</p>`:''}
+  <h3 style="margin:16px 0 6px">Meine Legenden-Merkmale</h3>${stLegGrid(m)}
+  <h3 style="margin:18px 0 6px">📚 Bibliothek der Klasse (${lib.length})</h3>${stLib(lib,m,0)}`}
+ if(d.ph==='grp'){const others=everyone().filter(x=>x.tag!==me0);
+  return head+`<div class="ghroom"><h2>👥 Wer schreibt mit?</h2><p class="muted" style="margin-top:0">Ihr schreibt reihum auf <b>diesem</b> Tablet. Jedes Kind schreibt einen Abschnitt. Wähle 1 bis 3 weitere Kinder.</p>
+  <div class="kpick">${others.map(x=>{const on=d.grp.includes(x.tag);return `<button class="btn ${on?'g':'w'} sm" data-stmem="${esc(x.tag)}" aria-pressed="${on}">${on?'✓ ':''}${esc(x.tag)}</button>`}).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn p" data-stgo="world" ${d.grp.length<2?'disabled':''}>Weiter (${d.grp.length} Kinder)</button></div></div>`}
+ if(d.ph==='world')return head+`<div class="ghroom"><h2>🌍 Wähle eure Welt</h2><div class="ghloot">${Object.entries(STW).map(([k,w])=>`<button class="ghli stw" style="--kc:${w.c}" data-stw="${k}"><b>${w.ic} ${w.n}</b><small>${w.d}</small></button>`).join('')}</div></div>`;
+ if(d.ph==='hero'){const W=STW[d.w];
+  if(d.mode==='grp')return head+`<div class="ghroom"><h2>${W.ic} Eure Figuren</h2><p class="muted" style="margin-top:0">Jedes Kind spielt seine eigene Figur und wählt <b>eine Stärke</b>, die die Figur in der Geschichte durch eine Tat zeigen soll.</p>
+   ${d.grp.map(t=>`<div class="sttr"><b>${esc(t)}</b><div class="kpick">${Object.entries(STR).map(([k,x])=>`<button class="btn sm ${d.trs[t]===k?'g':'w'}" data-sttr2="${esc(t)}|${k}">${x.ic} ${x.n}</button>`).join('')}</div></div>`).join('')}
+   <div class="row" style="margin-top:12px"><button class="btn p" data-stgo="cards" ${d.grp.every(t=>d.trs[t])?'':'disabled'}>Karten ziehen</button></div></div>`;
+  return head+`<div class="ghroom stherow"><div class="rdfig">${heroFig(m,'fig')}</div><div><h2>${W.ic} Deine Heldin, dein Held</h2>
+   <label for="stHero">Name deiner Figur in der Geschichte</label><input id="stHero" data-stin="hero" maxlength="24" value="${esc(d.hero)}">
+   <p style="margin:12px 0 6px"><b>Wähle 3 Stärken</b> <span class="muted">(${d.tr.length}/3)</span></p><div class="kpick">${Object.entries(STR).map(([k,x])=>{const on=d.tr.includes(k);return `<button class="btn sm ${on?'g':'w'}" data-sttr="${k}" aria-pressed="${on}">${x.ic} ${x.n}</button>`}).join('')}</div>
+   <p style="margin:12px 0 6px"><b>Und 1 Schwäche</b> <span class="muted">(macht die Geschichte spannender)</span></p><div class="kpick">${STWEAK.map(w=>`<button class="btn sm ${d.weak===w?'g':'w'}" data-stwk="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+   <div class="row" style="margin-top:14px"><button class="btn p" data-stgo="cards" ${d.tr.length===3&&d.weak&&String(d.hero).trim()?'':'disabled'}>Karten ziehen</button></div></div></div>`}
+ if(d.ph==='cards')return head+`<div class="ghroom"><h2>🃏 Deine Story-Karten</h2><p class="muted" style="margin-top:0">Diese 5 Dinge müssen in deiner Geschichte vorkommen. Mit dem Joker darfst du <b>eine</b> Karte neu ziehen.</p>${stCardHtml(d,1)}
+  <div class="row" style="margin-top:12px"><button class="btn p" data-stgo="write">Losschreiben</button></div></div>`;
+ /* Schreiben */
+ const ck=stCheck(d),W=STW[d.w],trTxt=d.mode==='grp'?d.grp.map(t=>`${esc(t)}: ${STR[d.trs[t]].ic} ${STR[d.trs[t]].n}`).join(' · '):`${esc(d.hero)}: ${d.tr.map(k=>STR[k].ic+' '+STR[k].n).join(', ')} · Schwäche: ${esc(d.weak)}`;
+ return head+`<div class="stwrite"><div class="stmain"><span class="chip" style="background:${W.c};color:#fff;border:0">${W.ic} ${W.n}</span> <span class="chip">${trTxt}</span>
+  ${s.fbc?`<p class="rdnote">💬 Lehrkraft: ${esc(s.fbc)}</p>`:''}
+  <label for="stTitle" style="margin-top:10px">Titel</label><input id="stTitle" data-stin="title" maxlength="60" value="${esc(d.title)}" placeholder="z. B. Das Geheimnis des Glasturms">
+  ${d.parts.map((p,i)=>`<label for="stP${i}" style="margin-top:10px">${p.who?`<b>${esc(p.who)}</b> · `:''}${esc(p.h)}</label><textarea id="stP${i}" data-stin="p${i}" rows="${i===1&&d.mode!=='grp'?8:5}" spellcheck="true" lang="de">${esc(p.txt)}</textarea>`).join('')}
+  <p class="muted" style="font-size:13px">Bitte keine echten Namen von Mitschüler:innen oder Lehrkräften, nur Gamertags oder erfundene Namen.</p>
+  <div class="row" style="margin-top:8px"><button class="btn p" data-stsend="1" ${ck.ok?'':'disabled'} id="stSend">An die Lehrkraft senden</button><span class="muted" id="stWc">${ck.wc} Wörter</span></div></div>
+  <aside class="stside"><h3>Deine Karten</h3>${stCardHtml(d,0)}<h3>Checkliste <span id="stPts">${ck.pts}/${ck.max}</span></h3><div id="stChk">${stChkHtml(ck)}</div>
+  ${STHELP.map(([h,t])=>`<details class="sthelp"><summary>${h}</summary><p>${t}</p></details>`).join('')}</aside></div>`}
+const stChkHtml=ck=>`<ul class="stchk">${ck.C.map(c=>`<li class="${c.ok?'ok':''}">${c.ok?'✅':'⬜'} ${c.t} <small>${c.p}/10</small></li>`).join('')}</ul>`;
+function stLegGrid(m){const s=stoOf(m),L=s.leg||{};return `<div class="stleg">${Object.entries(STR).map(([k,x])=>{const c=L[k]||0,l=legLv(c);return `<div class="${l?'on':''}"><span>${x.ic}</span><b>${x.n} ${l?['','I','II','III'][l]:''}</b><small>${l?esc(x.e(l)):'noch nicht gezeigt'}</small><em>${c}× gezeigt${l<3?` · nächste Stufe bei ${[1,3,6][l]}`:''}</em></div>`}).join('')}</div>`}
+function stLib(lib,m,tch){if(!lib.length)return '<p class="muted">Noch keine Geschichten. Die erste bestätigte Geschichte landet hier.</p>';
+ return `<div class="stlib">${lib.map(x=>{const W=STW[x.w],n=Object.keys(x.app||{}).length;return `<div class="stbook" style="--kc:${W.c}"><small>${W.ic} ${W.n}</small><b>${esc(x.title)}</b><span class="muted">${x.grp.map(esc).join(', ')}</span>
+  <div class="row" style="gap:6px;align-items:center"><button class="btn w sm" data-stread="${x.id}">Lesen</button><span class="chip">👏 ${n}</span>${tch?`<button class="btn w sm" data-stdel="${x.id}">Abnehmen</button>`:''}</div></div>`}).join('')}</div>`}
+function stRead(id){const x=(S.lib||[]).find(y=>y.id===id);if(!x)return;const m=S.mode==='s'&&me(),mine=m&&x.grp.includes(m.tag),did=m&&x.app&&x.app[m.tag],W=STW[x.w];
+ open(`<span class="chip" style="background:${W.c};color:#fff;border:0">${W.ic} ${W.n}</span><h2 style="margin-top:8px">${esc(x.title)}</h2><p class="muted" style="margin-top:0">von ${x.grp.map(esc).join(', ')}</p>
+ <div class="stread">${x.parts.map(p=>`${p.who&&x.grp.length>1?`<small class="muted">${esc(p.who)}</small>`:''}<p>${esc(p.txt).replace(/\n/g,'<br>')}</p>`).join('')}</div>${x.cm?`<p class="pcm">💬 ${esc(x.cm)}</p>`:''}
+ <div class="row" style="margin-top:12px;align-items:center">${m&&!mine?`<button class="btn ${did?'g':'p'}" data-stapp="${x.id}" ${did?'disabled':''}>👏 ${did?'Applaudiert!':'Applaus geben'}</button>`:''}<span class="chip">👏 ${Object.keys(x.app||{}).length}</span><button class="btn w" data-close>Schließen</button></div>`)}
+function stSend(m){const s=stoOf(m),d=s.d,ck=stCheck(d);if(!ck.ok)return toast('Die Geschichte ist noch zu kurz');
+ if(ck.wc>(d.mode==='grp'?STLEN[1]+50*(d.grp.length-2):STLEN[1])+30&&!confirm('Die Geschichte ist länger als vorgesehen. Trotzdem senden?'))return;
+ S.inbox.push({id:Date.now(),kind:'story',who:m.tag,grp:d.grp.slice(),d:JSON.parse(JSON.stringify(d)),auto:ck.pts,wc:ck.wc,t:Date.now()});s.d=null;s.fb=null;s.fbc='';save();sfx('unlock');toast('Gesendet! Die Lehrkraft liest deine Geschichte.');stDraw()}
+const STSTAR=[['sp','Spannung'],['fig','Figur'],['spr','Sprache']];let STG={};
+function stInbox(i){const d=i.d,W=STW[d.w],g=STG[i.id]=STG[i.id]||{sp:2,fig:2,spr:2,sh:{}},ck=stCheck(d),trs=d.mode==='grp'?d.grp.map(t=>[t,d.trs[t]]):d.tr.map(k=>[d.grp[0],k]);
+ return `<div class="inbox kin stin"><div style="flex:1 1 300px"><span class="chip" style="background:${W.c};color:#fff;border:0">✍️ ${W.ic} ${W.n}</span> <b>„${esc(d.title)}“</b> <span class="muted">von ${i.grp.map(esc).join(', ')} · ${i.wc} Wörter · Checkliste ${i.auto}/80</span>
+ <details style="margin:6px 0"><summary>Geschichte lesen</summary><p class="muted" style="font-size:13px">Karten: ${stCards(d).map(c=>esc(c[0])).join(' · ')}${d.mode!=='grp'?` · Held:in ${esc(d.hero)}, Schwäche: ${esc(d.weak)}`:''}</p><div class="stread">${d.parts.map(p=>`<small class="muted">${p.who?esc(p.who)+' · ':''}${esc(p.h)}</small><p>${esc(p.txt).replace(/\n/g,'<br>')}</p>`).join('')}</div>${stChkHtml(ck)}</details>
+ <div class="ststars">${STSTAR.map(([k,n])=>`<div><span>${n}</span>${[1,2,3].map(v=>`<button class="stst ${g[k]>=v?'on':''}" data-stgr="${i.id}|${k}|${v}" aria-label="${n}: ${v} Sterne">★</button>`).join('')}</div>`).join('')}</div>
+ <p style="margin:8px 0 4px"><b>Welche Stärken zeigt die Figur durch Taten?</b></p><div class="kpick">${trs.map(([t,k])=>{const key=t+'|'+k,on=g.sh[key];return `<button class="btn sm ${on?'g':'w'}" data-stsh="${i.id}|${esc(key)}" aria-pressed="${!!on}">${on?'✓ ':''}${d.mode==='grp'?esc(t)+': ':''}${STR[k].ic} ${STR[k].n}</button>`}).join('')}</div>
+ <label for="stcm-${i.id}" style="margin-top:6px">Kommentar (erscheint beim Zurückgeben bzw. in der Bibliothek)</label><input id="stcm-${i.id}" maxlength="160" placeholder="z. B. Tolle Spannung am Ende!"></div>
+ <button class="btn g" data-stok="${i.id}">Bestätigen und in die Bibliothek</button><button class="btn w" data-stno="${i.id}">Zur Überarbeitung zurück</button></div>`}
+function stOk(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;const d=i.d,g=STG[id]||{sp:2,fig:2,spr:2,sh:{}},stars=g.sp+g.fig+g.spr,cm=(($('#stcm-'+id)||{}).value||'').trim();S.inbox=S.inbox.filter(x=>x.id!==id);
+ const xp=20+Math.round(i.auto/4)+5*stars,co=15+2*stars;
+ i.grp.forEach(t=>{const u=S.users[t];if(!u)return;gain(u,xp);u.coins+=co;bpAdd(u,60);evAdd(u,'story');const s=stoOf(u);s.n=(s.n||0)+1;
+  Object.keys(g.sh).filter(k=>g.sh[k]&&k.startsWith(t+'|')).forEach(k=>{const tr=k.split('|')[1];s.leg[tr]=(s.leg[tr]||0)+1});
+  s.news=(s.news||[]).concat([`„${d.title}“ wurde bestätigt: +${xp} XP, +${co} Münzen`]);
+  const got=Object.keys(g.sh).filter(k=>g.sh[k]&&k.startsWith(t+'|')).map(k=>k.split('|')[1]);if(got.length)celQ(u,{k:'pass',kick:'Legenden-Merkmal!',big:got.map(k=>STR[k].ic+' '+STR[k].n).join(' · '),sub:'Deine Figur hat ihre Stärke gezeigt. Rüste das Merkmal im Random Dungeon aus.',rw:[]})});
+ (S.lib=S.lib||[]).unshift({id,w:d.w,title:d.title,grp:i.grp,parts:d.parts.map(p=>({who:p.who||'',h:p.h,txt:p.txt})),cm,app:{},t:Date.now()});delete STG[id];
+ if(!trySave()){toast('Gerätespeicher voll');return}toast('Bestätigt und in der Bibliothek');render()}
+function stNo(id){const i=S.inbox.find(x=>x.id===id);if(!i)return;const cm=(($('#stcm-'+id)||{}).value||'').trim();S.inbox=S.inbox.filter(x=>x.id!==id);const u=S.users[i.who];if(u){const s=stoOf(u);s.fb={t:i.d.title,cm,d:i.d}}save();toast('Zur Überarbeitung zurückgegeben');render()}
+function stDraw(){const el=$('#stRoot');if(!el)return render();el.innerHTML=stBody(me());applyColors()}
+function stLive(m,f,v){const d=stoOf(m).d;if(!d)return;if(f==='hero'){d.hero=v;const b=document.querySelector('[data-stgo="cards"]');if(b)b.disabled=!(d.tr.length===3&&d.weak&&String(v).trim())}else if(f==='title')d.title=v;else if(f[0]==='p')d.parts[+f.slice(1)].txt=v;
+ if(d.ph==='write'){const ck=stCheck(d);$('#stChk').innerHTML=stChkHtml(ck);$('#stPts').textContent=ck.pts+'/'+ck.max;$('#stWc').textContent=ck.wc+' Wörter';$('#stSend').disabled=!ck.ok}
+ clearTimeout(stLive.t);stLive.t=setTimeout(save,600)}
+/* Legenden-Merkmale im Dungeon */
+function rdLeg(m){const g=rdOf(m),L=stoOf(m).leg||{},sel=(g.leg||[]).filter(k=>legLv(L[k]||0)>0).slice(0,legSlots(g)),o={};sel.forEach(k=>o[k]=legLv(L[k]));return o}
+function rdLegHtml(m){const g=rdOf(m),L=stoOf(m).leg||{},has=Object.keys(STR).filter(k=>legLv(L[k]||0)>0),sel=g.leg||[],n=legSlots(g),act=rdLeg(m);
+ return `<div class="rdleg"><b>📜 Legenden-Merkmale (${Object.keys(act).length}/${n})</b> <small class="muted">Aus deinen Geschichten. ${n<5?`Mehr Plätze ab Level ${n===3?8:15}.`:''}${g.run?' Wechseln nur vor einem Abenteuer.':''}</small>
+ ${has.length?`<div class="kpick">${has.map(k=>{const on=sel.includes(k),l=legLv(L[k]);return `<button class="btn sm ${on?'g':'w'}" data-rdleg="${k}" ${g.run?'disabled':''} aria-pressed="${on}" title="${esc(STR[k].e(l))}">${STR[k].ic} ${STR[k].n} ${['','I','II','III'][l]}</button>`}).join('')}</div>${Object.keys(act).length?`<small>${Object.entries(act).map(([k,l])=>STR[k].ic+' '+esc(STR[k].e(l))).join(' · ')}</small>`:''}`:'<p class="muted" style="margin:4px 0">Noch keine. Schreibe Geschichten in der Geschichtenschmiede: Jede Stärke, die deine Figur zeigt, wird zu einem Merkmal.</p>'}</div>`}
 function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
  if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
- const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','🕵️','Detektiv-Fall','Deutsch','Einen Fall lösen, Spuren in Texten finden.',0],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Teilchen kombinieren, Elemente entdecken.',0]];
+ if(S.game==='deutsch')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="stRoot" style="margin-top:10px">${stBody(m)}</div></div>`;
+ const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','✍️','Geschichtenschmiede','Deutsch','Erfinde Geschichten mit deiner Figur, allein oder als Kettengeschichte. Gezeigte Stärken werden zu Legenden-Merkmalen.',1],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Teilchen kombinieren, Elemente entdecken.',0]];
  return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>`}
 
 /* ---------- Bildschirmzeit: zählt nur, wenn ein Kind angemeldet ist, die Seite sichtbar ist und es in den letzten 90 s etwas getippt hat ---------- */
@@ -2914,6 +3048,7 @@ function tmTick(){const m=S&&S.mode==='s'&&S.cur&&me();if(!m||document.hidden||D
  if(++TMn%6===0){const keep=dKey(new Date(Date.now()-35*864e5));Object.keys(m.tm).forEach(k=>{if(new Date(k)<new Date(keep)){delete m.tm[k];delete m.tma[k]}});const wks=Object.keys(m.tmw).sort((a,b)=>dParse(b)-dParse(a));wks.slice(80).forEach(k=>delete m.tmw[k]);tmSave()}
  const b=S.brk||0;if(b&&TMrun>=b*60&&!TMbrk){TMbrk=1;open(`<h2>🌿 Zeit für eine kleine Pause</h2><p>Du bist schon <b>${b} Minuten</b> am Stück dabei. Steh kurz auf, trink etwas und schau aus dem Fenster. Danach geht es weiter!</p><div class="row" style="margin-top:12px"><button class="btn p" data-close>Okay</button></div>`)}}
 setInterval(tmTick,5000);
+document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset.stin;if(f&&S.mode==='s'&&me())stLive(me(),f,e.target.value)});
 function tmSave(){/* nur die Zeitfelder zurückschreiben, nichts anderes überschreiben */const m=S&&S.cur&&me();if(!m)return;try{const R=JSON.parse(localStorage.getItem(KEY)||'null');const u=R&&R.users&&R.users[S.cur];if(!u)return;u.tm=m.tm;u.tma=m.tma;u.tmw=m.tmw;u.tmT=m.tmT;u.tm0=m.tm0;if(m.rd&&m.rd.tm){u.rd=u.rd||m.rd;u.rd.tm=m.rd.tm}localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
 addEventListener('pagehide',tmSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)tmSave()});
 const tmFmt=s=>{s=Math.round((s||0)/60);return s<60?s+' Min.':Math.floor(s/60)+' Std. '+(s%60)+' Min.'};
@@ -3368,12 +3503,13 @@ function teacher(){
 
 ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <section class="box sec"><h2>Zu bestätigen (${ib.length})</h2>
- ${ib.length?ib.map(i=>i.kind==='kreativ'?kreInbox(i):i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
+ ${ib.length?ib.map(i=>i.kind==='kreativ'?kreInbox(i):i.kind==='story'?stInbox(i):i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
   <button class="btn g" data-rv="${i.id}:1">Gut</button><button class="btn" data-rv="${i.id}:0.5">Teilweise</button><button class="btn w" data-rv="${i.id}:0">Nicht erfüllt</button></div>`:`<div class="inbox"><div><b>${esc(i.who)}</b> · ${i.kind==='help'?`hat <b>${esc(i.to)}</b> geholfen: ${esc(i.what)}`:`möchte einlösen: <b>${esc(i.n)}</b>`}</div>
   <button class="btn g" data-ok="${i.id}">${i.kind==='reward'?'Eingelöst':'Bestätigen'}</button><button class="btn w" data-no="${i.id}">Ablehnen</button></div>`).join(''):'<p class="muted">Alles erledigt. Hier landen Hilfe-Meldungen, Kreativ-Gruppen, Abgaben zum Bewerten und Belohnungen zum Einlösen.</p>'}
  <div class="row" style="margin-top:10px"><select id="hWho" aria-label="Schüler:in" style="max-width:240px">${all.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select><button class="btn p" id="bAward">Hilfe-Bonus direkt vergeben</button></div>
  </section>
  ${kreTeacher()}
+ <section class="box sec"><h2>📚 Geschichten-Bibliothek (${(S.lib||[]).length})</h2><p class="muted" style="margin-top:0">Bestätigte Geschichten aus der Geschichtenschmiede. Die Kinder können nur Applaus geben, es gibt keine negativen Bewertungen.</p>${stLib(S.lib||[],null,1)}</section>
  <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th><th>Zeit heute · 7 Tage</th></tr></thead><tbody>
  ${all.map((x,i)=>`<tr${x.real?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${esc(x.tag)}</b></td><td>${x.gen?x.gen.toUpperCase():'–'}</td><td>${G(CL[x.cls].n,x.gen)}</td><td>${rnk(x)}/10${x.cx?' · '+CK.filter(k=>rnk(x,k)>=10).length+' gemeistert':''}</td><td>${lv(x.xp).l}</td><td>${x.xp}</td><td>${x.helps}</td><td>${S.users[x.tag]?tmFmt(tmDays(S.users[x.tag],1)[0].s)+' · '+tmFmt(tmDays(S.users[x.tag],7).reduce((a,y)=>a+y.s,0)):'–'}</td></tr>`).join('')}
  </tbody></table></div></section>
@@ -3682,6 +3818,7 @@ document.addEventListener('click',e=>{
   if(d.rdpt){if(g.pts<=0)return;g.ad[d.rdpt]=(g.ad[d.rdpt]||0)+1;g.pts--;if(R&&d.rdpt==='au')R.hp+=3;sfx('unlock');save();return rdDraw()}
   if(d.rdsk){const due=RSK.find(x=>x.lv<=g.lv&&!x.o.some(o=>g.sk.includes(o.id)));if(due&&due.o.some(o=>o.id===d.rdsk)){g.sk.push(d.rdsk);if(R&&d.rdsk==='zaeh')R.hp+=20;sfx('fanfare');toast('Neue Fähigkeit: '+RSKM[d.rdsk].n);save()}return rdDraw()}
   if(d.rdstart)return rdStart(m);
+  if(d.rdleg){if(g.run)return;const L=stoOf(m).leg||{};g.leg=(g.leg||[]).filter(k=>legLv(L[k]||0)>0);if(g.leg.includes(d.rdleg))g.leg=g.leg.filter(k=>k!==d.rdleg);else{if(g.leg.length>=legSlots(g))return toast('Alle Plätze sind belegt. Nimm zuerst ein Merkmal heraus.');g.leg.push(d.rdleg)}sfx('tap');save();return rdDraw()}
   if(d.rdquit){if(d.rdquit==='1'&&!confirm('Abenteuer wirklich aufgeben? Die Erfahrung bleibt, Gold und Runen sind weg.'))return;g.run=null;save();return rdDraw()}
   if(!R)return;
   if(d.rdroom)return rdRoom(m,d.rdroom);
@@ -3695,6 +3832,27 @@ document.addEventListener('click',e=>{
   if(d.rdnext){R.ph='map';R.msg='';save();return rdDraw()}
   if(d.rdrest){const st=rdStats(m);if(d.rdrest==='heal'){const v=Math.floor(st.hp/2),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);R.msg=`Ausgeruht: +${v} Lebenspunkte (${b} → ${R.hp}).`}else{R.wb=(R.wb||0)+3;R.msg='Deine Waffe ist geschärft: +3 Schaden für dieses Abenteuer.'}R.ph='map';sfx('unlock');save();return rdDraw()}
   if(d.rdev!==undefined&&R.ph==='event')return rdEvChoose(m,+d.rdev);
+  return}
+ if(d.stread)return stRead(+d.stread);
+ if(d.stgr&&S.mode==='t'){const [id,k,v]=d.stgr.split('|'),g=STG[id]=STG[id]||{sp:2,fig:2,spr:2,sh:{}};g[k]=+v;document.querySelectorAll(`[data-stgr^="${id}|${k}|"]`).forEach(b=>b.classList.toggle('on',+b.dataset.stgr.split('|')[2]<=+v));return}
+ if(d.stsh&&S.mode==='t'){const i=d.stsh.indexOf('|'),id=d.stsh.slice(0,i),key=d.stsh.slice(i+1),g=STG[id]=STG[id]||{sp:2,fig:2,spr:2,sh:{}};g.sh[key]=!g.sh[key];t.className='btn sm '+(g.sh[key]?'g':'w');t.setAttribute('aria-pressed',!!g.sh[key]);t.textContent=(g.sh[key]?'✓ ':'')+t.textContent.replace(/^✓ /,'');return}
+ if(d.stok&&S.mode==='t')return stOk(+d.stok);
+ if(d.stno&&S.mode==='t')return stNo(+d.stno);
+ if(d.stdel&&S.mode==='t'){if(!confirm('Geschichte aus der Bibliothek nehmen?'))return;S.lib=(S.lib||[]).filter(x=>x.id!==+d.stdel);save();return render()}
+ if(m&&S.mode==='s'&&Object.keys(d).some(k=>k.startsWith('st')&&k!=='start')){const s=stoOf(m),dd=s.d;
+  if(d.stnew){if(dd&&!confirm('Dein angefangener Entwurf wird verworfen. Neu beginnen?'))return;return stNew(m,d.stnew)}
+  if(d.stx){if(!confirm('Entwurf wirklich verwerfen?'))return;s.d=null;save();return stDraw()}
+  if(d.stfb&&s.fb){s.d=s.fb.d;s.d.ph='write';s.fbc=s.fb.cm;s.fb=null;save();return stDraw()}
+  if(d.stapp){const x=(S.lib||[]).find(y=>y.id===+d.stapp);if(!x||x.grp.includes(m.tag))return;x.app=x.app||{};if(x.app[m.tag])return;x.app[m.tag]=1;sfx('coin');save();toast('👏 Applaus gegeben!');return stRead(x.id)}
+  if(!dd)return;
+  if(d.stmem){const tg=d.stmem;if(dd.grp.includes(tg))dd.grp=dd.grp.filter(x=>x!==tg);else{if(dd.grp.length>=4)return toast('Höchstens 4 Kinder pro Gruppe');dd.grp.push(tg)}save();return stDraw()}
+  if(d.stw){dd.w=d.stw;dd.ph='hero';save();return stDraw()}
+  if(d.sttr){const k=d.sttr;if(dd.tr.includes(k))dd.tr=dd.tr.filter(x=>x!==k);else{if(dd.tr.length>=3)return toast('Du hast schon 3 Stärken. Tippe eine an, um sie abzuwählen.');dd.tr.push(k)}save();return stDraw()}
+  if(d.sttr2){const [tg,k]=d.sttr2.split('|');dd.trs[tg]=k;save();return stDraw()}
+  if(d.stwk){dd.weak=d.stwk;save();return stDraw()}
+  if(d.stgo){if(d.stgo==='cards')stDeal(dd);if(d.stgo==='write')stParts(dd);dd.ph=d.stgo;sfx('tap');save();stDraw();return scrollTo(0,$('#stRoot').getBoundingClientRect().top+scrollY-80)}
+  if(d.stjk&&dd.jk){const k=d.stjk,L=STC[dd.w][k].length;let v=dd.c[k];while(v===dd.c[k])v=rnd(L);dd.c[k]=v;dd.jk=0;sfx('tap');save();return stDraw()}
+  if(d.stsend)return stSend(m);
   return}
  if(d.gbuy&&m){const g=GM[d.gbuy];if(!g||!g.p||gOwn(m,g.id)||m.coins<g.p)return;m.coins-=g.p;m.gear.push(g.id);gearWear(m,g.id);sfx('coin');save();toast(g.n+' gekauft und angelegt');return render()}
  if(d.gwear&&m){gearWear(m,d.gwear);sfx('tap');save();return render()}
