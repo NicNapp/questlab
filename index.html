@@ -1189,6 +1189,213 @@ nav.dock button.on small{color:#2a1600!important}
 .lverb>b{font-size:14px}.lvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .lvl span{display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);font-weight:900;font-size:13px;opacity:.55}
 .lvl span small{font-size:10.5px;color:var(--mute);font-weight:800}.lvl span.on{opacity:1;border-color:#ffe14d;box-shadow:0 0 12px rgba(255,225,77,.35);color:#ffe14d}
+/* ===================== SPACE TRADER ===================== */
+.spbox{background:radial-gradient(120% 70% at 80% 0%,rgba(255,95,210,.12),transparent 60%),radial-gradient(100% 60% at 0% 100%,rgba(62,232,255,.10),transparent 60%),linear-gradient(180deg,#0a0820,#110a2e)!important;overflow:hidden}
+#spRoot{--ink:#0a0820;color:#eef0ff}
+#spRoot [lang="en"]{font-feature-settings:normal}
+.spcr{font-weight:900;white-space:nowrap}.spcr i{font-style:normal;color:#ffe14d;margin-left:2px}
+.spchip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e9e6ff;font-style:normal;white-space:nowrap}
+.spchip.gold{background:linear-gradient(180deg,#ffe98a,#ffc21a);color:#3a2300;border-color:#ffd23f}.spchip.hot{background:rgba(255,93,115,.22);border-color:#ff5d73;color:#ffd0d7}.spchip.own{background:rgba(62,232,255,.16);border-color:#3ee8ff;color:#c8fbff}.spchip.calc{background:rgba(111,220,140,.18);border-color:#6fdc8c;color:#d4ffe0}.spchip.bad{background:rgba(255,93,115,.2);border-color:#ff5d73;color:#ffd0d7}
+.spgo{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:16px;color:#08102a;padding:11px 20px;border-radius:16px;background:linear-gradient(180deg,#9ff6ff,#3ee8ff 55%,#19b8e0);box-shadow:0 5px 0 #0a6f8f,0 0 24px rgba(62,232,255,.45);display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .12s;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.spgo:hover{transform:translateY(-2px)}.spgo:active{transform:translateY(3px);box-shadow:0 2px 0 #0a6f8f}.spgo:disabled{filter:grayscale(1);opacity:.5;cursor:not-allowed;transform:none}
+.spgo small{font-size:12px;background:rgba(8,16,42,.15);padding:2px 8px;border-radius:999px}.spgo.big{font-size:19px;padding:14px 26px;width:100%;justify-content:center}
+.spic{appearance:none;border:2px solid rgba(255,255,255,.25);background:rgba(10,8,32,.55);color:#fff;border-radius:12px;min-width:40px;height:38px;font-size:18px;cursor:pointer;transition:transform .12s}
+.spic:hover{transform:scale(1.08)}.spic.on{background:#ffd23f;border-color:#ffd23f}
+.spbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spbtns.c{justify-content:center;margin-top:10px}
+.spnote{font-size:14px;margin:8px 2px}.spnote.c{text-align:center;padding:12px}
+.spde{color:#ffd9a8;font-weight:700;font-size:14px;margin:4px 0 0}
+.spok{color:#6fff8f;font-weight:900}.spwarn{background:rgba(255,159,28,.14);border:1px solid rgba(255,159,28,.5);border-radius:14px;padding:10px 12px;font-weight:800;margin:10px 0 0}
+/* Kopfzeile */
+.sptop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sploc small{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--pc,#3ee8ff)}.sploc b{font-family:'Dela Gothic One',sans-serif;font-size:clamp(22px,4vw,30px);letter-spacing:.02em;line-height:1.05}
+.sphud{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sphud>div{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 10px;position:relative;overflow:hidden}
+.sprk{display:flex;gap:10px;align-items:center}.sprk>div{min-width:0;flex:1}
+.sprkb{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:12px;letter-spacing:-1px;color:#3a2300;background:linear-gradient(160deg,#fff3a8,#ffc21a 60%,#e08a00);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 0 18px rgba(255,210,63,.35);font-weight:900;text-align:center;line-height:1;padding:2px}
+.sprkb.r0{background:linear-gradient(160deg,#dfe6ff,#8ea4c8);color:#1a2540}
+.sprk small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#a9a3d9}.sprk b{display:block;font-size:17px;line-height:1.1;font-weight:900}.sprk em{font-style:normal;font-size:11.5px;color:#c9c4f2;font-weight:800}
+.spbar{display:block;height:7px;border-radius:9px;background:rgba(0,0,0,.4);margin:4px 0 2px;overflow:hidden}.spbar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff6ad5,#ffd23f);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.spst{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center}.spst>span{font-size:20px;grid-row:span 2}.spst b{font-size:20px;font-weight:900;line-height:1.1}.spst b small{font-size:13px;color:#a9a3d9}.spst>small{font-size:11px;color:#a9a3d9;font-weight:800}.spst .spbar{grid-column:2}
+.spst.cr>span{color:#ffe14d;font-weight:900}.spst.cr b{color:#ffe14d}.spst.fu .spbar>i{background:linear-gradient(90deg,#ff9f1c,#ffe14d)}.spst.fu.low{animation:splow 1.2s ease-in-out infinite}.spst.ca .spbar>i{background:linear-gradient(90deg,#3ee8ff,#6fdc8c)}.spst.ca.full b{color:#ff8fa0}
+.spst.bump{animation:spbump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spbump{40%{transform:scale(1.1);box-shadow:0 0 26px rgba(255,225,77,.6)}}@keyframes splow{50%{border-color:#ff5d73;box-shadow:0 0 16px rgba(255,93,115,.5)}}
+.spfloat{position:absolute;z-index:80;transform:translate(-50%,0);font-weight:900;font-size:22px;color:#ffe14d;text-shadow:0 2px 0 #3a2300,0 0 14px rgba(255,210,63,.8);pointer-events:none;animation:spfl 1.6s ease-out forwards;white-space:nowrap}
+@keyframes spfl{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+/* Szene */
+.spscene{position:relative;height:clamp(240px,34vw,330px);border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:linear-gradient(180deg,var(--s1),var(--s0));box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.4)}
+.spscene.arr{animation:sparr .9s cubic-bezier(.2,.8,.2,1)}@keyframes sparr{0%{transform:scale(1.15);filter:brightness(2.4) blur(6px)}100%{transform:none;filter:none}}
+.spsky{position:absolute;inset:0;width:100%;height:100%}.spnb{animation:spfloatp 9s ease-in-out infinite}
+@keyframes spfloatp{50%{transform:translate(-8px,6px)}}
+.spalw{position:absolute;left:2%;bottom:-4px;width:min(40%,290px);z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.spbub{position:absolute;right:3%;top:8%;width:min(54%,430px);z-index:3;background:#fffdf4;color:#1a1033;border:3px solid var(--ink);border-radius:22px;padding:10px 14px 10px;box-shadow:5px 5px 0 var(--ink),0 0 30px color-mix(in srgb,var(--pc) 45%,transparent);animation:cqpop .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+.spbub.pop{animation:cqpop .4s cubic-bezier(.3,1.6,.5,1) both}
+.spbub::before{content:"";position:absolute;left:-22px;bottom:24px;border:11px solid transparent;border-right:20px solid var(--ink)}.spbub::after{content:"";position:absolute;left:-14px;bottom:27px;border:8px solid transparent;border-right:15px solid #fffdf4}
+.spbub small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--pc) 70%,#1a1033)}
+.spbub p[lang="en"]{margin:3px 0 6px;font-size:clamp(16px,2.2vw,20px);font-weight:900;line-height:1.3}.spbub .spde{color:#8a4b00}.spbub .spbt{display:flex;gap:6px}.spbub .spic{background:#efeaff;border-color:#d7cff7;color:#1a1033;height:34px;min-width:38px;font-size:16px}
+/* Aliens: Leerlauf-Animationen */
+.spal{width:100%;height:auto;display:block;overflow:visible}
+.spal .ab{animation:spbob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.spal .ae{animation:spblink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+.spal .aa{animation:spsway 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.spal .afl{animation:spflame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.spal .acl{animation:spclaw 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:80% 80%}.spal .acl.r{transform-origin:20% 80%;animation-delay:-1.4s}
+.spal .ablink{animation:spled 1s steps(2) infinite}.spal .adial{animation:lspin 3s linear infinite;transform-origin:100px 160px}
+.spal .abub{animation:spbubs 3s linear infinite}.spal .asp{animation:sptwk 2.4s ease-in-out infinite}
+.spal .mh,.spal .ms{display:none}.spal.mood-h .mn,.spal.mood-s .mn{display:none}.spal.mood-h .mh{display:inline}.spal.mood-s .ms{display:inline}
+.spal.mood-s .ab{animation:spsad 1s ease-in-out}.spal.hop .ab{animation:sphop .8s cubic-bezier(.3,1.5,.5,1)}
+.spal.mood-h .acl{animation:spsnap .25s ease-in-out 4 alternate}
+@keyframes spbob{50%{transform:translateY(-5px) scale(1.015,.985)}}@keyframes spblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes spsway{50%{transform:rotate(-6deg)}}@keyframes spflame{to{transform:scale(1.08,1.22)}}@keyframes spclaw{50%{transform:rotate(-7deg)}}@keyframes spsnap{to{transform:rotate(-18deg)}}
+@keyframes spled{50%{opacity:.25}}@keyframes spbubs{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-70px);opacity:0}}@keyframes sptwk{50%{opacity:.3;transform:scale(.8)}}
+@keyframes sphop{0%{transform:none}30%{transform:translateY(-24px) scale(1.06,.94)}60%{transform:translateY(0) scale(1.06,.94)}80%{transform:translateY(-6px)}100%{transform:none}}@keyframes spsad{30%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+/* Tabs */
+.sptabs{display:flex;gap:6px;margin:12px 0 10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.sptabs::-webkit-scrollbar{display:none}
+.sptabs button{appearance:none;flex:1 0 auto;cursor:pointer;font:inherit;font-weight:900;font-size:14px;color:#d9d4ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;transition:background .15s}
+.sptabs button span{font-size:18px}.sptabs button.on{background:linear-gradient(180deg,#fff,#e6fbff);color:#0a0820;border-color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--pc) 60%,transparent)}
+.sptabs button i{position:absolute;top:-6px;right:-4px;font-style:normal;background:#ff4d6d;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px #110a2e;animation:lpulse 1.6s ease-in-out infinite}
+.sptab{animation:cqpop .35s ease both}
+.spsec{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:14px}
+.spmh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.spmh h3{margin:0;font-size:20px}.sph4{margin:16px 0 8px;font-size:16px;color:#c9c4f2}
+/* Markt */
+.spfuel{display:flex;align-items:center;gap:10px;background:rgba(255,159,28,.1);border:1px solid rgba(255,159,28,.35);border-radius:16px;padding:10px 12px;margin:10px 0}.spfuel>div:nth-child(2){flex:1}.spfuel small{display:block;color:#ffdca8;font-size:12.5px;font-weight:700}.spfi{font-size:26px}
+.spsos{display:grid;gap:6px;background:rgba(255,77,109,.14);border:2px dashed #ff5d73;border-radius:16px;padding:12px;margin:0 0 10px}.spsos span{font-size:14px}
+.spgoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.spgd{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 10px;align-items:center;background:rgba(10,8,32,.5);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:10px 12px;transition:transform .15s,border-color .15s}
+.spgd:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}.spgd.cheap{border-color:rgba(62,232,255,.45);box-shadow:inset 0 0 22px rgba(62,232,255,.08)}.spgd.want{border-color:rgba(255,93,115,.5);box-shadow:inset 0 0 22px rgba(255,93,115,.1)}
+.spgd>.spgood{width:54px;height:54px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));align-self:start}.spgd>.spgp{grid-column:1/-1;margin-top:6px}
+.spgn b{display:block;font-size:17px;font-weight:900}.spgn small{display:block;color:#a9a3d9;font-size:12.5px;font-weight:700;margin-bottom:4px}.spgn .spchip{margin:0 4px 4px 0}
+.spgp{display:flex;gap:8px;flex-wrap:wrap}.spgp>div{flex:1;min-width:120px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 8px;background:rgba(255,255,255,.05);border-radius:12px;padding:6px 8px}.spgp small{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#a9a3d9}.spgp .spcr{font-size:18px}.spgp>div>div{grid-column:span 2;display:flex;gap:6px}.spgp>div>div .btn{flex:1}
+/* Aufträge */
+.spords{display:grid;gap:10px;margin-top:8px}
+.spord{background:rgba(10,8,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;transition:border-color .2s}.spord.open{border-color:var(--pc);box-shadow:0 0 22px color-mix(in srgb,var(--pc) 30%,transparent)}.spord.done{opacity:.55}
+.spoh{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center}.spoh .spal{width:62px}
+.spoe{margin:0;font-size:clamp(17px,2.2vw,20px);font-weight:900;line-height:1.35;color:#fff}
+.spof{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.spdl{margin-top:12px;border-top:1px dashed rgba(255,255,255,.2);padding-top:12px;display:grid;gap:10px}
+.spdlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.spdq{display:grid;justify-items:center;gap:4px;background:rgba(255,255,255,.06);border-radius:14px;padding:8px}.spdq .spgood{width:40px;height:40px}.spdq span{font-weight:900;font-size:14px;text-align:center}.spdq small{color:#a9a3d9;font-size:11.5px}
+.spstep{display:flex;align-items:center;gap:6px}.spstep button{appearance:none;width:36px;height:36px;border-radius:11px;border:0;font-size:20px;font-weight:900;cursor:pointer;background:#fff;color:#0a0820}.spstep button:disabled{opacity:.3}.spstep b{min-width:26px;text-align:center;font-size:20px}
+/* Verhandeln */
+.spdeal{display:grid;gap:10px}.spdh{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center}.spdh .spal{width:80px}.spdh h3{margin:0}.spdh p{margin:2px 0 0}
+.spdl2{margin:0;padding-left:20px;display:grid;gap:4px;font-weight:700}.spdone{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:14px;padding:10px}.spdone b{color:#ffd23f;font-size:22px;letter-spacing:2px}
+.sptalk{background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,transparent),transparent 70%);border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);border-radius:22px;padding:14px;animation:cqpop .35s ease both}
+.sptalkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.sptalkh b{font-size:18px;flex:1}.spdots{display:flex;gap:5px}.spdots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.3)}.spdots i.on{background:var(--pc);border-color:#fff;box-shadow:0 0 10px var(--pc)}.spdots i.ok{background:#3ee08a;border-color:#3ee08a}.spdots i.no{background:#ff5d73;border-color:#ff5d73}
+.spts{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:16px;align-items:center}
+.spalw.big{position:relative;left:auto;bottom:auto;width:100%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.spbub2{position:relative;background:#fffdf4;color:#1a1033;border:3px solid var(--ink);border-radius:24px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink),0 0 30px color-mix(in srgb,var(--pc) 40%,transparent)}
+.spbub2.pop{animation:cqpop .45s cubic-bezier(.3,1.6,.5,1) both}
+.spbub2::before{content:"";position:absolute;left:-22px;top:40%;border:11px solid transparent;border-right:20px solid var(--ink)}.spbub2::after{content:"";position:absolute;left:-14px;top:calc(40% + 3px);border:8px solid transparent;border-right:15px solid #fffdf4}
+.spbub2 small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--pc) 70%,#1a1033)}
+.spq0{margin:4px 0;font-weight:800;color:#5a4f86;font-size:15px}.spq{margin:4px 0 8px;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.35}.spq.de{color:#7a2bff}
+.spbub2 .spbt{display:flex;gap:6px}.spbub2 .spic{background:#efeaff;border-color:#d7cff7;color:#1a1033;height:34px}.spbub2 .spic.on{background:#ffd23f}.spbub2 .spde{color:#8a4b00}
+.spgap{display:inline-block;min-width:70px;text-align:center;border-bottom:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 18%,#fff);border-radius:8px 8px 0 0;padding:0 8px;color:#5a2bd0;animation:spgap 1.6s ease-in-out infinite}.spgap.ok{background:#c9ffd9;border-color:#22b85a;color:#0b6a2c;animation:cqpop .4s}.spgap.no{background:#c9ffd9;border-color:#22b85a;color:#0b6a2c}
+@keyframes spgap{50%{border-color:transparent}}
+.spans{margin-top:14px;display:grid;gap:10px}
+.spopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.spopts.reply{grid-template-columns:1fr}
+.spopt{appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(17px,2.2vw,20px);color:#1a1033;background:linear-gradient(180deg,#fff,#e9e4ff);border:3px solid var(--ink);border-radius:18px;padding:14px 12px;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;animation:cqpop .4s cubic-bezier(.3,1.6,.5,1) both;text-align:center}
+.spopts.reply .spopt{text-align:left;display:flex;gap:10px;align-items:center}.spopt small{font-size:12px;font-weight:900;color:#fff;background:var(--pc);border-radius:999px;padding:2px 8px;color:#0a0820}
+.spopt:nth-child(2){animation-delay:.06s}.spopt:nth-child(3){animation-delay:.12s}
+.spopt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.spopt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.spopt.ok{background:linear-gradient(180deg,#d4ffe0,#6fff9f);animation:spok .5s cubic-bezier(.3,1.6,.5,1)}.spopt.no{background:linear-gradient(180deg,#ffe0e5,#ff9aa8);animation:spno .45s}.spopt.dim{opacity:.45}.spopt.off{opacity:.25;text-decoration:line-through}
+@keyframes spok{40%{transform:scale(1.06)}}@keyframes spno{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.spline{min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.3);border-radius:18px;padding:10px 12px}.spline.ok{border:2px solid #3ee08a;background:rgba(62,224,138,.12)}.spline.no{border:2px solid #ff5d73;background:rgba(255,93,115,.1);animation:spno .45s}
+.spend{font-size:24px;font-weight:900}
+.sppool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px}
+.sptile{appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(17px,2.2vw,20px);color:#1a1033;background:linear-gradient(180deg,#fff,#efeaff);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,opacity .2s;animation:cqpop .35s cubic-bezier(.3,1.6,.5,1) both}
+.sptile:hover:not(:disabled){transform:translateY(-2px)}.sptile.in{background:linear-gradient(180deg,#fffbe0,#ffe98a)}.sptile.used{opacity:.18;box-shadow:none;transform:scale(.92)}
+.sphint{appearance:none;cursor:pointer;font:inherit;display:flex;align-items:center;gap:10px;justify-self:start;background:rgba(95,200,255,.12);border:1px solid rgba(95,200,255,.5);color:#d8f4ff;border-radius:16px;padding:4px 14px 4px 4px;font-weight:900}.sphint .cqimg{width:44px;height:44px;object-fit:contain}.sphint small{font-weight:700;color:#9fd8f5}
+.spfb{margin-top:14px;border-radius:18px;padding:14px;display:grid;gap:6px;animation:cqpop .4s cubic-bezier(.3,1.6,.5,1) both}.spfb.ok{background:linear-gradient(180deg,rgba(62,224,138,.22),rgba(62,224,138,.08));border:2px solid #3ee08a}.spfb.no{background:linear-gradient(180deg,rgba(255,93,115,.2),rgba(255,93,115,.07));border:2px solid #ff5d73}
+.spfb>b{font-size:20px}.spfb p{margin:0;font-weight:700}.spfb p span{font-weight:900;color:#fff}.sprule{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}.sprew{font-weight:900;color:#ffe14d}.spfb .spgo{justify-self:end;margin-top:4px}
+/* Piraten */
+.sptalk.pir{background:linear-gradient(180deg,rgba(255,40,70,.22),rgba(20,4,10,.3));border-color:#ff4d6d;animation:sppir 1.4s ease-in-out infinite}@keyframes sppir{50%{box-shadow:0 0 40px rgba(255,40,70,.45)}}
+.sppir{display:grid;gap:4px;margin-bottom:10px}.sppir b{font-family:'Dela Gothic One',sans-serif;font-size:clamp(22px,4vw,32px);color:#ff4d6d;text-shadow:0 0 18px rgba(255,77,109,.8);letter-spacing:.04em;animation:spblinkt .8s steps(2) infinite}@keyframes spblinkt{50%{opacity:.6}}
+.sptime{display:block;height:12px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.2)}.sptime>i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#ffd23f);transform-origin:left;animation:sptime linear forwards}@keyframes sptime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* Ergebnis */
+.spend2{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:16px;align-items:center}.spend2 h3{font-family:'Dela Gothic One',sans-serif;font-size:clamp(26px,4vw,38px);margin:0}
+.spstars{display:flex;gap:6px;margin:6px 0}.spstars span{font-size:44px;color:rgba(255,255,255,.15);line-height:1}.spstars span.on{color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.8);animation:spstar .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes spstar{0%{transform:scale(0) rotate(-90deg)}100%{transform:none}}
+.spend2 .spq0{color:#e9e6ff;font-size:17px}
+/* Werft */
+.spyship{display:grid;place-items:center;padding:10px 0;background:radial-gradient(60% 60% at 50% 55%,rgba(62,232,255,.18),transparent 70%)}.spyship .spship{width:min(420px,90%)}.spyship.up .spship{animation:spupg 1s cubic-bezier(.3,1.6,.5,1)}@keyframes spupg{0%{filter:brightness(3) drop-shadow(0 0 30px #fff)}100%{filter:none}}
+.spship{display:block;overflow:visible}.spship .sfl{animation:spflk .12s steps(2) infinite;transform-box:fill-box;transform-origin:100% 50%}.spship .sshd{animation:spshd 2.4s ease-in-out infinite}.spship.hover{animation:sphov 3s ease-in-out infinite}
+@keyframes spflk{50%{transform:scaleX(.82)}}@keyframes spshd{50%{opacity:.55}}@keyframes sphov{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.spups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.spup{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(10,8,32,.5);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}
+.spupi{font-size:30px}.spup b{display:block;font-size:16px}.spup small{display:block;font-size:12.5px;color:#a9a3d9;font-weight:700}.spup small.nx{color:#9ff6ff}
+.sppaint{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.sppt{appearance:none;cursor:pointer;font:inherit;color:#fff;background:rgba(10,8,32,.5);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:8px;display:grid;gap:4px;justify-items:center;text-align:center}
+.sppt i{width:100%;height:30px;border-radius:10px;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.sppt b{font-size:14px}.sppt small{font-size:12px;color:#c9c4f2;font-weight:800}.sppt.on{border-color:#ffd23f;box-shadow:0 0 16px rgba(255,210,63,.45)}.sppt.lock{opacity:.5;cursor:not-allowed}
+/* Logbuch */
+.splog{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}.splog li{background:rgba(10,8,32,.5);border-left:4px solid var(--pc);border-radius:12px;padding:8px 12px}.splog small{color:#a9a3d9;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.splog p{margin:2px 0}.splog p[lang="en"]{font-weight:800;font-size:16px}
+.sppv{color:#ffe14d;background:rgba(255,225,77,.14);padding:0 4px;border-radius:6px}
+.sppvt{display:flex;flex-wrap:wrap;gap:6px}.sppvt span{background:rgba(255,255,255,.06);border-radius:10px;padding:4px 10px;font-weight:800}.sppvt i{font-style:normal;color:#c9c4f2}.sppvt em{font-style:normal;font-size:11px;color:#ff9fc0;margin-left:6px}
+.spstat2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.spstat2 span{background:rgba(255,255,255,.07);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13.5px}
+/* Verbund */
+.spvb{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.spvb>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 8px;background:rgba(10,8,32,.5);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;opacity:.65}
+.spvb>div.on{opacity:1;border-color:#6fdc8c;box-shadow:inset 0 0 18px rgba(111,220,140,.12)}.spvb span{font-size:22px;grid-row:span 3}.spvb b{font-size:15px}.spvb small{font-size:12.5px;color:#d9d4ff;font-weight:700}.spvb em{font-style:normal;font-size:12px;font-weight:800;color:#a9a3d9}.spvb .on em{color:#6fff8f}
+/* Sternkarte */
+.spmapw{position:relative;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:radial-gradient(120% 120% at 50% 50%,#160d3d,#05030f);aspect-ratio:10/6}
+.spmsvg{position:absolute;inset:0;width:100%;height:100%}.spsl1{animation:spdrift 60s linear infinite alternate}.spsl2{animation:spdrift2 40s linear infinite alternate}@keyframes spdrift{to{transform:translate(-30px,10px)}}@keyframes spdrift2{to{transform:translate(40px,-14px)}}
+.sptw{animation:sptwk 3s ease-in-out infinite}
+.splines line{stroke:rgba(160,200,255,.16);stroke-width:2;stroke-dasharray:3 8}
+.sproute{fill:none;stroke:#3ee8ff;stroke-width:4;stroke-dasharray:12 10;animation:sproute 1s linear infinite;filter:drop-shadow(0 0 6px #3ee8ff)}.sproute.bad{stroke:#ff5d73;filter:drop-shadow(0 0 6px #ff5d73)}@keyframes sproute{to{stroke-dashoffset:-22}}
+.sppl{transition:opacity .2s}.sppl.lock{opacity:.4;filter:grayscale(.7)}.sppl .spspin{animation:sppbob 6s ease-in-out infinite}.sppl.sel .spspin{animation:sppsel 1.4s ease-in-out infinite}
+@keyframes sppbob{50%{transform:translateY(-4px)}}@keyframes sppsel{50%{transform:scale(1.12)}}
+.sphere{fill:none;stroke:#ffd23f;stroke-width:2.5;stroke-dasharray:6 6;animation:lspin 12s linear infinite}
+.sporb{animation:lspin 14s linear infinite}
+.spmb{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;appearance:none;background:transparent;border:0;cursor:pointer;padding:0}
+.spmb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:clamp(11px,1.6vw,15px);background:rgba(10,8,32,.78);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;margin-top:2px;color:#fff}
+.spmb small{position:absolute;left:50%;top:calc(100% + 30px);transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:900;color:#ffd23f;text-shadow:0 1px 3px #000}
+.spmb.on span{background:#fff;color:#0a0820;box-shadow:0 0 14px #3ee8ff}.spmb.here span{border-color:#ffd23f}.spmb:focus-visible{outline:3px solid #ffd23f}
+.spmc{margin-top:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 18%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:20px;padding:14px;display:grid;gap:10px;animation:cqpop .35s ease both}
+.spmch{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center}.spmch .spal{width:70px}.spmch h3{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:24px}.spmch small{color:#d9d4ff;font-weight:700}
+.spmcg{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px}.spmcg>div{background:rgba(10,8,32,.45);border-radius:14px;padding:6px 10px}.spmcg small{display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#a9a3d9}.spmcg .spgood{width:34px;height:34px}
+.spmco{background:rgba(10,8,32,.45);border-radius:14px;padding:8px 12px}.spmco small{font-weight:900;color:#ffd23f}.spmco p{margin:4px 0;font-weight:800}
+/* Intro */
+.spintro{position:relative;border-radius:24px;overflow:hidden;padding:22px;display:grid;gap:14px;background:radial-gradient(90% 70% at 50% 0%,rgba(255,95,210,.25),transparent 70%),linear-gradient(180deg,#160d3d,#07041a);border:2px solid rgba(255,255,255,.12)}
+.spintro>*{position:relative}.spintro>.spistars{position:absolute;inset:0;pointer-events:none}.spistars svg{width:100%;height:100%;display:block}
+.spit small{font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#3ee8ff;font-size:12px}.spit h2{font-family:'Dela Gothic One',sans-serif;font-size:clamp(38px,8vw,72px);line-height:.95;margin:4px 0 8px;background:linear-gradient(180deg,#fff 15%,#9ff6ff 50%,#ff6ad5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(62,232,255,.5));letter-spacing:.03em}.spit p{margin:0;font-weight:700;max-width:60ch;color:#e3e0ff}
+.spiship{justify-self:center;width:min(380px,80%)}
+.spisteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.spisteps>div{display:flex;gap:10px;align-items:flex-start;background:rgba(10,8,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;font-weight:700;font-size:14.5px}.spisteps>div>b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3ee8ff;color:#0a0820}
+.spibub{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:end;--mc:#5fc8ff}.spibub .cqimg{width:100%;height:auto;animation:cqbob 3s ease-in-out infinite}.spibub .cqb p{margin:0;font-weight:800}
+/* Hyperraum */
+.spwarp{position:fixed;inset:0;z-index:90;background:#060414;display:grid;place-items:center;animation:spwin .25s ease}.spwarp canvas{position:absolute;inset:0}
+.spwship{position:relative;width:min(300px,60vw);animation:spshake .1s linear infinite;filter:drop-shadow(0 0 30px rgba(62,232,255,.6))}
+.spwt{position:absolute;bottom:14%;text-align:center}.spwt small{display:block;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#9ff6ff}.spwt b{font-family:'Dela Gothic One',sans-serif;font-size:clamp(28px,6vw,48px);color:#fff;text-shadow:0 0 24px #3ee8ff}
+.spwarp.flash{animation:spflash .3s ease forwards}.spwarp.pir{background:#14030a}
+.spalarm{position:absolute;inset:0;display:grid;place-items:start center;padding-top:12%;opacity:0;animation:spalarm .5s .9s steps(2) 3 forwards;background:radial-gradient(circle,transparent 40%,rgba(255,30,60,.45))}.spalarm b{font-family:'Dela Gothic One',sans-serif;font-size:clamp(34px,8vw,64px);color:#ff4d6d;text-shadow:0 0 30px #ff1e3c}
+@keyframes spwin{from{opacity:0}}@keyframes spshake{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}@keyframes spflash{0%{background:#fff;filter:brightness(3)}100%{opacity:0}}@keyframes spalarm{to{opacity:1}}
+/* Overlays */
+.spov{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:16px;background:rgba(6,4,20,.78);backdrop-filter:blur(4px);animation:spwin .3s ease}.spov.out{animation:spout .25s ease forwards}@keyframes spout{to{opacity:0}}
+.spovc{position:relative;overflow:hidden;width:min(420px,100%);text-align:center;background:linear-gradient(180deg,#22145a,#0d0826);border:2px solid #ffd23f;border-radius:26px;padding:24px 20px;display:grid;gap:6px;justify-items:center;box-shadow:0 0 60px rgba(255,210,63,.35);animation:cqpop .5s cubic-bezier(.3,1.6,.5,1)}
+.spovc>*{position:relative}.spovc h2{font-family:'Dela Gothic One',sans-serif;font-size:clamp(30px,7vw,44px);margin:0;line-height:1;background:linear-gradient(180deg,#fff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent}.spovc p{margin:0}
+.sprays{position:absolute!important;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.13) 0 10deg,transparent 10deg 20deg);animation:lspin 14s linear infinite}
+.spkick{font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#ffd23f}
+.sprkbig{width:110px;height:110px;border-radius:30px;display:grid;place-items:center;font-size:26px;letter-spacing:-2px;color:#3a2300;background:linear-gradient(160deg,#fff3a8,#ffc21a 60%,#e08a00);box-shadow:0 0 40px rgba(255,210,63,.7);animation:spstar .8s cubic-bezier(.3,1.6,.5,1)}
+.spvbnew{background:rgba(111,220,140,.16);border:1px solid #6fdc8c;border-radius:14px;padding:8px 12px;margin:4px 0}
+.spdiscp{position:relative;width:200px;height:170px}.spdiscp>svg:first-child{position:absolute;inset:0 20px 10px;width:160px;animation:lspin 30s linear infinite}.spdiscp .spal{position:absolute;width:110px;right:-10px;bottom:-10px}
+.spov .spgo{margin-top:10px}
+.spbx{border-color:rgba(62,232,255,.4)!important}
+/* Handy */
+@media (max-width:700px){
+ .sphud{grid-template-columns:repeat(3,minmax(0,1fr))}.sphud .sprk{grid-column:1/-1}
+ .spst b{font-size:17px}.spst>span{font-size:17px}
+ .spscene{height:250px}.spalw{width:46%;left:-2%}.spbub{width:60%;right:2%;top:5%;padding:8px 10px}.spbub p[lang="en"]{font-size:15.5px}.spbub::before,.spbub::after{bottom:16px}
+ .spts{grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start}.spbub2{padding:10px 12px}.spbub2::before{top:30px}.spbub2::after{top:33px}.spq{font-size:19px}
+ .spopts{grid-template-columns:1fr}.spopt{padding:12px}
+ .spend2{grid-template-columns:110px minmax(0,1fr)}
+ .spgoods{grid-template-columns:1fr}.spmcg{grid-template-columns:1fr 1fr}.spmcg>div:last-child{grid-column:1/-1}
+ .sptabs button{font-size:13px;padding:7px 10px}.sptop .spgo{padding:9px 14px;font-size:15px}
+ .spmb{width:10%}.spmb span{font-size:10.5px;padding:1px 6px;margin-top:0}.spmb small{display:none}.spmapw{aspect-ratio:10/6.6}
+}
+@media (prefers-reduced-motion:reduce){.spal *,.spship *,.spsl1,.spsl2,.sporb,.sproute,.sprays{animation:none!important}}
+.vbbox{background:radial-gradient(100% 80% at 0% 0%,rgba(111,220,140,.10),transparent 60%),var(--card,rgba(255,255,255,.04))}
+.vbh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.vbh h2{margin:0}
+.vbd{margin-top:8px}.vbd summary{cursor:pointer;font-weight:800;padding:6px 0}.vbd .vbg{margin-top:6px}
+.vbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.vbi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border:1px solid rgba(127,127,127,.25);border-radius:16px;padding:8px 12px;opacity:.6}
+.vbi.on{opacity:1;border-color:#3ec97a;box-shadow:inset 0 0 18px rgba(62,201,122,.12)}
+.vbft{font-size:22px;white-space:nowrap}.vbft i{font-style:normal;font-size:13px;margin:0 3px;opacity:.6}
+.vbi b{display:block;font-size:15px}.vbi small{display:block;font-size:12.5px;opacity:.85}.vbi em{font-style:normal;font-size:12px;font-weight:800;opacity:.8}.vbi.on em{color:#2fbf6a;opacity:1}
+
+.cqnote{margin:8px 0 0;font-weight:800;font-size:14.5px;line-height:1.35;color:#5a2bd0;background:#f1ebff;border-radius:12px;padding:6px 10px;animation:cqpop .4s cubic-bezier(.3,1.6,.5,1)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3168,7 +3375,7 @@ function rdOf(m){const g=m.rd=m.rd||{lv:1,xp:0,pts:0,ad:{},sk:[],day:'',dr:0,win
 function rdStats(m){const g=rdOf(m),C=RDC[g.cls],R=g.run,ru=(R&&R.runes)||[],cnt=k=>ru.filter(x=>x===k).length;
  const wid=(m.gw||{}).hand&&GB[m.gw.hand]&&GB[m.gw.hand].id,aid=(m.gw||{}).armor&&GB[m.gw.armor]&&GB[m.gw.armor].id,bid=(m.gw||{}).back&&GB[m.gw.back]&&GB[m.gw.back].id;
  const back=bid&&RDB[bid]?{id:bid,g:GM[bid],k:RDB[bid][0],v:RDB[bid][1],d:RDB[bid][2]}:null;
- const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});const LG=rdLeg(m);[['klug','in'],['geschickt','ge'],['entschlossen','st'],['freundlich','ch']].forEach(([x,k])=>{if(LG[x])a[k]+=LG[x]});const LBo=labBonus(m).o;Object.keys(LBo).forEach(k=>{if(k in a)a[k]+=LBo[k]});
+ const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});const LG=rdLeg(m);[['klug','in'],['geschickt','ge'],['entschlossen','st'],['freundlich','ch']].forEach(([x,k])=>{if(LG[x])a[k]+=LG[x]});const LBo=labBonus(m).o;Object.keys(LBo).forEach(k=>{if(k in a)a[k]+=LBo[k]});const SBo=spBonus(m).o;Object.keys(SBo).forEach(k=>{if(k in a)a[k]+=SBo[k]});
  let w;if(wid&&RDW[wid]){const G=GM[wid],r=RRAR[G.r];w={id:wid,n:G.n,ic:G.ic,atk:2+r,die:6+2*r,typ:RDW[wid][0],el:RDW[wid][1]}}else{const ty=Object.keys(RWT).sort((x,y)=>C.a[RWT[y].a]-C.a[RWT[x].a])[0];w={n:'Übungswaffe',ic:'🪵',atk:2,die:6,typ:ty,el:'erde'}}
  const er=['feuer','wasser','erde','luft'].filter(k=>cnt(k));if(er.length)w.el=ru.filter(k=>GEL[k]).slice(-1)[0];
  w.atk+=2*cnt('atk')+((R&&R.wb)||0);w.attr=RWT[w.typ].a;w.av=a[w.attr];
@@ -3426,7 +3633,7 @@ function rdSheet(m,st){const g=st.g,lvl=g.lv,C=CL[g.cls];
  <div>${st.ar.ic} <b>${esc(st.ar.n)}</b> <small>${RARMN[st.ar.typ]}: 🛡️ ${st.ar.heavy?`${st.ar.base} : 2 = ${st.ar.b2} (zu schwer für deine Klasse!)`:st.ar.b2}${st.ar.gb?` + ${st.ar.gb} (halbes Geschick)`:''}</small></div>
  ${st.back?`<div>${st.back.g.ic} <b>${esc(st.back.g.n)}</b> <small>${esc(st.back.d)}</small></div>`:'<div class="muted"><small>Kein Rücken-Teil angelegt</small></div>'}
  <div class="rdsum">❤️ ${st.hp} Lebenspunkte · 🛡️ ${st.rus} Rüstung · Deine Klasse trägt bis zu: ${RARMN[st.C.ar]}</div></div>
- ${rdLegHtml(m)}${labBonusHtml(m,'rd')}<div class="rdsk">${rdAbCard(m,g)}</div></div></div>`}
+ ${rdLegHtml(m)}${labBonusHtml(m,'rd')}${spBonusHtml(m)}<div class="rdsk">${rdAbCard(m,g)}</div></div></div>`}
 const rdRules=()=>`<details class="ghrules"><summary>📜 So wird gerechnet</summary><p><b>Dein Schaden</b> = Waffe + Attribut + Würfel − Rüstung des Monsters, danach × Element. Mindestens 1.<br><b>Schaden der Monster</b> = ihr Angriff − deine Rüstung, mindestens 0.<br><b>Element:</b> stark = × 2, schwach = : 2 (abgerundet).<br><b>Energie ⚡:</b> +1 jede Runde (Verteidigen gibt +1 extra). Deine Fähigkeit kostet ⚡ 3.<br><b>Gegenstände:</b> einer pro Runde, das kostet keinen Zug.</p>
  <p class="ghcirc">${Object.entries(GBEAT).map(([a,b])=>`${GEL[a].ic} ${GEL[a].n} schlägt ${GEL[b].ic} ${GEL[b].n}`).join(' · ')}</p><p class="muted" style="margin:0">Die Ausrüstung legst du im Reiter „Ausrüstung“ an. Was du dir in School Quest verdienst, macht dich hier stärker.</p></details>`;
 function rdIntent(st,f,E){const I=E.int;if(E.hp<=0||!I)return '';const rusNow=st.rus+(f.def||0)+(f.rusb||0);
@@ -3527,10 +3734,10 @@ function stCheck(d){const txt=d.parts.map(p=>p.txt).join('\n'),wc=stWords(txt),n
   {k:'rede',ok:/[„"»«‚“]/.test(txt),t:'Es gibt wörtliche Rede („…“)',p:10},{k:'anf',ok:sent.length>=5&&dist/sent.length>=.7&&dann<=2,t:'Abwechslungsreiche Satzanfänge (nicht ständig „Dann …“)',p:10},
   {k:'wf',ok:wf>=3,t:`Mindestens 3 Wörter aus den Schreibhilfen (${wf})`,p:10},{k:'title',ok:String(d.title||'').trim().length>=3,t:'Die Geschichte hat einen Titel',p:10}];
  C.forEach(c=>{if(c.k!=='cards')c.p=c.ok?c.p:0});return {C,wc,pts:C.reduce((a,c)=>a+c.p,0),max:80,ok:wc>=STLEN[0]&&d.parts.every(p=>stWords(p.txt)>=10)}}
-function stNew(m,mode){const s=stoOf(m);s.d={mode,ph:mode==='grp'?'grp':'world',grp:mode==='grp'?[m.tag]:[m.tag],hero:m.tag,tr:[],weak:'',trs:{},w:'',c:{},jk:1,title:'',parts:[]};save();stDraw()}
+function stNew(m,mode){const s=stoOf(m);s.d={mode,ph:mode==='grp'?'grp':'world',grp:mode==='grp'?[m.tag]:[m.tag],hero:m.tag,tr:[],weak:'',trs:{},w:'',c:{},jk:vbJok(m).length,title:'',parts:[]};save();stDraw()}
 function stDeal(d){d.c={};STK.forEach(([k])=>d.c[k]=rnd(STC[d.w][k].length))}
 function stParts(d){const n=d.mode==='grp'?d.grp.length:3;d.parts=d.mode==='grp'?d.grp.map((t,i)=>({who:t,h:i===0?'Einleitung':i===n-1?'Schluss':'Hauptteil',txt:''})):[{h:'Einleitung',txt:''},{h:'Hauptteil (mit Höhepunkt)',txt:''},{h:'Schluss',txt:''}]}
-function stCardHtml(d,j){return `<div class="stcards">${STK.map(([k,ic,n])=>{const c=STC[d.w][k][d.c[k]];return `<div class="stcard"><small>${ic} ${n}</small><b>${esc(c[0])}</b>${j&&d.jk?`<button class="btn w sm" data-stjk="${k}">🃏 Joker</button>`:''}</div>`}).join('')}</div>`}
+function stCardHtml(d,j){return `<div class="stcards">${STK.map(([k,ic,n])=>{const c=STC[d.w][k][d.c[k]];return `<div class="stcard"><small>${ic} ${n}</small><b>${esc(c[0])}</b>${j&&d.jk?`<button class="btn w sm" data-stjk="${k}">🃏 Joker (${d.jk})</button>`:''}</div>`}).join('')}</div>`}
 function stBody(m){const s=stoOf(m),d=s.d,me0=m.tag;
  const head=`<div class="ghhead"><b>✍️ Geschichtenschmiede</b><span style="flex:1"></span>${d?'<button class="btn w sm" data-stx="1">Entwurf verwerfen</button>':''}</div>`;
  if(!d){const mine=(S.inbox||[]).filter(i=>i.kind==='story'&&i.grp.includes(me0)),lib=S.lib||[],own=lib.filter(x=>x.grp.includes(me0));
@@ -3554,7 +3761,7 @@ function stBody(m){const s=stoOf(m),d=s.d,me0=m.tag;
    <p style="margin:12px 0 6px"><b>Wähle 3 Stärken</b> <span class="muted">(${d.tr.length}/3)</span></p><div class="kpick">${Object.entries(STR).map(([k,x])=>{const on=d.tr.includes(k);return `<button class="btn sm ${on?'g':'w'}" data-sttr="${k}" aria-pressed="${on}">${x.ic} ${x.n}</button>`}).join('')}</div>
    <p style="margin:12px 0 6px"><b>Und 1 Schwäche</b> <span class="muted">(macht die Geschichte spannender)</span></p><div class="kpick">${STWEAK.map(w=>`<button class="btn sm ${d.weak===w?'g':'w'}" data-stwk="${esc(w)}">${esc(w)}</button>`).join('')}</div>
    <div class="row" style="margin-top:14px"><button class="btn p" data-stgo="cards" ${d.tr.length===3&&d.weak&&String(d.hero).trim()?'':'disabled'}>Karten ziehen</button></div></div></div>`}
- if(d.ph==='cards')return head+`<div class="ghroom"><h2>🃏 Deine Story-Karten</h2><p class="muted" style="margin-top:0">Diese 5 Dinge müssen in deiner Geschichte vorkommen. Mit dem Joker darfst du <b>eine</b> Karte neu ziehen.</p>${stCardHtml(d,1)}
+ if(d.ph==='cards')return head+`<div class="ghroom"><h2>🃏 Deine Story-Karten</h2><p class="muted" style="margin-top:0">Diese 5 Dinge müssen in deiner Geschichte vorkommen. Mit jedem Joker darfst du eine Karte neu ziehen. Du hast <b>${d.jk} Joker</b>${vbJok(me()).length>1?` (${vbJok(me()).slice(1).map(x=>esc(x[0])+' aus '+esc(x[1])).join(', ')})`:''}.</p>${stCardHtml(d,1)}
   <div class="row" style="margin-top:12px"><button class="btn p" data-stgo="write">Losschreiben</button></div></div>`;
  /* Schreiben */
  const ck=stCheck(d),W=STW[d.w],trTxt=d.mode==='grp'?d.grp.map(t=>`${esc(t)}: ${STR[d.trs[t]].ic} ${STR[d.trs[t]].n}`).join(' · '):`${esc(d.hero)}: ${d.tr.map(k=>STR[k].ic+' '+STR[k].n).join(', ')} · Schwäche: ${esc(d.weak)}`;
@@ -3766,7 +3973,7 @@ function labPlay(m){const M=LAB.v==='free'?null:labSpec(),idx=M&&LAB.mid!=='day'
  <div class="lright"><div class="lfizz" style="--mc:${C?C.c:'#ffd23f'}">${compArt('fizz','cqimg')}<div class="cqb"><small class="cqi">${M?'Fizz’ Auftrag':'Fizz sagt'}</small><p id="labSay">${esc(LAB.fb||(M?M.say:'Hier kannst du frei forschen. Bau ein Atom und tippe auf „Analysieren“. Jedes neue Element landet in deinem Periodensystem!'))}</p></div></div>
  ${M?`<div class="lgoalbox"><b>Ziel</b><div id="labGoalBox">${labGoal()}</div></div>`:''}
  <div class="lhud" id="labHud" data-p="${LAB.p}">${labHud()}</div>
- <div class="lbtns"><button class="lanal" data-lab="check"><span>🔬</span> Analysieren</button>${M&&!LAB.hint?`<button class="btn w" data-lab="hint">💡 Tipp</button>`:''}</div>
+ <div class="lbtns"><button class="lanal" data-lab="check"><span>🔬</span> Analysieren</button>${M&&!LAB.hint?`<button class="btn w" data-lab="hint">💡 Tipp${spBonus(m).lab?' <small>(gratis: Bordcomputer)</small>':''}</button>`:''}</div>
  ${M&&LAB.hint?`<div class="lhint">💡 ${esc(M.hint)}</div>`:''}</div></div></div>`}
 function labAlbum(m){const L=labOf(m),cells=[];for(let z=1;z<=20;z++){const E=ELX[z],per=labPer(z),col=E.g;cells.push(`<button class="lacell ${L.al[z]?'got':''}" style="grid-row:${per+1};grid-column:${col+1};--ec:${LGC[col]}" data-lab="el" data-v="${z}" ${L.al[z]?'':'aria-label="Noch nicht entdeckt"'}><span class="lz">${z}</span><b>${L.al[z]?E.s:'?'}</b><small>${L.al[z]?E.n:'???'}</small></button>`)}
  const sel=LAB.el&&L.al[LAB.el]?LAB.el:0,E=sel&&ELX[sel];
@@ -3795,7 +4002,7 @@ function labCheck(m){const st=$('#labStage');if(!st||LAB.busy)return;LAB.busy=1;
   if(!M){const real=s.p&&(s.stab==='ok'||s.stab==='ra')&&s.q===0&&s.cfg;if(!real){LAB.fb=!s.p?'Bau erst ein Atom!':s.stab==='un'?'Analyse: Dieser Kern ist instabil und zerfällt sofort. Ändere die Neutronen.':s.q!==0?`Analyse: Das ist ein Ion mit der Ladung ${s.q>0?'+':''}${s.q}. Für das Periodensystem brauche ich ein neutrales Atom.`:labWhy({p:s.p},s);sfx('wrong');labSayUp();return}
    const nw=labDisc(m,s.p);LAB.fb=`Analyse: ${ELX[s.p].n}-${s.A}${ELX[s.p].iso&&ELX[s.p].iso[s.n]?' ('+ELX[s.p].iso[s.n]+')':''}. ${s.stab==='ra'?'Radioaktiv! ':''}${nw?'NEU entdeckt!':'Kennst du schon.'}`;labSayUp();save();if(nw)labWin(m,null,0,{el:s.p});else sfx('right');return}
   const why=labWhy(M,s);if(why){LAB.tries++;LAB.fb=why;sfx('wrong');st.classList.add('nope');setTimeout(()=>st.classList.remove('nope'),600);labSayUp();return}
-  const L=labOf(m);let stars=LAB.hint?(LAB.tries?1:2):LAB.tries===0?3:LAB.tries<=2?2:1,xp=0,co=0,first=false;
+  const L=labOf(m);let stars=(LAB.hint&&!spBonus(m).lab)?(LAB.tries?1:2):LAB.tries===0?3:LAB.tries<=2?2:1,xp=0,co=0,first=false;
   if(LAB.mid==='day'){if(L.day.d!==today()){L.day={d:today()};xp=15;co=10;first=true}}
   else{const old=L.done[M.id]||0;first=!old;if(stars>old)L.done[M.id]=stars;if(first){xp=8+M.ch*4;co=3+stars}}
   const nw=labDisc(m,s.p);if(nw)co+=5;if(xp)gain(m,xp);m.coins+=co;const bp=first?bpAdd(m,10):0;save();labWin(m,M,stars,{xp,co,bp,el:nw?s.p:0,first})},950)}
@@ -3835,12 +4042,574 @@ document.addEventListener('pointercancel',()=>{if(LDRAG){LDRAG.el&&LDRAG.el.remo
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-disp]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();labLaunch(b.dataset.disp,b)}});
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-ring]');if(!g||!$('#labStage'))return;const i=+g.dataset.ring;if(g.classList.contains('off'))return;LAB.sel=i;sfx('tap');$('#labRings').innerHTML=labRings()});
 
+/* ===================== SPACE TRADER (Englisch) – Daten ===================== */
+const SPG={
+ ap:{e:'moon apple',p:'moon apples',d:'Mondapfel',dp:'Mondäpfel',b:10},
+ je:{e:'jelly jar',p:'jelly jars',d:'Glibber-Glas',dp:'Glibber-Gläser',b:14},
+ bc:{e:'blue crystal',p:'blue crystals',d:'blauer Kristall',dp:'blaue Kristalle',b:24},
+ rc:{e:'red crystal',p:'red crystals',d:'roter Kristall',dp:'rote Kristalle',b:30},
+ ge:{e:'gear',p:'gears',d:'Zahnrad',dp:'Zahnräder',b:20},
+ ba:{e:'battery',p:'batteries',d:'Batterie',dp:'Batterien',b:26},
+ pe:{e:'pearl',p:'pearls',d:'Perle',dp:'Perlen',b:40},
+ fi:{e:'space fish',p:'space fish',d:'Weltraumfisch',dp:'Weltraumfische',b:18},
+ la:{e:'lava stone',p:'lava stones',d:'Lavastein',dp:'Lavasteine',b:22},
+ pp:{e:'fire pepper',p:'fire peppers',d:'Feuerschote',dp:'Feuerschoten',b:16},
+ ic:{e:'ice cube',p:'ice cubes',d:'Eiswürfel',dp:'Eiswürfel',b:12},
+ sf:{e:'snowflower',p:'snowflowers',d:'Schneeblume',dp:'Schneeblumen',b:34}};
+const SPNUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const SPNUMD=['null','einen','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const SPP=[
+ {k:'z',n:'Zorbia',a:'Glim',r:'Glibber-Händler',col:'#6fdc8c',x:130,y:400,t:1,sell:['ap','je'],want:['pp','ic'],top:'Zahlen, Farben & Plural',te:'Numbers, colours & plurals',
+  fl:'Ein grüner Glibber-Planet. Hier wachsen Mondäpfel.',fo:['for my jelly soup','für meine Glibbersuppe'],
+  hi:[["Hello, space friend! Welcome to Zorbia!","Hallo, Weltraumfreund! Willkommen auf Zorbia!"],["Blob-blob! Nice to see you again!","Blob-blob! Schön, dich wiederzusehen!"],["Hi! My jelly is extra fresh today!","Hi! Mein Glibber ist heute extra frisch!"]],
+  ok:["Yummy! That's right!","Wonderful! You are so clever!","Blob-tastic!"],no:["Oh no, that's not right.","Hmm, try to remember this one.","Blob… almost!"]},
+ {k:'k',n:'Kraxx',a:'Brakk',r:'Felsenkrabbe',col:'#ff9f43',x:330,y:470,t:1,sell:['bc','rc'],want:['ap','ge'],top:'How much / many, some / any',te:'Prices & amounts',
+  fl:'Ein Felsplanet voller Kristallhöhlen.',fo:['for my new shell','für meinen neuen Panzer'],
+  hi:[["Click-clack! Welcome to Kraxx, trader.","Klick-klack! Willkommen auf Kraxx, Händler."],["Ah, my favourite customer!","Ah, mein Lieblingskunde!"],["My crystals are the best in the galaxy!","Meine Kristalle sind die besten der Galaxis!"]],
+  ok:["Click-clack! Correct!","Rock solid answer!","Very good, trader!"],no:["Hmm, no. That's wrong.","Clack… not quite.","No, no, no! Look again."]},
+ {k:'n',n:'Nebula Station',a:'V-8',r:'Roboter-Händler',col:'#3ea8ff',x:430,y:200,t:1,sell:['ge','ba'],want:['bc','la'],top:'Simple Present',te:'Every day, always, never',
+  fl:'Eine Raumstation im Nebel. Hier arbeiten Roboter.',fo:['for my experiments','für meine Experimente'],
+  hi:[["BEEP. Welcome to Nebula Station.","PIEP. Willkommen auf der Nebula-Station."],["BEEP BOOP. Hello, human!","PIEP PIEP. Hallo, Mensch!"],["I always work. I never sleep. BEEP.","Ich arbeite immer. Ich schlafe nie. PIEP."]],
+  ok:["CORRECT. BEEP!","Processing… 100 % right!","Excellent data!"],no:["ERROR. Wrong answer.","BZZT. Please check the rule.","Does not compute…"]},
+ {k:'a',n:'Aquaria',a:'Plip',r:'Perlenfisch',col:'#2ed3c6',x:640,y:420,t:2,sell:['pe','fi'],want:['ba','je'],top:'Present Progressive',te:'What is happening now?',
+  fl:'Ein Ozeanplanet. Alle leben unter Wasser.',fo:['for my aquarium','für mein Aquarium'],
+  hi:[["Blub! Hi! I'm swimming over to you!","Blub! Hi! Ich schwimme gerade zu dir!"],["Welcome to Aquaria! The sun is shining today!","Willkommen auf Aquaria! Heute scheint die Sonne!"],["Look! The fish are dancing!","Schau! Die Fische tanzen gerade!"]],
+  ok:["Splash! That's right!","Fin-tastic!","You are swimming in points!"],no:["Blub… that's not right.","Oops! Bubbles in your head?","Almost! Swim back and try again."]},
+ {k:'e',n:'Ember',a:'Skarra',r:'Feuerechse',col:'#ff5d73',x:770,y:170,t:2,sell:['la','pp'],want:['fi','sf'],top:'Simple Past',te:'Yesterday, last week, ago',
+  fl:'Ein Vulkanplanet. Hier ist es immer heiß.',fo:['for my volcano party','für meine Vulkanparty'],
+  hi:[["Hsss! Welcome to Ember. It was very hot yesterday!","Zisch! Willkommen auf Ember. Gestern war es sehr heiß!"],["You came back! I waited for you!","Du bist zurückgekommen! Ich habe auf dich gewartet!"],["Last week a volcano erupted. It was great!","Letzte Woche ist ein Vulkan ausgebrochen. Es war toll!"]],
+  ok:["Hot answer! Correct!","Sssuper!","You burned it! Perfect!"],no:["Hsss… wrong!","That answer was too cold.","No! But you learned something."]},
+ {k:'f',n:'Frost Nova',a:'Lumi',r:'Eisgeist',col:'#9fdcff',x:880,y:440,t:3,sell:['ic','sf'],want:['rc','pe'],top:'Steigerung & Zukunft',te:'Bigger, the best, going to, will',
+  fl:'Der kälteste Planet der Galaxis.',fo:['for my ice palace','für meinen Eispalast'],
+  hi:[["Welcome to Frost Nova, the coolest planet in the galaxy!","Willkommen auf Frost Nova, dem coolsten Planeten der Galaxis!"],["Brrr! Are you going to stay a little?","Brrr! Bleibst du ein bisschen?"],["Tomorrow it will snow again. I love it!","Morgen wird es wieder schneien. Ich liebe es!"]],
+  ok:["Ice cool! Correct!","That was the best answer ever!","Brilliant like a snowflake!"],no:["Brrr… no.","That answer is colder than ice. Wrong!","Almost! Look at the rule."]}];
+const SPPI=Object.fromEntries(SPP.map(p=>[p.k,p]));
+/* Aufgaben: ['c', Lückensatz, [richtig, falsch, falsch], Regel, Deutsch]
+             ['r', Frage des Aliens, [passende Antwort, falsch, falsch], Regel, Deutsch]
+             ['b', Deutsch, englischer Satz, [Störwörter], Regel] */
+const SPT={
+ z:[['b',"Ich hätte gern drei Mondäpfel, bitte.","I'd like three moon apples, please.",['apple','want'],"I'd like = ich hätte gern (höflich). Mehrzahl: apples."],
+  ['c',"I have got two ___ .",['boxes','boxs','box'],"Nach s, x, ch und sh hängt man im Plural -es an: box → boxes.","Ich habe zwei Kisten."],
+  ['c',"Look at these ___ ! They are so cute.",['babies','babys','baby'],"Konsonant + y wird zu -ies: baby → babies.","Schau dir diese Babys an! Sie sind so süß."],
+  ['c',"Five ___ are swimming in my jelly.",['fish','fishs','fishies'],"fish bleibt im Plural gleich: one fish, five fish.","Fünf Fische schwimmen in meinem Glibber."],
+  ['c',"I need ___ orange for my soup.",['an','a','two'],"Vor einem Vokal-Laut (a, e, i, o, u) steht an: an orange.","Ich brauche eine Orange für meine Suppe."],
+  ['c',"I have got one foot. You have got two ___ .",['feet','foots','feets'],"Unregelmäßig: one foot → two feet (wie tooth → teeth).","Ich habe einen Fuß. Du hast zwei Füße."],
+  ['r',"What colour is a banana?",["It's yellow.","It's blue.","It's a yellow."],"Bananen sind gelb = yellow. Ohne a: It's yellow.","Welche Farbe hat eine Banane?"],
+  ['r',"How old are you?",["I'm thirteen.","I have thirteen.","I'm thirteen old."],"Das Alter sagt man mit be: I'm thirteen (years old).","Wie alt bist du?"],
+  ['b',"Das sind meine grünen Gläser.","These are my green jars.",['This','is'],"Mehrzahl: these are. Einzahl: this is."],
+  ['c',"Twelve plus eight is ___ .",['twenty','twelve','eighty'],"12 + 8 = 20 = twenty. 80 = eighty.","Zwölf plus acht ist zwanzig."],
+  ['c',"___ is this jelly? – It's red.",['What colour','How many','Who'],"Nach der Farbe fragt man mit What colour …?","Welche Farbe hat dieser Glibber? – Er ist rot."],
+  ['r',"Can I help you?",["Yes, please. I'd like two jars.","Yes, I like two jars.","No, I am two jars."],"I'd like = ich hätte gern. I like = ich mag.","Kann ich dir helfen?"],
+  ['b',"Kannst du mir bitte helfen?","Can you help me, please?",['helps','do'],"Fragen mit can: Can + you + Grundform …?"],
+  ['c',"Thirteen, fourteen, ___ , sixteen.",['fifteen','fiveteen','fifty'],"15 = fifteen (nicht fiveteen). 50 = fifty.","Dreizehn, vierzehn, fünfzehn, sechzehn."],
+  ['c',"There ___ three moons over Zorbia.",['are','is','am'],"Mehrzahl: there are. Einzahl: there is.","Über Zorbia gibt es drei Monde."]],
+ k:[['c',"How ___ crystals do you want?",['many','much','lot'],"Zählbares (crystals) → How many …? Nicht Zählbares (water, money) → How much …?","Wie viele Kristalle möchtest du?"],
+  ['c',"How ___ is this red crystal? – It's 30 credits.",['much','many','long'],"Nach dem Preis fragt man mit How much is …?","Wie viel kostet dieser rote Kristall? – 30 Credits."],
+  ['c',"Have you got ___ blue crystals?",['any','some','a'],"In Fragen und Verneinungen steht meist any.","Hast du blaue Kristalle?"],
+  ['c',"Sorry, I haven't got ___ money.",['any','some','many'],"Verneinung → any. money ist nicht zählbar, darum nicht many.","Tut mir leid, ich habe kein Geld."],
+  ['c',"I'd like ___ water, please.",['some','any','many'],"In Bitten und Aussagen steht meist some.","Ich hätte gern etwas Wasser, bitte."],
+  ['c',"There isn't ___ milk on Kraxx.",['much','many','some'],"milk ist nicht zählbar → much.","Auf Kraxx gibt es nicht viel Milch."],
+  ['b',"Wie viel kosten die roten Kristalle?","How much are the red crystals?",['many','is'],"Preis → How much. Mehrzahl (crystals) → are."],
+  ['b',"Ich habe nicht viele Kristalle.","I haven't got many crystals.",['much','some'],"crystals kann man zählen → many."],
+  ['r',"That's 45 credits, please.",["Here you are.","Here are you.","You are here."],"Wenn man etwas überreicht, sagt man: Here you are.","Das macht 45 Credits, bitte."],
+  ['r',"How many legs have you got?",["I've got two legs.","I've got two leg.","I'm two legs."],"Mehrzahl: two legs. Besitz: I've got.","Wie viele Beine hast du?"],
+  ['c',"My shell is ___ heavy! I can't run.",['very','much','many'],"Vor einem Adjektiv steht very (sehr).","Mein Panzer ist sehr schwer! Ich kann nicht rennen."],
+  ['c',"We need ___ of crystals for the new cave.",['a lot','many','much'],"a lot of passt zu Zählbarem und nicht Zählbarem.","Wir brauchen viele Kristalle für die neue Höhle."],
+  ['b',"Möchtest du ein paar Kristalle?","Would you like some crystals?",['any','want'],"In Angeboten steht some, auch in der Frage."],
+  ['r',"How much money have you got?",["I've got 80 credits.","I've got many money.","I'm 80 credits."],"money zählt man nicht, aber credits schon: 80 credits.","Wie viel Geld hast du?"],
+  ['c',"How ___ sugar do you put in your tea?",['much','many','any'],"sugar ist nicht zählbar → How much …?","Wie viel Zucker tust du in deinen Tee?"]],
+ n:[['c',"V-8 ___ its batteries every morning.",['charges','charge','charging'],"he / she / it → Verb + s: V-8 charges.","V-8 lädt jeden Morgen seine Batterien auf."],
+  ['c',"Robots ___ sleep. They work all night.",["don't","doesn't","aren't"],"Mehrzahl (robots = they) → don't + Grundform.","Roboter schlafen nicht. Sie arbeiten die ganze Nacht."],
+  ['c',"My computer ___ like water.",["doesn't","don't","isn't"],"he / she / it → doesn't + Grundform.","Mein Computer mag kein Wasser."],
+  ['c',"___ you work here every day?",['Do','Does','Are'],"Fragen mit I / you / we / they → Do …?","Arbeitest du jeden Tag hier?"],
+  ['c',"___ V-8 speak English?",['Does','Do','Is'],"Fragen mit he / she / it → Does …? Das Verb danach hat kein s.","Spricht V-8 Englisch?"],
+  ['c',"Does your ship fly fast? – Yes, it ___ .",['does','do','flies'],"Kurzantwort: Yes, it does. / No, it doesn't.","Fliegt dein Schiff schnell? – Ja."],
+  ['b',"Ich trinke nie Öl.","I never drink oil.",['drinks','do'],"Häufigkeitswörter (never, always, often) stehen vor dem Verb."],
+  ['b',"Sie geht immer um acht zur Arbeit.","She always goes to work at eight.",['go','is'],"she → goes (go bekommt -es). always steht vor dem Verb."],
+  ['b',"Wo wohnst du?","Where do you live?",['does','lives'],"Fragewort + do + Subjekt + Verb."],
+  ['r',"What do you do in your free time?",["I play football.","I playing football.","I plays football."],"I + Grundform: I play.","Was machst du in deiner Freizeit?"],
+  ['c',"My sister ___ to school by bus.",['goes','go','gos'],"go → goes, do → does, watch → watches.","Meine Schwester fährt mit dem Bus zur Schule."],
+  ['c',"I am ___ late for school.",['never','ever','not never'],"Nach am / is / are steht das Häufigkeitswort hinter dem Verb: I am never late.","Ich komme nie zu spät zur Schule."],
+  ['r',"Does V-8 like jokes?",["Yes, he does.","Yes, he likes.","Yes, he do."],"Kurzantwort auf Does …? → Yes, he does.","Mag V-8 Witze?"],
+  ['c',"The station ___ at six on Sundays.",['closes','close','closing'],"he / she / it → Verb + s: it closes.","Die Station schließt sonntags um sechs."]],
+ a:[['c',"Look! A big fish ___ towards us!",['is swimming','swims','swimming'],"Look! zeigt: Es passiert gerade → am / is / are + -ing.","Schau! Ein großer Fisch schwimmt auf uns zu!"],
+  ['c',"I ___ my aquarium at the moment.",['am cleaning','clean','cleaning'],"at the moment → Present Progressive: I am cleaning.","Ich putze gerade mein Aquarium."],
+  ['c',"Plip usually ___ pearls on Mondays.",['sells','is selling','sell'],"usually → Gewohnheit → Simple Present: sells.","Plip verkauft montags normalerweise Perlen."],
+  ['c',"Listen! Somebody ___ a song.",['is singing','sings','sing'],"Listen! → gerade jetzt → is singing.","Hör mal! Jemand singt gerade ein Lied."],
+  ['c',"The kids ___ in the water right now.",['are playing','is playing','play'],"Mehrzahl → are + -ing.","Die Kinder spielen gerade im Wasser."],
+  ['b',"Was machst du gerade?","What are you doing now?",['do','is'],"Frage im Present Progressive: What + are + you + -ing?"],
+  ['b',"Ich schwimme jeden Tag.","I swim every day.",['am','swimming'],"every day → Gewohnheit → Simple Present."],
+  ['b',"Er schreibt gerade keine Nachricht.","He isn't writing a message.",["doesn't",'writes'],"Verneinung jetzt: isn't + -ing."],
+  ['c',"Why ___ you laughing?",['are','do','is'],"Present Progressive mit you: are you …-ing?","Warum lachst du?"],
+  ['r',"What are you doing?",["I'm buying pearls.","I buy pearls now.","I buying pearls."],"Es passiert gerade: I'm + -ing.","Was machst du gerade?"],
+  ['c',"swim → swimming, run → ___",['running','runing','runeing'],"Kurzer Vokal + ein Konsonant: Konsonant verdoppeln: run → running.","schwimmen, rennen"],
+  ['c',"make → ___",['making','makeing','makking'],"Ein stummes -e fällt weg: make → making.","machen"],
+  ['r',"Is it raining on Aquaria?",["Yes, it is.","Yes, it does.","Yes, it raining."],"Kurzantwort auf Is it …? → Yes, it is.","Regnet es gerade auf Aquaria?"],
+  ['c',"Shh! The baby ___ .",['is sleeping','sleeps','sleep'],"Shh! → genau jetzt → is sleeping.","Psst! Das Baby schläft gerade."]],
+ e:[['c',"Yesterday I ___ to the volcano.",['went','goed','go'],"go → went (unregelmäßig).","Gestern bin ich zum Vulkan gegangen."],
+  ['c',"We ___ a dragon last week!",['saw','seed','see'],"see → saw (unregelmäßig).","Wir haben letzte Woche einen Drachen gesehen!"],
+  ['c',"She ___ the lava stones on Monday.",['bought','buyed','buys'],"buy → bought (unregelmäßig).","Sie hat die Lavasteine am Montag gekauft."],
+  ['c',"Did you ___ my pepper?",['eat','ate','eaten'],"Nach did steht die Grundform: Did you eat …?","Hast du meine Feuerschote gegessen?"],
+  ['c',"Yesterday I ___ like the hot soup.",["didn't","don't","wasn't"],"Verneinung in der Vergangenheit: didn't + Grundform.","Gestern mochte ich die heiße Suppe nicht."],
+  ['c',"It ___ very hot on Ember last summer.",['was','were','is'],"it → was. we / you / they → were.","Letzten Sommer war es auf Ember sehr heiß."],
+  ['c',"Last night the aliens ___ very happy.",['were','was','are'],"Mehrzahl (the aliens = they) → were.","Letzte Nacht waren die Aliens sehr glücklich."],
+  ['b',"Ich habe gestern meinen Freund angerufen.","I called my friend yesterday.",['call','did'],"Regelmäßige Verben: Grundform + -ed."],
+  ['b',"Wohin bist du geflogen?","Where did you fly?",['flew','do'],"Fragen in der Vergangenheit: did + Grundform."],
+  ['r',"Did you visit Kraxx last week?",["Yes, I did.","Yes, I visited.","Yes, I do."],"Kurzantwort auf Did …? → Yes, I did.","Hast du letzte Woche Kraxx besucht?"],
+  ['c',"stop → ___",['stopped','stoped','stopt'],"Kurzer Vokal + ein Konsonant: verdoppeln: stopped.","anhalten"],
+  ['c',"study → ___",['studied','studyed','studed'],"Konsonant + y wird zu -ied: studied.","lernen"],
+  ['c',"Skarra ___ a funny story last night.",['told','telled','tells'],"tell → told (unregelmäßig).","Skarra hat letzte Nacht eine lustige Geschichte erzählt."],
+  ['r',"What did you do last weekend?",["I played games.","I play games.","I did played games."],"Aussagen in der Vergangenheit: Verb + -ed (ohne did).","Was hast du letztes Wochenende gemacht?"],
+  ['c',"Two years ago the volcano ___ .",['erupted','erupts','erupt'],"ago → Vergangenheit → Simple Past: erupted.","Vor zwei Jahren ist der Vulkan ausgebrochen."]],
+ f:[['c',"Frost Nova is ___ than Ember.",['colder','more cold','coldest'],"Kurze Adjektive: -er + than.","Frost Nova ist kälter als Ember."],
+  ['c',"This is the ___ ice cube in the galaxy!",['biggest','bigest','most big'],"big → bigger → biggest (Konsonant verdoppeln).","Das ist der größte Eiswürfel der Galaxis!"],
+  ['c',"Snowflowers are ___ than ice cubes.",['more beautiful','beautifuler','most beautiful'],"Lange Adjektive: more … than.","Schneeblumen sind schöner als Eiswürfel."],
+  ['c',"My ship is ___ than yours.",['better','gooder','more good'],"good → better → best (unregelmäßig).","Mein Schiff ist besser als deins."],
+  ['c',"That was the ___ day of my life!",['worst','baddest','worse'],"bad → worse → worst (unregelmäßig).","Das war der schlimmste Tag meines Lebens!"],
+  ['c',"Lumi is as tall ___ a tree.",['as','than','like'],"Gleich groß: as … as.","Lumi ist so groß wie ein Baum."],
+  ['c',"Look at those clouds! It ___ snow.",['is going to','will to','going'],"Man sieht schon ein Anzeichen → going to.","Schau dir die Wolken an! Es wird gleich schneien."],
+  ['c',"I think aliens ___ visit Earth one day.",['will','are going','would to'],"Vermutung (I think …) → will + Grundform.","Ich glaube, Aliens werden eines Tages die Erde besuchen."],
+  ['b',"Ich werde morgen nach Ember fliegen.","I'm going to fly to Ember tomorrow.",['flying','will'],"Fester Plan → am / is / are + going to + Grundform."],
+  ['b',"Dieser Kristall ist größer als deiner.","This crystal is bigger than yours.",['then','more'],"Vergleich: -er + than (nicht then!)."],
+  ['r',"Which planet is the hottest?",["Ember is the hottest.","Ember is hotter.","Ember is the most hot."],"Superlativ: the + -est.","Welcher Planet ist der heißeste?"],
+  ['r',"What are you going to do tomorrow?",["I'm going to visit Lumi.","I going to visit Lumi.","I'm go to visit Lumi."],"am / is / are + going to + Grundform.","Was wirst du morgen machen?"],
+  ['c',"Ice cubes are ___ than pearls.",['cheaper','more cheap','cheapest'],"Kurze Adjektive: cheap → cheaper.","Eiswürfel sind billiger als Perlen."],
+  ['c',"Wait, I ___ help you with the boxes!",['will','am going','going to'],"Spontaner Entschluss → will.","Warte, ich helfe dir mit den Kisten!"]]};
+const SPRK=[[0,'Rookie','Neuling'],[50,'Trader','Händler'],[140,'Merchant','Kaufmann'],[280,'Captain','Kapitän'],[480,'Star Captain','Sternenkapitän'],[750,'Galaxy Legend','Legende der Galaxis']];
+const SPUP={eng:{n:'Hyperantrieb',ic:'🔥',c:[0,350,800],v:['Zorbia, Kraxx, Nebula','+ Aquaria, Ember','+ Frost Nova']},
+ hold:{n:'Laderaum',ic:'📦',c:[0,150,400,800],v:[10,16,24,32]},
+ tank:{n:'Tank',ic:'⛽',c:[0,200,500],v:[10,14,18]},
+ sh:{n:'Schild',ic:'🛡️',c:[0,250,500,900],v:[0,1,2,3]}};
+const SPPAINT={cyan:{n:'Polar-Cyan',c:['#3ee8ff','#1b6dff'],p:0},lime:{n:'Gift-Grün',c:['#b6ff5c','#14a85a'],p:150},magenta:{n:'Plasma-Pink',c:['#ff6ad5','#7a2bff'],p:200},
+ gold:{n:'Sonnen-Gold',c:['#ffe14d','#ff7a1c'],p:350},neon:{n:'Neon-Röhre',c:['#ff2e88','#18e0ff'],p:0,lab:10},galaxy:{n:'Galaxis',c:['#8f6bff','#14082e'],p:600,rk:3}};
+/* ---------- Space Trader: Grafik (alles als SVG, keine Bilder nötig) ---------- */
+let SPUID=0;const spU=()=>'s'+(++SPUID);
+/* Mund: neutral / froh / traurig – die Stimmung wird per CSS-Klasse am <svg> umgeschaltet */
+const spMouth=(n,h,s,ink)=>`<g class="am"><path class="mn" d="${n}" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><path class="mh" d="${h}" fill="${ink}"/><path class="ms" d="${s}" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/></g>`;
+const spEye=(x,y,r,iris,ink,u)=>`<g class="ae"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${ink}" stroke-width="3"/><circle class="ai" cx="${x+r*.12}" cy="${y+r*.1}" r="${r*.55}" fill="${iris}"/><circle class="ai" cx="${x+r*.12}" cy="${y+r*.1}" r="${r*.27}" fill="#0b0618"/><circle cx="${x+r*.35}" cy="${y-r*.25}" r="${r*.2}" fill="#fff"/></g>`;
+function spAlien(k,mood,cls){const u=spU(),M='mood-'+(mood||'n');let b='';
+ if(k==='z'){const ink='#0c4f27';b=`<defs><radialGradient id="${u}a" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#d9ffc4"/><stop offset=".5" stop-color="#5ee07a"/><stop offset="1" stop-color="#138a45"/></radialGradient><radialGradient id="${u}g" r=".5"><stop offset="0" stop-color="#f4ff9a"/><stop offset="1" stop-color="#f4ff9a" stop-opacity="0"/></radialGradient></defs>
+  <g class="ab"><g class="aa"><path d="M100 58 Q94 34 110 20" stroke="${ink}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M100 58 Q94 34 110 20" stroke="#49d46a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="111" cy="17" r="20" fill="url(#${u}g)"/><circle cx="111" cy="17" r="8" fill="#f4ff9a" stroke="${ink}" stroke-width="3"/></g>
+  <path d="M28 128 q-22 -4 -20 14 q10 10 26 0" fill="#49d46a" stroke="${ink}" stroke-width="3.5"/><path d="M172 128 q22 -4 20 14 q-10 10 -26 0" fill="#49d46a" stroke="${ink}" stroke-width="3.5"/>
+  <path d="M34 170 C24 116 44 56 100 54 C156 56 176 116 166 170 C154 180 142 168 130 177 C118 185 110 171 100 179 C90 186 82 172 70 179 C58 185 46 176 34 170Z" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+  <circle cx="58" cy="142" r="6" fill="#fff" opacity=".35"/><circle cx="142" cy="150" r="4" fill="#fff" opacity=".35"/><circle cx="130" cy="74" r="3" fill="#fff" opacity=".5"/><circle cx="66" cy="160" r="3" fill="#fff" opacity=".3"/>
+  <ellipse cx="68" cy="82" rx="16" ry="8" fill="#fff" opacity=".5" transform="rotate(-35 68 82)"/>
+  ${spEye(100,104,31,'#7b3fe4',ink)}
+  <ellipse cx="62" cy="138" rx="10" ry="6" fill="#ff7aa8" opacity=".55"/><ellipse cx="138" cy="138" rx="10" ry="6" fill="#ff7aa8" opacity=".55"/>
+  ${spMouth('M86 150 Q100 160 114 150','M80 146 Q100 176 120 146 Q100 154 80 146Z','M86 158 Q100 148 114 158',ink)}</g>`}
+ if(k==='k'){const ink='#4a1a08';b=`<defs><radialGradient id="${u}a" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffd09a"/><stop offset=".45" stop-color="#ef7d32"/><stop offset="1" stop-color="#8a3311"/></radialGradient><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a52"/><stop offset="1" stop-color="#b8471a"/></linearGradient></defs>
+  <g class="ab"><g stroke="${ink}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M64 160 l-18 22"/><path d="M80 166 l-8 24"/><path d="M136 160 l18 22"/><path d="M120 166 l8 24"/></g>
+  <g class="acl"><path d="M44 132 C20 132 8 108 14 88 C18 76 32 70 40 80 L30 96 C34 104 42 106 48 100 L56 88 C64 96 62 122 44 132Z" fill="url(#${u}c)" stroke="${ink}" stroke-width="4"/></g>
+  <g class="acl r"><path d="M156 132 C180 132 192 108 186 88 C182 76 168 70 160 80 L170 96 C166 104 158 106 152 100 L144 88 C136 96 138 122 156 132Z" fill="url(#${u}c)" stroke="${ink}" stroke-width="4"/></g>
+  <g class="aa"><path d="M82 88 L74 46" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><path d="M82 88 L74 46" stroke="#e8823e" stroke-width="5" stroke-linecap="round"/><path d="M118 88 L126 46" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><path d="M118 88 L126 46" stroke="#e8823e" stroke-width="5" stroke-linecap="round"/>
+   ${spEye(74,40,15,'#1aa6a0',ink)}${spEye(126,40,15,'#1aa6a0',ink)}</g>
+  <path d="M30 128 C30 92 62 78 100 78 C138 78 170 92 170 128 C170 156 140 170 100 170 C60 170 30 156 30 128Z" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+  <ellipse cx="64" cy="104" rx="10" ry="6" fill="#a8461a" opacity=".55"/><ellipse cx="140" cy="100" rx="13" ry="7" fill="#a8461a" opacity=".55"/><ellipse cx="116" cy="94" rx="6" ry="4" fill="#a8461a" opacity=".5"/>
+  <path d="M54 96 l10 -10 8 6 -6 12Z" fill="#7fd3ff" stroke="${ink}" stroke-width="2.5"/><path d="M142 112 l10 -8 6 8 -8 8Z" fill="#ff6b8a" stroke="${ink}" stroke-width="2.5"/>
+  <ellipse cx="82" cy="92" rx="14" ry="5" fill="#fff" opacity=".35"/>
+  <ellipse cx="100" cy="140" rx="46" ry="22" fill="#ffc48c" opacity=".55"/>
+  ${spMouth('M84 142 Q100 150 116 142','M80 136 Q100 164 120 136Z','M84 150 Q100 140 116 150',ink)}</g>`}
+ if(k==='n'){const ink='#1a2540';b=`<defs><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f6ff"/><stop offset=".55" stop-color="#a9bcd9"/><stop offset="1" stop-color="#5f7397"/></linearGradient><radialGradient id="${u}s" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#0d3150"/><stop offset="1" stop-color="#030c18"/></radialGradient></defs>
+  <g class="ab"><g class="aa"><path d="M100 42 V18" stroke="${ink}" stroke-width="5"/><circle class="ablink" cx="100" cy="14" r="8" fill="#ff4d6d" stroke="${ink}" stroke-width="3"/></g>
+  <path d="M56 156 L36 186" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><path d="M56 156 L36 186" stroke="#a9bcd9" stroke-width="5" stroke-linecap="round"/><path d="M144 156 L164 186" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><path d="M144 156 L164 186" stroke="#a9bcd9" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="34" cy="190" r="8" fill="#ffd23f" stroke="${ink}" stroke-width="3"/><circle cx="166" cy="190" r="8" fill="#ffd23f" stroke="${ink}" stroke-width="3"/>
+  <rect x="84" y="118" width="32" height="16" fill="#5f7397" stroke="${ink}" stroke-width="3"/>
+  <rect x="56" y="130" width="88" height="62" rx="14" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/><circle cx="100" cy="160" r="13" fill="#071a2e" stroke="${ink}" stroke-width="3"/><path class="adial" d="M100 160 L100 150" stroke="#3ee8ff" stroke-width="3" stroke-linecap="round"/><rect x="66" y="142" width="14" height="5" rx="2" fill="#3ee8ff"/><rect x="66" y="152" width="10" height="5" rx="2" fill="#ffd23f"/><rect x="66" y="162" width="14" height="5" rx="2" fill="#ff4d6d"/>
+  <rect x="38" y="40" width="124" height="82" rx="22" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/><circle cx="34" cy="80" r="9" fill="#5f7397" stroke="${ink}" stroke-width="3"/><circle cx="166" cy="80" r="9" fill="#5f7397" stroke="${ink}" stroke-width="3"/>
+  <rect x="50" y="52" width="100" height="58" rx="14" fill="url(#${u}s)" stroke="${ink}" stroke-width="3"/><path d="M58 60 h30" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+  <g class="ae"><rect x="70" y="64" width="16" height="20" rx="6" fill="#3ee8ff"/><rect x="114" y="64" width="16" height="20" rx="6" fill="#3ee8ff"/><rect x="70" y="64" width="16" height="20" rx="6" fill="#3ee8ff" opacity=".35" transform="translate(-3 -3) scale(1.08)"/></g>
+  ${spMouth('M84 96 H116','M80 92 Q100 108 120 92Z','M84 100 Q100 90 116 100','#3ee8ff')}</g>`}
+ if(k==='a'){const ink='#0b3a52';b=`<defs><radialGradient id="${u}a" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#b6fff4"/><stop offset=".5" stop-color="#2fd0c4"/><stop offset="1" stop-color="#1468b8"/></radialGradient><radialGradient id="${u}w" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e8fdff" stop-opacity=".25"/><stop offset="1" stop-color="#5fd8ff" stop-opacity=".35"/></radialGradient><clipPath id="${u}h"><circle cx="100" cy="90" r="64"/></clipPath></defs>
+  <g class="ab"><path d="M38 196 C40 160 64 146 100 146 C136 146 160 160 162 196Z" fill="#ffb347" stroke="${ink}" stroke-width="4"/><path d="M62 160 C74 152 126 152 138 160" stroke="#c46a14" stroke-width="4" fill="none"/><circle cx="100" cy="176" r="8" fill="#ffe14d" stroke="${ink}" stroke-width="3"/>
+  <rect x="56" y="140" width="88" height="16" rx="8" fill="#9fb8c8" stroke="${ink}" stroke-width="3.5"/>
+  <circle cx="100" cy="90" r="64" fill="url(#${u}w)"/>
+  <g clip-path="url(#${u}h)"><path class="afin" d="M100 40 Q112 22 128 30 Q114 40 112 52Z" fill="#ff8fc8" stroke="${ink}" stroke-width="3"/>
+   <path d="M46 98 L28 84 L32 112Z" fill="#ff8fc8" stroke="${ink}" stroke-width="3"/><path d="M154 98 L172 84 L168 112Z" fill="#ff8fc8" stroke="${ink}" stroke-width="3"/>
+   <ellipse cx="100" cy="98" rx="54" ry="44" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+   <path d="M60 120 Q100 136 140 120" stroke="#0e8a9a" stroke-width="3" fill="none" opacity=".5"/><path d="M70 72 q6 -6 12 0 M88 66 q6 -6 12 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>
+   ${spEye(80,92,15,'#ff8fc8',ink)}${spEye(120,92,15,'#ff8fc8',ink)}
+   ${spMouth('M90 122 Q100 128 110 122','M86 116 Q100 138 114 116Z','M90 128 Q100 120 110 128',ink)}
+   <g class="abub"><circle cx="66" cy="132" r="4" fill="#fff" opacity=".7"/><circle cx="140" cy="128" r="3" fill="#fff" opacity=".7"/><circle cx="128" cy="140" r="5" fill="#fff" opacity=".6"/></g></g>
+  <circle cx="100" cy="90" r="64" fill="none" stroke="#d8f8ff" stroke-width="5"/><circle cx="100" cy="90" r="64" fill="none" stroke="${ink}" stroke-width="2" opacity=".6"/>
+  <path d="M58 60 A54 54 0 0 1 96 34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="60" cy="74" r="4" fill="#fff" opacity=".8"/></g>`}
+ if(k==='e'){const ink='#4a0d12';b=`<defs><radialGradient id="${u}a" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffc07a"/><stop offset=".5" stop-color="#ff5b3a"/><stop offset="1" stop-color="#9a1c24"/></radialGradient><linearGradient id="${u}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3b2f"/><stop offset=".55" stop-color="#ff9f1c"/><stop offset="1" stop-color="#fff27a"/></linearGradient></defs>
+  <g class="ab"><path d="M44 200 C46 168 70 150 100 150 C130 150 154 168 156 200Z" fill="#b8262c" stroke="${ink}" stroke-width="4"/><path d="M70 168 l8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8" stroke="#ff8a4a" stroke-width="3" fill="none"/>
+  <g class="afl"><path d="M100 22 C88 40 112 46 100 64 C122 56 124 34 100 22Z" fill="url(#${u}f)"/><path d="M80 34 C72 48 88 54 82 68 C98 62 96 44 80 34Z" fill="url(#${u}f)"/><path d="M120 34 C128 48 112 54 118 68 C102 62 104 44 120 34Z" fill="url(#${u}f)"/></g>
+  <path d="M62 74 C50 60 44 44 50 26 C58 40 68 52 76 62Z" fill="#fff1c9" stroke="${ink}" stroke-width="3.5"/><path d="M138 74 C150 60 156 44 150 26 C142 40 132 52 124 62Z" fill="#fff1c9" stroke="${ink}" stroke-width="3.5"/>
+  <path d="M42 112 C40 76 66 56 100 56 C134 56 160 76 158 112 C156 146 132 164 100 164 C68 164 44 146 42 112Z" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+  <path d="M60 80 l6 6 M70 72 l5 7 M134 80 l-6 6 M128 72 l-5 7" stroke="#9a1c24" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <ellipse cx="100" cy="134" rx="38" ry="24" fill="#ffb27a" opacity=".6"/><circle cx="90" cy="124" r="3" fill="${ink}"/><circle cx="110" cy="124" r="3" fill="${ink}"/>
+  <g class="ae"><ellipse cx="74" cy="98" rx="15" ry="14" fill="#ffe14d" stroke="${ink}" stroke-width="3"/><ellipse class="ai" cx="75" cy="99" rx="3.5" ry="11" fill="#1a0508"/><circle cx="79" cy="92" r="3" fill="#fff"/><ellipse cx="126" cy="98" rx="15" ry="14" fill="#ffe14d" stroke="${ink}" stroke-width="3"/><ellipse class="ai" cx="127" cy="99" rx="3.5" ry="11" fill="#1a0508"/><circle cx="131" cy="92" r="3" fill="#fff"/></g>
+  <path d="M58 84 L88 90 M142 84 L112 90" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>
+  ${spMouth('M78 142 Q100 152 122 142','M74 138 Q100 166 126 138Z','M80 152 Q100 140 120 152',ink)}</g>`}
+ if(k==='f'){const ink='#2c4f8a';b=`<defs><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cdeeff"/><stop offset="1" stop-color="#8cc4ff" stop-opacity=".75"/></linearGradient><linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7fc8ff"/></linearGradient></defs>
+  <g class="ab"><g class="asp"><path d="M26 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#fff"/><path d="M168 54 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#cdeeff"/><path d="M172 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#fff"/><path d="M30 150 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="#cdeeff"/></g>
+  <path d="M48 124 C46 66 72 40 100 40 C128 40 154 66 152 124 L152 172 Q138 160 126 174 Q113 160 100 176 Q87 160 74 174 Q62 160 48 172Z" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+  <path d="M66 26 L76 52 L60 50Z M100 8 L112 46 L88 46Z M134 26 L140 50 L124 52Z" fill="url(#${u}c)" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M100 14 L104 40" stroke="#fff" stroke-width="2"/>
+  <path d="M60 70 Q70 54 86 50" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+  <g class="ae"><ellipse cx="80" cy="98" rx="11" ry="14" fill="#1e2b5c"/><circle cx="84" cy="92" r="4" fill="#fff"/><circle cx="77" cy="104" r="2" fill="#fff"/><ellipse cx="120" cy="98" rx="11" ry="14" fill="#1e2b5c"/><circle cx="124" cy="92" r="4" fill="#fff"/><circle cx="117" cy="104" r="2" fill="#fff"/></g>
+  <ellipse cx="66" cy="118" rx="9" ry="5" fill="#ff9fd0" opacity=".6"/><ellipse cx="134" cy="118" rx="9" ry="5" fill="#ff9fd0" opacity=".6"/>
+  ${spMouth('M92 124 Q100 130 108 124','M88 120 Q100 138 112 120Z','M92 130 Q100 122 108 130',ink)}</g>`}
+ if(k==='x'){const ink='#14200f';b=`<defs><radialGradient id="${u}a" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#c4ef9a"/><stop offset=".5" stop-color="#6fae4a"/><stop offset="1" stop-color="#2c5220"/></radialGradient></defs>
+  <g class="ab"><path d="M40 200 C42 166 68 150 100 150 C132 150 158 166 160 200Z" fill="#3a2850" stroke="${ink}" stroke-width="4"/><path d="M84 152 L100 176 L116 152" fill="#e9e1c8" stroke="${ink}" stroke-width="3"/>
+  <path d="M40 100 L14 84 L36 120Z" fill="#6fae4a" stroke="${ink}" stroke-width="3.5"/><path d="M160 100 L186 84 L164 120Z" fill="#6fae4a" stroke="${ink}" stroke-width="3.5"/>
+  <path d="M40 108 C40 74 66 58 100 58 C134 58 160 74 160 108 C160 144 134 162 100 162 C66 162 40 144 40 108Z" fill="url(#${u}a)" stroke="${ink}" stroke-width="4"/>
+  <path d="M28 62 C40 30 160 30 172 62 C150 70 50 70 28 62Z" fill="#2a1a3a" stroke="${ink}" stroke-width="4"/><path d="M56 46 C70 14 130 14 144 46Z" fill="#2a1a3a" stroke="${ink}" stroke-width="4"/><path d="M32 62 C52 68 148 68 168 62" stroke="#ffd23f" stroke-width="4" fill="none"/>
+  <path d="M100 26 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#ffd23f" stroke="${ink}" stroke-width="2"/>
+  <path d="M56 84 L148 78" stroke="${ink}" stroke-width="3"/><ellipse cx="76" cy="98" rx="16" ry="14" fill="#111" stroke="${ink}" stroke-width="2"/>
+  <g class="ae"><circle cx="124" cy="98" r="14" fill="#fff" stroke="${ink}" stroke-width="3"/><circle class="ai" cx="126" cy="100" r="7" fill="#ff4d2e"/><circle cx="126" cy="100" r="3" fill="#120404"/><circle cx="130" cy="95" r="2.5" fill="#fff"/></g>
+  <path d="M136 120 l12 14" stroke="#2c5220" stroke-width="3" stroke-linecap="round"/>
+  ${spMouth('M76 134 L86 130 L96 136 L106 130 L116 136 L126 132','M72 128 Q100 156 128 128Z','M78 142 Q100 130 122 142',ink)}
+  <path d="M80 130 l4 -12 4 12Z M120 130 l-4 -12 -4 12Z" fill="#fff7dc" stroke="${ink}" stroke-width="2"/></g>`}
+ return `<svg class="spal al-${k} ${M} ${cls||''}" viewBox="0 0 200 200" aria-hidden="true">${b}</svg>`}
+
+/* Raumschiff: Lackierung, Antrieb (Flamme), Laderaum (Container), Tank und Schild sind sichtbar */
+function spShip(s,cls){const u=spU(),P=SPPAINT[s.pt]||SPPAINT.cyan,[c0,c1]=P.c,ink='#08102a',up=s.up||{},fl=24+(up.eng||1)*12,pods=(up.hold||1)-1,sh=(up.sh||0);
+ return `<svg class="spship ${cls||''}" viewBox="0 0 220 120" aria-hidden="true"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8fdff"/><stop offset="1" stop-color="#2a6fd0"/></linearGradient><linearGradient id="${u}f" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#9ff6ff"/><stop offset=".6" stop-color="${c0}"/><stop offset="1" stop-color="${c0}" stop-opacity="0"/></linearGradient><radialGradient id="${u}s" r=".5"><stop offset=".7" stop-color="#7ef9ff" stop-opacity="0"/><stop offset="1" stop-color="#7ef9ff" stop-opacity=".35"/></radialGradient></defs>
+ <g class="sfl"><path d="M50 52 L${50-fl} 60 L50 68Z" fill="url(#${u}f)"/><path d="M50 56 L${50-fl*.6} 60 L50 64Z" fill="#fff" opacity=".85"/></g>
+ <rect x="40" y="48" width="14" height="24" rx="4" fill="#3a4466" stroke="${ink}" stroke-width="3"/>
+ <path d="M84 44 L62 12 L108 40Z" fill="${c1}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+ ${(up.tank||1)>1?`<rect x="86" y="${up.tank>2?24:30}" width="44" height="${up.tank>2?18:14}" rx="8" fill="#e8eef8" stroke="${ink}" stroke-width="3"/><rect x="96" y="${up.tank>2?28:33}" width="22" height="5" rx="2" fill="#ff9f1c"/>`:''}
+  <path d="M50 46 L134 34 C172 36 200 52 206 60 C200 68 172 84 134 86 L50 74Z" fill="url(#${u}h)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M58 60 L196 60" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M60 50 L132 40 C150 41 166 46 178 52" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+ ${Array.from({length:pods},(_,i)=>`<rect x="${118+i*24}" y="78" width="21" height="17" rx="4" fill="#2b3a68" stroke="${ink}" stroke-width="3"/><rect x="${122+i*24}" y="84" width="13" height="4" rx="2" fill="#ffd23f"/>`).join('')}
+ <path d="M84 76 L60 108 L114 80Z" fill="${c1}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M140 42 C162 42 182 52 188 60 L140 60Z" fill="url(#${u}g)" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M148 46 C160 47 170 51 176 55" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <circle cx="96" cy="66" r="4" fill="#bff6ff" stroke="${ink}" stroke-width="2"/><circle cx="110" cy="66" r="4" fill="#bff6ff" stroke="${ink}" stroke-width="2"/><circle cx="124" cy="66" r="4" fill="#bff6ff" stroke="${ink}" stroke-width="2"/>
+ ${s.pt==='galaxy'?'<circle cx="74" cy="56" r="1.6" fill="#fff"/><circle cx="88" cy="50" r="1.2" fill="#fff"/><circle cx="150" cy="72" r="1.4" fill="#fff"/><circle cx="168" cy="66" r="1" fill="#fff"/>':''}
+ ${s.pt==='neon'?`<path d="M60 70 L190 64" stroke="#18e0ff" stroke-width="2.5" opacity=".9"/>`:''}
+ ${sh?`<ellipse class="sshd" cx="126" cy="60" rx="${92+sh*3}" ry="${48+sh*3}" fill="url(#${u}s)" stroke="#7ef9ff" stroke-width="${1+sh}" stroke-opacity=".6"/>`:''}</svg>`}
+
+/* Planeten als SVG-Gruppe (Mittelpunkt 0,0) */
+function spPlanet(k,r){const u=spU(),C={z:['#b8ff9a','#2fb35a','#0c4f27'],k:['#ffd09a','#d4702e','#5a240c'],n:['#eef4ff','#8ea4c8','#2a3552'],a:['#b6fff4','#1fa8d0','#0b3a6a'],e:['#ffb36b','#c22a2a','#3a0610'],f:['#ffffff','#9fd2ff','#3a66b8']}[k],P=SPPI[k];
+ let d='';
+ if(k==='z')d=`<path d="M${-r} ${-r*.2} Q${-r*.4} ${-r*.5} 0 ${-r*.25} T${r} ${-r*.3}" stroke="#7af08f" stroke-width="${r*.16}" fill="none" opacity=".55"/><ellipse cx="${-r*.3}" cy="${r*.3}" rx="${r*.28}" ry="${r*.16}" fill="#0f7a3a" opacity=".55"/><ellipse cx="${r*.35}" cy="${r*.05}" rx="${r*.18}" ry="${r*.1}" fill="#0f7a3a" opacity=".5"/><circle cx="${r*.1}" cy="${-r*.55}" r="${r*.08}" fill="#dfffb0" opacity=".7"/>`;
+ if(k==='k')d=[[-.35,-.3,.2],[.3,.25,.26],[-.1,.45,.12],[.45,-.35,.12],[-.55,.25,.1]].map(([x,y,s])=>`<circle cx="${r*x}" cy="${r*y}" r="${r*s}" fill="#8a3311" opacity=".55"/><circle cx="${r*x-r*s*.15}" cy="${r*y-r*s*.15}" r="${r*s*.8}" fill="#b8521e" opacity=".55"/>`).join('');
+ if(k==='n')d=`<path d="M${-r} 0 H${r}" stroke="#2a3552" stroke-width="${r*.12}" opacity=".7"/><path d="M${-r} 0 H${r}" stroke="#ffd23f" stroke-width="${r*.03}" stroke-dasharray="${r*.08} ${r*.12}"/><circle cx="0" cy="${-r*.45}" r="${r*.16}" fill="#2a3552" opacity=".6"/><circle cx="0" cy="${-r*.45}" r="${r*.08}" fill="#3ee8ff"/>`;
+ if(k==='a')d=`<path d="M${-r} ${-r*.35} Q${-r*.5} ${-r*.5} 0 ${-r*.35} T${r} ${-r*.35}" stroke="#7ff3ff" stroke-width="${r*.07}" fill="none" opacity=".6"/><path d="M${-r} ${r*.2} Q${-r*.5} ${r*.05} 0 ${r*.2} T${r} ${r*.2}" stroke="#7ff3ff" stroke-width="${r*.07}" fill="none" opacity=".5"/><ellipse cx="${r*.3}" cy="${-r*.05}" rx="${r*.14}" ry="${r*.08}" fill="#ffe7a3"/><ellipse cx="${-r*.4}" cy="${r*.45}" rx="${r*.1}" ry="${r*.06}" fill="#ffe7a3"/>`;
+ if(k==='e')d=`<path d="M${-r*.8} ${-r*.2} L${-r*.3} ${-r*.05} L${-r*.1} ${-r*.4} L${r*.3} ${-r*.2} L${r*.7} ${-r*.5} M${-r*.5} ${r*.5} L${-r*.1} ${r*.25} L${r*.35} ${r*.4} L${r*.6} ${r*.15}" stroke="#ffd23f" stroke-width="${r*.06}" fill="none" stroke-linejoin="round" filter="url(#${u}b)"/><circle cx="${r*.2}" cy="${r*.05}" r="${r*.1}" fill="#ff9f1c"/>`;
+ if(k==='f')d=`<ellipse cx="0" cy="${-r*.82}" rx="${r*.6}" ry="${r*.28}" fill="#fff"/><ellipse cx="0" cy="${r*.85}" rx="${r*.55}" ry="${r*.24}" fill="#fff"/><path d="M${-r*.5} ${-r*.1} L${-r*.1} ${r*.1} L${r*.4} ${-r*.05}" stroke="#fff" stroke-width="${r*.04}" fill="none" opacity=".7"/>`;
+ const ring=(k==='f'||k==='n')?[`<path d="M${-r*1.7} 0 A${r*1.7} ${r*.42} 0 0 1 ${r*1.7} 0" fill="none" stroke="${k==='n'?'#c9d6ee':'#dff3ff'}" stroke-width="${r*.12}" opacity=".7" transform="rotate(-14)"/>`,`<path d="M${-r*1.7} 0 A${r*1.7} ${r*.42} 0 0 0 ${r*1.7} 0" fill="none" stroke="${k==='n'?'#c9d6ee':'#dff3ff'}" stroke-width="${r*.12}" opacity=".9" transform="rotate(-14)"/>`]:['',''];
+ return `<defs><radialGradient id="${u}a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${C[0]}"/><stop offset=".55" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></radialGradient><radialGradient id="${u}o" r=".5"><stop offset=".55" stop-color="${P.col}" stop-opacity=".55"/><stop offset="1" stop-color="${P.col}" stop-opacity="0"/></radialGradient><radialGradient id="${u}t" cx=".25" cy=".2" r="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><clipPath id="${u}c"><circle r="${r}"/></clipPath><filter id="${u}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${r*.03}"/></filter></defs>
+ <circle r="${r*1.6}" fill="url(#${u}o)"/>${ring[0]}<circle r="${r}" fill="url(#${u}a)"/><g clip-path="url(#${u}c)">${d}</g><circle r="${r}" fill="url(#${u}t)"/><circle r="${r}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="${Math.max(1,r*.04)}"/>${ring[1]}`}
+
+/* Waren-Symbole */
+function spGood(g,cls){const ink='#14102a';let b='';
+ if(g==='ap')b=`<path d="M20 10 C26 6 34 10 34 20 C34 30 27 36 20 34 C13 36 6 30 6 20 C6 10 14 6 20 10Z" fill="#ff4d5e" stroke="${ink}" stroke-width="2.5"/><circle cx="14" cy="22" r="2.5" fill="#c22a3a"/><circle cx="25" cy="26" r="2" fill="#c22a3a"/><circle cx="24" cy="17" r="1.6" fill="#c22a3a"/><path d="M20 10 Q20 4 24 2" stroke="${ink}" stroke-width="2.5" fill="none"/><path d="M21 6 Q28 2 30 8 Q24 10 21 6Z" fill="#6fdc8c" stroke="${ink}" stroke-width="2"/><path d="M11 15 Q13 12 16 12" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"/>`;
+ if(g==='je')b=`<rect x="9" y="12" width="22" height="24" rx="6" fill="#bff6ff" stroke="${ink}" stroke-width="2.5"/><path d="M10 22 Q20 18 30 22 L30 30 Q30 35 25 35 L15 35 Q10 35 10 30Z" fill="#5ee07a"/><circle cx="16" cy="28" r="2" fill="#d9ffc4"/><circle cx="23" cy="25" r="1.5" fill="#d9ffc4"/><rect x="7" y="6" width="26" height="8" rx="3" fill="#ff9f43" stroke="${ink}" stroke-width="2.5"/><path d="M13 16 V30" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>`;
+ if(g==='bc'||g==='rc'){const c=g==='bc'?['#9fe8ff','#2a8cff','#0d3c9a']:['#ffb3c0','#ff3b5c','#8a0f2a'];b=`<path d="M20 3 L33 15 L20 37 L7 15Z" fill="${c[1]}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 3 L26 15 L20 37 L14 15Z" fill="${c[0]}" opacity=".8"/><path d="M7 15 H33" stroke="${ink}" stroke-width="2"/><path d="M20 3 L14 15 L7 15Z" fill="${c[2]}" opacity=".5"/><circle cx="16" cy="10" r="1.8" fill="#fff"/>`}
+ if(g==='ge'){let p='';for(let i=0;i<8;i++){const a=i*Math.PI/4,a1=a-.2,a2=a+.2,R=17,r=12.5;p+=`${i?'L':'M'}${(20+r*Math.cos(a-.39)).toFixed(1)} ${(20+r*Math.sin(a-.39)).toFixed(1)} L${(20+R*Math.cos(a1)).toFixed(1)} ${(20+R*Math.sin(a1)).toFixed(1)} L${(20+R*Math.cos(a2)).toFixed(1)} ${(20+R*Math.sin(a2)).toFixed(1)} L${(20+r*Math.cos(a+.39)).toFixed(1)} ${(20+r*Math.sin(a+.39)).toFixed(1)} `}b=`<path d="${p}Z" fill="#b9c8e0" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="20" r="5" fill="#3a4466" stroke="${ink}" stroke-width="2.5"/><path d="M12 13 Q15 10 19 9" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`}
+ if(g==='ba')b=`<rect x="8" y="9" width="24" height="27" rx="5" fill="#2b3a68" stroke="${ink}" stroke-width="2.5"/><rect x="15" y="4" width="10" height="6" rx="2" fill="#b9c8e0" stroke="${ink}" stroke-width="2"/><rect x="12" y="22" width="16" height="10" rx="2" fill="#6fff8f"/><rect x="12" y="13" width="16" height="7" rx="2" fill="#6fff8f" opacity=".35"/><path d="M21 14 L17 23 H22 L19 31" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
+ if(g==='pe')b=`<path d="M4 28 Q20 40 36 28 Q30 36 20 37 Q10 36 4 28Z" fill="#ff8fc8" stroke="${ink}" stroke-width="2.5"/><circle cx="20" cy="20" r="11" fill="#fff4fb" stroke="${ink}" stroke-width="2.5"/><circle cx="20" cy="20" r="11" fill="#ffc6e6" opacity=".35"/><circle cx="16" cy="16" r="3.5" fill="#fff"/>`;
+ if(g==='fi')b=`<path d="M6 20 Q16 8 28 14 L36 8 L34 20 L36 32 L28 26 Q16 32 6 20Z" fill="#7b8cff" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 13 Q18 20 14 27" stroke="#c9d0ff" stroke-width="2" fill="none"/><circle cx="11" cy="18" r="2.5" fill="#fff"/><circle cx="11" cy="18" r="1.2" fill="${ink}"/><path d="M20 12 l2 -5 4 5" fill="#ff8fc8" stroke="${ink}" stroke-width="2"/>`;
+ if(g==='la')b=`<path d="M6 26 C4 16 12 8 22 8 C32 8 36 18 34 26 C32 34 24 36 18 35 C10 34 7 32 6 26Z" fill="#3a2230" stroke="${ink}" stroke-width="2.5"/><path d="M12 18 L18 22 L16 28 M22 14 L24 20 L30 22 M20 22 L26 30" stroke="#ff9f1c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M12 18 L18 22 L16 28 M22 14 L24 20 L30 22" stroke="#fff27a" stroke-width="1" fill="none"/>`;
+ if(g==='pp')b=`<path d="M12 12 C24 10 34 18 30 30 C28 36 22 36 22 30 C22 22 16 18 10 18 C6 16 8 12 12 12Z" fill="#ff3b2f" stroke="${ink}" stroke-width="2.5"/><path d="M10 14 Q6 8 10 4 M8 13 Q12 8 16 12" stroke="#2fb35a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 15 Q26 16 28 24" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`;
+ if(g==='ic')b=`<path d="M20 5 L34 12 L34 28 L20 35 L6 28 L6 12Z" fill="#cdeeff" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 12 L20 19 L34 12 M20 19 V35" stroke="${ink}" stroke-width="2" fill="none"/><path d="M20 19 L34 12 L34 28 L20 35Z" fill="#8cc4ff"/><path d="M6 12 L20 19 L20 35 L6 28Z" fill="#b2deff"/><path d="M10 16 L12 22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+ if(g==='sf')b=`${[0,60,120,180,240,300].map(a=>`<ellipse cx="20" cy="10" rx="5" ry="9" fill="#eef8ff" stroke="${ink}" stroke-width="2" transform="rotate(${a} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5" fill="#7fc8ff" stroke="${ink}" stroke-width="2"/><circle cx="18.5" cy="18.5" r="1.5" fill="#fff"/>`;
+ return `<svg class="spgood ${cls||''}" viewBox="0 0 40 40" aria-hidden="true">${b}</svg>`}
+
+/* Sternenhimmel (fest, damit er beim Neuzeichnen nicht springt) */
+function spStars(n,w,h,seed){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=(r()*w).toFixed(0),y=(r()*h).toFixed(0),s=(r()*1.6+.4).toFixed(1),tw=r()<.25;o+=`<circle cx="${x}" cy="${y}" r="${s}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}" ${tw?`class="sptw" style="animation-delay:${(r()*4).toFixed(1)}s"`:''}/>`}return o}
+/* ---------- Space Trader: Zustand ---------- */
+let SPV={v:'land',tab:'market',sel:null};
+function spOf(m){const s=m.spc=m.spc||{cr:120,fu:10,at:'z',h:{},rep:0,up:{eng:1,hold:1,tank:1,sh:0},pt:'cyan',pts:['cyan'],log:[],ord:{},seen:{z:1},vis:{p:'z',deal:0,disc:0,b:{},s:{}},day:'',dx:0,dc:0,trip:1,st:{ok:0,no:0,del:0,pir:0,earn:0},tk:{},intro:0};
+ if(s.day!==today()){s.day=today();s.dx=0;s.dc=0}return s}
+const spRank=s=>{let i=0;SPRK.forEach((r,j)=>{if(s.rep>=r[0])i=j});return i};
+const spLoad=s=>Object.values(s.h).reduce((a,b)=>a+b,0);
+const spDist=(a,b)=>Math.hypot(SPPI[a].x-SPPI[b].x,SPPI[a].y-SPPI[b].y);
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+/* ---------- Fächer-Verbund: was andere Spiele dem Space Trader geben ---------- */
+const SPIN=[
+ ['h2','⚛️','Wasserstoff-Tank','+2 Tank','Atom-Labor','Entdecke Wasserstoff (H)',m=>!!labOf(m).al[1]],
+ ['al','⚛️','Alu-Leichtbau','+4 Laderaum','Atom-Labor','Entdecke Aluminium (Al)',m=>!!labOf(m).al[13]],
+ ['ne','⚛️','Neon-Lackierung','Lackierung „Neon-Röhre“ gratis','Atom-Labor','Entdecke Neon (Ne)',m=>!!labOf(m).al[10]],
+ ['fu','⚛️','Fusionsantrieb','−1 Treibstoff pro Flug','Atom-Labor','Entdecke alle 20 Elemente',m=>Object.keys(labOf(m).al).length>=20],
+ ['fr','✍️','Freundlich','+5 % Credits je Stufe aus Aufträgen','Geschichtenschmiede','Zeige „freundlich“ in einer Geschichte',m=>legLv((stoOf(m).leg||{}).freundlich||0)],
+ ['wi','✍️','Witzig','−5 % je Stufe in der Werft','Geschichtenschmiede','Zeige „witzig“ in einer Geschichte',m=>legLv((stoOf(m).leg||{}).witzig||0)],
+ ['mu','✍️','Mutig','+4 s je Stufe gegen Piraten','Geschichtenschmiede','Zeige „mutig“ in einer Geschichte',m=>legLv((stoOf(m).leg||{}).mutig||0)],
+ ['kp','🗝️','Kampfpilot','+1 Schild','Random Dungeon','Erreiche Dungeon-Level 5',m=>rdOf(m).lv>=5],
+ ['rk','🗝️','Rechenkern','Der Markt zeigt, wo du am meisten Gewinn machst','Random Dungeon','Gewinne einen Dungeon',m=>(rdOf(m).wins||0)>=1]];
+function spIn(m){const o={},on=[];SPIN.forEach(x=>{const v=x[6](m);if(v){o[x[0]]=v===true?1:v;on.push(x)}});return {o,on}}
+const spCap=(m,s)=>SPUP.hold.v[s.up.hold-1]+(spIn(m).o.al?4:0);
+const spTank=(m,s)=>SPUP.tank.v[s.up.tank-1]+(spIn(m).o.h2?2:0);
+const spShld=(m,s)=>Math.min(4,s.up.sh+(spIn(m).o.kp?1:0));
+const spFuel=(m,a,b)=>Math.max(1,Math.ceil(spDist(a,b)/70)-(spIn(m).o.fu?1:0));
+/* ---------- Fächer-Verbund: was der Space Trader anderen Spielen gibt ---------- */
+const SPOUT=[[1,'Alien-Joker','Geschichtenschmiede: +1 Joker pro Geschichte'],[2,'Diplomat','Random Dungeon: +1 Charisma'],[3,'Bordcomputer','Atom-Labor: Ein Tipp kostet keinen Stern mehr'],[4,'Pilotenreflexe','Random Dungeon: +1 Geschick'],[5,'Sprachgenie','Random Dungeon: +1 Intelligenz']];
+function spBonus(m){const s=m.spc,i=s?spRank(s):0,o={};if(i>=2)o.ch=1;if(i>=4)o.ge=1;if(i>=5)o.in=1;return {o,i,jk:i>=1?1:0,lab:i>=3}}
+/* Joker in der Geschichtenschmiede: 1 + Boni aus den anderen Spielen */
+function vbJok(m){const L=[['Grund-Joker','']];if(spBonus(m).jk)L.push(['Alien-Joker','Space Trader']);if(Object.keys(labOf(m).al).length>=6)L.push(['Funken-Idee','Atom-Labor']);if(rdOf(m).lv>=3)L.push(['Abenteuer-Erfahrung','Random Dungeon']);return L}
+function spBonusHtml(m){const B=spBonus(m),s=m.spc,a=Object.entries(B.o);return `<div class="rdleg lbx spbx"><b>🚀 Ruf aus dem Space Trader${s?` (${SPRK[B.i][1]})`:''}</b> <small class="muted">${a.length?a.map(([k])=>`${RAT[k].ic} +1 ${RAT[k].k}`).join(' · '):'Steige im Space Trader (Englisch) im Rang auf, dann wird deine Figur hier stärker.'}${B.i<5?` · Nächster Rang: ${SPRK[B.i+1][1]}`:''}</small></div>`}
+/* Preise: Herkunftsplanet billig, Wunschplanet teuer, jeden Tag etwas anders */
+function spPrice(pk,g,s){const P=SPPI[pk],f=.88+.24*rng(hstr(today()+pk+g))(),mu=P.sell.includes(g)?.6:P.want.includes(g)?1.6:1;let v=SPG[g].b*mu*f;if(s&&s.vis.p===pk&&s.vis.disc)v*=P.sell.includes(g)?.9:1;return Math.max(2,Math.round(v))}
+const spSellP=(pk,g,s)=>{let v=spPrice(pk,g)*.9;if(s&&s.vis.p===pk&&s.vis.disc)v*=1.1;return Math.max(1,Math.round(v))};
+const SPFP=4;
+/* ---------- Aufträge der Aliens (Leseverstehen) ---------- */
+const spQty=(g,q)=>`${SPNUM[q]} ${q===1?SPG[g].e:SPG[g].p}`,spQtyD=(g,q)=>`${q} ${q===1?SPG[g].d:SPG[g].dp}`;
+function spOrders(m,pk){const s=spOf(m);let O=s.ord[pk];if(O&&O.d===today())return O.l;
+ const P=SPPI[pk],r=rng(hstr(today()+pk+m.tag)),rk=spRank(s),pool=Object.keys(SPG).filter(g=>!P.sell.includes(g)&&SPP.some(x=>x.sell.includes(g)&&x.t<=Math.max(s.up.eng,1)));
+ const pick=()=>{const w=pool.map(g=>P.want.includes(g)?3:1),t=w.reduce((a,b)=>a+b,0);let x=r()*t;for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0)return pool[i]}return pool[0]};
+ const l=[],used=[],tb=Math.floor(r()*3);for(let i=0;i<3;i++){const two=i===2||(rk>=1&&r()<.4);let g1=pick(),z=0;while(used.includes(g1)&&z++<12)g1=pick();used.push(g1);let g2=pick(),n=0;while(g2===g1&&n++<9)g2=pick();
+  const q1=1+Math.floor(r()*5),q2=1+Math.floor(r()*4),it=[[g1,q1]];if(two&&g2!==g1)it.push([g2,q2]);
+  const trick=rk>=2&&it.length===1&&r()<.35&&g2!==g1;let e,d;const A=spQty(g1,q1),a=spQtyD(g1,q1),fo=P.fo,tv=(tb+i)%3;
+  if(it.length===2){const B=spQty(g2,q2),b=spQtyD(g2,q2);[e,d]=[[`I need ${A} and ${B}.`,`Ich brauche ${a} und ${b}.`],[`Can you bring me ${A}? Oh, and ${B}, please!`,`Kannst du mir ${a} bringen? Ach ja, und ${b}, bitte!`],[`I'd like ${A} and ${B} ${fo[0]}.`,`Ich hätte gern ${a} und ${b} ${fo[1]}.`]][tv]}
+  else if(trick){[e,d]=[`I need ${A}. But no ${SPG[g2].p}, please. I hate them!`,`Ich brauche ${a}. Aber bitte keine ${SPG[g2].dp}, die mag ich nicht!`]}
+  else if(q1===6&&tv===0){[e,d]=[`I'm looking for half a dozen ${SPG[g1].p}.`,`Ich suche ein halbes Dutzend (6) ${SPG[g1].dp}.`]}
+  else [e,d]=[[`I need ${A}.`,`Ich brauche ${a}.`],[`Please bring me ${A} ${fo[0]}.`,`Bitte bring mir ${a} ${fo[1]}.`],[`Have you got ${A}? I need ${q1>1?'them':'it'} ${fo[0]}.`,`Hast du ${a}? Ich brauche das ${fo[1]}.`]][tv];
+  const pay=r5(it.reduce((x,[g,q])=>x+q*SPG[g].b*(P.want.includes(g)?2:1.7),0));l.push({id:pk+i,it,e,d,pay,tr:0,done:0})}
+ s.ord[pk]={d:today(),l};return l}
+/* ---------- Gespräch mit dem Alien (Grammatik, 3 Fragen) ---------- */
+function spPickTasks(s,pk,n){const T=SPT[pk],u=s.tk[pk]=s.tk[pk]||[];let free=T.map((_,i)=>i).filter(i=>!u.includes(i));if(free.length<n){s.tk[pk]=[];free=T.map((_,i)=>i)}
+ const out=shuf(free).slice(0,n);s.tk[pk].push(...out);return out}
+function spTask(pk,i){const t=SPT[pk][i];if(t[0]==='b')return {ty:'b',de:t[1],en:t[2],x:t[3],why:t[4]};return {ty:t[0],q:t[1],o:t[2],why:t[3],de:t[4]}}
+const spWords=e=>e.replace(/[.,?!]/g,'').split(' ');
+const SPALT={"I called my friend yesterday.":["yesterday i called my friend"],"I'm going to fly to Ember tomorrow.":["tomorrow i'm going to fly to ember"],"I swim every day.":["every day i swim"]};
+function spTile(w,i){return (i===0&&!/^I('|$)/.test(w)&&!/^(V-8|Ember|Kraxx|Zorbia)$/.test(w))?w[0].toLowerCase()+w.slice(1):w}
+function spNewTalk(m,mode){const s=spOf(m),pk=s.at,n=mode==='pir'?1:3,ids=mode==='pir'||mode==='sos'?[spPirTask(s,mode)]:spPickTasks(s,pk,n);
+ SPV.talk={mode:mode||'deal',pk:mode==='pir'||mode==='sos'?ids[0][0]:pk,ids:ids.map(x=>Array.isArray(x)?x[1]:x),i:0,ok:0,res:null,hint:0,de:0,earned:0,rep:0,hist:[]};spPrep()}
+function spPirTask(s,mode){const ks=Object.keys(s.seen).filter(k=>SPPI[k]),k=mode==='sos'?s.at:pickR(ks);const L=SPT[k].map((t,i)=>[t,i]).filter(([t])=>t[0]==='c');return [k,pickR(L)[1]]}
+function spPrep(){const T=SPV.talk,t=spTask(T.pk,T.ids[T.i]);T.res=null;T.hint=0;T.de=0;T.sel=null;
+ if(t.ty==='b'){const w=spWords(t.en).map((x,i)=>spTile(x,i));T.pool=shuf([...w,...t.x.map(x=>/^I('|$)/.test(x)?x:x[0].toLowerCase()+x.slice(1))].map((x,i)=>({w:x,id:i})));T.put=[]}else{T.ord=shuf([0,1,2]);T.off=[]}}
+function spTalkOk(T,t){if(t.ty!=='b')return T.sel===0;const got=T.put.map(id=>T.pool.find(p=>p.id===id).w.toLowerCase()).join(' '),want=spWords(t.en).join(' ').toLowerCase();return got===want||(SPALT[t.en]||[]).includes(got)}
+/* ---------- Sprachausgabe (Englisch vorlesen) ---------- */
+const SPVO={z:[1.35,1.05],k:[.6,.9],n:[.8,.95],a:[1.4,1.05],e:[.85,.95],f:[1.25,.9],x:[.5,.9],bub:[1.2,1]};
+function spSpeak(t,who){if(!('speechSynthesis' in window)){toast('Dein Gerät kann leider nicht vorlesen');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/_{2,}/g,'something').replace(/–/g,','));u.lang='en-GB';const V=speechSynthesis.getVoices(),v=V.find(x=>/^en[-_]GB/i.test(x.lang))||V.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;const p=SPVO[who]||[1,1];u.pitch=p[0];u.rate=p[1];speechSynthesis.speak(u)}catch(e){}}
+/* ---------- Logbuch (automatisch im Simple Past) ---------- */
+function spLog(s,e,d){s.log.unshift({n:s.trip,e,d});if(s.log.length>40)s.log.length=40}
+const spPast=e=>esc(e).replace(/\*([^*]+)\*/g,'<b class="sppv">$1</b>');
+const SPPV=[['fly','flew'],['buy','bought'],['sell','sold'],['deliver','delivered'],['earn','earned'],['talk','talked'],['answer','answered'],['take','took'],['steal','stole'],['escape','escaped'],['attack','attacked'],['discover','discovered'],['upgrade','upgraded'],['paint','painted']];
+/* ---------- Belohnungen in der App (mit Tageslimit, damit niemand farmt) ---------- */
+function spAppXp(m,s,xp,bp){let g=0;if(s.dx<45){g=Math.min(xp,45-s.dx);s.dx+=g;gain(m,g)}if(bp)bpAdd(m,bp);return g}
+function spRep(m,s,n){const a=spRank(s);s.rep+=n;const b=spRank(s);if(b>a){m.coins+=15*b;gain(m,10);SPV.rankUp=b}}
+/* ---------- Space Trader: Ansichten ---------- */
+const spCr=n=>`<span class="spcr">${n}<i>₵</i></span>`;
+function spHud(m){const s=spOf(m),i=spRank(s),R=SPRK[i],N=SPRK[i+1],pc=N?Math.round((s.rep-R[0])/(N[0]-R[0])*100):100,tk=spTank(m,s),cap=spCap(m,s),ld=spLoad(s);
+ return `<div class="sphud" id="spHud"><div class="sprk"><span class="sprkb r${i}">${'★'.repeat(i)||'☆'}</span><div><small>Rang · ${esc(R[2])}</small><b>${esc(R[1])}</b><i class="spbar"><i style="width:${pc}%"></i></i><em>${N?`${s.rep}/${N[0]} Ruf`:'Höchster Rang!'}</em></div></div>
+ <div class="spst cr"><span>₵</span><b id="spCrN">${s.cr}</b><small>Credits</small></div>
+ <div class="spst fu ${s.fu<3?'low':''}"><span>⛽</span><b>${s.fu}<small>/${tk}</small></b><i class="spbar"><i style="width:${Math.round(s.fu/tk*100)}%"></i></i></div>
+ <div class="spst ca ${ld>=cap?'full':''}"><span>📦</span><b>${ld}<small>/${cap}</small></b><i class="spbar"><i style="width:${Math.round(ld/cap*100)}%"></i></i></div></div>`}
+function spBody(m){const s=spOf(m);if(!s.intro)return spIntro(m);if(SPV.v==='map')return spMap(m);if(SPV.v==='talk'&&SPV.talk)return spTalkView(m);return spLand(m)}
+function spIntro(m){const s=spOf(m);return `<div class="spintro"><div class="spistars"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">${spStars(110,800,400,77)}</svg></div>
+ <div class="spit"><small>Englisch · Handelsspiel</small><h2>SPACE TRADER</h2><p>Du bist Weltraumhändler:in. Kaufe Waren billig, verkaufe sie teuer und erfülle die Aufträge der Aliens. Die Aliens sprechen nur <b>Englisch</b>!</p></div>
+ <div class="spiship">${spShip(s,'hover')}</div>
+ <div class="spisteps"><div><b>1</b><span>🛒 Kaufe auf einem Planeten Waren, die dort <b>billig</b> sind.</span></div><div><b>2</b><span>🗺️ Flieg mit dem Hyperantrieb zu einem Planeten, der sie <b>sucht</b>.</span></div><div><b>3</b><span>📦 Lies die englischen <b>Aufträge</b> genau und liefere die richtige Menge.</span></div><div><b>4</b><span>💬 <b>Verhandle</b> auf Englisch: Richtige Antworten bringen Credits und Ruf.</span></div></div>
+ <div class="spibub">${compArt('bubbel','cqimg')}<div class="cqb"><small class="cqi">Captain Blubb</small><p>Blubb! Ich bin dein Co-Pilot. Tippe bei Aliens auf 🔊, dann lese ich dir den Satz vor. 🇩🇪 zeigt dir die Übersetzung.</p></div></div>
+ <button class="spgo big" data-sp="intro">🚀 Los geht’s!</button></div>`}
+/* Szene auf dem Planeten: Himmel, Boden, Marktstand, Alien und Sprechblase */
+function spScene(k,mood,line,de,cls){const P=SPPI[k]||{col:'#ff4d6d',n:'',a:'Captain Krog',r:'Weltraumpirat'},sky={z:['#1b5e3a','#0a2a1c'],k:['#6b2d12','#2a0f08'],n:['#1d2f5c','#0a1024'],a:['#0b5d7a','#062433'],e:['#6a0d1a','#1f040a'],f:['#3a5ca8','#121f45'],x:['#4a0b16','#12030a']}[k]||['#1d2f5c','#0a1024'],nb={z:'k',k:'z',n:'a',a:'n',e:'f',f:'e',x:'e'}[k];
+ const gr={z:'#0f5a2e',k:'#5a240c',n:'#2a3552',a:'#0a4a66',e:'#3a0610',f:'#d6ecff',x:'#2a0a10'}[k],stall=k!=='x'?`<g transform="translate(470 120)"><rect x="0" y="30" width="8" height="130" fill="#2a1a3a"/><rect x="292" y="30" width="8" height="130" fill="#2a1a3a"/><path d="M-14 30 H314 L300 0 H0Z" fill="${P.col}" stroke="#14102a" stroke-width="4"/>${Array.from({length:7},(_,i)=>`<path d="M${-14+i*46.9} 30 q23.4 26 46.9 0" fill="${i%2?'#fff':P.col}" stroke="#14102a" stroke-width="3"/>`).join('')}<rect x="-6" y="118" width="312" height="44" rx="6" fill="#3a2850" stroke="#14102a" stroke-width="4"/>${(P.sell||[]).map((g,i)=>[0,1,2].map(j=>spGood(g).replace('<svg ',`<svg x="${20+i*150+j*36}" y="${84+(j%2)*6}" width="40" height="40" `)).join('')).join('')}</g>`:'';
+ return `<div class="spscene ${cls||''}" style="--pc:${P.col};--s0:${sky[0]};--s1:${sky[1]}" id="spScene"><svg class="spsky" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${spStars(60,800,220,hstr(k))}<g transform="translate(690 70)"><g class="spnb">${spPlanet(nb,38)}</g></g>
+ <path d="M0 236 Q120 206 240 230 T480 222 T800 232 V300 H0Z" fill="${gr}" opacity=".75"/><path d="M0 262 Q160 240 330 258 T800 254 V300 H0Z" fill="${gr}"/>${stall}</svg>
+ <div class="spalw">${spAlien(k==='x'?'x':k,mood)}</div>
+ <div class="spbub" id="spBub"><small>${esc(P.a)} · ${esc(P.r)}</small><p lang="en" id="spBubE">${esc(line)}</p>${de?`<p class="spde" id="spBubD" hidden>${esc(de)}</p>`:''}<div class="spbt"><button class="spic" data-sp="say" data-t="${esc(line)}" data-w="${k}" title="Vorlesen">🔊</button>${de?`<button class="spic" data-sp="dex" title="Übersetzung">🇩🇪</button>`:''}</div></div></div>`}
+function spSay(en,de,mood){const e=$('#spBubE'),d=$('#spBubD'),b=$('#spBub'),a=$('#spScene .spal');if(e)e.textContent=en;if(d)d.textContent=de||'';const sb=b&&b.querySelector('[data-sp="say"]');if(sb)sb.dataset.t=en;
+ if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}if(a){a.classList.remove('mood-n','mood-h','mood-s','hop');a.classList.add('mood-'+(mood||'n'));void a.getBoundingClientRect();if(mood==='h')a.classList.add('hop');clearTimeout(spSay.t);spSay.t=setTimeout(()=>{a.classList.remove('mood-h','mood-s','hop');a.classList.add('mood-n')},2600)}}
+function spLand(m){const s=spOf(m),P=SPPI[s.at],h=SPV.line||P.hi[s.trip%P.hi.length],tabs=[['market','🛒','Markt'],['orders','📦','Aufträge'],['talk','💬','Verhandeln'],['yard','🔧','Werft'],['log','📖','Logbuch'],['vb','🔗','Verbund']],O=spOrders(m,s.at),open=O.filter(o=>!o.done).length;
+ return `<div class="spland" style="--pc:${P.col}"><div class="sptop"><div class="sploc"><small>Gelandet auf</small><b>${esc(P.n)}</b></div><button class="spgo" data-sp="map">🗺️ Sternkarte <small>Abflug</small></button></div>
+ ${spHud(m)}${spScene(s.at,'n',h[0],h[1],SPV.arr?'arr':'')}
+ <nav class="sptabs">${tabs.map(([k,ic,n])=>`<button data-sp="tab" data-v="${k}" class="${SPV.tab===k?'on':''}"><span>${ic}</span>${n}${k==='orders'&&open?`<i>${open}</i>`:''}${k==='talk'&&!s.vis.deal?'<i>!</i>':''}</button>`).join('')}</nav>
+ <div id="spTab" class="sptab">${spTabHtml(m)}</div></div>`}
+function spTabHtml(m){const t=SPV.tab;return t==='orders'?spOrd(m):t==='talk'?spTalkTab(m):t==='yard'?spYard(m):t==='log'?spLogV(m):t==='vb'?spVbV(m):spMarket(m)}
+/* Markt */
+function spBest(m,s,g){let b=null;Object.keys(s.seen).forEach(k=>{if(k===s.at)return;const v=spSellP(k,g);if(!b||v>b[1])b=[k,v]});return b}
+function spMarket(m){const s=spOf(m),P=SPPI[s.at],tk=spTank(m,s),need=tk-s.fu,cap=spCap(m,s),free=cap-spLoad(s),calc=spIn(m).o.rk;
+ const gs=[...new Set([...P.sell,...Object.keys(s.h).filter(g=>s.h[g]>0),...P.want])];
+ const minF=Math.min(...SPP.filter(x=>x.k!==s.at&&x.t<=s.up.eng).map(x=>spFuel(m,s.at,x.k))),stuck=s.fu<minF&&s.cr<(minF-s.fu)*SPFP&&!Object.values(s.h).some(v=>v>0);
+ return `<div class="spsec"><div class="spmh"><h3>🛒 Markt von ${esc(P.n)}</h3>${s.vis.disc?'<span class="spchip gold">💛 Freundschaftspreis aktiv</span>':''}</div>
+ <p class="muted spnote">Hier billig: ${P.sell.map(g=>`<b>${esc(SPG[g].dp)}</b>`).join(', ')} · Hier gesucht: ${P.want.map(g=>`<b>${esc(SPG[g].dp)}</b>`).join(', ')}</p>
+ <div class="spfuel"><span class="spfi">⛽</span><div><b>Treibstoff</b><small>${SPFP} ₵ pro Einheit · ${s.fu}/${tk} im Tank</small></div><div class="spbtns"><button class="btn w sm" data-sp="fuel" data-v="1" ${need<1||s.cr<SPFP?'disabled':''}>+1</button><button class="btn p sm" data-sp="fuel" data-v="full" ${need<1||s.cr<SPFP?'disabled':''}>Volltanken${need>0?` (${Math.min(need,Math.floor(s.cr/SPFP))*SPFP} ₵)`:''}</button></div></div>
+ ${stuck?`<div class="spsos"><b>🆘 Kein Treibstoff, kein Geld?</b><span>Sende einen Notruf. Wenn du die Frage richtig beantwortest, bekommst du Treibstoff geschenkt.</span><button class="btn p sm" data-sp="sos">Notruf senden</button></div>`:''}
+ <div class="spgoods">${gs.map(g=>{const G=SPG[g],sell=P.sell.includes(g),want=P.want.includes(g),bp=spPrice(s.at,g,s),sp=spSellP(s.at,g,s),n=s.h[g]||0,best=calc&&sell?spBest(m,s,g):null;
+  return `<div class="spgd ${sell?'cheap':''} ${want?'want':''}">${spGood(g)}<div class="spgn"><b lang="en">${esc(G.p)}</b><small>${esc(G.dp)}</small>${sell?'<em class="spchip">⬇ billig</em>':''}${want?'<em class="spchip hot">🔥 gesucht</em>':''}${n?`<em class="spchip own">an Bord: ${n}</em>`:''}${best&&best[1]>bp?`<em class="spchip calc">📈 ${esc(SPPI[best[0]].n)}: +${best[1]-bp} ₵/Stück</em>`:''}</div>
+  <div class="spgp">${sell?`<div class="spbuy"><small>Kaufen</small>${spCr(bp)}<div><button class="btn p sm" data-sp="buy" data-v="${g}:1" ${s.cr<bp||free<1?'disabled':''}>+1</button><button class="btn p sm" data-sp="buy" data-v="${g}:5" ${s.cr<bp*5||free<5?'disabled':''}>+5</button></div></div>`:''}
+  <div class="spsell"><small>Ankauf</small>${spCr(sp)}<div><button class="btn w sm" data-sp="sell" data-v="${g}:1" ${n<1?'disabled':''}>−1</button><button class="btn w sm" data-sp="sell" data-v="${g}:all" ${n<1?'disabled':''}>Alle</button></div></div></div></div>`}).join('')}</div>
+ <p class="muted spnote">📦 Laderaum: ${spLoad(s)}/${cap} · Tipp: Waren, die hier „gesucht“ sind, verkaufst du hier besonders teuer.</p></div>`}
+/* Aufträge */
+function spOrd(m){const s=spOf(m),P=SPPI[s.at],O=spOrders(m,s.at),pay=1+(spIn(m).o.fr||0)*.05;
+ return `<div class="spsec"><div class="spmh"><h3>📦 Aufträge von ${esc(P.a)}</h3><span class="spchip">Englisch lesen!</span></div><p class="muted spnote">Lies genau: Welche Ware? Wie viele? Jeder falsche Lieferversuch kostet 10 % der Belohnung.</p>
+ <div class="spords">${O.map(o=>{const op=SPV.dl===o.id,val=Math.round(o.pay*pay*Math.max(.5,1-o.tr*.1));return `<article class="spord ${o.done?'done':''} ${op?'open':''}"><div class="spoh">${spAlien(s.at,'n','mini')}<div><p lang="en" class="spoe">„${esc(o.e)}“</p><p class="spde" ${SPV.dd===o.id?'':'hidden'}>${esc(o.d)}</p></div></div>
+  <div class="spof"><span class="spchip gold" lang="en">Reward: ${val} credits</span>${o.tr?`<span class="spchip bad">${o.tr}× falsch geliefert</span>`:''}<div class="spbtns"><button class="spic" data-sp="say" data-t="${esc(o.e)}" data-w="${s.at}" title="Vorlesen">🔊</button><button class="spic" data-sp="odex" data-v="${o.id}" title="Übersetzung">🇩🇪</button>${o.done?'<b class="spok">✔ Geliefert</b>':op?'':`<button class="btn p sm" data-sp="dl" data-v="${o.id}">Liefern</button>`}</div></div>
+  ${op&&!o.done?spDlBox(m,s,o):''}</article>`}).join('')}</div>
+ <p class="muted spnote">Neue Aufträge gibt es jeden Tag. Auf der Sternkarte siehst du auch die Aufträge anderer Planeten, die du schon besucht hast.</p></div>`}
+function spDlBox(m,s,o){const S0=SPV.dsel||{},has=Object.keys(s.h).filter(g=>s.h[g]>0),n=Object.values(S0).reduce((a,b)=>a+b,0);
+ return `<div class="spdl"><b>Was lieferst du?</b>${has.length?`<div class="spdlg">${has.map(g=>`<div class="spdq">${spGood(g)}<span lang="en">${esc(SPG[g].p)}</span><div class="spstep"><button data-sp="dq" data-v="${g}:-1" ${!(S0[g]>0)?'disabled':''}>−</button><b>${S0[g]||0}</b><button data-sp="dq" data-v="${g}:1" ${(S0[g]||0)>=s.h[g]?'disabled':''}>+</button></div><small>an Bord: ${s.h[g]}</small></div>`).join('')}</div>`:'<p class="muted">Dein Laderaum ist leer. Kaufe die Waren auf anderen Planeten.</p>'}
+ <div class="spbtns"><button class="btn w sm" data-sp="dl" data-v="">Abbrechen</button><button class="btn p" data-sp="dgo" data-v="${o.id}" ${n?'':'disabled'}>📦 Ausliefern</button></div></div>`}
+function spDeliver(m,id){const s=spOf(m),P=SPPI[s.at],o=spOrders(m,s.at).find(x=>x.id===id);if(!o||o.done)return;const S0=SPV.dsel||{},want=Object.fromEntries(o.it);let err=null;
+ for(const [g,q] of o.it){const x=S0[g]||0;if(!x){err=[`Where are the ${SPG[g].p}? I need ${SPNUM[q]}.`,`Wo sind die ${SPG[g].dp}? Ich brauche ${q}.`];break}if(x<q){err=[`That's not enough ${SPG[g].p}. I need ${SPNUM[q]}, not ${SPNUM[x]||x}.`,`Das sind zu wenige ${SPG[g].dp}. Ich brauche ${q}, nicht ${x}.`];break}if(x>q){err=[`That's too many ${SPG[g].p}! I only need ${SPNUM[q]}.`,`Das sind zu viele ${SPG[g].dp}! Ich brauche nur ${q}.`];break}}
+ if(!err)for(const g of Object.keys(S0))if(S0[g]&&!want[g]){err=[`I don't need any ${SPG[g].p}!`,`Ich brauche keine ${SPG[g].dp}!`];break}
+ if(err){o.tr++;save();sfx('wrong');spSay(err[0],err[1],'s');SPV.dd=null;return spDraw('tab')}
+ o.it.forEach(([g,q])=>{s.h[g]-=q;if(!s.h[g])delete s.h[g]});const val=Math.round(o.pay*(1+(spIn(m).o.fr||0)*.05)*Math.max(.5,1-o.tr*.1));o.done=1;s.cr+=val;s.st.del++;s.st.earn+=val;
+ spRep(m,s,6+o.it.length*2);let co=0;if(s.dc<30){co=Math.min(4,30-s.dc);s.dc+=co;m.coins+=co}spAppXp(m,s,4,4);spLog(s,`I *delivered* an order to ${P.a} and *earned* ${val} credits.`,`Ich habe einen Auftrag zu ${P.a} geliefert und ${val} Credits verdient.`);
+ SPV.dl=null;SPV.dsel={};save();sfx('coin');spDraw('tab');spSay(pickR(["Thank you so much! Here is your money.","Perfect! That's exactly what I wanted!","Great! You are the best trader!"]),'Danke! Genau das wollte ich!','h');spFloat(`+${val} ₵${co?` · +${co} Münzen`:''}`);spAfter(m)}
+/* Verhandeln (Übersicht) */
+function spTalkTab(m){const s=spOf(m),P=SPPI[s.at];return `<div class="spsec"><div class="spdeal"><div class="spdh">${spAlien(s.at,'h','mini')}<div><h3>💬 Verhandeln mit ${esc(P.a)}</h3><p class="muted">Thema: <b>${esc(P.top)}</b> <span lang="en">(${esc(P.te)})</span></p></div></div>
+ ${s.vis.deal?`<div class="spdone"><b>${'★'.repeat(s.vis.deal-1)}${'☆'.repeat(4-s.vis.deal)}</b><span>Du hast hier schon verhandelt. Beim nächsten Besuch geht es wieder um Credits.</span></div><button class="btn w" data-sp="deal" data-v="train">🔁 Nochmal üben (ohne Credits)</button>`
+ :`<ul class="spdl2"><li>3 Fragen auf Englisch</li><li>Jede richtige Antwort: <b>+${10+4*P.t} ₵</b> und <b>+4 Ruf</b></li><li>3 von 3 richtig: <b>10 % Freundschaftspreis</b> bis zum Abflug</li></ul><button class="spgo" data-sp="deal" data-v="deal">💬 Gespräch starten</button>`}</div></div>`}
+/* Gespräch / Piraten / Notruf */
+function spTalkView(m){const s=spOf(m),T=SPV.talk;if(T.end)return spTalkEnd(m);const t=spTask(T.pk,T.ids[T.i]),pir=T.mode==='pir',ak=pir?'x':T.pk,P=SPPI[T.pk],R=T.res,full=t.ty==='b'?t.en:t.q.replace('___',t.o[0]).replace(/ ([.!?])/g,'$1');
+ const mood=R?(R.ok?(pir?'s':'h'):(pir?'h':'s')):'n',head=pir?`<div class="sppir"><b>☠️ PIRATEN-ALARM!</b><span>Captain Krog will deine Ladung. Antworte schnell!</span>${R?'':`<i class="sptime"><i id="spTime" style="animation-duration:${T.lim}s"></i></i>`}</div>`
+  :T.mode==='sos'?`<div class="sptalkh"><b>🆘 Notruf an ${esc(P.a)}</b><span>Richtige Antwort = Treibstoff geschenkt</span></div>`
+  :`<div class="sptalkh"><b>💬 ${T.mode==='train'?'Training':'Verhandeln'} mit ${esc(P.a)}</b><span class="spdots">${T.ids.map((_,i)=>`<i class="${i<T.i||(i===T.i&&R)?(T.hist[i]?'ok':'no'):i===T.i?'on':''}"></i>`).join('')}</span><span>Frage ${T.i+1}/${T.ids.length}</span></div>`;
+ const intro=R?R.line:pir?"Arrr! Answer my question, or your cargo is mine!":t.ty==='b'?'Say it in English, please!':t.ty==='r'?'':'Can you complete my sentence?';
+ let bub=`<small>${pir?'Captain Krog · Weltraumpirat':`${esc(P.a)} · ${esc(P.r)}`}</small>${intro?`<p lang="en" class="spq0">${esc(intro)}</p>`:''}`;
+ if(t.ty==='r')bub+=`<p lang="en" class="spq">${esc(t.q)}</p>`;
+ if(t.ty==='c')bub+=`<p lang="en" class="spq">${esc(t.q).replace('___',`<span class="spgap ${R?(R.ok?'ok':'no'):''}">${R?esc(t.o[0]):T.sel!=null?esc(t.o[T.sel]):'&nbsp;?&nbsp;'}</span>`)}</p>`;
+ if(t.ty==='b')bub+=`<p class="spq de">„${esc(t.de)}“</p>`;
+ const say=t.ty==='r'?t.q:R?full:null;
+ bub+=`<div class="spbt">${say?`<button class="spic" data-sp="say" data-t="${esc(say)}" data-w="${ak}">🔊</button>`:''}${t.ty!=='b'?`<button class="spic ${T.de?'on':''}" data-sp="tde">🇩🇪</button>`:''}</div>${T.de&&t.ty!=='b'?`<p class="spde">${esc(t.de)}</p>`:''}`;
+ let ans='';
+ if(t.ty==='b'){const put=T.put.map(id=>T.pool.find(p=>p.id===id));
+  ans=`<div class="spline ${R?(R.ok?'ok':'no'):''}">${put.length?put.map((p,i)=>`<button class="sptile in" data-sp="untile" data-v="${p.id}" ${R?'disabled':''}>${esc(i===0?p.w[0].toUpperCase()+p.w.slice(1):p.w)}</button>`).join('')+'<span class="spend">'+esc(t.en.slice(-1))+'</span>':'<span class="muted">Tippe die Wörter in der richtigen Reihenfolge an.</span>'}</div>
+  <div class="sppool">${T.pool.map(p=>`<button class="sptile ${T.put.includes(p.id)?'used':''}" data-sp="tile" data-v="${p.id}" ${T.put.includes(p.id)||R?'disabled':''}>${esc(p.w)}</button>`).join('')}</div>
+  ${R?'':`<div class="spbtns c"><button class="btn w sm" data-sp="clr" ${T.put.length?'':'disabled'}>↺ Leeren</button><button class="spgo" data-sp="check" ${T.put.length?'':'disabled'}>✔ Prüfen</button></div>`}`}
+ else ans=`<div class="spopts ${t.ty==='r'?'reply':''}">${T.ord.map(i=>`<button class="spopt ${R?(i===0?'ok':i===T.sel?'no':'dim'):''} ${T.off.includes(i)?'off':''}" data-sp="opt" data-v="${i}" ${R||T.off.includes(i)?'disabled':''} lang="en">${t.ty==='r'?'<small>Du:</small>':''}${esc(t.o[i])}</button>`).join('')}</div>`;
+ const hintOk=!pir&&!R&&!T.hint&&T.mode!=='train';
+ const fb=R?`<div class="spfb ${R.ok?'ok':'no'}"><b>${R.ok?'✔ Richtig!':'✘ Nicht ganz.'}</b>${!R.ok?`<p>Richtig ist: <span lang="en">„${esc(full)}“</span></p>`:''}<p class="sprule">📌 ${esc(t.why)}</p>${R.txt?`<p class="sprew">${R.txt}</p>`:''}
+  <button class="spgo" data-sp="next">${pir||T.mode==='sos'?'Weiter →':T.i<T.ids.length-1?'Nächste Frage →':'Ergebnis →'}</button></div>`:'';
+ return `<div class="sptalk ${pir?'pir':''}" style="--pc:${pir?'#ff4d6d':P.col}">${head}
+ <div class="spts"><div class="spalw big">${spAlien(ak,mood,R&&R.ok&&!pir?'hop':'')}</div><div class="spbub2 ${R?'':'pop'}">${bub}</div></div>
+ <div class="spans">${ans}${hintOk?`<button class="sphint" data-sp="hint">${compArt('bubbel','cqimg')}<span>💡 Captain Blubb hilft <small>(halbe Belohnung)</small></span></button>`:''}</div>${fb}</div>`}
+function spTalkEnd(m){const s=spOf(m),T=SPV.talk,P=SPPI[T.pk],n=T.ok;return `<div class="sptalk end" style="--pc:${P.col}"><div class="spend2"><div class="spalw big">${spAlien(T.pk,n>=2?'h':'s',n===3?'hop':'')}</div>
+ <div><h3>${n===3?'Perfekter Deal!':n===2?'Guter Deal!':n===1?'Na ja …':'Kein Deal.'}</h3><div class="spstars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}" style="animation-delay:${.2+i*.25}s">★</span>`).join('')}</div>
+ <p lang="en" class="spq0">${esc(n===3?`You are a great trader! You get my friend price.`:n>=1?`Not bad! See you next time.`:`Hmm. Practise a little and come back!`)}</p>
+ ${T.mode==='train'?'<p class="muted">Training: keine Credits, aber jede Wiederholung hilft beim Merken.</p>':`<p class="sprew">+${T.earned} ₵ · +${T.rep} Ruf${n===3?' · 💛 10 % Freundschaftspreis bis zum Abflug':''}</p>`}
+ <button class="spgo" data-sp="back">Zurück zum Markt</button></div></div></div>`}
+function spAnswer(m){const s=spOf(m),T=SPV.talk,t=spTask(T.pk,T.ids[T.i]),ok=spTalkOk(T,t),P=SPPI[T.pk];clearTimeout(SPV.tmr);T.hist=T.hist||[];T.hist[T.i]=ok;
+ let txt='';if(T.mode==='deal'){if(ok){const c=Math.round((10+4*P.t)*(T.hint?.5:1)),r=T.hint?2:4;s.cr+=c;s.st.earn+=c;T.earned+=c;T.rep=(T.rep||0)+r;spRep(m,s,r);const x=spAppXp(m,s,3,2);txt=`+${c} ₵ · +${r} Ruf${x?` · +${x} XP`:''}`}}
+ if(T.mode==='pir'){if(ok){const l=20+rnd(25);s.cr+=l;s.st.pir++;spRep(m,s,5);spAppXp(m,s,4,2);txt=`Du bist entkommen! Krog hat dabei ${l} ₵ verloren. +5 Ruf`;spLog(s,`Space pirates *attacked* my ship, but I *escaped*!`,'Weltraumpiraten haben mein Schiff angegriffen, aber ich bin entkommen!')}
+  else{const fr=[.3,.22,.15,.08,0][spShld(m,s)],ld=spLoad(s);if(ld){let k=Math.ceil(ld*fr);const lost={};while(k>0){const gs=Object.keys(s.h).filter(g=>s.h[g]>0);if(!gs.length)break;const g=pickR(gs);s.h[g]--;if(!s.h[g])delete s.h[g];lost[g]=(lost[g]||0)+1;k--}
+   const L=Object.entries(lost);txt=L.length?`Verloren: ${L.map(([g,q])=>q+' '+SPG[g][q>1?'dp':'d']).join(', ')}${spShld(m,s)?' (dein Schild hat Schlimmeres verhindert)':''}`:'Dein Schild hat alles abgewehrt!'}else{const l=Math.min(s.cr,15);s.cr-=l;txt=`Krog hat dir ${l} ₵ abgenommen.`}
+   spLog(s,'Space pirates *stole* some of my cargo.','Weltraumpiraten haben einen Teil meiner Ladung gestohlen.')}}
+ if(T.mode==='sos'&&ok){const minF=Math.min(...SPP.filter(x=>x.k!==s.at&&x.t<=s.up.eng).map(x=>spFuel(m,s.at,x.k)));s.fu=Math.min(spTank(m,s),Math.max(s.fu,minF)+1);txt=`⛽ Ein Tankschiff hat dir Treibstoff gebracht. Jetzt ${s.fu} im Tank.`}
+ if(T.mode==='sos'&&!ok)txt='Kein Problem, du darfst es nochmal versuchen.';
+ if(ok){T.ok++;s.st.ok++}else s.st.no++;T.res={ok,txt,line:T.mode==='pir'?(ok?"Grrr! You are too smart. Go!":"Ha-ha! Thank you for the cargo!"):pickR(ok?P.ok:P.no)};save();sfx(ok?'right':'wrong');if(ok&&T.mode==='deal')setTimeout(()=>sfx('coin'),250);spDraw();spAfter(m)}
+function spNext(m){const s=spOf(m),T=SPV.talk;
+ if(T.mode==='pir'){const k=SPV.dest;SPV.talk=null;return spArrive(m,k)}
+ if(T.mode==='sos'){if(!T.res.ok){spNewTalk(m,'sos');return spDraw()}SPV.talk=null;SPV.v='land';return spDraw()}
+ if(T.i<T.ids.length-1){T.i++;spPrep();return spDraw()}
+ T.end=1;if(T.mode==='deal'){s.vis.deal=T.ok+1;if(T.ok===3)s.vis.disc=1;spLog(s,`I *talked* to ${SPPI[T.pk].a}. I *answered* ${T.ok} of 3 questions correctly.`,`Ich habe mit ${SPPI[T.pk].a} gesprochen und ${T.ok} von 3 Fragen richtig beantwortet.`)}save();if(T.ok===3)sfx('fanfare');spDraw();spAfter(m)}
+/* Werft */
+function spYard(m){const s=spOf(m),wi=(spIn(m).o.wi||0)*5,pr=c=>Math.round(c*(1-wi/100)),rk=spRank(s),neon=spIn(m).o.ne;
+ const row=(k)=>{const U=SPUP[k],lv=s.up[k],nx=k==='sh'?lv+1:lv,cost=nx<U.c.length?pr(U.c[nx]):null;
+  const cur=k==='eng'?`Stufe ${lv} (${[3,5,6][lv-1]} Planeten)`:k==='hold'?`${spCap(m,s)} Plätze`:k==='tank'?`${spTank(m,s)} Einheiten`:`Stufe ${lv}${spIn(m).o.kp?' (+1 Kampfpilot)':''}`,next=cost==null?'Maximal ausgebaut':k==='eng'?`Stufe ${nx+1}: ${U.v[nx]}`:k==='hold'?`${U.v[nx]+(spIn(m).o.al?4:0)} Plätze`:k==='tank'?`${U.v[nx]+(spIn(m).o.h2?2:0)} Einheiten`:`Stufe ${nx}: Piraten erbeuten weniger`;
+  return `<div class="spup"><span class="spupi">${U.ic}</span><div><b>${U.n}</b><small>Jetzt: ${esc(cur)}</small><small class="nx">${cost==null?'✔ ':'→ '}${esc(next)}</small></div>${cost!=null?`<button class="btn p sm" data-sp="up" data-v="${k}" ${s.cr<cost?'disabled':''}>${spCr(cost)}</button>`:'<span class="spchip gold">MAX</span>'}</div>`};
+ return `<div class="spsec"><div class="spmh"><h3>🔧 Werft</h3>${wi?`<span class="spchip gold">😄 Witzig: −${wi} %</span>`:''}</div>
+ <div class="spyship">${spShip(s,'hover big')}</div>
+ <div class="spups">${['eng','hold','tank','sh'].map(row).join('')}</div>
+ <h4 class="sph4">🎨 Lackierung</h4><div class="sppaint">${Object.entries(SPPAINT).map(([k,P])=>{const own=s.pts.includes(k)||(k==='neon'&&neon),lock=(P.lab&&!neon)?'Entdecke Neon im Atom-Labor':(P.rk&&rk<P.rk)?`Ab Rang ${SPRK[P.rk][1]}`:'';
+  return `<button class="sppt ${s.pt===k?'on':''} ${lock?'lock':''}" data-sp="paint" data-v="${k}" ${lock?'disabled':''} style="--a:${P.c[0]};--b:${P.c[1]}"><i></i><b>${esc(P.n)}</b><small>${s.pt===k?'✔ aktiv':own?'wählen':lock?esc(lock):spCr(pr(P.p))}</small></button>`}).join('')}</div></div>`}
+function spLogV(m){const s=spOf(m);return `<div class="spsec"><div class="spmh"><h3>📖 Captain’s Log</h3><span class="spchip">Simple Past</span></div><p class="muted spnote">Dein Bordcomputer schreibt alles im <b>Simple Past</b> auf. Die Vergangenheitsformen sind markiert.</p>
+ ${s.log.length?`<ol class="splog">${s.log.map(l=>`<li><small>Trip ${l.n}</small><p lang="en">${spPast(l.e)}</p><p class="spde">${esc(l.d)}</p></li>`).join('')}</ol>`:'<p class="muted">Noch leer. Flieg los!</p>'}
+ <h4 class="sph4">Diese Formen kommen im Logbuch vor</h4><div class="sppvt">${SPPV.map(([a,b])=>`<span><i>${a}</i> → <b class="sppv">${b}</b>${['flew','bought','sold','took','stole'].includes(b)?'<em>unregelmäßig</em>':''}</span>`).join('')}</div>
+ <div class="spstat2"><span>✔ ${s.st.ok} richtige Antworten</span><span>📦 ${s.st.del} Lieferungen</span><span>☠️ ${s.st.pir} Piraten entkommen</span><span>₵ ${s.st.earn} verdient</span></div></div>`}
+function spVbV(m){const I=spIn(m),B=spBonus(m),on=new Set(I.on.map(x=>x[0]));return `<div class="spsec"><div class="spmh"><h3>🔗 Fächer-Verbund</h3></div><p class="muted spnote">Alle Spiele helfen sich gegenseitig. Was du in einem Fach schaffst, macht dich in den anderen stärker.</p>
+ <h4 class="sph4">Das bekommst du aus anderen Spielen</h4><div class="spvb">${SPIN.map(x=>`<div class="${on.has(x[0])?'on':''}"><span>${x[1]}</span><b>${esc(x[2])}</b><small>${esc(x[3])}</small><em>${on.has(x[0])?'✔ aktiv':'🔒 '+esc(x[5])+' ('+esc(x[4])+')'}</em></div>`).join('')}</div>
+ <h4 class="sph4">Das gibt der Space Trader anderen Spielen</h4><div class="spvb">${SPOUT.map(([r,n,d])=>`<div class="${B.i>=r?'on':''}"><span>🚀</span><b>${esc(n)}</b><small>${esc(d)}</small><em>${B.i>=r?'✔ aktiv':'🔒 ab Rang '+SPRK[r][1]}</em></div>`).join('')}</div></div>`}
+/* Sternkarte */
+function spMap(m){const s=spOf(m),A=SPPI[s.at],S0=SPV.sel&&SPPI[SPV.sel];
+ const lines=[];SPP.forEach((a,i)=>SPP.forEach((b,j)=>{if(j>i&&spDist(a.k,b.k)<300)lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`)}));
+ const route=S0&&S0.k!==s.at?`<path class="sproute ${S0.t>s.up.eng||spFuel(m,s.at,S0.k)>s.fu?'bad':''}" d="M${A.x} ${A.y} Q${(A.x+S0.x)/2} ${(A.y+S0.y)/2-60} ${S0.x} ${S0.y}"/>`:'';
+ const sh=spShip(s).replace('<svg ','<svg x="-34" y="-19" width="68" height="37" ');
+ return `<div class="spmapv"><div class="sptop"><button class="btn w sm" data-sp="land">← Zurück nach ${esc(A.n)}</button><div class="sploc"><small>Navigation</small><b>Sternkarte</b></div></div>${spHud(m)}
+ <div class="spmapw"><svg class="spmsvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="spneb1" r=".5"><stop offset="0" stop-color="#ff5fd2" stop-opacity=".35"/><stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/></radialGradient><radialGradient id="spneb2" r=".5"><stop offset="0" stop-color="#3ee8ff" stop-opacity=".28"/><stop offset="1" stop-color="#3ee8ff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="300" cy="160" rx="330" ry="190" fill="url(#spneb1)"/><ellipse cx="760" cy="420" rx="360" ry="220" fill="url(#spneb2)"/><g class="spsl1">${spStars(140,1000,600,4242)}</g><g class="spsl2">${spStars(40,1000,600,99)}</g>
+  <g class="splines">${lines.join('')}</g>${route}
+  ${SPP.map(p=>`<g transform="translate(${p.x} ${p.y})" class="sppl ${p.t>s.up.eng?'lock':''} ${SPV.sel===p.k?'sel':''}">${p.k===s.at?'<circle r="58" class="sphere"/>':''}<g class="spspin">${spPlanet(p.k,p.k==='n'?28:34)}</g></g>`).join('')}
+  <g transform="translate(${A.x} ${A.y})"><g class="sporb"><g transform="translate(0 -62)">${sh}</g></g></g></svg>
+  ${SPP.map(p=>`<button class="spmb ${SPV.sel===p.k?'on':''} ${p.k===s.at?'here':''} ${p.t>s.up.eng?'lock':''}" style="left:${p.x/10}%;top:${p.y/6}%" data-sp="sel" data-v="${p.k}"><span>${p.t>s.up.eng?'🔒 ':''}${esc(p.n)}</span>${s.seen[p.k]?'':'<small>unbekannt</small>'}</button>`).join('')}</div>
+ ${S0?spMapCard(m,s,S0):'<p class="muted spnote c">Tippe auf einen Planeten, um ihn anzusehen.</p>'}</div>`}
+function spMapCard(m,s,P){const here=P.k===s.at,cost=here?0:spFuel(m,s.at,P.k),lock=P.t>s.up.eng,low=!here&&cost>s.fu,O=s.seen[P.k]?spOrders(m,P.k).filter(o=>!o.done):[];
+ return `<div class="spmc" style="--pc:${P.col}"><div class="spmch">${spAlien(P.k,'n','mini')}<div><h3>${esc(P.n)}</h3><small>${s.seen[P.k]?`${esc(P.a)} · ${esc(P.r)}`:'Noch nicht besucht'} · ${esc(P.fl)}</small></div></div>
+ <div class="spmcg"><div><small>Billig</small><span>${P.sell.map(g=>spGood(g)).join('')}</span></div><div><small>Gesucht</small><span>${P.want.map(g=>spGood(g)).join('')}</span></div><div><small>Englisch</small><b>${esc(P.top)}</b></div></div>
+ ${O.length?`<div class="spmco"><small>📦 Offene Aufträge (lies genau!)</small>${O.map(o=>`<p lang="en">„${esc(o.e)}“</p>`).join('')}</div>`:''}
+ ${here?'<p class="spok">📍 Hier bist du gerade.</p><button class="btn w" data-sp="land">Zurück zum Markt</button>':lock?`<p class="spwarn">🔒 Dafür brauchst du den Hyperantrieb Stufe ${P.t}. Rüste ihn in der Werft auf.</p>`:low?`<p class="spwarn">⛽ Der Flug kostet ${cost} Treibstoff, du hast nur ${s.fu}. Tanke zuerst auf (Markt).</p>`:`<button class="spgo big" data-sp="fly" data-v="${P.k}">🚀 Hyperraum-Sprung <small>⛽ ${cost}</small></button>`}</div>`}
+/* ---------- Space Trader: Steuerung ---------- */
+function spDraw(part){const el=$('#spRoot');if(!el)return render();const m=me();if(!m)return;
+ if(part==='tab'&&$('#spTab')){$('#spTab').innerHTML=spTabHtml(m);const h=$('#spHud');if(h)h.outerHTML=spHud(m);document.querySelectorAll('#spRoot .sptabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===SPV.tab));return}
+ el.innerHTML=spBody(m);SPV.arr=0;applyColors()}
+function spTop(){const r=$('#spRoot');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}
+function spFloat(t,el){const h=el||$('#spCrN')||$('#spRoot');if(!h)return;const r=h.getBoundingClientRect(),d=document.createElement('div');d.className='spfloat';d.textContent=t;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+window.scrollY)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1600);const c=$('#spHud .spst.cr');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
+function spOv(h,cls){const o=document.createElement('div');o.className='spov '+(cls||'');o.innerHTML=`<div class="spovc">${h}</div>`;document.body.appendChild(o);return o}
+function spAfter(m){if(SPV.rankUp){const i=SPV.rankUp,R=SPRK[i],O=SPOUT.find(x=>x[0]===i);SPV.rankUp=0;sfx('legend');
+  spOv(`<div class="sprays"></div><small class="spkick">Neuer Rang!</small><div class="sprkbig r${i}">${'★'.repeat(i)}</div><h2>${esc(R[1])}</h2><p class="muted">${esc(R[2])}</p><p class="sprew">+${15*i} Münzen · +10 XP</p>${O?`<div class="spvbnew">🔗 Neu im Fächer-Verbund: <b>${esc(O[1])}</b><br><small>${esc(O[2])}</small></div>`:''}<button class="spgo" data-sp="wclose">Weiter</button>`,'rank');return}
+ if(SPV.disc){const P=SPPI[SPV.disc];SPV.disc=0;sfx('unlock');
+  spOv(`<div class="sprays"></div><small class="spkick">Neuer Handelspartner!</small><div class="spdiscp"><svg viewBox="-80 -80 160 160">${spPlanet(P.k,48)}</svg>${spAlien(P.k,'h','hop')}</div><h2>${esc(P.n)}</h2><p><b>${esc(P.a)}</b> · ${esc(P.r)}</p><p class="muted">${esc(P.fl)}</p><p class="spchip">Englisch: ${esc(P.top)}</p><p class="sprew">+10 Ruf</p><button class="spgo" data-sp="wclose">Landen</button>`,'disc')}}
+function spBuy(m,g,n){const s=spOf(m),P=SPPI[s.at],p=spPrice(s.at,g,s),free=spCap(m,s)-spLoad(s);n=Math.min(n,free,Math.floor(s.cr/p));if(n<1)return toast(free<1?'Dein Laderaum ist voll':'Nicht genug Credits');
+ s.cr-=p*n;s.h[g]=(s.h[g]||0)+n;s.vis.b[g]=(s.vis.b[g]||0)+n;save();sfx('coin');spDraw('tab');spSay(n>1?`Here you are: ${SPNUM[n]} ${SPG[g].p}. That's ${p*n} credits.`:`Here you are: one ${SPG[g].e}. That's ${p} credits.`,`Bitte schön: ${n} ${n>1?SPG[g].dp:SPG[g].d}. Das macht ${p*n} Credits.`,'h')}
+function spSell(m,g,v){const s=spOf(m),p=spSellP(s.at,g,s),n=v==='all'?(s.h[g]||0):Math.min(1,s.h[g]||0);if(n<1)return;
+ s.h[g]-=n;if(!s.h[g])delete s.h[g];s.cr+=p*n;s.st.earn+=p*n;const x=s.vis.s[g]||[0,0];s.vis.s[g]=[x[0]+n,x[1]+p*n];save();sfx('coin');spDraw('tab');spFloat(`+${p*n} ₵`);
+ spSay(SPPI[s.at].want.includes(g)?`Wow, ${SPG[g].p}! I love them! Here are ${p*n} credits.`:`Thank you. Here are ${p*n} credits.`,SPPI[s.at].want.includes(g)?`Wow, ${SPG[g].dp}! Die liebe ich! Hier sind ${p*n} Credits.`:`Danke. Hier sind ${p*n} Credits.`,'h')}
+function spFuelBuy(m,v){const s=spOf(m),tk=spTank(m,s);let n=v==='full'?tk-s.fu:1;n=Math.min(n,Math.floor(s.cr/SPFP),tk-s.fu);if(n<1)return;s.cr-=n*SPFP;s.fu+=n;save();sfx('whoosh');spDraw('tab')}
+function spLeaveLog(s){const P=SPPI[s.at];Object.entries(s.vis.b).forEach(([g,n])=>spLog(s,`I *bought* ${SPNUM[n]||n} ${n===1?SPG[g].e:SPG[g].p} on ${P.n}.`,`Ich habe auf ${P.n} ${n} ${n===1?SPG[g].d:SPG[g].dp} gekauft.`));
+ Object.entries(s.vis.s).forEach(([g,[n,c]])=>spLog(s,`I *sold* ${SPNUM[n]||n} ${n===1?SPG[g].e:SPG[g].p} on ${P.n} for ${c} credits.`,`Ich habe auf ${P.n} ${n} ${n===1?SPG[g].d:SPG[g].dp} für ${c} Credits verkauft.`))}
+function spFly(m,k){const s=spOf(m),P=SPPI[k];if(!P||k===s.at||P.t>s.up.eng||SPV.busy)return;const c=spFuel(m,s.at,k);if(c>s.fu)return toast('Zu wenig Treibstoff');
+ spLeaveLog(s);const from=s.at;s.fu-=c;spLog(s,`I *flew* from ${SPPI[from].n} to ${P.n}. The trip *took* ${SPNUM[c]||c} units of fuel.`,`Ich bin von ${SPPI[from].n} nach ${P.n} geflogen. Die Reise hat ${c} Einheiten Treibstoff gekostet.`);
+ s.vis={p:null,deal:0,disc:0,b:{},s:{}};save();SPV.busy=1;const pir=s.trip>=3&&Math.random()<.22;
+ spWarp(m,P,pir,()=>{SPV.busy=0;if(pir){SPV.dest=k;spNewTalk(m,'pir');const T=SPV.talk;T.lim=20+4*(spIn(m).o.mu||0);SPV.v='talk';spDraw();spTop();sfx('boom');SPV.tmr=setTimeout(()=>{if(SPV.talk===T&&!T.res){T.sel=-1;spAnswer(m)}},T.lim*1000)}else spArrive(m,k)})}
+function spArrive(m,k){const s=spOf(m),P=SPPI[k],first=!s.seen[k];s.at=k;s.trip++;s.vis={p:k,deal:0,disc:0,b:{},s:{}};SPV.v='land';SPV.tab='market';SPV.sel=null;SPV.dl=null;SPV.arr=1;SPV.line=null;
+ if(first){s.seen[k]=1;spRep(m,s,10);spAppXp(m,s,8,5);SPV.disc=k;spLog(s,`I *discovered* a new planet: ${P.n}!`,`Ich habe einen neuen Planeten entdeckt: ${P.n}!`)}
+ save();spDraw();spTop();setTimeout(()=>spAfter(m),first?700:0)}
+/* Hyperraum-Animation (Canvas) */
+function spWarp(m,P,pir,done){const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){done();return}
+ const s=spOf(m),o=document.createElement('div');o.className='spwarp'+(pir?' pir':'');o.innerHTML=`<canvas></canvas><div class="spwship">${spShip(s)}</div><div class="spwt"><small>Hyperraum-Sprung</small><b>→ ${esc(P.n)}</b></div>${pir?'<div class="spalarm"><b>☠️ ALARM</b></div>':''}`;document.body.appendChild(o);
+ const cv=o.querySelector('canvas'),cx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,st=Array.from({length:260},()=>({a:Math.random()*Math.PI*2,d:Math.random()*.9+.05,z:Math.random()})),t0=performance.now(),D=pir?1500:1900;
+ if(sndOn()){try{tone(110,0,1.5,'sawtooth',.035,880);tone(220,.1,1.4,'triangle',.05,1320);sfx('whoosh')}catch(e){}}
+ const col=pir?'255,90,110':'160,240,255';
+ (function f(now){const t=Math.min(1,(now-t0)/D),sp=pir&&t>.6?.25:Math.pow(t,1.6);cx.fillStyle=`rgba(6,4,20,${.35})`;cx.fillRect(0,0,W,H);const R=Math.hypot(W,H)/2;
+  st.forEach(p=>{p.d+=.004+sp*.05*(p.z+.3);if(p.d>1){p.d=.03;p.a=Math.random()*Math.PI*2}const r1=p.d*R,r0=Math.max(0,r1-(10+sp*240)*p.d),x=Math.cos(p.a),y=Math.sin(p.a);cx.strokeStyle=`rgba(${col},${Math.min(1,p.d*1.6)})`;cx.lineWidth=1+p.z*2.2;cx.beginPath();cx.moveTo(W/2+x*r0,H/2+y*r0);cx.lineTo(W/2+x*r1,H/2+y*r1);cx.stroke()});
+  if(t<1)requestAnimationFrame(f);else{o.classList.add('flash');setTimeout(()=>{o.remove();done()},pir?120:260)}})(t0)}
+function spClick(a,v,t){const m=me();if(!m)return;const s=spOf(m),T=SPV.talk;
+ if(a==='intro'){s.intro=1;save();sfx('fanfare');return spDraw()}
+ if(a==='map'){SPV.v='map';SPV.sel=null;sfx('whoosh');spDraw();return spTop()}
+ if(a==='land'){SPV.v='land';spDraw();return spTop()}
+ if(a==='tab'){SPV.tab=v;SPV.dl=null;sfx('tap');return spDraw('tab')}
+ if(a==='sel'){SPV.sel=v;sfx('tap');spDraw();const c=$('#spRoot .spmc');if(c&&innerWidth<900)c.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(a==='fly')return spFly(m,v);
+ if(a==='buy'){const [g,n]=v.split(':');return spBuy(m,g,+n)}
+ if(a==='sell'){const [g,n]=v.split(':');return spSell(m,g,n)}
+ if(a==='fuel')return spFuelBuy(m,v);
+ if(a==='sos'){spNewTalk(m,'sos');SPV.v='talk';spDraw();return spTop()}
+ if(a==='dl'){SPV.dl=v||null;SPV.dsel={};sfx('tap');return spDraw('tab')}
+ if(a==='dq'){const [g,d]=v.split(':'),S0=SPV.dsel=SPV.dsel||{};S0[g]=Math.max(0,Math.min(s.h[g]||0,(S0[g]||0)+(+d)));sfx('tap');return spDraw('tab')}
+ if(a==='dgo')return spDeliver(m,v);
+ if(a==='odex'){SPV.dd=SPV.dd===v?null:v;return spDraw('tab')}
+ if(a==='dex'){const d=$('#spBubD');if(d)d.hidden=!d.hidden;return}
+ if(a==='say')return spSpeak(t.dataset.t,t.dataset.w);
+ if(a==='deal'){if(v==='deal'&&s.vis.deal)return;spNewTalk(m,v);SPV.v='talk';sfx('tap');spDraw();return spTop()}
+ if(a==='back'){SPV.talk=null;SPV.v='land';SPV.tab='market';spDraw();return spTop()}
+ if(a==='wclose'){const o=t.closest('.spov');if(o){o.classList.add('out');setTimeout(()=>o.remove(),250)}return setTimeout(()=>spAfter(m),300)}
+ if(a==='up'){const U=SPUP[v],lv=s.up[v],nx=v==='sh'?lv+1:lv;if(nx>=U.c.length)return;const c=Math.round(U.c[nx]*(1-(spIn(m).o.wi||0)*.05));if(s.cr<c)return toast('Nicht genug Credits');s.cr-=c;s.up[v]=lv+1;
+  spLog(s,`I *upgraded* my ${({eng:'hyperdrive',hold:'cargo hold',tank:'fuel tank',sh:'shield'})[v]}.`,`Ich habe ${({eng:'meinen Hyperantrieb',hold:'meinen Laderaum',tank:'meinen Tank',sh:'meinen Schild'})[v]} verbessert.`);save();sfx('unlock');spDraw('tab');const y=$('#spRoot .spyship');if(y){y.classList.remove('up');void y.offsetWidth;y.classList.add('up')}return}
+ if(a==='paint'){const P=SPPAINT[v],own=s.pts.includes(v)||(v==='neon'&&spIn(m).o.ne);if(!own){const c=Math.round(P.p*(1-(spIn(m).o.wi||0)*.05));if(s.cr<c)return toast('Nicht genug Credits');s.cr-=c;s.pts.push(v);spLog(s,`I *painted* my ship in ${P.n}.`,`Ich habe mein Schiff in ${P.n} lackiert.`)}s.pt=v;save();sfx('unlock');spDraw('tab');return}
+ if(!T||T.res&&!['next','say','tde'].includes(a))return;const tk=spTask(T.pk,T.ids[T.i]);
+ if(a==='opt'){T.sel=+v;return spAnswer(m)}
+ if(a==='tile'){if(!T.put.includes(+v))T.put.push(+v);sfx('tap');return spDraw()}
+ if(a==='untile'){T.put=T.put.filter(x=>x!==+v);sfx('tap');return spDraw()}
+ if(a==='clr'){T.put=[];return spDraw()}
+ if(a==='check')return spAnswer(m);
+ if(a==='tde'){T.de=!T.de;return spDraw()}
+ if(a==='next')return spNext(m);
+ if(a==='hint'){T.hint=1;if(tk.ty==='b'){const w=spWords(tk.en).map((x,i)=>spTile(x,i)).slice(0,2),ids=[];w.forEach(x=>{const p=T.pool.find(p=>p.w===x&&!ids.includes(p.id));if(p)ids.push(p.id)});T.put=ids}else{const c=[1,2].filter(i=>!T.off.includes(i));T.off.push(pickR(c))}sfx('tap');return spDraw()}}
+/* ---------- Fächer-Verbund: Übersicht auf der Spiele-Seite ---------- */
+function vbPanel(m){const I=spIn(m),on=new Set(I.on.map(x=>x[0])),B=spBonus(m),LB=labBonus(m),leg=stoOf(m).leg||{},anyLeg=Object.values(leg).some(c=>legLv(c)>0),nEl=Object.keys(labOf(m).al).length,G={mathe:'🗝️',deu:'✍️',nut:'⚛️',eng:'🚀'};
+ const L=[[G.deu,G.mathe,'Legenden-Merkmale','Gezeigte Stärken aus deinen Geschichten geben dir Werte im Dungeon',anyLeg,'Schreibe eine Geschichte'],
+  [G.nut,G.mathe,'Element-Kristalle','Je 4 entdeckte Elemente: +1 auf einen Wert im Dungeon',LB.L.length>0,'Entdecke 4 Elemente'],
+  [G.nut,'✍️','Funken-Idee','+1 Joker in der Geschichtenschmiede',nEl>=6,'Entdecke 6 Elemente'],
+  [G.mathe,'✍️','Abenteuer-Erfahrung','+1 Joker in der Geschichtenschmiede',rdOf(m).lv>=3,'Dungeon-Level 3'],
+  ...SPIN.map(x=>[({['Atom-Labor']:G.nut,['Geschichtenschmiede']:G.deu,['Random Dungeon']:G.mathe})[x[4]],G.eng,x[2],x[3],on.has(x[0]),x[5]]),
+  ...SPOUT.map(([r,n,d])=>[G.eng,d.startsWith('Geschichten')?G.deu:d.startsWith('Atom')?G.nut:G.mathe,n,d.replace(/^[^:]+: /,''),B.i>=r,'Space-Trader-Rang '+SPRK[r][1]])];
+ const n=L.filter(x=>x[4]).length;
+ return `<div class="box sec vbbox"><div class="vbh"><h2>🔗 Fächer-Verbund</h2><span class="spchip gold">${n}/${L.length} aktiv</span></div><p class="muted" style="margin-top:0">Alle Spiele helfen sich gegenseitig: Was du in einem Fach schaffst, macht dich in den anderen stärker.</p>
+ ${L.filter(x=>x[4]).length?`<div class="vbg">${L.filter(x=>x[4]).map(([a,b,t,d])=>`<div class="vbi on"><span class="vbft">${a}<i>➜</i>${b}</span><div><b>${esc(t)}</b><small>${esc(d)}</small><em>✔ aktiv</em></div></div>`).join('')}</div>`:''}
+ <details class="vbd"><summary>Alle ${L.length} Verbindungen anzeigen, auch die gesperrten</summary><div class="vbg">${L.map(([a,b,t,d,ok,how])=>`<div class="vbi ${ok?'on':''}"><span class="vbft">${a}<i>➜</i>${b}</span><div><b>${esc(t)}</b><small>${esc(d)}</small><em>${ok?'✔ aktiv':'🔒 '+esc(how)}</em></div></div>`).join('')}</div></details></div>`}
+
 function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
  if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
  if(S.game==='nut')return `<div class="box sec labbox"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="labRoot" style="margin-top:10px">${labBody(m)}</div></div>`;
+ if(S.game==='englisch')return `<div class="box sec spbox"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="spRoot" style="margin-top:10px">${spBody(m)}</div></div>`;
  if(S.game==='deutsch')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="stRoot" style="margin-top:10px">${stBody(m)}</div></div>`;
- const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','✍️','Geschichtenschmiede','Deutsch','Erfinde Geschichten mit deiner Figur, allein oder als Kettengeschichte. Gezeigte Stärken werden zu Legenden-Merkmalen.',1],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Baue Atome aus Protonen, Neutronen und Elektronen. Entdecke alle Elemente bis Calcium.',1]];
- return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>`}
+ const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','✍️','Geschichtenschmiede','Deutsch','Erfinde Geschichten mit deiner Figur, allein oder als Kettengeschichte. Gezeigte Stärken werden zu Legenden-Merkmalen.',1],['englisch','🚀','Space Trader','Englisch','Handle mit Aliens, die nur Englisch sprechen. Lies ihre Aufträge, verhandle und rüste dein Raumschiff auf.',1],['nut','⚛️','Atom-Labor','NuT','Baue Atome aus Protonen, Neutronen und Elektronen. Entdecke alle Elemente bis Calcium.',1]];
+ return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>${vbPanel(m)}`}
 
 /* ---------- Bildschirmzeit: zählt nur, wenn ein Kind angemeldet ist, die Seite sichtbar ist und es in den letzten 90 s etwas getippt hat ---------- */
 const TMAREA={quests:'Quests',kreativ:'Kreativ',spiele:'Spiele',wissen:'Wissen',stats:'Statistik',podium:'Siegertreppchen',bp:'Battle Pass',boss:'Wochen-Boss',road:'Klassenweg',comp:'Begleiter',arena:'Arena',gear:'Ausrüstung',wardrobe:'Garderobe',shop:'Shop',titles:'Titel',goal:'Klassenziel'};
@@ -4426,7 +5195,8 @@ function cqReact(kind){const c=$('.cq');if(!c||!run)return;const M=mentOf(run.q)
  let t=kind==='ok'?rpick(M.ok):kind==='rev'?'Super! Ich bringe das deiner Lehrkraft.':kind==='hint'?'Okay, ich verrate dir was …':rpick(M.no);
  if(kind==='bad'&&run.cf===2)t='Überraschung! Wenn man sich sicher war, merkt sich das Gehirn die Lösung jetzt besonders gut. Lies sie genau!';
  if(kind==='ok'&&run.cf===0)t='Siehst du? Du wusstest mehr, als du dachtest!';
- if(el){el.textContent=t;el.classList.toggle('long',t.length>44)}const cf=$('#qConf');if(cf&&kind!=='hint')cf.remove()}
+ if(el){el.textContent=t;el.classList.toggle('long',t.length>44)}
+ const b=c.querySelector('.cqb');if(b){const o=b.querySelector('.cqnote');if(o)o.remove();if(run.cf===2&&kind==='bad'||run.cf===0&&kind==='ok'){const n=document.createElement('p');n.className='cqnote';n.textContent=t;b.appendChild(n)}}const cf=$('#qConf');if(cf&&kind!=='hint')cf.remove()}
 function startQuest(q,pr){
  run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};notesReset();
  open(`<span class="diff ${q.d}">${q.d}</span> <span class="chip">${LENN[q.len]||''}</span><h2 style="margin-top:10px">${esc(q.t)}</h2><p style="font-size:18px">${esc(q.st||'')}</p>
@@ -4443,7 +5213,7 @@ function qStep(){
  open(`<div class="cq cq-${mk}" style="--mc:${M.col}"><div class="row" style="justify-content:space-between"><span class="diff ${q.d}">${esc(q.t)}</span><span class="muted">Aufgabe ${run.i+1} von ${q.steps.length}</span></div>
  <div class="steps">${q.steps.map((x,k)=>`<i class="${k<run.i?'y':k===run.i?'c':''}"></i>`).join('')}</div>
  <div class="cqpanel"><div class="cqm">${compArt(M.c,'cqimg')}<span class="cqn"><b>${M.n}</b><small>${M.r}</small></span></div>
- <div class="cqb"><small class="cqi">${esc(M.hi[hstr(q.id+':'+run.i)%M.hi.length])}</small><p class="qp ${s.big?'big':''}">${cqSig(s.p)}</p><span class="cqty">${TYN[s.type]}</span></div></div>
+ <div class="cqb"><p class="qp ${s.big?'big':''}">${cqSig(s.p)}</p><span class="cqty">${TYN[s.type]}</span></div></div>
  <div id="qBody">${qBody(s)}</div>
  ${auto?`<div id="qConf" class="cqconf"><small>Wie sicher bist du?</small><button data-conf="0">😬 Geraten</button><button data-conf="1">🙂 Ziemlich</button><button data-conf="2">😎 Ganz sicher</button></div>`:''}
  <div id="qHintBox"></div><div id="qFb"></div>
@@ -4690,6 +5460,7 @@ document.addEventListener('click',e=>{
  if(d.arsub&&m){arOf(m).sub=d.arsub;save();return render()}
  if(d.arfight!==undefined&&m){const i=+d.arfight;if(i>arOf(m).best)return;return arStart(m,i)}
  if(d.lab!==undefined){labClick(d.lab,d.v,t);return}
+ if(d.sp!==undefined){spClick(d.sp,d.v,t);return}
  if(d.game!==undefined){S.game=d.game;save();return render()}
  if(m&&Object.keys(d).some(k=>k.startsWith('rd'))){if(RDBUSY)return;const g=rdOf(m),R=g.run,f=R&&R.f;
   if(d.rdpt){if(g.pts<=0)return;g.ad[d.rdpt]=(g.ad[d.rdpt]||0)+1;g.pts--;if(R&&d.rdpt==='au')R.hp+=3;sfx('unlock');save();return rdDraw()}
@@ -4732,7 +5503,7 @@ document.addEventListener('click',e=>{
   if(d.sttr2){const [tg,k]=d.sttr2.split('|');dd.trs[tg]=k;save();return stDraw()}
   if(d.stwk){dd.weak=d.stwk;save();return stDraw()}
   if(d.stgo){if(d.stgo==='cards')stDeal(dd);if(d.stgo==='write')stParts(dd);dd.ph=d.stgo;sfx('tap');save();stDraw();return scrollTo(0,$('#stRoot').getBoundingClientRect().top+scrollY-80)}
-  if(d.stjk&&dd.jk){const k=d.stjk,L=STC[dd.w][k].length;let v=dd.c[k];while(v===dd.c[k])v=rnd(L);dd.c[k]=v;dd.jk=0;sfx('tap');save();return stDraw()}
+  if(d.stjk&&dd.jk){const k=d.stjk,L=STC[dd.w][k].length;let v=dd.c[k];while(v===dd.c[k])v=rnd(L);dd.c[k]=v;dd.jk--;sfx('tap');save();return stDraw()}
   if(d.stsend)return stSend(m);
   return}
  if(d.gbuy&&m){const g=GM[d.gbuy];if(!g||!g.p||gOwn(m,g.id)||m.coins<g.p)return;m.coins-=g.p;m.gear.push(g.id);gearWear(m,g.id);sfx('coin');save();toast(g.n+' gekauft und angelegt');return render()}
