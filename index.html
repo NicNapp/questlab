@@ -191,6 +191,9 @@ body.notes-on .md{max-height:calc(56vh - 20px)}
 .tmbig{flex:1 1 120px;background:rgba(255,255,255,.05);border-radius:12px;padding:10px}.tmbig small{display:block;opacity:.8}.tmbig b{font-size:20px}
 .tmchart{display:flex;gap:8px;height:130px;align-items:stretch;margin-top:12px}.tmchart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.tmchart span{width:70%;min-height:2px;background:linear-gradient(180deg,#38d9ff,#b46bff);border-radius:6px 6px 2px 2px}.tmchart small{font-weight:700}.tmchart em{font-style:normal;font-size:12px;opacity:.8}
 .tmareas{display:flex;flex-wrap:wrap;gap:6px}
+.tmchart.wk>div.cur span{opacity:.55;background:repeating-linear-gradient(45deg,#38d9ff,#38d9ff 4px,#b46bff 4px,#b46bff 8px)}.tmchart.wk em{font-style:normal;font-size:11px;opacity:.85}
+.tr-up{background:rgba(255,138,61,.18)!important;color:#ffb27a!important}.tr-down{background:rgba(46,229,157,.15)!important;color:#7df0c0!important}.tr-eq{background:rgba(56,217,255,.14)!important;color:#9ee9ff!important}.tr-flag{background:rgba(255,79,163,.2)!important;color:#ff9ccc!important}
+.tmspark{display:inline-flex;align-items:flex-end;gap:2px;height:24px}.tmspark i{display:block;width:6px;background:#38d9ff;border-radius:2px}.tmspark i.cur{opacity:.5}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -2906,21 +2909,55 @@ let TMlast=Date.now(),TMn=0,TMrun=0,TMbrk=0;
 const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function tmTick(){const m=S&&S.mode==='s'&&S.cur&&me();if(!m||document.hidden||Date.now()-TMlast>120000)return;
  const d=today(),qa=typeof run!=='undefined'&&run&&$('#ov')&&!$('#ov').hidden?'quests':S.tab,a=TMAREA[qa]?qa:'quests';
- m.tm=m.tm||{};m.tm[d]=(m.tm[d]||0)+5;m.tma=m.tma||{};const A=m.tma[d]=m.tma[d]||{};A[a]=(A[a]||0)+5;TMrun+=5;
+ tmInit(m);m.tm=m.tm||{};m.tm[d]=(m.tm[d]||0)+5;const wk=wkKey();m.tmw[wk]=(m.tmw[wk]||0)+5;m.tmT=(m.tmT||0)+5;m.tm0=m.tm0||d;m.tma=m.tma||{};const A=m.tma[d]=m.tma[d]||{};A[a]=(A[a]||0)+5;TMrun+=5;
  if(S.tab==='spiele'&&S.game==='mathe'&&$('#ghRoot')){const g=rdOf(m);g.tm=g.tm||{};const before=rdTimeLeft(m);g.tm[d]=(g.tm[d]||0)+5;const tc=document.querySelector('.rdtorch');if(tc)tc.outerHTML=rdTorch(m);if(before>0&&rdTimeLeft(m)<=0)toast('🌙 Die Fackel ist erloschen. Beende deinen Kampf, morgen geht es weiter!')}
- if(++TMn%6===0){const keep=dKey(new Date(Date.now()-35*864e5));Object.keys(m.tm).forEach(k=>{if(new Date(k)<new Date(keep)){delete m.tm[k];delete m.tma[k]}});tmSave()}
+ if(++TMn%6===0){const keep=dKey(new Date(Date.now()-35*864e5));Object.keys(m.tm).forEach(k=>{if(new Date(k)<new Date(keep)){delete m.tm[k];delete m.tma[k]}});const wks=Object.keys(m.tmw).sort((a,b)=>dParse(b)-dParse(a));wks.slice(80).forEach(k=>delete m.tmw[k]);tmSave()}
  const b=S.brk||0;if(b&&TMrun>=b*60&&!TMbrk){TMbrk=1;open(`<h2>🌿 Zeit für eine kleine Pause</h2><p>Du bist schon <b>${b} Minuten</b> am Stück dabei. Steh kurz auf, trink etwas und schau aus dem Fenster. Danach geht es weiter!</p><div class="row" style="margin-top:12px"><button class="btn p" data-close>Okay</button></div>`)}}
 setInterval(tmTick,5000);
-function tmSave(){/* nur die Zeitfelder zurückschreiben, nichts anderes überschreiben */const m=S&&S.cur&&me();if(!m)return;try{const R=JSON.parse(localStorage.getItem(KEY)||'null');const u=R&&R.users&&R.users[S.cur];if(!u)return;u.tm=m.tm;u.tma=m.tma;if(m.rd&&m.rd.tm){u.rd=u.rd||m.rd;u.rd.tm=m.rd.tm}localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+function tmSave(){/* nur die Zeitfelder zurückschreiben, nichts anderes überschreiben */const m=S&&S.cur&&me();if(!m)return;try{const R=JSON.parse(localStorage.getItem(KEY)||'null');const u=R&&R.users&&R.users[S.cur];if(!u)return;u.tm=m.tm;u.tma=m.tma;u.tmw=m.tmw;u.tmT=m.tmT;u.tm0=m.tm0;if(m.rd&&m.rd.tm){u.rd=u.rd||m.rd;u.rd.tm=m.rd.tm}localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
 addEventListener('pagehide',tmSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)tmSave()});
 const tmFmt=s=>{s=Math.round((s||0)/60);return s<60?s+' Min.':Math.floor(s/60)+' Std. '+(s%60)+' Min.'};
 function tmDays(u,n){const o=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5);o.push({d,k:dKey(d),s:((u.tm||{})[dKey(d)]||0)})}return o}
+/* ---------- Wochenzeit, Gesamtzeit, Trend ---------- */
+const wkOf=d=>{const x=monday(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+const dParse=k=>{const [y,mo,d]=String(k).split('-').map(Number);return new Date(y,mo-1,d)};
+const dFmt=d=>d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+function tmInit(u){if(!u||u.tmw)return;u.tmw={};u.tmT=0;const ks=Object.keys(u.tm||{}).sort((a,b)=>dParse(a)-dParse(b));
+ ks.forEach(k=>{const s=u.tm[k]||0,w=wkOf(dParse(k));u.tmw[w]=(u.tmw[w]||0)+s;u.tmT+=s});if(ks.length&&!u.tm0)u.tm0=ks[0]}
+function tmWeeks(u,n){tmInit(u);const m0=monday(),o=[];for(let i=n-1;i>=0;i--){const d=new Date(m0);d.setDate(d.getDate()-7*i);const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();o.push({d,k,kw:isoWk(d),s:(u.tmw||{})[k]||0,cur:i===0})}return o}
+/* Beispielkinder: feste, simulierte Wochenwerte (nur Anzeige, nichts wird gespeichert) */
+function tmDemo(tag,n){const h=hstr(tag),base=(45+h%150)*60,ty=hstr(tag+'t')%6,sl=[.16,.07,0,0,-.08,.03][ty],m0=monday(),fr=(((new Date().getDay()+6)%7)+1)/7,o=[];
+ for(let i=n-1;i>=0;i--){const d=new Date(m0);d.setDate(d.getDate()-7*i);const noise=1+((hstr(tag+i)%31)-15)/100,v=Math.max(0,base*Math.pow(1+sl,(n-1-i))*noise);o.push({d,k:'',kw:isoWk(d),s:Math.round(i===0?v*fr:v),cur:i===0})}return o}
+function tmTrend(W){const f=W.filter(x=>!x.cur),a=f.slice(-2),b=f.slice(-4,-2),A=a.reduce((x,y)=>x+y.s,0)/2,B=b.reduce((x,y)=>x+y.s,0)/2;
+ if(A<600&&B<600)return {k:'none',ic:'·',t:'zu wenig Daten',p:null,A,B};if(B<600)return {k:'new',ic:'🆕',t:'neu dabei',p:null,A,B};
+ const p=Math.round((A-B)/B*100);return p>20?{k:'up',ic:'↗',t:'steigt',p,A,B}:p<-20?{k:'down',ic:'↘',t:'sinkt',p,A,B}:{k:'eq',ic:'→',t:'bleibt gleich',p,A,B}}
+const tmTrChip=T=>`<span class="chip tr-${T.k}">${T.ic} ${T.t}${T.p!=null?` (${T.p>0?'+':''}${T.p} %)`:''}</span>`;
+const tmWkChart=(W,lbl)=>{const mx=Math.max(1800,...W.map(x=>x.s));return `<div class="tmchart wk" role="img" aria-label="${lbl}">${W.map(x=>`<div class="${x.cur?'cur':''}"><em>${Math.round(x.s/60)}</em><span style="height:${Math.round(x.s/mx*100)}%" title="${tmFmt(x.s)}"></span><small>KW ${x.kw}${x.cur?'*':''}</small></div>`).join('')}</div>`};
+const TMWHY='Vergleich: Schnitt der letzten 2 abgeschlossenen Wochen gegenüber den 2 Wochen davor. Ab 20 % mehr oder weniger zählt es als Veränderung. * = laufende Woche.';
+function tmWeekBox(u,self){const W=tmWeeks(u,8),T=tmTrend(W),f=W.filter(x=>!x.cur).slice(-4),av=f.reduce((a,x)=>a+x.s,0)/4,st=u.tm0?dParse(u.tm0):null;
+ return `<div class="tmwk"><p style="margin:14px 0 6px"><b>${self?'Deine Zeit pro Woche':'Zeit pro Woche'}</b> ${tmTrChip(T)}</p>
+ <div class="row" style="gap:10px"><div class="tmbig"><small>Gesamt${st?' seit '+dFmt(st):''}</small><b>${tmFmt(u.tmT||0)}</b></div><div class="tmbig"><small>Diese Woche</small><b>${tmFmt(W[7].s)}</b></div><div class="tmbig"><small>Schnitt pro Woche (4 Wochen)</small><b>${tmFmt(av)}</b></div></div>
+ ${tmWkChart(W,'Minuten pro Woche, letzte 8 Wochen')}<p class="muted" style="font-size:12px;margin:6px 0 0">${TMWHY}</p></div>`}
+function tmClass(){const warn=S.tmWarn===undefined?180:S.tmWarn,n=8;
+ const R=[...Object.values(S.users).map(u=>{const W=tmWeeks(u,n);return {tag:u.tag,W,tot:u.tmT||0,real:1}}),...S.mates.map(x=>{const W=tmDemo(x.tag,n);return {tag:x.tag,W,tot:W.reduce((a,y)=>a+y.s,0)+(hstr(x.tag+'v')%20)*3600,demo:1}})];
+ R.forEach(r=>{const f=r.W.filter(x=>!x.cur).slice(-4);r.av=f.reduce((a,x)=>a+x.s,0)/4;r.T=tmTrend(r.W);r.fl=[];if(r.T.k==='up'&&r.T.p>=50)r.fl.push('stark steigend');if(warn&&r.av>warn*60)r.fl.push('über Richtwert')});
+ R.sort((a,b)=>(b.fl.length-a.fl.length)||(b.av-a.av));
+ const C=Array.from({length:n},(_,i)=>({...R[0].W[i],s:Math.round(R.reduce((a,r)=>a+r.W[i].s,0)/R.length)})),CT=tmTrend(C),cnt=k=>R.filter(r=>r.T.k===k).length,fl=R.filter(r=>r.fl.length).length;
+ return `<section class="box sec" id="tmClass"><h2>⏱️ Bildschirmzeit der Klasse</h2><p class="muted" style="margin-top:0">Gezählt wird nur aktive Zeit in School Quest. So siehst du früh, ob die Nutzung bei einzelnen Kindern oder in der ganzen Klasse schnell zunimmt.</p>
+ <div class="row" style="gap:10px"><div class="tmbig"><small>Schnitt pro Kind, diese Woche</small><b>${tmFmt(C[n-1].s)}</b></div><div class="tmbig"><small>Schnitt pro Kind und Woche (4 Wochen)</small><b>${tmFmt(C.filter(x=>!x.cur).slice(-4).reduce((a,x)=>a+x.s,0)/4)}</b></div><div class="tmbig"><small>Trend der Klasse</small><b>${CT.ic} ${CT.t}${CT.p!=null?` (${CT.p>0?'+':''}${CT.p} %)`:''}</b></div></div>
+ ${tmWkChart(C,'Durchschnitt pro Kind, Minuten pro Woche, letzte 8 Wochen')}
+ <p style="margin:10px 0 4px"><span class="chip tr-up">↗ steigt: ${cnt('up')}</span> <span class="chip tr-eq">→ gleich: ${cnt('eq')}</span> <span class="chip tr-down">↘ sinkt: ${cnt('down')}</span>${cnt('new')+cnt('none')?` <span class="chip">neu oder zu wenig Daten: ${cnt('new')+cnt('none')}</span>`:''}${fl?` <span class="chip tr-flag">⚑ genauer hinschauen: ${fl}</span>`:''}</p>
+ <p class="muted" style="font-size:12px;margin:4px 0 10px">${TMWHY} ${warn?`Richtwert: ${warn} Min. pro Woche (änderbar in den Einstellungen).`:'Kein Richtwert eingestellt.'}</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Gamertag</th><th>Gesamt</th><th>Diese Woche</th><th>Schnitt pro Woche</th><th>Trend</th><th>Verlauf</th><th>Hinweis</th></tr></thead><tbody>
+ ${R.map(r=>{const mx=Math.max(1800,...r.W.map(x=>x.s));return `<tr${r.real?' style="background:var(--soft)"':''}><td>${r.real?`<button class="lk" data-kid="${esc(r.tag)}">${esc(r.tag)}</button>`:esc(r.tag)}</td><td>${tmFmt(r.tot)}</td><td>${tmFmt(r.W[n-1].s)}</td><td>${tmFmt(r.av)}</td><td>${tmTrChip(r.T)}</td><td><span class="tmspark" aria-hidden="true">${r.W.map(x=>`<i class="${x.cur?'cur':''}" style="height:${Math.max(2,Math.round(x.s/mx*22))}px"></i>`).join('')}</span></td><td>${r.fl.map(x=>`<span class="chip tr-flag">⚑ ${x}</span>`).join(' ')||'–'}</td></tr>`}).join('')}
+ </tbody></table></div>
+ <p class="muted" style="font-size:12px;margin:8px 0 0">Beispielkinder haben simulierte Wochenwerte. Hinweis: Mehr Zeit ist nicht automatisch schlecht (z. B. bei Projekten oder vor Tests). Ein starker Anstieg ist ein Anlass für ein kurzes Gespräch, kein Urteil.</p></section>`}
 function timeBox(u,self){if(!u)return '';const L=tmDays(u,7),wk=L.reduce((a,x)=>a+x.s,0),mx=Math.max(600,...L.map(x=>x.s)),td=(u.tma||{})[today()]||{},ar=Object.entries(td).sort((a,b)=>b[1]-a[1]);
  const WD2=['So','Mo','Di','Mi','Do','Fr','Sa'];
  return `<section class="box sec"><h2>⏱️ ${self?'Meine Zeit in School Quest':'Bildschirmzeit'}</h2><p class="muted" style="margin-top:0">Gezählt wird nur aktive Zeit, also wenn ${self?'du':'das Kind'} in den letzten 2 Minuten etwas getippt ${self?'hast':'hat'}.</p>
  <div class="row" style="gap:10px"><div class="tmbig"><small>Heute</small><b>${tmFmt(L[6].s)}</b></div><div class="tmbig"><small>Letzte 7 Tage</small><b>${tmFmt(wk)}</b></div><div class="tmbig"><small>Schnitt pro Tag</small><b>${tmFmt(wk/7)}</b></div></div>
  <div class="tmchart" role="img" aria-label="Minuten pro Tag, letzte 7 Tage">${L.map(x=>`<div><span style="height:${Math.round(x.s/mx*100)}%" title="${tmFmt(x.s)}"></span><small>${WD2[x.d.getDay()]}</small><em>${Math.round(x.s/60)}</em></div>`).join('')}</div>
- ${ar.length?`<p style="margin:10px 0 4px"><b>Heute nach Bereichen</b></p><div class="tmareas">${ar.map(([a,s])=>`<span class="chip">${TMAREA[a]||a}: ${tmFmt(s)}</span>`).join('')}</div>`:''}</section>`}
+ ${ar.length?`<p style="margin:10px 0 4px"><b>Heute nach Bereichen</b></p><div class="tmareas">${ar.map(([a,s])=>`<span class="chip">${TMAREA[a]||a}: ${tmFmt(s)}</span>`).join('')}</div>`:''}${tmWeekBox(u,self)}</section>`}
 
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
@@ -3340,6 +3377,7 @@ ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th><th>Zeit heute · 7 Tage</th></tr></thead><tbody>
  ${all.map((x,i)=>`<tr${x.real?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${esc(x.tag)}</b></td><td>${x.gen?x.gen.toUpperCase():'–'}</td><td>${G(CL[x.cls].n,x.gen)}</td><td>${rnk(x)}/10${x.cx?' · '+CK.filter(k=>rnk(x,k)>=10).length+' gemeistert':''}</td><td>${lv(x.xp).l}</td><td>${x.xp}</td><td>${x.helps}</td><td>${S.users[x.tag]?tmFmt(tmDays(S.users[x.tag],1)[0].s)+' · '+tmFmt(tmDays(S.users[x.tag],7).reduce((a,y)=>a+y.s,0)):'–'}</td></tr>`).join('')}
  </tbody></table></div></section>
+${tmClass()}
 `:''}
  ${tt==='lernstand'?lernstand():''}
  ${tt==='quests'?editorHtml():''}
@@ -3354,7 +3392,7 @@ ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <p class="muted" style="font-size:14px">Richtwert: 5 Quests pro Woche ergeben etwa 200 XP. Ein Schuljahr hat rund 38 Unterrichtswochen.</p><button class="btn" id="bStage">Speichern</button></section>
 <section class="box sec"><h2>Bildschirmzeit &amp; Spiele</h2><p class="muted" style="margin-top:0">Die Zeit jedes Kindes siehst du in der Rangliste und im Lernstand. Gezählt wird nur aktive Zeit.</p>
  <div class="row"><div style="flex:1 1 200px"><label for="rdMax">Random Dungeon pro Tag</label><select id="rdMax">${[15,20,25,30].map(v=>`<option value="${v}" ${(S.rdMax||30)==v?'selected':''}>${v} Minuten</option>`).join('')}</select></div>
- <div style="flex:1 1 200px"><label for="brk">Pausen-Hinweis nach … am Stück</label><select id="brk">${[[0,'Aus'],[20,'20 Minuten'],[30,'30 Minuten'],[45,'45 Minuten'],[60,'60 Minuten']].map(([v,n])=>`<option value="${v}" ${(S.brk||0)==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ <div style="flex:1 1 200px"><label for="brk">Pausen-Hinweis nach … am Stück</label><select id="brk">${[[0,'Aus'],[20,'20 Minuten'],[30,'30 Minuten'],[45,'45 Minuten'],[60,'60 Minuten']].map(([v,n])=>`<option value="${v}" ${(S.brk||0)==v?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1 1 200px"><label for="tmWarn">Richtwert pro Woche (für Hinweise)</label><select id="tmWarn">${[[0,'Aus'],[60,'60 Minuten'],[90,'90 Minuten'],[120,'2 Stunden'],[180,'3 Stunden'],[240,'4 Stunden'],[300,'5 Stunden']].map(([v,n])=>`<option value="${v}" ${(S.tmWarn===undefined?180:S.tmWarn)==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
  <button class="btn" id="bTime" style="margin-top:10px">Speichern</button></section>
 ${bossSettings()}
  <section class="box sec"><h2>Battle Pass (Saison)</h2><p class="muted" style="margin-top:0">Eine Saison läuft einige Wochen. Die Kinder sammeln Pass-Punkte durch Aktivität und schalten ${BPN} Stufen frei. Jeden Tag gibt es 4 neue Tagesaufträge, jeden Montag 7 Wochenaufträge aus einem Pool von über 30 (Fächer, Arena, Wochen-Boss, Helfen, Wissen). Eine neue Saison setzt nur die Pass-Stufen zurück, freigeschaltete Belohnungen bleiben.</p>
@@ -3605,7 +3643,7 @@ document.addEventListener('click',e=>{
   if(d.ci){const [k,j]=d.ci.split(':').map(Number);st.ass[k]=j;return rb()}
  }
  if(d.ttab){S.ttab=d.ttab;S.kidV=null;save();return render()}
- if(d.kid){S.kidV=d.kid;render();return scrollTo(0,0)}
+ if(d.kid){S.kidV=d.kid;if(S.mode==="t")S.ttab="lernstand";render();return scrollTo(0,0)}
  if(d.kidback){S.kidV=null;return render()}
  if(d.flen){S.flen=d.flen;return render()}
  if(d.rv){const [id,v]=d.rv.split(':');const i=S.inbox.find(x=>x.id===+id);S.inbox=S.inbox.filter(x=>x.id!==+id);const u=i&&S.users[i.who],q=i&&S.quests.find(x=>x.id===i.qid);
@@ -3675,7 +3713,7 @@ document.addEventListener('click',e=>{
  if(t.id==='bHit'){const st=bossState(),z=st.cur;if(!st.won&&!st.over&&z){if(z.g)st.b.grp[z.j]=z.need;else{const subs=[...new Set(z.qs.map(q=>q.s))];for(let i=0;i<z.need;i++)st.b.hl.push({w:'Demo'+i,j:z.j,d:1,day:wday(),s:subs[i%subs.length]})}st.b.log.unshift({w:'Klasse',t:'Demo: '+z.n,d:1,ts:Date.now()});bossState();save();toast('Die Klasse schafft: '+z.n)}else toast(z?'Der Boss ist schon erledigt':'Heute ist keine Etappe offen');return render()}
  if(t.id==='bGoal'){S.goal.lvl=Math.max(2,+$('#gL').value||5);S.goal.prize=$('#gP').value.trim()||S.goal.prize;save();toast('Klassenziel gespeichert');return render()}
  if(d.ncls){const m=me(),[k,f]=d.ncls.split(':');if(rnk(m)<10)return;m.cx=m.cx||{};m.cx[m.cls]=cxp(m);m.cls=k;m.fig=+f;m.wear=null;m.col='';if(m.cx[k]==null)m.cx[k]=0;save();toast(`Neue Klasse: ${CL[k].n}!`);return render()}
- if(t.id==='bTime'){S.rdMax=+$('#rdMax').value||30;S.brk=+$('#brk').value||0;save();toast('Gespeichert');return render()}
+ if(t.id==='bTime'){S.rdMax=+$('#rdMax').value||30;S.brk=+$('#brk').value||0;S.tmWarn=+$('#tmWarn').value||0;save();toast('Gespeichert');return render()}
  if(t.id==='bStage'){S.rkMul=+$('#rkm').value||1;S.xpw=Math.max(20,+$('#xw').value||200);save();toast('Tempo gespeichert');return render()}
  if(t.id==='bSeason'){bpS();S.season.n=$('#sN').value.trim()||S.season.n;S.season.end=$('#sE').value||S.season.end;save();toast('Saison gespeichert');return render()}
  if(t.id==='bSeasonNew'){if(!S.snConfirm){S.snConfirm=1;render();setTimeout(()=>{S.snConfirm=0},4000);return}S.snConfirm=0;bpS();S.season.id++;S.season.n=$('#sN').value.trim()||S.season.n;S.season.end=$('#sE').value||S.season.end;save();toast('Neue Saison gestartet');return render()}
