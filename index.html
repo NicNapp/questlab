@@ -3581,7 +3581,7 @@ function qStep(){
 function qBody(s){
  const st=run.st,dis=run.done?'disabled':'';
  switch(s.type){
-  case 'mc':return st.o.map((o,j)=>`<button class="opt ${st.pick===j?'sel':''}" data-pick="${j}" ${dis}>${esc(o)}</button>`).join('');
+  case 'mc':return st.o.map((o,j)=>`<button class="opt ${st.pick===j?'sel':''}" data-qo="${j}" ${dis}>${esc(o)}</button>`).join('');
   case 'multi':return '<p class="muted" style="margin:0">Mehrere Antworten können richtig sein.</p>'+st.o.map(k=>`<button class="opt ${st.sel.includes(k)?'sel':''}" data-mul="${k}" ${dis}>${esc(s.o[k])}</button>`).join('');
   case 'tf':return `<div class="row">${(s.big?['👍 Stimmt','👎 Stimmt nicht']:['Wahr','Falsch']).map((n,j)=>`<button class="opt" style="flex:1 1 140px" data-tf="${j}" ${dis}>${n}</button>`).join('')}</div>`;
   case 'num':return `<div class="row"><input id="aNum" inputmode="decimal" autocomplete="off" style="max-width:220px" placeholder="Deine Lösung">${s.u?`<b>${esc(s.u)}</b>`:''}</div>`;
@@ -3613,7 +3613,7 @@ function qCheck(){
   if(run.hint)sc*=.25;if(run.sh===run.i&&sc<.5)sc=.5;run.lastSc=sc;run.sc.push(sc);run.res[run.i]=sc;run.hn[run.i]=!!run.hint;ansFx(sc>=.999?'ok':sc>0?'part':'bad');(run.an=run.an||[])[run.i]=aStr(s,st);(run.so=run.so||[])[run.i]=sol;
   const full=sc>=.999,cls=full?'ok':sc>0?'part':'bad';
   const reveal=()=>{
-  if(s.type==='mc')document.querySelectorAll('[data-pick]').forEach(b=>{b.disabled=true;const t=st.o[+b.dataset.pick];if(t===s.o[0])b.classList.add('right');else if(+b.dataset.pick===st.pick)b.classList.add('wrong')});
+  if(s.type==='mc')document.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;const t=st.o[+b.dataset.qo];if(t===s.o[0])b.classList.add('right');else if(+b.dataset.qo===st.pick)b.classList.add('wrong')});
   else if(s.type==='multi')document.querySelectorAll('[data-mul]').forEach(b=>{b.disabled=true;const k=+b.dataset.mul;if(s.c.includes(k))b.classList.add('right');else if(st.sel.includes(k))b.classList.add('wrong')});
   else if(s.type==='tf')document.querySelectorAll('[data-tf]').forEach(b=>{b.disabled=true;const j=+b.dataset.tf;if((j===0)===s.a)b.classList.add('right');else if(j===st.tf)b.classList.add('wrong')});
   else if(s.type!=='cloze')rb();
@@ -3769,7 +3769,7 @@ document.addEventListener('click',e=>{
  if(t.id==='qHint'){const s=run.q.steps[run.i],u=me();let lb='Tipp';if(!run.pr&&hintFree(u)>0){u.hu=u.hu&&u.hu.d===today()?u.hu:{d:today(),u:0};u.hu.u++;save();run.fh=1;lb='Gratis-Tipp'}else run.hint=1;t.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${lb}:</b> ${esc(s.h)}</div>`;return}
  if(d.q)return startQuest(S.quests.find(x=>x.id===d.q),!!d.pr);
  if(run&&!run.done){const st=run.st;
-  if(d.pick!==undefined){st.pick=+d.pick;return rb()}
+  if(d.qo!==undefined){st.pick=+d.qo;return rb()}
   if(d.mul!==undefined){const k=+d.mul,i=st.sel.indexOf(k);i<0?st.sel.push(k):st.sel.splice(i,1);return rb()}
   if(d.tf!==undefined){st.tf=+d.tf;document.querySelectorAll('[data-tf]').forEach(b=>b.classList.toggle('sel',b===t));return}
   if(d.ml!==undefined){const k=+d.ml;if(k in st.pair){delete st.pair[k]}st.sl=k;return rb()}
