@@ -669,6 +669,7 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .ghero{display:flex;flex-direction:column;align-items:center;text-align:center}.ghfig{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center}.ghfig img,.ghfig svg{height:100%;width:auto}
 .gbadge{position:absolute;right:-8px;bottom:12px;display:flex;flex-direction:column;gap:4px}.gbadge span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(10,15,44,.8);border:2px solid var(--xp);font-size:22px;box-shadow:0 0 10px rgba(255,216,74,.5)}
 .pfigw{position:relative}.pfigw .gbadge span{width:30px;height:30px;font-size:16px}
+.bdrop{margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.bdl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.bdc{border:1px solid var(--rc);white-space:normal}.bdc.ok{opacity:.6}.bpick{border:2px solid var(--xp);box-shadow:0 0 40px rgba(255,194,26,.25)}.bpick .ghli{border-color:var(--rc)}.bpick .gth,.bpick .eqi{height:110px;width:auto;margin:0 auto 6px;display:block}
 .bhero{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.bhfig{position:relative;height:120px;width:70px;flex:none;display:flex;align-items:flex-end;justify-content:center}.bhfig img,.bhfig svg{height:100%;width:auto}.bhfig .gbadge{right:-14px;bottom:0}.bhfig .gbadge span{width:26px;height:26px;font-size:14px}
 .bfxhero{position:absolute;left:2%;bottom:-2%;height:48%;width:30%;display:flex;align-items:flex-end;justify-content:center;animation:hlunge .6s ease-out both;z-index:2}.bfxhero img,.bfxhero svg{height:100%;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}.bfxhero .gbadge span{width:24px;height:24px;font-size:13px}
 @keyframes hlunge{0%{transform:translateX(-40%)}40%{transform:translateX(18%)}100%{transform:none}}
@@ -2522,6 +2523,17 @@ const GM=Object.fromEntries(GEAR.map(g=>[g.id,g])),GB=Object.fromEntries(GEAR.ma
 const gOwn=(m,id)=>(m.gear||[]).includes(id);
 const gImg=g=>!!BK.items[g.b];
 const gPic=g=>gImg(g)?`<img class="gth" data-bkth="${g.b}" style="visibility:hidden" alt="${g.n}">`:`<span class="eqi big">${g.ic}</span>`;
+/* Boss-Beute: Glückssache. Legendär 25 %, episch 35 %; sonst mit 50 % ein seltenes Teil. Jeder 3. Sieg gegen denselben Boss: frei aussuchen. */
+const BDROP={ignaris:['drachenruestung','runenhammer','heldenumhang'],gorrak:['exoruestung','holotablet','raumanzug'],hydrax:['hydraschild','heldenumhang','sternstab'],leviaxa:['dreizack','sternstab','elfenruestung'],morvain:['hoverboard','holofluegel','holotablet']};
+const DROPP={l:25,e:35,r:50},BPITY=3;
+const bDrops=id=>(BDROP[id]||[]).map(x=>GM[x]).filter(Boolean);
+function bRoll(m,id){const ds=bDrops(id);for(const g of ds.filter(g=>!g.p))if(!gOwn(m,g.id)&&Math.random()*100<DROPP[g.r])return g;
+ const r=ds.filter(g=>g.p&&!gOwn(m,g.id));return r.length&&Math.random()*100<DROPP.r?pickR(r):null}
+function bDropInfo(m,id){const ds=bDrops(id);if(!ds.length)return '';const top=ds.filter(g=>!g.p),rest=ds.filter(g=>g.p),n=(m.bkc||{})[id]||0,open=ds.some(g=>!gOwn(m,g.id));
+ return `<div class="bdrop"><b>🎲 Mögliche Beute</b><div class="bdl">${top.map(g=>`<span class="chip bdc ${gOwn(m,g.id)?'ok':''}" style="--rc:${RAR[g.r].c}">${g.ic} ${g.n} <b>${DROPP[g.r]} %</b>${gOwn(m,g.id)?' ✓':''}</span>`).join('')}${rest.length?`<span class="chip bdc" style="--rc:${RAR.r.c}">sonst ${DROPP.r} %: ${rest.map(g=>g.ic+' '+g.n+(gOwn(m,g.id)?' ✓':'')).join(' oder ')}</span>`:''}</div>
+ <small class="muted">${open?`Nicht alle bekommen gleich alles. Siege gegen diesen Boss: <b>${n} / ${BPITY}</b>. Beim ${BPITY}. Sieg darfst du dir ein Teil aussuchen.`:'Du hast schon alle Teile dieses Bosses.'}</small></div>`}
+function bPickBox(m){const id=m.bpick;if(!id)return '';const ds=bDrops(id).filter(g=>!gOwn(m,g.id));if(!ds.length){delete m.bpick;return ''}
+ return `<div class="box sec bpick"><h2>🎁 Du darfst wählen!</h2><p style="margin-top:0">Du hast ${gBossName(id)} ${BPITY}-mal besiegt. Such dir ein Teil aus seiner Beute aus:</p><div class="ghloot">${ds.map(g=>`<button class="ghli" data-bpick="${g.id}" style="--rc:${RAR[g.r].c}">${gPic(g)}<b>${g.n}</b><small>${RAR[g.r].n} · ${GSL[g.sl]}</small></button>`).join('')}</div></div>`}
 const gBossName=id=>{const B=BOSSES.find(x=>x.id===id);return B?B.n.split(',')[0]:id};
 /* Ziele prüfen (läuft mit sbCheck) */
 function gearCheck(m,s){let ch=0;EQ.forEach(e=>{if(!e.g||(m.items||[]).includes(e.id))return;if((s[e.g.k]||0)>=e.g.n){m.items.push(e.id);ch=1;
@@ -2535,12 +2547,12 @@ function heroFig(m,cl){mig(m);const f=bkOn(m)?`<img class="${cl||'fig'}" data-bk
  const miss=gWorn(m).filter(g=>!gImg(g)||!bkOn(m));return f+(miss.length?`<div class="gbadge">${miss.map(g=>`<span title="${g.n}">${g.ic}</span>`).join('')}</div>`:'')}
 function gearSec(m){const s=sbStat(m),av=m.gw||{},wf=S.gw||'alle';
  const card1=g=>{const own=gOwn(m,g.id),on=own&&av[g.sl]===g.b,v=g.g?Math.min(s[g.g.k]||0,g.g.n):0;
-  const how=own?'':g.p?`<button class="btn" data-gbuy="${g.id}" ${m.coins<g.p?'disabled':''}>${g.p} Münzen</button>`:g.g?`<small class="sbg">Ziel: ${g.g.d}</small><div class="bar sbbar"><i style="width:${v/g.g.n*100}%"></i></div><small class="sbn">${v} / ${g.g.n}</small>`:`<span class="chip">Beute von ${gBossName(g.boss)}</span>`;
+  const how=own?'':g.p?`<button class="btn" data-gbuy="${g.id}" ${m.coins<g.p?'disabled':''}>${g.p} Münzen</button>`:g.g?`<small class="sbg">Ziel: ${g.g.d}</small><div class="bar sbbar"><i style="width:${v/g.g.n*100}%"></i></div><small class="sbn">${v} / ${g.g.n}</small>`:`<span class="chip">Beute von ${gBossName(g.boss)} · ${DROPP[g.r]} %</span>`;
   return `<div class="gcard r-${g.r} ${own?'':'nown'} ${on?'on':''}"><div class="gpic">${gPic(g)}</div><div class="gtx"><b>${g.n}</b><small>${RAR[g.r].n} · ${GW[g.w][0]} · ${GSL[g.sl]}</small>${own&&!gImg(g)?'<small class="cab">Bild folgt: bis dahin als Symbol neben deiner Figur</small>':''}</div><div class="gact">${own?`<button class="btn ${on?'':'w'}" data-gwear="${g.id}">${on?'Angelegt':'Anlegen'}</button>`:how}</div></div>`};
  const L=GEAR.filter(g=>wf==='alle'||g.w===wf).sort((a,b)=>(gOwn(m,b.id)-gOwn(m,a.id))||'crel'.indexOf(a.r)-'crel'.indexOf(b.r));
  return `<div class="box sec gkl"><h2>Kampf-Look</h2><div class="gklg"><div class="ghero"><div class="ghfig">${heroFig(m,'fig')}</div><p class="muted" style="margin:0">So trittst du gegen den Wochen-Boss an. Im Alltag trägt deine Figur keine Ausrüstung.</p></div>
  <div class="gkr"><div class="slots">${['hand','armor','back'].map(sl=>{const g=GB[av[sl]];return `<button class="slot gslot ${g?'r-'+g.r:''}" data-gjump="${sl}"><div class="spic">${g?gPic(g):'<span class="eqi big" style="opacity:.25">＋</span>'}</div><small>${GSL[sl]}</small><b>${g?g.n:'leer'}</b></button>`}).join('')}</div>
- <p class="muted" style="margin:12px 0 8px">Tippe auf einen Platz, um passende Teile zu sehen. <b>${(m.gear||[]).length} / ${GEAR.length}</b> gesammelt. Gewöhnliche und seltene kannst du kaufen, epische verdienst du mit einem Ziel, legendäre mit großen Zielen oder als Beute vom Wochen-Boss.${bkOn(m)?'':' <b>Tipp:</b> Am besten sieht man die Ausrüstung an der Baukasten-Figur (Garderobe → Baukasten).'}</p>
+ <p class="muted" style="margin:12px 0 8px">Tippe auf einen Platz, um passende Teile zu sehen. <b>${(m.gear||[]).length} / ${GEAR.length}</b> gesammelt. Gewöhnliche und seltene kannst du kaufen, epische verdienst du mit einem Ziel, legendäre mit großen Zielen oder mit Glück als Beute vom Wochen-Boss (nach 3 Siegen gegen denselben Boss darfst du wählen).${bkOn(m)?'':' <b>Tipp:</b> Am besten sieht man die Ausrüstung an der Baukasten-Figur (Garderobe → Baukasten).'}</p>
  <div class="filt"><button data-gw="alle" class="${wf==='alle'?'on':''}">Alle Welten</button>${Object.entries(GW).map(([k,[n,ic]])=>`<button data-gw="${k}" class="${wf===k?'on':''}">${ic} ${n}</button>`).join('')}</div>
  ${['hand','armor','back'].map(sl=>`<h3 class="rh" id="gsl-${sl}" style="margin:14px 0 8px">${GSL[sl]}${sl==='armor'?' <small>ersetzt Oberteil und Hose</small>':sl==='back'?' <small>hinter der Figur</small>':''}</h3><div class="ggrid">${L.filter(g=>g.sl===sl).map(card1).join('')}</div>`).join('')}</div></div></div>`}
 
@@ -5964,14 +5976,15 @@ function zMix(z){if(!z.mix)return '';const all=[...new Set(z.qs.map(q=>q.s))];re
 function bossTab(){
  const m=me(),s=bossState(),{b,B,zs}=s,days=Math.max(0,5-wday()+1);
  const canLoot=s.won&&!b.paid[m.tag];
- return `<div class="box boss" style="--bc:${B.c}">${bossArt(s,1)}
+ return `${bPickBox(m)}<div class="box boss" style="--bc:${B.c}">${bossArt(s,1)}
   <div class="binfo"><span class="chip">Wochen-Boss</span><h2 style="font-size:28px;margin:4px 0">${B.n}</h2><p style="margin:0">${B.d}</p>
    <p class="bmech"><b>So besiegt ihr ${B.n.split(',')[0]}:</b> ${B.mech}</p>
    <div class="hp"><i style="width:${(1-s.got/s.tot)*100}%"></i><b>${s.tot-s.got} / ${s.tot} Lebenspunkte</b></div>
    <div class="row"><span class="chip">${s.won?'Geschafft!':s.over?'Die Woche ist vorbei':days>1?`Noch ${days} Schultage`:days===1?'Letzter Tag!':''}</span>${s.cur&&!s.won?`<span class="chip" style="background:var(--xp);color:#2a1600">Jetzt dran: ${s.cur.n}</span>`:''}${evOn('crit')?'<span class="chip" style="background:var(--xp)">Kritische Treffer heute</span>':''}</div>
    <p style="margin:0"><b>Belohnung bei Sieg:</b> ${esc(S.bossCfg.prize)}</p>
-   ${canLoot?`<button class="btn p" id="bLoot">Beute abholen: +100 XP, +60 Münzen, Trophäe${(g=>g&&!gOwn(m,g.id)?', '+g.n:'')(GEAR.find(g=>g.boss===B.id))}</button>`:''}
-   <div class="bhero"><div class="bhfig">${heroFig(m,'fig')}</div><div><b>Dein Kampf-Look</b><br><span class="muted">${gWorn(m).map(g=>g.ic+' '+g.n).join(' · ')||'Noch keine Ausrüstung angelegt.'}</span>${(g=>g?`<br><span class="muted">Beute dieses Bosses: ${g.ic} ${g.n} (${RAR[g.r].n})</span>`:'')(GEAR.find(g=>g.boss===B.id))}<br><button class="btn w" data-tab="gear" style="margin-top:6px">Zur Ausrüstung</button></div></div>
+   ${canLoot?`<button class="btn p" id="bLoot">Beute abholen: +100 XP, +60 Münzen, Trophäe${bDrops(B.id).some(g=>!gOwn(m,g.id))?' und vielleicht Ausrüstung 🎲':''}</button>`:''}
+   ${bDropInfo(m,B.id)}
+   <div class="bhero"><div class="bhfig">${heroFig(m,'fig')}</div><div><b>Dein Kampf-Look</b><br><span class="muted">${gWorn(m).map(g=>g.ic+' '+g.n).join(' · ')||'Noch keine Ausrüstung angelegt.'}</span><br><button class="btn w" data-tab="gear" style="margin-top:6px">Zur Ausrüstung</button></div></div>
   </div></div>
  <div class="box sec"><h2>Etappen der Woche</h2><p class="muted" style="margin-top:0">Jeden Tag ist eine neue Etappe dran. Sie öffnet sich erst, wenn die vorige geschafft ist. Was liegen bleibt, könnt ihr nachholen. Jede Etappe kannst du einmal pro Woche treffen (ab 60 % richtig). Zusammen braucht ihr viele verschiedene Kinder, allein geht es nicht.</p>
  <div class="zl">${zs.map(z=>{const hit=b.by[m.tag+':'+z.j],st=zStat(z,s);return `<div class="zr ${z.down?'down':z.open?'cur':'lock'}"><span class="zn">${z.down?'✕':WD[z.day]}</span><div style="flex:1;min-width:0"><b>${z.n}</b>${z.g?' <span class="chip">Team-Finale</span>':''}${z.today?' <span class="chip">an einem Tag</span>':''}${z.late?' <span class="chip">Zeitdruck</span>':''}<br><span class="muted">${esc(z.h0||'')}</span>
@@ -6494,7 +6507,13 @@ document.addEventListener('click',e=>{
  if(d.zone!==undefined&&S.mode==='s'&&m){const st=bossState(),z=st.zs[+d.zone];if(!z||z.down||st.won||st.over)return;if(!z.open)return toast(zStat(z,st)==='ab '+DNL[z.day]?'Diese Etappe ist erst am '+DNL[z.day]+' dran':'Erst muss „'+st.zs[z.j-1].n+'“ fallen');if(z.g)return bossPick(z,st);if(st.b.by[m.tag+':'+z.j])return toast('Diese Etappe hast du diese Woche schon getroffen');if(!z.qs.length)return;return bossPick(z,st)}
  if(d.bq&&S.mode==='s'&&m){const [j,qid]=d.bq.split(':'),q=S.quests.find(x=>x.id===qid);if(!q)return;$('#ov').hidden=true;startQuest(q,false);run.bz=+j;return}
  if(d.grp!==undefined){const st=bossState(),z=st.zs[+d.grp];if(!z||!z.open)return;st.b.grp[+d.grp]=(st.b.grp[+d.grp]||0)+1;st.b.log.unshift({w:'Team',t:z.n+' · Team-Finale',d:1,ts:Date.now()});bossState();save();toast('Team bestätigt!');return render()}
- if(t.id==='bLoot'){const b=ensureBoss();if(b.won&&!b.paid[m.tag]){b.paid[m.tag]=1;m.coins+=60;{const gl=GEAR.find(g=>g.boss===BOSSES[b.i].id);if(gl&&!gOwn(m,gl.id)){m.gear.push(gl.id);celQ(m,{k:'pass',kick:'Boss-Beute!',big:gl.n,sub:'Die Klasse hat '+gBossName(gl.boss)+' besiegt. Leg die Beute unter Ausrüstung an!',rw:[card(`<span class="eqi big">${gl.ic}</span>`,gl.n,GW[gl.w][0]+' · '+GSL[gl.sl],gl.r)]})}}m.bosses=(m.bosses||0)+1;(m.troph=m.troph||[]).push(b.i);gain(m,100);save();toast('Beute: +100 XP, +60 Münzen, Trophäe!')}return render()}
+ if(t.id==='bLoot'){const b=ensureBoss();if(b.won&&!b.paid[m.tag]){b.paid[m.tag]=1;m.coins+=60;{const id=BOSSES[b.i].id,bk=m.bkc=m.bkc||{};let dt='';
+  if(bDrops(id).some(g=>!gOwn(m,g.id))){bk[id]=(bk[id]||0)+1;
+   if(bk[id]>=BPITY){bk[id]=0;m.bpick=id;dt=' Du darfst dir ein Teil aussuchen!'}
+   else{const gl=bRoll(m,id);if(gl){m.gear.push(gl.id);celQ(m,{k:'pass',kick:gl.r==='l'?'Legendäre Beute!':'Boss-Beute!',big:gl.n,sub:'Glück gehabt! Die Klasse hat '+gBossName(id)+' besiegt. Jetzt im Bereich Ausrüstung anlegen.',rw:[card(`<span class="eqi big">${gl.ic}</span>`,gl.n,GW[gl.w][0]+' · '+GSL[gl.sl],gl.r)]})}
+    else dt=' Diesmal keine Ausrüstung. Noch '+(BPITY-bk[id])+' Sieg'+(BPITY-bk[id]>1?'e':'')+' gegen '+gBossName(id)+', dann darfst du wählen.'}}
+  b.dt=b.dt||{};b.dt[m.tag]=dt}m.bosses=(m.bosses||0)+1;(m.troph=m.troph||[]).push(b.i);gain(m,100);save();toast('Beute: +100 XP, +60 Münzen, Trophäe!'+((b.dt||{})[m.tag]||''))}render();if(m.bpick){const x=document.querySelector('.bpick');x&&x.scrollIntoView({block:'start'})}return}
+ if(d.bpick){const g=GM[d.bpick];if(!g||!m.bpick||!bDrops(m.bpick).includes(g)||gOwn(m,g.id))return;m.gear.push(g.id);delete m.bpick;sfx('unlock');celQ(m,{k:'pass',kick:'Deine Wahl!',big:g.n,sub:'Verdient nach '+BPITY+' Siegen. Jetzt im Bereich Ausrüstung anlegen.',rw:[card(`<span class="eqi big">${g.ic}</span>`,g.n,GW[g.w][0]+' · '+GSL[g.sl],g.r)]});save();render();return celCheck()}
  if(t.id==='bBoss'){const st=bossState(),c=S.bossCfg;c.zq=c.zq||{};st.zs.forEach(z=>{const el=$('#zq'+z.j);if(!el)return;if(el.value)c.zq[st.B.id+':'+z.j]=el.value;else delete c.zq[st.B.id+':'+z.j]});c.prize=$('#bPz').value.trim()||c.prize;
   const L=$('#bLad').value.split('\n').map(l=>l.match(/^\s*(\d+)\s*[:.)-]?\s*(.+)$/)).filter(Boolean).map(x=>[+x[1],x[2].trim()]).sort((a,b)=>a[0]-b[0]);if(L.length)c.ladder=L;save();toast('Boss gespeichert');return render()}
  if(t.id==='bNext'){ensureBoss();S.boss.wk='alt';ensureBoss();S.boss.manual=1;save();toast('Neuer Boss: '+BOSSES[S.boss.i].n);return render()}
