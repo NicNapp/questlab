@@ -7,6 +7,7 @@
 <title>School Quest</title>
 <meta name="claude:search" content="Lern-App im Anime-Gaming-Stil für eine 7. Klasse: Quests in NuT (Materie und Atome) und Grundwissen Mathe, Deutsch, Englisch in drei Stufen und mit 5, 10 oder 20 Aufgaben, ein Wissen-Reiter zum Nachlesen mit Vorlesefunktion. Klassen mit 10 Rängen, Begleiter aus Eiern, Ausrüstung, Battle Pass, Wochen-Boss und freischaltbare Effekte. Animierter Startbildschirm mit Kirschblüten. Lehrkräfte sehen pro Kind eine Statistik mit Stärken und Schwächen je Fach, Wochenverlauf und häufigsten Fehlern.">
 <style>/* Schriften liegen in der App selbst (kein Abruf bei Google, datenschutzfreundlich) */
+@font-face{font-family:'Sedgwick Ave Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/SedgwickAveDisplay-400-latin.woff2) format('woff2');unicode-range:U+0000-00DE,U+00E0-00FF,U+2000-206F,U+20AC}
 @font-face {
   font-family: 'Dela Gothic One';
   font-style: normal;
@@ -916,6 +917,19 @@ nav.dock button.on small{color:#2a1600!important}
 .segbar button.on{background:linear-gradient(180deg,#9fefff,#3ee8ff);color:#0b1640;border-color:transparent}
 .shopcat .grid{padding-bottom:10px}
 .segoff{display:none!important}
+
+/* GRAFFITI-TAG über dem Charakter */
+.stage .sttag{position:absolute;left:0;right:0;top:14px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 12px;text-align:center}
+.stage .gft{position:relative;font-family:'Sedgwick Ave Display','M PLUS Rounded 1c',sans-serif;font-weight:400;font-size:clamp(30px,6.4vw,46px);line-height:1;letter-spacing:.01em;transform:rotate(-4deg);
+ background:linear-gradient(180deg,#fff7b0 0%,#ffd84a 38%,#ff8a1a 70%,#ff3d7f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:1.5px #1a0b3a;filter:drop-shadow(3px 3px 0 #1a0b3a) drop-shadow(0 0 12px rgba(255,120,200,.55));animation:gfin .7s cubic-bezier(.3,1.6,.5,1) both;max-width:100%;overflow-wrap:anywhere}
+.stage .gft::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-8px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,#3ee8ff 20%,#ff3d7f 80%,transparent);opacity:.85;filter:blur(.5px)}
+.stage .gfs{font-family:'Sedgwick Ave Display','M PLUS Rounded 1c',sans-serif;font-size:clamp(14px,3.7vw,21px);color:#fff;line-height:1.15;padding:3px 14px 5px;border-radius:12px;transform:rotate(-2deg);
+ background:rgba(16,8,40,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1.5px solid rgba(62,232,255,.65);text-shadow:1.5px 1.5px 0 #c2185b,0 0 6px rgba(0,0,0,.6);letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@keyframes gfin{0%{opacity:0;transform:rotate(-4deg) scale(.4)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.stage .gft{animation:none}}
+.stage{min-height:500px}
+.stage .fig{margin-top:110px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3430,7 +3444,7 @@ function render(){
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  const heroH=` <section class="hero">
-  <div class="box stage ${m.fr?'f-'+m.fr:''} ${ws===3&&!bkOn(m)?'lgd':''}">${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<span class="tag">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div>
+  <div class="box stage ${m.fr?'f-'+m.fr:''} ${ws===3&&!bkOn(m)?'lgd':''}">${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<div class="sttag"><b class="gft" data-t="${esc(m.title)}">${esc(m.title)}</b><span class="gfs">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div></div>
   <div class="box who">
    <div class="row"><span class="ttl">${esc(m.title)}</span>${boost?'<span class="boost">Helfer-Boost: +25 % XP heute</span>':''}</div>
    <h1>${esc(m.tag)}</h1>
