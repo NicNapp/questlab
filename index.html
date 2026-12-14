@@ -670,6 +670,15 @@ button.hpill{cursor:pointer}button.hpill:hover{border-color:var(--cyan)}
 .gbadge{position:absolute;right:-8px;bottom:12px;display:flex;flex-direction:column;gap:4px}.gbadge span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(10,15,44,.8);border:2px solid var(--xp);font-size:22px;box-shadow:0 0 10px rgba(255,216,74,.5)}
 .pfigw{position:relative}.pfigw .gbadge span{width:30px;height:30px;font-size:16px}
 .rddrop{display:flex;gap:12px;align-items:center;margin:10px 0;padding:10px;border:2px solid var(--rc);border-radius:14px;background:rgba(255,255,255,.06)}.rddrop .gth,.rddrop .eqi{height:110px;width:auto;flex:none}.rddi{font-size:14px;margin:10px 0 0}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.hc{appearance:none;border:2px solid var(--line);background:var(--soft);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}.hc.on{background:var(--xp);border-color:var(--xp);color:#2a1600}
+#md textarea{width:100%;box-sizing:border-box}
+.hstufen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hstufen>div{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.hstufen span{font-size:26px}.hstufen small{opacity:.85}.hstufen em{font-style:normal;font-weight:800;color:var(--xp);font-size:14px;margin-top:auto}
+.hreq{padding:10px;border-radius:12px;background:rgba(255,255,255,.06);margin:6px 0}.hreq.own{border:2px solid var(--xp)}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.hrow>div{min-width:0;flex:1 1 200px}
+.hhit{display:grid;gap:6px}.hhit>div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.hhit>div.me{border:2px solid var(--xp)}.hhit em{margin-left:auto;font-style:normal;opacity:.85}
+.hlvrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.hlvrow .btn small{display:block;font-size:12px;font-weight:600;opacity:.85}.hthx{color:#ff8fb8;font-weight:700}
+.hcfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.hcfg>div{display:flex;flex-direction:column;gap:4px}.hcfg input{width:80px}
+@media(max-width:600px){.hstufen{grid-template-columns:1fr}.hstufen>div{display:grid;grid-template-columns:34px 1fr;column-gap:8px}.hstufen span{grid-row:span 3}}
 .bdrop{margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.bdl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.bdc{border:1px solid var(--rc);white-space:normal}.bdc.ok{opacity:.6}.bpick{border:2px solid var(--xp);box-shadow:0 0 40px rgba(255,194,26,.25)}.bpick .ghli{border-color:var(--rc)}.bpick .gth,.bpick .eqi{height:110px;width:auto;margin:0 auto 6px;display:block}
 .bhero{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}.bhfig{position:relative;height:120px;width:70px;flex:none;display:flex;align-items:flex-end;justify-content:center}.bhfig img,.bhfig svg{height:100%;width:auto}.bhfig .gbadge{right:-14px;bottom:0}.bhfig .gbadge span{width:26px;height:26px;font-size:14px}
 .bfxhero{position:absolute;left:2%;bottom:-2%;height:48%;width:30%;display:flex;align-items:flex-end;justify-content:center;animation:hlunge .6s ease-out both;z-index:2}.bfxhero img,.bfxhero svg{height:100%;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}.bfxhero .gbadge span{width:24px;height:24px;font-size:13px}
@@ -5414,7 +5423,7 @@ const cfPrev=(id,cl)=>`<span class="cfpv ${cl||''} cfx-${(CFR[id]||{}).fx||'x'}"
 /* ---------- Schrittweise Freischalten: nicht alles auf einmal, sondern nach und nach ---------- */
 /* [Reiter, nötige Quests, Symbol, Name, kurzer Satz] */
 const UNL=[['quests',0,'📜','Quests','Löse Aufgaben und sammle XP.'],['me',0,'🧑','Profil','Deine Sammelkarte.'],
- ['wissen',1,'📖','Wissen','Lerntexte zum Nachlesen.'],['wardrobe',1,'👗','Garderobe','Gestalte deinen Charakter.'],
+ ['wissen',1,'📖','Wissen','Lerntexte zum Nachlesen.'],['helfen',1,'🤝','Helfen','Hilf anderen und lass dir helfen.'],['wardrobe',1,'👗','Garderobe','Gestalte deinen Charakter.'],
  ['comp',2,'🐾','Begleiter','Such dir einen Begleiter aus.'],['spiele',3,'🎲','Spiele','Lern-Spiele für jedes Fach.'],['bp',3,'❄️','Battle Pass','Aufträge und Belohnungen.'],
  ['stats',4,'📊','Statistik','Deine Stärken und Schwächen.'],['kreativ',4,'🎨','Kreativ','Aufgaben zum Malen und Bewegen.'],
  ['shop',5,'🛒','Shop','Kaufe Sachen mit Münzen.'],['titles',5,'🏷️','Titel','Zeig, was du geschafft hast.'],
@@ -5463,6 +5472,9 @@ const TUTS={
  arena:[{el:'.arena-tab',t:'Kämpfe mit Begleitern gegen den Computer.'},{el:'[data-arteam]',t:'Wähle dein Team.'},{el:'[data-arsub]',t:'Wähle das Fach für die Fragen.'}],
  gear:[{el:'.pg .split',t:'Ausrüstung macht deine Figur im Dungeon stärker.'},{el:'.segbar',t:'Hier findest du alle Teile.'}],
  boss:[{el:'.box.boss',t:'Der Wochen-Boss! Die ganze Klasse kämpft zusammen.'},{el:'[data-zone]',t:'Jeden Tag gibt es eine Etappe.'}],
+ helfen:[{t:'Hier dreht sich alles ums Helfen. Zusammen lernt ihr am meisten!'},{el:'.hstufen',t:'Es gibt 3 Stufen. Die Lehrkraft entscheidet, wie groß deine Hilfe war.'},
+  {el:'.hreqbox',t:'Kommst du nicht weiter? Stell hier deine Frage an die Klasse.'},{el:'.hreqbox h3',t:'Hier siehst du, wer gerade Hilfe braucht. Tippe auf „Ich helfe dir!“.'},
+  {el:'#bHelpRep',t:'Du hast geholfen? Tippe hier!',tap:1},{el:'#hfTo',t:'Wähle, wem du geholfen hast.',wait:1},{el:'#hfS',t:'Dann das Fach.'},{el:'#hfTask',t:'Welche Aufgabe war es?'},{el:'#hfLearn',t:'Was wurde gelernt? Schreib es kurz auf.'},{el:'#hfMin',t:'Wie lange habt ihr gearbeitet? Dann tippst du auf Melden.'}],
  goal:[{el:'.box.goal',t:'Das Klassenziel: Schafft es alle zusammen!'}],
  road:[{el:'.pg>.box.sec',t:'Hier siehst du alle Ränge und Belohnungen deiner Klasse.'}],
  podium:[{el:'.podbox',t:'Die Besten der Woche. Wähle ein Fach.'}]};
@@ -5500,7 +5512,7 @@ function tutAuto(){const m=me();if(!m||S.mode!=='s'||S.tutOff||TESTM||TUT||celOp
  const k=S.tab;if(!TUTS[k]||m.tut[k]||!ulHas(m,k))return;
  /* Kinder, die schon viel gespielt haben, bekommen nur kurze Hinweise beim ersten Besuch: trotzdem anzeigen, Überspringen ist immer möglich */
  tutGo(k,0)}
-function tutEnd(done){const el=$('#tut'),nq=done&&TUT&&TUT.q.length?TUT.q:null;if(el){el.id='';el.classList.add('out');el.style.pointerEvents='none';setTimeout(()=>el.remove(),220)}if(TUT&&done)sfx('right');TUT=null;
+function tutEnd(done){if(TUT&&TUT.k==='helfen'&&!$('#ov').hidden&&$('#hfTo')){hfSync();if(!(HF&&(HF.to.length||HF.learn.trim()))){HF=null;close()}}const el=$('#tut'),nq=done&&TUT&&TUT.q.length?TUT.q:null;if(el){el.id='';el.classList.add('out');el.style.pointerEvents='none';setTimeout(()=>el.remove(),220)}if(TUT&&done)sfx('right');TUT=null;
  if(nq){setTimeout(()=>tutGo(nq[0],1,nq.slice(1)),450);return}cancelAnimationFrame(tutRaf);setTimeout(()=>{ulCheck();tutAuto()},400)}
 let tutRaf=0;
 function tutDraw(first){const T=TUT;if(!T)return;let s=T.st[T.i];
@@ -5542,7 +5554,7 @@ function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe
  return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>${vbPanel(m)}`}
 
 /* ---------- Bildschirmzeit: zählt nur, wenn ein Kind angemeldet ist, die Seite sichtbar ist und es in den letzten 90 s etwas getippt hat ---------- */
-const TMAREA={quests:'Quests',kreativ:'Kreativ',spiele:'Spiele',wissen:'Wissen',stats:'Statistik',podium:'Siegertreppchen',bp:'Battle Pass',boss:'Wochen-Boss',road:'Klassenweg',comp:'Begleiter',arena:'Arena',gear:'Ausrüstung',wardrobe:'Garderobe',shop:'Shop',titles:'Titel',goal:'Klassenziel'};
+const TMAREA={helfen:'Helfen',quests:'Quests',kreativ:'Kreativ',spiele:'Spiele',wissen:'Wissen',stats:'Statistik',podium:'Siegertreppchen',bp:'Battle Pass',boss:'Wochen-Boss',road:'Klassenweg',comp:'Begleiter',arena:'Arena',gear:'Ausrüstung',wardrobe:'Garderobe',shop:'Shop',titles:'Titel',goal:'Klassenziel'};
 let TMlast=Date.now(),TMn=0,TMrun=0,TMbrk=0;
 ['pointerdown','keydown','wheel','touchstart'].forEach(e=>document.addEventListener(e,()=>{const n=Date.now();if(n-TMlast>300000){TMrun=0;TMbrk=0}TMlast=n},{passive:true}));
 const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -5603,7 +5615,7 @@ function timeBox(u,self){if(!u)return '';const L=tmDays(u,7),wk=L.reduce((a,x)=>
 const SECS=[['schule','🏫','Schule',[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['wissen','📖','Wissen']]],
  ['games','🎮','Games',[['spiele','🎲','Spiele'],['arena','🛡️','Arena']]],
  ['sammeln','🎒','Sammeln',[['comp','🐾','Begleiter'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel']]],
- ['klasse','🏆','Klasse',[['boss','🐉','Wochen-Boss'],['goal','🎯','Klassenziel'],['road','🛤️','Klassenweg'],['podium','🥇','Siegertreppchen']]],
+ ['klasse','🏆','Klasse',[['helfen','🤝','Helfen'],['boss','🐉','Wochen-Boss'],['goal','🎯','Klassenziel'],['road','🛤️','Klassenweg'],['podium','🥇','Siegertreppchen']]],
  ['ich','🙂','Ich',[['me','🧑','Profil'],['stats','📊','Statistik']]]];
 const SEGT={gear:0,wardrobe:0,stats:0,comp:0,titles:0,shop:0,bp:1,boss:1};
 function segPage(){const t=S.tab,k=SEGT[t],pg=document.querySelector('section.pg');if(k==null||!pg)return;const segs=[];
@@ -5630,7 +5642,7 @@ function render(){
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
  const subs=SECS.map(x=>[x[0],x[1],x[2],x[3].filter(t=>!(t[0]==='podium'&&S.podOff)&&ulHas(m,t[0]))]);
- const TF={me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab]||!ulHas(m,S.tab))S.tab='quests';
+ const TF={helfen:helfenTab,me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab]||!ulHas(m,S.tab))S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const bw=EQM[(m.eq||{}).wing],bwOn=bw&&m.items.includes(bw.id),ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  const cfr=cfCur(m,R);
@@ -5648,7 +5660,7 @@ function render(){
    <small class="muted">${R<10?`Nächster Rang: „${c.rk[R]}“ · Belohnung: ${rankCards(m,m.cls,R+1).map(x=>x.n).join(', ')}`:'Klasse gemeistert! Du kannst jetzt in der Garderobe eine neue Klasse wählen.'}</small></div>
    ${ms.length?`<div class="trs" title="Meister-Trophäen">${ms.map(k=>trophyArt(k,'tro')).join('')}</div>`:''}
    <div class="stats"><div class="stat"><b>${m.coins}</b><small>Münzen</small></div><div class="stat"><b>${Object.keys(m.done).length}</b><small>Quests</small></div><div class="stat"><b>${m.helps}</b><small>Hilfen</small></div></div>
-   <div class="row"><button class="btn p" id="bHelp">Ich habe geholfen</button></div>
+   <div class="row"><button class="btn p" id="bHelp">🤝 Ich habe geholfen</button><button class="btn w" data-tab="helfen">Zum Bereich Helfen</button></div>
   </div>
  </section>`;
  const cs=secOf(S.tab),cur=cs&&subs.find(x=>x[0]===cs[0]);if(cs){S.secT=S.secT||{};S.secT[cs[0]]=S.tab}
@@ -6043,11 +6055,12 @@ function teacher(){
 
 ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <section class="box sec"><h2>Zu bestätigen (${ib.length})</h2>
- ${ib.length?ib.map(i=>i.kind==='kreativ'?kreInbox(i):i.kind==='story'?stInbox(i):i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
-  <button class="btn g" data-rv="${i.id}:1">Gut</button><button class="btn" data-rv="${i.id}:0.5">Teilweise</button><button class="btn w" data-rv="${i.id}:0">Nicht erfüllt</button></div>`:`<div class="inbox"><div><b>${esc(i.who)}</b> · ${i.kind==='help'?`hat <b>${esc(i.to)}</b> geholfen: ${esc(i.what)}`:`möchte einlösen: <b>${esc(i.n)}</b>`}</div>
+ ${ib.length?ib.map(i=>i.kind==='help'?helpInbox(i):i.kind==='kreativ'?kreInbox(i):i.kind==='story'?stInbox(i):i.kind==='review'?`<div class="inbox"><div><b>${esc(i.who)}</b> · ${esc(i.t)} · ${TYN[i.ty]}<br><span class="muted">${esc(i.p)}</span>${i.ans?`<p style="margin:6px 0;white-space:pre-wrap">${esc(i.ans)}</p>`:''}${i.img?`<img src="${i.img}" alt="Abgabe" style="display:block;max-width:220px;max-height:220px;margin-top:6px;border:2px solid var(--line);border-radius:10px">`:''}</div>
+  <button class="btn g" data-rv="${i.id}:1">Gut</button><button class="btn" data-rv="${i.id}:0.5">Teilweise</button><button class="btn w" data-rv="${i.id}:0">Nicht erfüllt</button></div>`:`<div class="inbox"><div><b>${esc(i.who)}</b> · möchte einlösen: <b>${esc(i.n)}</b></div>
   <button class="btn g" data-ok="${i.id}">${i.kind==='reward'?'Eingelöst':'Bestätigen'}</button><button class="btn w" data-no="${i.id}">Ablehnen</button></div>`).join(''):'<p class="muted">Alles erledigt. Hier landen Hilfe-Meldungen, Kreativ-Gruppen, Abgaben zum Bewerten und Belohnungen zum Einlösen.</p>'}
- <div class="row" style="margin-top:10px"><select id="hWho" aria-label="Schüler:in" style="max-width:240px">${all.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select><button class="btn p" id="bAward">Hilfe-Bonus direkt vergeben</button></div>
+ <div class="row" style="margin-top:10px"><select id="hWho" aria-label="Schüler:in" style="max-width:240px">${all.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select><select id="hWhoLv" aria-label="Stufe" style="max-width:200px">${['k','m','e'].map(k=>`<option value="${k}">${HLV[k].n}</option>`).join('')}</select><button class="btn p" id="bAward">Hilfe-Bonus direkt vergeben</button></div>
  </section>
+ ${helpWeekT()}
  ${kreTeacher()}
  <section class="box sec"><h2>📚 Geschichten-Bibliothek (${(S.lib||[]).length})</h2><p class="muted" style="margin-top:0">Bestätigte Geschichten aus der Geschichtenschmiede. Die Kinder können nur Applaus geben, es gibt keine negativen Bewertungen.</p>${stLib(S.lib||[],null,1)}</section>
  <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th><th>Zeit heute · 7 Tage</th></tr></thead><tbody>
@@ -6074,7 +6087,7 @@ ${tmClass()}
  <div class="row"><div style="flex:1 1 200px"><label for="rdMax">Random Dungeon pro Tag</label><select id="rdMax">${[15,20,25,30].map(v=>`<option value="${v}" ${(S.rdMax||30)==v?'selected':''}>${v} Minuten</option>`).join('')}</select></div>
  <div style="flex:1 1 200px"><label for="brk">Pausen-Hinweis nach … am Stück</label><select id="brk">${[[0,'Aus'],[20,'20 Minuten'],[30,'30 Minuten'],[45,'45 Minuten'],[60,'60 Minuten']].map(([v,n])=>`<option value="${v}" ${(S.brk||0)==v?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1 1 200px"><label for="tmWarn">Richtwert pro Woche (für Hinweise)</label><select id="tmWarn">${[[0,'Aus'],[60,'60 Minuten'],[90,'90 Minuten'],[120,'2 Stunden'],[180,'3 Stunden'],[240,'4 Stunden'],[300,'5 Stunden']].map(([v,n])=>`<option value="${v}" ${(S.tmWarn===undefined?180:S.tmWarn)==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
  <button class="btn" id="bTime" style="margin-top:10px">Speichern</button></section>
-${spDeSettings()}
+${helpCfgSec()}${spDeSettings()}
 ${bossSettings()}
  <section class="box sec"><h2>Battle Pass (Saison)</h2><p class="muted" style="margin-top:0">Eine Saison läuft einige Wochen. Die Kinder sammeln Pass-Punkte durch Aktivität und schalten ${BPN} Stufen frei. Jeden Tag gibt es 4 neue Tagesaufträge, jeden Montag 7 Wochenaufträge aus einem Pool von über 30 (Fächer, Arena, Wochen-Boss, Helfen, Wissen). Eine neue Saison setzt nur die Pass-Stufen zurück, freigeschaltete Belohnungen bleiben.</p>
  <div class="row"><div style="flex:2 1 220px"><label for="sN">Name der Saison</label><input id="sN" value="${esc(bpS().n)}"></div><div style="flex:1 1 160px"><label for="sE">Saisonende</label><input id="sE" type="date" value="${bpS().end}"></div></div>
@@ -6295,13 +6308,61 @@ function gain(m,xp){
 function rankUp(m,r,bonus){const c=CL[m.cls],img=RIMG.includes(r);
  const d=document.createElement('div');d.className='rkup';d.innerHTML=`<div class="rkin"><small>Rang-Aufstieg!</small><b>Rang ${r}</b><h2>${c.rk[r-1]}</h2>${img?'<p>Neues Aussehen freigeschaltet!</p>':''}<p>+${bonus} Münzen</p>${r===10?'<p><b>Klasse gemeistert!</b> In der Garderobe kannst du jetzt eine neue Klasse wählen.</p>':''}<button class="btn" data-close>Weiter</button></div>`;
  if(m.gen)d.innerHTML=G(d.innerHTML,m.gen);document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.remove()})}
-function helpModal(){
- const others=everyone().filter(x=>x.tag!==me().tag);
- open(`<h2>Ich habe geholfen</h2><p class="muted" style="margin-top:0">Die Lehrkraft bestätigt deine Meldung. Danach bekommst du +15 XP und für den Rest des Tages +25 % XP auf alle Quests.</p>
- <label for="hTo">Wem hast du geholfen?</label><select id="hTo">${others.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select>
- <label for="hWhat">Wobei?</label><input id="hWhat" placeholder="z. B. Bruchrechnen erklärt">
+/* ---------- Helfen: Kinder unterstützen sich gegenseitig. Meldung (wem, Fach, Aufgabe, was gelernt, Dauer) → Lehrkraft schätzt ein: kurze, mittlere oder Expertenhilfe ---------- */
+const HSUB=['Mathe','Deutsch','Englisch','NuT','Anderes'],HMIN=[5,10,15,20,30,45];
+const HLV={k:{n:'Kurze Hilfe',ic:'🤝',d:'Kurz etwas erklärt oder gezeigt.'},m:{n:'Mittlere Hilfe',ic:'💪',d:'Eine Aufgabe zusammen gelöst und erklärt.'},e:{n:'Expertenhilfe',ic:'🏅',d:'Lange und gründlich geholfen, bis es sitzt.'}};
+function hCfg(){const c=S.helpCfg=S.helpCfg||{};['k','m','e'].forEach((k,i)=>{c[k]=c[k]||[[15,10],[30,20],[60,40]][i]});return c}
+const hBp={k:15,m:25,e:40};
+const hSug=min=>min>=30?'e':min>=15?'m':'k';
+let HF=null;
+function helpModal(pre){const m=me(),others=everyone().filter(x=>x.tag!==m.tag).sort((a,b)=>a.tag.localeCompare(b.tag));
+ HF=HF&&!pre?HF:{to:[],s:'',task:'',learn:'',min:0,rq:0,...(pre||{})};
+ const qs=[...new Set(S.quests.map(q=>q.t))].slice(0,60);
+ open(`<h2>🤝 Ich habe geholfen</h2><p class="muted" style="margin-top:0">Erzähl kurz, wie du geholfen hast. Die Lehrkraft schätzt ein, ob es eine kurze, mittlere oder Expertenhilfe war, und vergibt dann XP und Münzen.</p>
+ <label>1. Wem hast du geholfen? <small class="muted">(bis zu 3)</small></label><div class="hchips" id="hfTo">${others.map(x=>`<button class="hc ${HF.to.includes(x.tag)?'on':''}" data-hfto="${esc(x.tag)}">${esc(x.tag)}</button>`).join('')}</div>
+ <label>2. Welches Fach?</label><div class="hchips" id="hfS">${HSUB.map(x=>`<button class="hc ${HF.s===x?'on':''}" data-hfs="${x}">${x}</button>`).join('')}</div>
+ <label for="hfTask">3. Welche Aufgabe oder welches Thema?</label><input id="hfTask" list="hfQl" maxlength="80" placeholder="z. B. Brüche erweitern, Quest „Simple Past“" value="${esc(HF.task)}"><datalist id="hfQl">${qs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <label for="hfLearn">4. Was wurde gelernt? Was hast du erklärt?</label><textarea id="hfLearn" rows="2" maxlength="200" placeholder="z. B. Ich habe gezeigt, wie man den Hauptnenner findet.">${esc(HF.learn)}</textarea>
+ <label>5. Wie lange habt ihr zusammen gearbeitet?</label><div class="hchips" id="hfMin">${HMIN.map(x=>`<button class="hc ${HF.min===x?'on':''}" data-hfmin="${x}">${x===45?'45+':x} Min.</button>`).join('')}</div>
  <div class="row" style="margin-top:14px"><button class="btn p" id="hSend">Melden</button><button class="btn w" data-close>Abbrechen</button></div>`);
 }
+function hfSync(){if(!HF)return;const a=$('#hfTask'),b=$('#hfLearn');if(a)HF.task=a.value;if(b)HF.learn=b.value}
+function hfSend(m){hfSync();const f=HF;if(!f)return;
+ if(!f.to.length)return toast('Wähle aus, wem du geholfen hast');if(!f.s)return toast('Wähle das Fach');
+ if(f.task.trim().length<3)return toast('Schreib kurz die Aufgabe oder das Thema auf');if(f.learn.trim().length<5)return toast('Schreib kurz auf, was gelernt wurde');if(!f.min)return toast('Wähle, wie lange ihr gearbeitet habt');
+ const hl=m.hl=m.hl||[];if(hl.filter(x=>x.st==='w').length>=5)return toast('Du hast schon 5 Meldungen offen. Warte, bis die Lehrkraft sie angeschaut hat.');
+ const id=Date.now(),r={id,to:f.to.slice(),s:f.s,task:f.task.trim(),learn:f.learn.trim(),min:f.min,t:id,st:'w'};hl.unshift(r);
+ S.inbox.push({id,kind:'help',who:m.tag,...r,what:r.task});
+ if(f.rq){const q=(S.hreq||[]).find(x=>x.id===f.rq);if(q)q.done=1}
+ HF=null;save();close();sfx('unlock');toast('Gemeldet! Die Lehrkraft schaut es sich an.');render()}
+/* Lehrkraft bestätigt eine Hilfe mit Stufe k|m|e */
+function hApprove(u,lvk,i){const c=hCfg()[lvk],L=HLV[lvk];u.helps=(u.helps||0)+1;u.boost=today();gain(u,c[0]);u.coins+=c[1];(u.helpT=u.helpT||[]).push(Date.now());bpAdd(u,hBp[lvk]);
+ (u.hlv=u.hlv||{})[lvk]=(u.hlv[lvk]||0)+1;if(i){u.hmin=(u.hmin||0)+(i.min||0);const r=(u.hl||[]).find(x=>x.id===i.id);if(r){r.st=lvk;r.xp=c[0];r.co=c[1]}}
+ celQ(u,{k:'pass',kick:'Danke fürs Helfen!',big:L.ic+' '+L.n,sub:(i&&i.to?'Deine Hilfe für '+[].concat(i.to).join(', ')+' wurde bestätigt. ':'')+`+${c[0]} XP, +${c[1]} Münzen und heute +25 % XP auf alle Quests.`,rw:[]})}
+function helpInbox(i){const to=[].concat(i.to||[]),sg=i.min?hSug(i.min):'',c=hCfg(),dk=to.filter(t=>S.users[t]&&(S.users[t].hthx||{})[i.id]);
+ return `<div class="inbox hinb"><div style="flex:1;min-width:0"><b>🤝 ${esc(i.who)}</b> hat <b>${to.map(esc).join(', ')}</b> geholfen${i.s?` · <span class="chip">${esc(i.s)}</span>`:''}${i.min?` · <span class="chip">⏱️ ${i.min===45?'45+':i.min} Min.</span>`:''}
+  <div><b>Aufgabe:</b> ${esc(i.task||i.what||'Lernhilfe')}</div>${i.learn?`<div><b>Gelernt:</b> ${esc(i.learn)}</div>`:''}${dk.length?`<div class="hthx">💛 ${dk.map(esc).join(', ')} hat sich bedankt</div>`:''}
+  <div class="hlvrow">${['k','m','e'].map(k=>`<button class="btn ${k===sg?'p':'w'}" data-hlv="${i.id}:${k}">${HLV[k].ic} ${HLV[k].n}<small>+${c[k][0]} XP · +${c[k][1]} Münzen</small></button>`).join('')}<button class="btn w" data-no="${i.id}">Ablehnen</button></div>
+  ${sg?`<small class="muted">Vorschlag nach Dauer: ${HLV[sg].n}. Sie entscheiden.</small>`:''}</div></div>`}
+function helpCfgSec(){const c=hCfg();return `<section class="box sec"><h2>🤝 Helfen: Belohnungen der 3 Stufen</h2><p class="muted" style="margin-top:0">Die Kinder melden, wem sie geholfen haben (Fach, Aufgabe, was gelernt wurde, Dauer). Sie schätzen ein, welche Stufe es war.</p>
+ <div class="hcfg">${['k','m','e'].map(k=>`<div><b>${HLV[k].ic} ${HLV[k].n}</b><small class="muted">${HLV[k].d}</small><div class="row"><label>XP <input type="number" min="0" max="300" id="hc-${k}-x" value="${c[k][0]}"></label><label>Münzen <input type="number" min="0" max="300" id="hc-${k}-c" value="${c[k][1]}"></label></div></div>`).join('')}</div>
+ <button class="btn p" id="bHelpCfg" style="margin-top:8px">Speichern</button></section>`}
+function helpWeekT(){const wk=monday().getTime(),us=Object.values(S.users);const rows=us.map(u=>{const h=(u.hl||[]).filter(r=>r.t>=wk);return {tag:u.tag,n:h.filter(r=>r.st!=='w'&&r.st!=='x').length,w:h.filter(r=>r.st==='w').length,min:h.filter(r=>HLV[r.st]).reduce((a,r)=>a+(r.min||0),0),got:us.reduce((a,v)=>a+(v.hl||[]).filter(r=>r.t>=wk&&HLV[r.st]&&r.to.includes(u.tag)).length,0)}});
+ return `<section class="box sec"><h2>🤝 Helfen diese Woche</h2>${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Gamertag</th><th>Hilfen bestätigt</th><th>offen</th><th>Minuten</th><th>Hilfe bekommen</th></tr></thead><tbody>${rows.sort((a,b)=>b.n-a.n).map(r=>`<tr><td><b>${esc(r.tag)}</b></td><td>${r.n}</td><td>${r.w}</td><td>${r.min}</td><td>${r.got}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Noch keine Konten.</p>'}<p class="muted" style="margin:6px 0 0">Nur echte Konten auf diesem Gerät. Wer selten Hilfe bekommt, traut sich vielleicht nicht zu fragen.</p></section>`}
+/* Reiter „Helfen“ für Kinder */
+function helfenTab(){const m=me(),hl=m.hl||[],open0=(S.hreq||[]).filter(q=>!q.done&&q.d===today()),mine=open0.find(q=>q.who===m.tag),oth=open0.filter(q=>q.who!==m.tag);
+ const got=Object.values(S.users).flatMap(u=>(u.hl||[]).filter(r=>r.to.includes(m.tag)&&r.st!=='x').map(r=>({...r,by:u.tag}))).sort((a,b)=>b.t-a.t).slice(0,6);
+ const nx=[[1,'Helfende Hand'],[10,'The Saint'],[25,'Mentor:in']].find(([n])=>(m.helps||0)<n),c=hCfg();
+ return `<div class="box sec hbox"><h2>🤝 Zusammen lernen</h2><p style="margin-top:0">Wer anderen etwas erklärt, lernt selbst am meisten. Hilf deinen Mitschüler:innen und melde es hier. Die Lehrkraft schätzt ein, wie groß deine Hilfe war.</p>
+ <div class="hstufen">${['k','m','e'].map(k=>`<div><span>${HLV[k].ic}</span><b>${HLV[k].n}</b><small>${HLV[k].d}</small><em>+${c[k][0]} XP · +${c[k][1]} Münzen</em></div>`).join('')}</div>
+ <div class="row" style="align-items:center;margin-top:12px"><button class="btn p" id="bHelpRep">🤝 Ich habe geholfen</button><span class="muted"><b>${m.helps||0}</b> ${(m.helps||0)===1?'bestätigte Hilfe':'bestätigte Hilfen'} · ${m.hmin||0} Minuten${nx?` · noch ${nx[0]-(m.helps||0)} bis Titel „${nx[1]}“`:''}</span></div></div>
+ <div class="box sec hreqbox"><h2>🙋 Ich brauche Hilfe</h2>${mine?`<div class="hreq own"><b>Deine Frage (${esc(mine.s)}):</b> ${esc(mine.txt)}<br>${mine.helper?`<span class="chip ok">🤝 ${esc(mine.helper)} kommt dir helfen!</span>`:'<span class="muted">Warte, bis sich jemand meldet. Du kannst auch direkt jemanden fragen.</span>'}<div class="row" style="margin-top:6px"><button class="btn w sm" data-hrqdel="${mine.id}">${mine.helper?'Erledigt':'Zurückziehen'}</button></div></div>`
+  :`<p class="muted" style="margin-top:0">Du kommst nicht weiter? Das ist völlig okay. Frag die Klasse, jemand hilft dir.</p><div class="hchips" id="hrqS">${HSUB.map(x=>`<button class="hc ${HR.s===x?'on':''}" data-hrqs="${x}">${x}</button>`).join('')}</div><div class="row"><input id="hrqT" maxlength="80" placeholder="Wobei brauchst du Hilfe? z. B. Simple Past Fragen" value="${esc(HR.t)}" style="flex:1 1 220px"><button class="btn p" id="bHrq">Frage stellen</button></div>`}
+  <h3 class="sh" style="margin-top:14px">Wer braucht gerade Hilfe?</h3>${oth.length?oth.map(q=>`<div class="hreq"><b>${esc(q.who)}</b> · <span class="chip">${esc(q.s)}</span> ${esc(q.txt)}${q.helper?`<br><span class="muted">🤝 ${esc(q.helper)} hilft schon</span>${q.helper===m.tag?` <button class="btn sm p" data-hrqrep="${q.id}">Hilfe melden</button>`:''}`:`<div class="row" style="margin-top:6px"><button class="btn sm g" data-hrqgo="${q.id}">Ich helfe dir!</button></div>`}</div>`).join(''):'<p class="muted">Gerade braucht niemand Hilfe. Super!</p>'}</div>
+ <div class="box sec hlist"><h2>📒 Meine Hilfen</h2>${hl.length?hl.slice(0,12).map(r=>`<div class="hrow"><div><b>${r.to.map(esc).join(', ')}</b> · ${esc(r.s)} · ${r.min===45?'45+':r.min} Min.<br><span class="muted">${esc(r.task)}</span></div><span class="chip ${HLV[r.st]?'ok':''}">${r.st==='w'?'⏳ wartet auf die Lehrkraft':r.st==='x'?'nicht bestätigt':HLV[r.st].ic+' '+HLV[r.st].n+' · +'+r.xp+' XP · +'+r.co+' Münzen'}</span></div>`).join(''):'<p class="muted">Noch keine Hilfe gemeldet. Schau oben, wer gerade Hilfe braucht!</p>'}
+ ${got.length?`<h3 class="sh" style="margin-top:14px">💛 Dir wurde geholfen</h3>${got.map(r=>`<div class="hrow"><div><b>${esc(r.by)}</b> hat dir geholfen · ${esc(r.s)}<br><span class="muted">${esc(r.task)}</span></div>${(m.hthx||{})[r.id]?'<span class="chip ok">💛 Danke gesagt</span>':`<button class="btn sm" data-hthx="${r.id}">💛 Danke sagen</button>`}</div>`).join('')}`:''}</div>
+ <div class="box sec"><h2>🏅 Helfer-Hitliste</h2><div class="hhit">${everyone().sort((a,b)=>(b.helps||0)-(a.helps||0)).slice(0,5).map((x,i)=>`<div class="${x.tag===m.tag?'me':''}"><span>${['🥇','🥈','🥉','4.','5.'][i]}</span><b>${esc(x.tag)}</b><em>${x.helps||0} ${(x.helps||0)===1?'Hilfe':'Hilfen'}</em></div>`).join('')}</div></div>`}
+let HR={s:'',t:''};
 let tt;
 function toast(t){const e=$('#toast'),u=S.mode==='s'&&me();e.textContent=u&&u.gen?G(t,u.gen):t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
 
@@ -6399,8 +6460,21 @@ document.addEventListener('click',e=>{
   if(d.aura!==undefined){m.aura=m.aura?0:1;save();return render()}
  }
  if(d.filt){S.filt=d.filt;return render()}
- if(t.id==='bHelp')return helpModal();
- if(t.id==='hSend'){S.inbox.push({id:Date.now(),kind:'help',who:m.tag,to:$('#hTo').value,what:$('#hWhat').value.trim()||'Lernhilfe'});save();close();toast('Gemeldet, die Lehrkraft bestätigt');return render()}
+ if(t.id==='bHelp')return helpModal(null);
+ if(t.id==='hSend')return hfSend(m);
+ if(t.id==='bHelpRep')return helpModal();
+ if(d.hfto!==undefined){hfSync();const a=HF.to,k=d.hfto;if(a.includes(k))HF.to=a.filter(x=>x!==k);else{if(a.length>=3)return toast('Höchstens 3 Kinder');a.push(k)}t.classList.toggle('on',HF.to.includes(k));sfx('tap');return}
+ if(d.hfs){hfSync();HF.s=d.hfs;document.querySelectorAll('[data-hfs]').forEach(b=>b.classList.toggle('on',b===t));sfx('tap');return}
+ if(d.hfmin){hfSync();HF.min=+d.hfmin;document.querySelectorAll('[data-hfmin]').forEach(b=>b.classList.toggle('on',b===t));sfx('tap');return}
+ if(d.hrqs){HR.s=d.hrqs;HR.t=($('#hrqT')||{}).value||HR.t;document.querySelectorAll('[data-hrqs]').forEach(b=>b.classList.toggle('on',b===t));sfx('tap');return}
+ if(t.id==='bHrq'){HR.t=$('#hrqT').value.trim();if(!HR.s)return toast('Wähle das Fach');if(HR.t.length<3)return toast('Schreib kurz, wobei du Hilfe brauchst');
+  S.hreq=(S.hreq||[]).filter(q=>q.d===today());S.hreq.push({id:Date.now(),who:m.tag,s:HR.s,txt:HR.t,d:today(),helper:''});HR={s:'',t:''};save();sfx('unlock');toast('Deine Frage ist an der Hilfe-Wand');return render()}
+ if(d.hrqdel){S.hreq=(S.hreq||[]).filter(q=>q.id!==+d.hrqdel);save();return render()}
+ if(d.hrqgo){const q=(S.hreq||[]).find(x=>x.id===+d.hrqgo);if(!q||q.helper)return;q.helper=m.tag;save();sfx('unlock');toast('Super! Geh zu '+q.who+' und hilf. Danach meldest du die Hilfe.');return render()}
+ if(d.hrqrep){const q=(S.hreq||[]).find(x=>x.id===+d.hrqrep);if(!q)return;return helpModal({to:[q.who],s:q.s,task:q.txt,rq:q.id})}
+ if(d.hthx){(m.hthx=m.hthx||{})[d.hthx]=1;save();sfx('unlock');toast('💛 Danke gesagt!');return render()}
+ if(d.hlv){const [id,k]=d.hlv.split(':'),i=S.inbox.find(x=>x.id===+id);if(!i||!HLV[k])return;S.inbox=S.inbox.filter(x=>x.id!==+id);const u=S.users[i.who];if(u)hApprove(u,k,i);save();toast(HLV[k].n+' bestätigt');return render()}
+ if(t.id==='bHelpCfg'){const c=hCfg();['k','m','e'].forEach(k=>{c[k]=[Math.max(0,Math.min(300,+$('#hc-'+k+'-x').value||0)),Math.max(0,Math.min(300,+$('#hc-'+k+'-c').value||0))]});save();toast('Gespeichert');return render()}
  if('close' in d)return close();
  if(t.id==='qGo')return run.i>=run.q.steps.length?finish():qStep();
  if(t.id==='qNext'){if(run.reveal){const r=run.reveal;run.reveal=null;$('#qAb')?.remove();return r()}run.i++;return run.i<run.q.steps.length?qStep():finish()}
@@ -6452,12 +6526,13 @@ document.addEventListener('click',e=>{
  if(d.title){m.title=TITLES[+d.title]?TITLES[+d.title].n:m.title;save();return render()}
  if(d.ok||d.no){const id=+(d.ok||d.no),i=S.inbox.find(x=>x.id===id);S.inbox=S.inbox.filter(x=>x.id!==id);const u=i&&S.users[i.who];
   if(d.ok&&u){
-   if(i.kind==='help'){u.helps++;u.boost=today();gain(u,15);(u.helpT=u.helpT||[]).push(Date.now());bpAdd(u,20)}
+   if(i.kind==='help')hApprove(u,'k',i)
   }
   if(d.no&&u&&i.kind==='reward')u.coins+=SHOP.find(x=>x.id===i.item).p;
+  if(d.no&&u&&i.kind==='help'){const r=(u.hl||[]).find(x=>x.id===i.id);if(r)r.st='x'}
   save();toast(d.ok?'Bestätigt':'Abgelehnt');return render()}
  if(t.id==='bAward'){const w=$('#hWho').value,u=S.users[w];
-  if(u){u.helps++;u.boost=today();gain(u,15);(u.helpT=u.helpT||[]).push(Date.now());bpAdd(u,20)}else{const x=S.mates.find(y=>y.tag===w);if(x){x.helps++;x.xp+=15}}
+  const lk=($('#hWhoLv')||{}).value||'k';if(u)hApprove(u,lk,null);else{const x=S.mates.find(y=>y.tag===w);if(x){x.helps++;x.xp+=hCfg()[lk][0]}}
   save();toast('Hilfe-Bonus an '+w);return render()}
  if(t.id==='bPw'){const u=S.users[$('#pwWho').value],p=$('#pwNew').value;if(!u||p.length<4)return toast('Mindestens 4 Zeichen');u.pw=p;save();toast('Passwort geändert');return render()}
  if(t.id==='bAdd'){edSync();if(!ed.t.trim())return toast('Bitte einen Titel eingeben');if(!ed.steps.length)return toast('Füge mindestens eine Aufgabe hinzu');
