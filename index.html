@@ -1425,6 +1425,37 @@ nav.dock button.on small{color:#2a1600!important}
 .stage.cf .fig{margin-top:120px!important;margin-bottom:34px!important}
 @media(max-width:640px){.stage .cfo{border-width:30px;border-image-width:30px}.stage .cflv{width:48px;height:48px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){.stage.cft3{animation:none}}
+
+/* ---------- Quest-Fortschritt & Nachlesen ---------- */
+.steps i.y.pt{background:#ffb347}.steps i.y.bd{background:#ff4f8b}
+.qcprog{margin:2px 0 10px;padding:8px 10px;border-radius:8px;background:rgba(62,232,255,.08);border:1px solid rgba(62,232,255,.35)}.qcprog small{font-weight:800;color:#bff6ff}.qcprog .steps{margin-top:6px;gap:3px}.qcprog .steps i{height:6px}
+.qres{margin:12px 0 16px;padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,rgba(62,232,255,.14),rgba(140,90,255,.12));border:1px solid rgba(62,232,255,.45)}.qres>b{font-size:19px;color:#fff}.qres p{margin:6px 0 4px;font-size:17px}.qres small{display:block;margin-top:10px;color:#cfd3ff;font-size:14px;line-height:1.45}
+.wrd{position:fixed;inset:0;z-index:70;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(6,4,28,.86);backdrop-filter:blur(8px);padding:12px 12px 0;animation:wrdIn .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes wrdIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+body.wrd-on{overflow:hidden}
+.wrdin{max-width:860px;margin:0 auto}
+.wrdh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:linear-gradient(160deg,#3a2a9a,#1c1258);border:1px solid rgba(160,140,255,.55);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.wrdic{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.1);flex:none}
+.wrdt{flex:1;min-width:0}.wrdt small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a9b3ff}.wrdt b{font-size:20px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrdask{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:#fff8e6;color:#2a1a4a;border:3px solid #ffd23f;box-shadow:0 6px 0 rgba(0,0,0,.25)}.wrdask>small{font-weight:900;color:#8a5a00;font-size:13px;letter-spacing:.04em}.wrdask>p{margin:6px 0;font-size:18px;font-weight:700;line-height:1.45}
+.wrdask .wrdnote{font-size:14px;font-weight:600;color:#5a4a7a;margin:8px 0 0}
+.wrdans{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wrdans span{padding:5px 10px;border-radius:8px;font-size:15px}.wrdans .wy{background:rgba(255,79,139,.16);border:1px solid rgba(255,79,139,.55)}.wrdans .wr{background:rgba(46,229,157,.18);border:1px solid rgba(46,229,157,.6)}
+.wrdask .wrdans .wy{color:#8a0f3c}.wrdask .wrdans .wr{color:#0b6a44}
+.wrdlv{margin-bottom:12px}
+.wsec.hit{position:relative;border:2px solid #ffd23f!important;box-shadow:0 0 0 4px rgba(255,210,63,.18),0 0 30px rgba(255,210,63,.25)!important;animation:whit 1.6s ease-in-out 2}
+@keyframes whit{50%{box-shadow:0 0 0 8px rgba(255,210,63,.28),0 0 44px rgba(255,210,63,.45)}}
+.whit{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:6px;background:#ffd23f;color:#2a1400;font-weight:900;font-size:13px;letter-spacing:.04em}
+.wrdmore{color:#cfd3ff;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:22px 4px 10px;display:flex;align-items:center;gap:10px}.wrdmore::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
+.wrdgo{border-color:#ffd23f!important}
+.qerr{text-align:left;margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(255,210,63,.08);border:1px solid rgba(255,210,63,.45)}.qerr h3{margin:0 0 8px;font-size:18px}
+.qerri{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}.qerri p{flex:1;margin:0;font-size:15px;line-height:1.4}.qerrn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ff4f8b;color:#fff;font-weight:900}
+.qerr>small{display:block;margin-top:8px}
+.werr{border-color:rgba(255,210,63,.6)!important}.werrh{display:flex;gap:12px;align-items:flex-start}.werrh h2{margin:0}.werrh p{margin:4px 0 8px}.werric{font-size:30px;line-height:1}
+.werri{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.werrq{flex:1 1 300px;min-width:0}.werrq p{margin:6px 0;font-size:16px;font-weight:700;line-height:1.45}.werrb{display:flex;gap:8px;flex-wrap:wrap}
+.werrn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:4px;border-radius:10px;background:#ff4f8b;color:#fff;font-size:12px;font-weight:900}
+.werrch{cursor:pointer;border:0;font:inherit;font-size:13px}
+@media(max-width:640px){.wrdh .btn{padding:8px 10px;font-size:14px}.wrdt b{font-size:17px}.wrdask>p{font-size:16px}.werrb{width:100%}.werrb .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.wrd,.wsec.hit{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2938,13 +2969,63 @@ const canSay=()=>'speechSynthesis' in window;
 function say(t){try{if(!canSay())return toast('Vorlesen geht auf diesem Gerät nicht');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[^\p{L}\p{N}\s.,!?:;+−\-=„“"'()]/gu,' ').replace(/\s+/g,' '));u.lang='de-DE';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- Wissen ---------- */
+/* ---------- Quest-Fortschritt: jede angefangene Quest wird gespeichert (kein Neustart bis alles perfekt ist) ---------- */
+const QRK=['i','sc','res','hn','an','so','rv','ab','sh','nb','bz','st','done','hint','fh','rd','pr'];
+const qrKey=(q,pr)=>q.id+(pr?':p':'');
+function qrSave(){if(!run||!run.q||run.fin)return;const m=me();if(!m)return;const o={n:run.q.steps.length,t:Date.now(),at:run.done?run.i+1:run.i};
+ QRK.forEach(k=>{if(run[k]!==undefined)o[k]=run[k]});try{(m.qr=m.qr||{})[qrKey(run.q,run.pr)]=JSON.parse(JSON.stringify(o));save()}catch(e){}}
+function qrGet(m,q,pr){const o=m&&m.qr&&m.qr[qrKey(q,!!pr)];return o&&o.n===q.steps.length?o:null}
+function qrDel(m,q,pr){if(m&&m.qr)delete m.qr[qrKey(q,!!pr)]}
+const qDot=v=>v==null?'':v>=.999?'ok':v>0?'pt':'bd';
+/* ---------- Nachlesen: passender Abschnitt im Lerntext zur Aufgabe ---------- */
+const WSTOP=new Set('aber alle allem also auch auf aus bei beim bin bis das dass dein deine dem den der des die dies diese diesem dieser doch dort durch ein eine einem einen einer eines etwas für hat hast hier ihr ihre immer ist jede jeder jedes kann kein keine man mehr mit nach nicht noch nur oder ohne sein sich sie sind über und uns von vor war was weil welche welcher welches wenn wer wie wird wir zum zur zwei drei richtig falsch stimmt wahr aufgabe antwort wähle finde ordne tippe sortiere the and you your are this that with what which from have has for not was were does did'.split(' '));
+const wTok=t=>(String(t||'').replace(/<[^>]+>/g,' ').toLowerCase().match(/[a-zäöüß0-9]{3,}/g)||[]).filter(w=>!WSTOP.has(w)).map(w=>w.length>=4&&!/^\d+$/.test(w)?w.replace(/(ern|en|er|es|em|st|e|n|s|t)$/,''):w).filter(w=>w.length>=3);
+function wChOf(q){if(!q)return null;const c=q.ch||(q.th&&TOP[q.th]&&TOP[q.th].ch)||({Mathe:'mathe',Deutsch:'deu',Englisch:'eng',NuT:'mat'})[q.s];return c&&WMAP[c]?c:null}
+function wFind(q,s,extra){const c=wChOf(q);if(!c)return null;const w=WMAP[c],L=Object.keys(w.lv);
+ const qw=[...new Set(wTok([s&&s.p,s&&s.e,s&&s.h,extra,s&&s.o&&s.o.join(' '),s&&s.pairs&&s.pairs.flat().join(' '),s&&s.items&&s.items.map(x=>Array.isArray(x)?x[0]:x).join(' '),s&&s.cats&&s.cats.join(' '),s&&s.t].join(' ')))];
+ let best={c,lv:w.lv[q.d]?q.d:L[0],i:-1,sc:0};
+ L.forEach(lv=>w.lv[lv].forEach((x,i)=>{const T=wTok([x.h,x.h,x.h,(x.p||[]).join(' '),x.m,x.m,x.tip].join(' ')),cnt=new Map();T.forEach(t=>cnt.set(t,(cnt.get(t)||0)+1));
+  let sc=0;qw.forEach(t=>{if(cnt.has(t))sc+=1+Math.min(3,cnt.get(t))*.35;else if(t.length>=5){const p=t.slice(0,5);if(T.some(u=>u.startsWith(p)))sc+=.6}});
+  if(lv===q.d)sc*=1.3;if(sc>best.sc)best={c,lv,i:i,sc}}));
+ if(best.sc<1.2)best.i=-1;return best}
+let WRD=null;
+function wSecH(w,lv,s,i,ca,rd,hit,rdAttr){const id=w.id+':'+lv+':'+i,ok=rd[id];
+ return `<article class="box sec wsec ${ok?'read':''} ${hit?'hit':''}">${hit?'<span class="whit">Passt zu deiner Aufgabe</span>':''}<h2>${s.h}</h2>${s.fig?wFig(s.fig):''}${s.p.map(p=>`<p>${p}</p>`).join('')}${s.m?`<div class="merke"><b>Merke:</b> ${s.m}</div>`:''}${s.tip?`<div class="wtip"><span class="wtb">${compArt(ca,'cmp')}</span><p>${s.tip}</p></div>`:''}
+  <div class="row" style="margin-top:10px"><button class="btn w" data-say="${esc(s.h+'. '+s.p.join(' ').replace(/<[^>]+>/g,'')+(s.m?' Merke: '+s.m:''))}">🔊 Vorlesen</button>${ok?'<span class="chip">✓ Gelesen</span>':`<button class="btn g" ${rdAttr}="${id}">Gelesen ✓ +10 Pass-Punkte</button>`}</div></article>`}
+function wrdOpen(o){WRD=o;sfx('whoosh');wrdDraw(1)}
+function wrdDraw(scroll){const m=me(),o=WRD;if(!o||!m)return;const w=WMAP[o.c];if(!w)return;let el=$('#wrd');
+ if(!el){el=document.createElement('div');el.id='wrd';el.className='wrd';document.body.appendChild(el)}
+ const lv=w.lv[o.lv]?o.lv:Object.keys(w.lv)[0],secs=w.lv[lv],ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi',rd=m.read||{},back=o.from==='q'?'Zurück zur Aufgabe':o.from==='f'?'Zurück zur Auswertung':'Schließen';
+ el.innerHTML=`<div class="wrdin" role="dialog" aria-label="Lerntext ${esc(w.n)}"><div class="wrdh"><span class="wrdic">${w.ic}</span><div class="wrdt"><small>Nachlesen</small><b>${esc(w.n)}</b></div><button class="btn p" data-wrdx="1">↩ ${back}</button></div>
+ ${o.ask?`<div class="wrdask"><small>${o.from==='w'?'Deine Aufgabe aus der Quest':'Deine Aufgabe'}${o.qt?' · '+esc(o.qt):''}</small><p>${cqSig(o.ask.length>220?o.ask.slice(0,217)+' …':o.ask)}</p>${o.your!=null&&o.your!==''?`<div class="wrdans"><span class="wy"><b>Deine Antwort:</b> ${esc(o.your)}</span>${o.sol?`<span class="wr"><b>Richtig:</b> ${esc(o.sol)}</span>`:''}</div>`:''}
+  <p class="wrdnote">${o.from==='q'?(o.your!=null?'Finde heraus, warum die Lösung so ist. Dann sitzt es beim nächsten Mal.':'Nimm dir Zeit. Deine Aufgabe wartet, nichts geht verloren.'):o.hi<0?'Such dir den passenden Abschnitt selbst heraus.':'Der markierte Abschnitt passt zu deiner Aufgabe.'}</p></div>`:''}
+ <div class="filt wrdlv">${Object.keys(w.lv).map(k=>`<button data-wrdlv="${k}" class="${k===lv?'on':''}">${LVN[k]}</button>`).join('')}</div>
+ ${(()=>{const hi=lv===o.hlv&&o.hi>=0&&secs[o.hi]?o.hi:-1,rest=secs.map((s,i)=>i).filter(i=>i!==hi);return (hi>=0?wSecH(w,lv,secs[hi],hi,ca,rd,1,'data-wrdread')+(rest.length?`<h3 class="wrdmore">Weitere Abschnitte · ${LVN[lv]}</h3>`:''):'')+rest.map(i=>wSecH(w,lv,secs[i],i,ca,rd,0,'data-wrdread')).join('')})()}
+ <div class="row" style="justify-content:center;margin:6px 0 30px"><button class="btn p" data-wrdx="1">↩ ${back}</button></div></div>`;
+ el.hidden=false;document.body.classList.add('wrd-on');
+ if(scroll)el.scrollTop=0}
+function wrdClose(){const el=$('#wrd');if(el)el.hidden=true;document.body.classList.remove('wrd-on');WRD=null}
+/* aus einer laufenden Quest: Schritt k (vor oder nach dem Prüfen) */
+function wrdFromRun(k,from){if(!run||!run.q)return;const q=run.q,s=q.steps[k];if(!s)return;const chk=k<run.i||(k===run.i&&run.done)||from==='f';
+ const f=wFind(q,s,chk?(run.so||[])[k]:'');if(!f)return toast('Zu dieser Aufgabe gibt es keinen Lerntext.');
+ if(from!=='f'){run.rd=(run.rd||0)+1;qrSave()}
+ wrdOpen({c:f.c,lv:f.lv,hlv:f.lv,hi:f.i,from,ask:s.p,qt:q.t,your:chk?((run.an||[])[k]||''):null,sol:chk?(run.so||[])[k]:''})}
+/* Fehler zum Nachlesen: aus dem Quest-Protokoll, bis man sie abhakt */
+function wErrs(m){const fok=m.fok||{},out=[],cut=Date.now()-60*DAYMS;
+ [...(m.log||[])].filter(e=>e.t>cut&&e.sc).sort((a,b)=>b.t-a.t).forEach(e=>{const Q=S.quests.find(q=>q.id===e.q);if(!Q)return;const c=wChOf(Q);if(!c)return;
+  e.sc.forEach((v,k)=>{if(v==null||v>=.999||!Q.steps[k])return;const key=e.q+':'+k+':'+e.t;if(fok[key]||fok[e.q+':'+k])return;if(out.some(x=>x.q.id===Q.id&&x.k===k))return;out.push({q:Q,k,e,key,c})})});return out}
+function wErrBox(m,w){const all=wErrs(m),L=all.filter(x=>x.c===w.id);if(!all.length)return '';
+ const oth=all.length-L.length,sh=S.werrAll?L:L.slice(0,4);
+ return `<div class="box sec werr"><div class="werrh"><span class="werric">📌</span><div><h2>Meine Fehler zum Nachlesen</h2><p class="muted">Aufgaben aus deinen Quests, die noch nicht geklappt haben. Lies nach, warum die Lösung so ist, und hake sie ab, wenn du es verstanden hast.</p></div></div>
+ ${L.length?sh.map(x=>{const s=x.q.steps[x.k],a=(x.e.a||[])[x.k],so=(x.e.so||[])[x.k];return `<div class="werri"><div class="werrq"><small><span class="diff ${x.q.d}">${DN[x.q.d]||''}</span> ${esc(x.q.t)} · Aufgabe ${x.k+1} · ${ago(x.e.t)}</small><p>${cqSig(s.p.length>160?s.p.slice(0,157)+' …':s.p)}</p>${a||so?`<div class="wrdans">${a?`<span class="wy"><b>Deine Antwort:</b> ${esc(a)}</span>`:''}${so?`<span class="wr"><b>Richtig:</b> ${esc(so)}</span>`:''}</div>`:''}</div>
+  <div class="werrb"><button class="btn" data-wrdq="${esc(x.q.id)}:${x.k}:${x.e.t}">📖 Nachlesen</button><button class="btn g" data-fok="${esc(x.key)}">Verstanden ✓</button></div></div>`}).join('')+(L.length>4?`<button class="btn w sm" data-werrall="1">${S.werrAll?'Weniger anzeigen':'Alle '+L.length+' anzeigen'}</button>`:''):`<p class="muted">In ${esc(w.n)} ist gerade alles erledigt. Stark!</p>`}
+ ${oth?`<p class="muted" style="margin-bottom:0">In anderen Kapiteln: ${WIS.filter(x=>x.id!==w.id).map(x=>[x,all.filter(y=>y.c===x.id).length]).filter(([,n])=>n).map(([x,n])=>`<button class="chip werrch" data-wch="${x.id}">${x.ic} ${esc(x.n)}: ${n}</button>`).join(' ')}</p>`:''}</div>`}
 function wissenTab(){const m=me(),w=WMAP[S.wch]||WIS[0],lv=S.wlv&&w.lv[S.wlv]?S.wlv:Object.keys(w.lv)[0],secs=w.lv[lv],ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:'mochi',rd=m.read||{};
  const done=secs.filter((s,i)=>rd[w.id+':'+lv+':'+i]).length,qs=S.quests.filter(q=>q.ch===w.id&&q.d===lv);
  return `<div class="box sec wtop"><div class="wbud">${compArt(ca,'cmp')}</div><div class="bubble"><b>${ownComp(m,ca)?CMAP[ca].n:'Mochi'}:</b> Lies dir das Kapitel <b>${w.n}</b> in der ${LVN[lv]} durch. Danach klappen die Quests viel leichter! Für jeden gelesenen Abschnitt gibt es +10 Pass-Punkte.</div></div>
- <div class="filt">${WIS.map(x=>`<button data-wch="${x.id}" class="${x.id===w.id?'on':''}">${x.ic} ${x.n}</button>`).join('')}</div>
+ <div class="filt">${WIS.map(x=>{const ne=wErrs(m).filter(y=>y.c===x.id).length;return `<button data-wch="${x.id}" class="${x.id===w.id?'on':''}">${x.ic} ${x.n}${ne?` <span class="werrn" title="Fehler zum Nachlesen">${ne}</span>`:''}</button>`}).join('')}</div>${wErrBox(m,w)}
  ${Object.keys(w.lv).length>1?`<div class="filt">${Object.keys(w.lv).map(k=>`<button data-wlv="${k}" class="${k===lv?'on':''}">${LVN[k]}${secs&&k===lv?` · ${done}/${secs.length} ✓`:''}</button>`).join('')}</div>`:''}
- ${secs.map((s,i)=>{const id=w.id+':'+lv+':'+i,ok=rd[id];return `<article class="box sec wsec ${ok?'read':''}"><h2>${s.h}</h2>${s.fig?wFig(s.fig):''}${s.p.map(p=>`<p>${p}</p>`).join('')}${s.m?`<div class="merke"><b>Merke:</b> ${s.m}</div>`:''}${s.tip?`<div class="wtip"><span class="wtb">${compArt(ca,'cmp')}</span><p>${s.tip}</p></div>`:''}
-  <div class="row" style="margin-top:10px"><button class="btn w" data-say="${esc(s.h+'. '+s.p.join(' ')+(s.m?' Merke: '+s.m:''))}">🔊 Vorlesen</button>${ok?'<span class="chip">✓ Gelesen</span>':`<button class="btn g" data-read="${id}">Gelesen ✓ +10 Pass-Punkte</button>`}</div></article>`}).join('')}
+ ${secs.map((s,i)=>wSecH(w,lv,s,i,ca,rd,0,'data-read')).join('')}
  ${qs.length?`<div class="box sec"><h2>Jetzt üben</h2><div class="row">${qs.map(q=>`<button class="btn" data-q="${q.id}">${esc(q.t)} · ${q.steps.length} Aufgaben</button>`).join('')}</div></div>`:''}`}
 
 /* ---------- Quest-Board ---------- */
@@ -2953,10 +3034,10 @@ function qBoard(){const m=me(),fs=S.filt&&S.filt!=='Alle'?S.filt:'NuT',fd=S.fd||
  const subs=['NuT','Mathe','Deutsch','Englisch','Team',...(S.quests.some(q=>q.id[0]==='u')?['Eigene']:[]),'Alle Fächer'];
  const list=S.quests.filter(q=>!q.mini&&(fs==='Alle Fächer'||(fs==='Eigene'?q.id[0]==='u':q.s===fs&&q.id[0]!=='u'))&&(fd==='Alle'||q.d===fd)&&(fl==='Alle'||q.len===fl));
  const groups={};list.forEach(q=>{const g=q.th?TOP[q.th].n:q.id[0]==='u'?'Eigene Quests':'Team';(groups[g]=groups[g]||[]).push(q)});
- const card=q=>{const dn=q.id in m.done,pend=S.inbox.some(i=>i.kind==='review'&&i.qid===q.id&&i.who===m.tag),ty=[...new Set(q.steps.map(s=>TYN[s.type]))];
+ const card=q=>{const qr=qrGet(m,q,0)||(q.id in m.done?qrGet(m,q,1):null),dn=q.id in m.done,pend=S.inbox.some(i=>i.kind==='review'&&i.qid===q.id&&i.who===m.tag),ty=[...new Set(q.steps.map(s=>TYN[s.type]))];
   return `<article class="box q qc ${dn?'done':''}"><div class="row"><span class="diff ${q.d}">${DN[q.d]}</span><span class="chip">${esc(q.s)}</span><span class="chip">${q.len==='lang'?'lang':q.len==='mittel'?'mittel':'kurz'}</span></div>
-  <h3>${esc(q.t)}</h3><p>${esc(q.st||'')}</p><p style="font-size:13px"><b>${LENL(q)}</b><br>${ty.join(' · ')}</p>
-  <div class="row" style="justify-content:space-between;margin-top:auto"><b>+${calcXp(q,1)} XP</b><span class="row" style="gap:6px">${q.ch&&WMAP[q.ch]?`<button class="btn w" data-wgo="${q.ch}:${q.d}" title="Nachlesen">📖</button>`:''}${pend?'<span class="chip">Wird geprüft</span>':dn?`<button class="btn w" data-q="${q.id}" data-pr="1">Üben</button>`:`<button class="btn" data-q="${q.id}">Starten</button>`}</span></div></article>`};
+  <h3>${esc(q.t)}</h3><p>${esc(q.st||'')}</p><p style="font-size:13px"><b>${LENL(q)}</b><br>${ty.join(' · ')}</p>${qr?`<div class="qcprog"><small>Angefangen: ${Math.min(qr.at,qr.n)} von ${qr.n} Aufgaben erledigt${qr.pr?' (Übung)':''}</small><div class="steps">${Array.from({length:qr.n},(x,k)=>`<i class="${k<qr.at?'y '+qDot((qr.res||[])[k]):''}"></i>`).join('')}</div></div>`:''}
+  <div class="row" style="justify-content:space-between;margin-top:auto"><b>+${calcXp(q,1)} XP</b><span class="row" style="gap:6px">${q.ch&&WMAP[q.ch]?`<button class="btn w" data-wgo="${q.ch}:${q.d}" title="Nachlesen">📖</button>`:''}${pend?'<span class="chip">Wird geprüft</span>':qr?`<button class="btn p" data-q="${q.id}" ${qr.pr?'data-pr="1"':''}>▶ Weiter</button>`:dn?`<button class="btn w" data-q="${q.id}" data-pr="1">Üben</button>`:`<button class="btn" data-q="${q.id}">Starten</button>`}</span></div></article>`};
  return `<div class="filt">${subs.map(s=>`<button data-filt="${esc(s)}" class="${fs===s?'on':''}">${esc(s)}</button>`).join('')}</div>
  <div class="filt">${['Alle','leicht','mittel','experte'].map(d=>`<button data-fd="${d}" class="${fd===d?'on':''}">${d==='Alle'?'Jede Stufe':DN[d]}</button>`).join('')}<span style="width:10px"></span>${['Alle','kurz','mittel','lang'].map(l=>`<button data-flen="${l}" class="${fl===l?'on':''}">${l==='Alle'?'Jede Länge':l==='kurz'?'Kurz · 5':l==='mittel'?'Mittel · 10':'Lang · 20'}</button>`).join('')}</div>
  ${Object.keys(groups).length?Object.entries(groups).map(([g,L])=>`<h2 class="qgh">${g}${L[0].s!=='Team'&&L[0].id[0]!=='u'&&L[0].s!=='NuT'?' <span class="chip">Grundwissen bis Klasse 6</span>':''}</h2><div class="grid">${L.map(card).join('')}</div>`).join(''):'<p style="color:#fff">Keine Quests für diese Auswahl.</p>'}`}
@@ -4958,7 +5039,7 @@ ${classSubs(K)}
 function kidModal(tag){
  const k=kids().find(x=>x.tag===tag);if(!k)return;
  const rows=[...k.log].sort((a,b)=>b.t-a.t).map(e=>{const Q=S.quests.find(q=>q.id===e.q);if(!Q)return '';const s=e.sc.filter(v=>v!=null),a=s.length?s.reduce((x,y)=>x+y,0)/s.length:null;
-  return `<div class="hb"><div><b>${esc(Q.t)}</b> · ${esc(Q.s)}<br><span class="muted">${ago(e.t)}</span></div><div><div class="row" style="gap:4px">${e.sc.map((v,i)=>`<span class="sq" title="Aufgabe ${i+1}: ${TYN[Q.steps[i].type]}" style="background:${v==null?'var(--soft)':bcol(v)}">${i+1}</span>`).join('')}</div><small class="muted">${a==null?'wird geprüft':pct(a)+' richtig'}${e.h.some(Boolean)?' · Tipp genutzt':''}</small></div></div>`}).join('');
+  return `<div class="hb"><div><b>${esc(Q.t)}</b> · ${esc(Q.s)}<br><span class="muted">${ago(e.t)}</span></div><div><div class="row" style="gap:4px">${e.sc.map((v,i)=>`<span class="sq" title="Aufgabe ${i+1}: ${TYN[Q.steps[i].type]}" style="background:${v==null?'var(--soft)':bcol(v)}">${i+1}</span>`).join('')}</div><small class="muted">${a==null?'wird geprüft':pct(a)+' richtig'}${e.h.some(Boolean)?' · Tipp genutzt':''}${e.rd?` · ${e.rd}× nachgelesen`:''}</small></div></div>`}).join('');
  open(`<h2>${esc(tag)}</h2><p class="muted" style="margin-top:0">${CL[k.cls].n}${k.demo?' · Beispieldaten':''}</p>${rows||'<p>Noch keine Quests gespielt.</p>'}<p class="muted" style="font-size:14px">Kästchen = Aufgaben der Quest: grün gut, gelb teilweise, pink schwach, grau noch nicht bewertet.</p><button class="btn p" data-close>Schließen</button>`);
 }
 
@@ -5252,7 +5333,14 @@ function cqReact(kind){const c=$('.cq');if(!c||!run)return;const M=mentOf(run.q)
  if(el){el.textContent=t;el.classList.toggle('long',t.length>44)}
  const b=c.querySelector('.cqb');if(b){const o=b.querySelector('.cqnote');if(o)o.remove();if(run.cf===2&&kind==='bad'||run.cf===0&&kind==='ok'){const n=document.createElement('p');n.className='cqnote';n.textContent=t;b.appendChild(n)}}const cf=$('#qConf');if(cf&&kind!=='hint')cf.remove()}
 function startQuest(q,pr){
- run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};notesReset();
+ run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};notesReset();const R0=qrGet(me(),q,pr);
+ if(R0){Object.assign(run,JSON.parse(JSON.stringify(R0)));run.q=q;run.pr=pr;run.i=R0.at;run.rs=!R0.done&&R0.at===R0.i?{st:R0.st,hint:R0.hint,fh:R0.fh}:null;run.done=0;run.st={};run.sc=run.sc||[];run.rv=run.rv||[];run.res=run.res||[];run.hn=run.hn||[];
+  const n=q.steps.length,ch=wChOf(q);
+  return open(`<span class="diff ${q.d}">${q.d}</span> <span class="chip">${LENN[q.len]||''}</span><h2 style="margin-top:10px">${esc(q.t)}</h2>
+  <div class="qres"><b>Du warst schon dabei!</b><p>Dein Fortschritt ist gespeichert. ${R0.at>=n?'Alle Aufgaben sind beantwortet, jetzt fehlt nur noch der Abschluss.':`Du machst bei <b>Aufgabe ${R0.at+1} von ${n}</b> weiter.`}</p>
+  <div class="steps">${q.steps.map((x,k)=>`<i class="${k<R0.at?'y '+qDot(run.res[k]):k===R0.at?'c':''}"></i>`).join('')}</div>
+  <small>Was du schon beantwortet hast, bleibt so, auch Fehler. Neu starten geht nicht. Aber du kannst jederzeit im Lerntext nachlesen.</small></div>
+  <div class="row"><button class="btn p" id="qGo">${R0.at>=n?'Quest abschließen':'Weitermachen'}</button>${ch?'<button class="btn w" data-wrdc="1">📖 Lerntext öffnen</button>':''}<button class="btn w" data-close>Später</button></div>`)}
  open(`<span class="diff ${q.d}">${q.d}</span> <span class="chip">${LENN[q.len]||''}</span><h2 style="margin-top:10px">${esc(q.t)}</h2><p style="font-size:18px">${esc(q.st||'')}</p>
  <p class="muted">${q.steps.length} ${q.steps.length>1?'Aufgaben':'Aufgabe'} · ${pr?'Übungsmodus ohne XP':'bis zu +'+calcXp(q,1)+' XP'}</p><button class="btn p" id="qGo">Quest starten</button> <button class="btn w" data-close>Später</button>`);
 }
@@ -5263,16 +5351,19 @@ function qStep(){
  if(s.type==='match'){const [L,Rr]=mixMatch(s.pairs.length);run.st.l=L;run.st.r=Rr;run.st.pair={};run.st.sl=null}
  if(s.type==='order'){run.st.list=mixOrder(s.items)}
  if(s.type==='cat'){run.st.ass={};run.st.ci=mixCat(s.items)}
- run.cf=null;const M=mentOf(q),mk=mentKey(q),auto=!REV.includes(s.type);
+ const rs=run.rs;run.rs=null;if(rs){if(rs.st&&Object.keys(rs.st).length)run.st=rs.st;run.hint=rs.hint||0;run.fh=rs.fh||0}
+ run.cf=null;const M=mentOf(q),mk=mentKey(q),auto=!REV.includes(s.type),wch=wChOf(q);
  open(`<div class="cq cq-${mk}" style="--mc:${M.col}"><div class="row" style="justify-content:space-between"><span class="diff ${q.d}">${esc(q.t)}</span><span class="muted">Aufgabe ${run.i+1} von ${q.steps.length}</span></div>
- <div class="steps">${q.steps.map((x,k)=>`<i class="${k<run.i?'y':k===run.i?'c':''}"></i>`).join('')}</div>
+ <div class="steps">${q.steps.map((x,k)=>`<i class="${k<run.i?'y '+qDot(run.res[k]):k===run.i?'c':''}"></i>`).join('')}</div>
  <div class="cqpanel"><div class="cqm">${compArt(M.c,'cqimg')}<span class="cqn"><b>${M.n}</b><small>${M.r}</small></span></div>
  <div class="cqb"><p class="qp ${s.big?'big':''}">${cqSig(s.p)}</p><span class="cqty">${TYN[s.type]}</span></div></div>
  <div id="qBody">${qBody(s)}</div>
  ${auto?`<div id="qConf" class="cqconf"><small>Wie sicher bist du?</small><button data-conf="0">😬 Geraten</button><button data-conf="1">🙂 Ziemlich</button><button data-conf="2">😎 Ganz sicher</button></div>`:''}
  <div id="qHintBox"></div><div id="qFb"></div>
- <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-close>Abbrechen</button></div></div>`);
+ <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''} ${wch?'<button class="btn w" data-wrd="" title="Im Lerntext nachlesen">📖 Nachlesen</button>':''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-qpause="1" title="Fortschritt wird gespeichert">⏸ Pause</button></div></div>`);
  $('#md').classList.toggle('bigq',!!s.big);DP=s.type==='photo'?mkPad($('#dcv'),{bg:'#fff',w:3}):null;if(q.mini)setTimeout(()=>say(s.say||s.p),250);
+ if(rs&&(run.hint||run.fh)&&s.h){$('#qHint')?.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>Tipp:</b> ${esc(s.h)}</div>`}
+ qrSave();
 }
 function qBody(s){
  const st=run.st,dis=run.done?'disabled':'';
@@ -5319,11 +5410,12 @@ function qCheck(){
    $('#qFb').innerHTML=`<div class="fb ${cls}"><b>${sc>0?'Teilweise richtig ('+Math.round(sc*100)+' %)':'Leider falsch.'}</b><br>Nutze deinen Meteor-Nachschuss für einen zweiten Versuch. Oder geh weiter, dann siehst du die Lösung.</div>`;run.reveal=reveal}
   else reveal();
  }
- $('#qBtns').innerHTML=`<button class="btn p" id="qNext">${run.i<run.q.steps.length-1?'Weiter':'Quest abschließen'}</button>${REV.includes(s.type)?'':abBtn(s,1)}`;
+ $('#qBtns').innerHTML=`<button class="btn p" id="qNext">${run.i<run.q.steps.length-1?'Weiter':'Quest abschließen'}</button>${REV.includes(s.type)?'':abBtn(s,1)}${!REV.includes(s.type)&&run.lastSc<.999&&wChOf(run.q)?`<button class="btn w wrdgo" data-wrd="${run.i}">📖 Fehler nachlesen</button>`:''}<button class="btn w" data-qpause="1" title="Fortschritt wird gespeichert">⏸ Pause</button>`;
+ qrSave();
 }
 function finish(){
  const m=me(),q=run.q,n=q.steps.length,auto=run.sc.reduce((a,b)=>a+b,0),na=run.sc.length,perfect=na&&run.sc.every(x=>x>=.999);
- let xp=0;const ent={q:q.id,t:Date.now(),sc:run.res,h:run.hn,pr:!!run.pr,a:run.an||[],so:run.so||[]};(m.log=m.log||[]).push(ent);m.last=ent.t;
+ let xp=0;const ent={q:q.id,t:Date.now(),sc:run.res,h:run.hn,pr:!!run.pr,a:run.an||[],so:run.so||[],rd:run.rd||0};qrDel(m,q,run.pr);run.fin=1;(m.log=m.log||[]).push(ent);m.last=ent.t;
  if(!run.pr){
   const was=q.id in m.done;xp=was&&run.bz!=null?0:calcXp(q,auto/n);m.done[q.id]=1;if(q.d==='experte'&&perfect&&!run.rv.length)m.expert++;
   run.rv.forEach((r,j)=>S.inbox.push({id:Date.now()+j,kind:'review',who:m.tag,qid:q.id,t:q.t,k:r.k,ty:q.steps[r.k].type,p:q.steps[r.k].p,ans:r.ans,img:r.img,frac:1/n,lt:ent.t}));
@@ -5339,7 +5431,7 @@ function finish(){
  ${na?`<p style="font-size:19px"><b>${Math.round(auto/na*100)} %</b> der automatisch geprüften Aufgaben richtig</p>`:''}
  <p style="font-size:19px">${run.pr?'Übungsmodus: keine XP, aber gut für dein Gehirn.':`<b>+${xp} XP</b> · <b>+${run.coins} Münzen</b>`}</p>${run.bp&&!run.pr?`<p class="muted" style="margin-top:-6px">❄️ +${run.bp} Pass-Punkte</p>`:''}${run.ab&&!run.pr?`<p class="muted">✦ ${ABIL[m.cls].n} war aktiv${run.ab==='nitro'?` (${run.nb||0} richtige in Folge: +${(run.nb||0)*10} %)`:''}</p>`:''}
  ${run.rv.length&&!run.pr?`<p>${run.rv.length} ${run.rv.length>1?'Aufgaben werden':'Aufgabe wird'} von deiner Lehrkraft geprüft: bis zu <b>+${calcXp(q,run.rv.length/n)} XP</b> extra.</p>`:''}
- ${run.bz!=null?(run.bd>0?`<p style="font-size:19px"><b>${run.bd>1?'Kritischer Treffer!':'Treffer!'}</b> ${esc(BOSSES[S.boss.i].z[run.bz].n)} von ${esc(BOSSES[S.boss.i].n.split(',')[0])} wankt.</p>`:run.bd===-2?'<p>Diese Etappe ist gerade nicht offen.</p>':run.bd<0?'<p>Diese Etappe hast du diese Woche schon getroffen.</p>':`<p style="font-size:18px"><b>Kein Treffer.</b> Ab 60 % richtig triffst du. Versuch es gleich nochmal!</p>`):''}${perkOk(m.cls,q)&&!run.pr?'<p class="muted">Klassen-Bonus aktiv: +10 %</p>':''}${evOn('xp2')&&!run.pr?'<p class="muted">Doppel-XP-Tag aktiv</p>':''}<button class="btn p" data-close>Weiter</button>`);
+ ${run.bz!=null?(run.bd>0?`<p style="font-size:19px"><b>${run.bd>1?'Kritischer Treffer!':'Treffer!'}</b> ${esc(BOSSES[S.boss.i].z[run.bz].n)} von ${esc(BOSSES[S.boss.i].n.split(',')[0])} wankt.</p>`:run.bd===-2?'<p>Diese Etappe ist gerade nicht offen.</p>':run.bd<0?'<p>Diese Etappe hast du diese Woche schon getroffen.</p>':`<p style="font-size:18px"><b>Kein Treffer.</b> Ab 60 % richtig triffst du. Versuch es gleich nochmal!</p>`):''}${perkOk(m.cls,q)&&!run.pr?'<p class="muted">Klassen-Bonus aktiv: +10 %</p>':''}${evOn('xp2')&&!run.pr?'<p class="muted">Doppel-XP-Tag aktiv</p>':''}${(()=>{const E=q.steps.map((s,k)=>[s,k]).filter(([s,k])=>run.res[k]!=null&&run.res[k]<.999);return E.length&&wChOf(q)?`<div class="qerr"><h3>📌 Das schaust du dir nochmal an</h3>${E.map(([s,k])=>`<div class="qerri"><span class="qerrn">${k+1}</span><p>${cqSig(s.p.length>120?s.p.slice(0,117)+' …':s.p)}</p><button class="btn w sm" data-wrd="${k}" data-wrdf="1">📖 Nachlesen</button></div>`).join('')}<small class="muted">Deine Fehler bleiben unter <b>Wissen</b> gespeichert, bis du sie abhakst.</small></div>`:''})()}<button class="btn p" data-close>Weiter</button>`);
  save();render();if(run.bfx)setTimeout(()=>bossFx(run.bfx),200);
 }
 function photoIn(f){
@@ -5383,6 +5475,16 @@ document.addEventListener('input',e=>{if(!draft)return;if(e.target.id==='rTag')d
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;const m=me();
  if(d.say!==undefined){say(d.say);return}
+ if(d.wrdx!==undefined){wrdClose();sfx('tap');return}
+ if(d.wrdlv){if(WRD){WRD.lv=d.wrdlv;wrdDraw(0);$('#wrd').scrollTop=0}return}
+ if(d.wrdread&&m){m.read=m.read||{};if(!m.read[d.wrdread]){m.read[d.wrdread]=1;evAdd(m,'read');const p=bpAdd(m,10);sfx('unlock');save();toast('+'+p+' Pass-Punkte');wrdDraw(0);if(S.tab==='wissen')render()}return}
+ if(d.wrd!==undefined&&run){wrdFromRun(d.wrd===''?run.i:+d.wrd,d.wrdf?'f':'q');return}
+ if(d.wrdc!==undefined&&run){const c=wChOf(run.q);if(c){const w=WMAP[c];run.rd=(run.rd||0)+1;qrSave();wrdOpen({c,lv:w.lv[run.q.d]?run.q.d:Object.keys(w.lv)[0],hi:-1,from:'q'})}return}
+ if(d.wrdq&&m){const [qid,k,tt]=d.wrdq.split(':'),Q=S.quests.find(x=>x.id===qid),e=(m.log||[]).find(x=>x.q===qid&&String(x.t)===tt);if(!Q||!Q.steps[+k])return;const s=Q.steps[+k],so=e&&e.so?e.so[+k]:'',f=wFind(Q,s,so);if(!f)return;
+  wrdOpen({c:f.c,lv:f.lv,hlv:f.lv,hi:f.i,from:'w',ask:s.p,qt:Q.t,your:e&&e.a?(e.a[+k]||''):'',sol:so});return}
+ if(d.fok&&m){m.fok=m.fok||{};m.fok[d.fok]=Date.now();sfx('right');save();toast('Abgehakt! Gut gemacht.');return render()}
+ if(d.werrall!==undefined){S.werrAll=!S.werrAll;return render()}
+ if(d.qpause!==undefined){qrSave();close();toast('Gespeichert! Du machst später genau hier weiter.');return}
  if(d.notes!==undefined){notesShow(d.notes==='1'&&$('#notes')?$('#notes').hidden:d.notes==='1');return}
  if(d.ncol&&NP){NP.col=d.ncol;NP.er=0;document.querySelectorAll('#notes .ncol').forEach(b=>b.classList.toggle('on',b===t));$('#notes [data-ner]').classList.remove('on');return}
  if(d.nw&&NP){NP.w=+d.nw;return toast(d.nw==='3'?'Dünner Stift':'Dicker Stift')}
@@ -5450,10 +5552,10 @@ document.addEventListener('click',e=>{
  if(t.id==='bHelp')return helpModal();
  if(t.id==='hSend'){S.inbox.push({id:Date.now(),kind:'help',who:m.tag,to:$('#hTo').value,what:$('#hWhat').value.trim()||'Lernhilfe'});save();close();toast('Gemeldet, die Lehrkraft bestätigt');return render()}
  if('close' in d)return close();
- if(t.id==='qGo')return qStep();
+ if(t.id==='qGo')return run.i>=run.q.steps.length?finish():qStep();
  if(t.id==='qNext'){if(run.reveal){const r=run.reveal;run.reveal=null;$('#qAb')?.remove();return r()}run.i++;return run.i<run.q.steps.length?qStep():finish()}
  if(t.id==='qCheck')return qCheck();
- if(t.id==='qAb'){const m=me(),A=ABIL[m.cls],s=run.q.steps[run.i],st=run.st;
+ if(t.id==='qAb'){setTimeout(qrSave,0);const m=me(),A=ABIL[m.cls],s=run.q.steps[run.i],st=run.st;
   if(A.k==='peek'){const g=grade(s,st);if(g==null)return toast('Beantworte die Aufgabe zuerst');abUse(m);t.remove();return toast(g>=.999?'Analyse-Scan: Das stimmt!':g>0?`Analyse-Scan: ${Math.round(g*100)} % stimmen. Prüf nochmal!`:'Analyse-Scan: Das stimmt noch nicht.')}
   abUse(m);
   if(A.k==='retry'){run.sc.pop();toast('Meteor-Nachschuss!');return qStep()}
@@ -5465,7 +5567,7 @@ document.addEventListener('click',e=>{
    if(s.type==='multi'&&st.o.filter(x=>!s.c.includes(x)).length>1){const w=shuf(st.o.filter(x=>!s.c.includes(x)));st.o=st.o.filter(x=>x!==w[0]);st.sel=st.sel.filter(x=>x!==w[0]);t.remove();rb();return toast('Spürnase: Eine falsche Antwort ist weg!')}
    run.fh=1;$('#qHint')?.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${A.n}:</b> ${esc(s.h)}</div>`}
   t.remove();return toast(A.n+' aktiviert!')}
- if(t.id==='qHint'){const s=run.q.steps[run.i],u=me();let lb='Tipp';if(!run.pr&&hintFree(u)>0){u.hu=u.hu&&u.hu.d===today()?u.hu:{d:today(),u:0};u.hu.u++;save();run.fh=1;lb='Gratis-Tipp'}else run.hint=1;t.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${lb}:</b> ${esc(s.h)}</div>`;cqReact('hint');return}
+ if(t.id==='qHint'){setTimeout(qrSave,0);const s=run.q.steps[run.i],u=me();let lb='Tipp';if(!run.pr&&hintFree(u)>0){u.hu=u.hu&&u.hu.d===today()?u.hu:{d:today(),u:0};u.hu.u++;save();run.fh=1;lb='Gratis-Tipp'}else run.hint=1;t.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${lb}:</b> ${esc(s.h)}</div>`;cqReact('hint');return}
  if(d.conf!==undefined&&run&&!run.done){run.cf=+d.conf;document.querySelectorAll('[data-conf]').forEach(b=>b.classList.toggle('on',b===t));sfx('tap');return}
  if(d.q)return startQuest(S.quests.find(x=>x.id===d.q),!!d.pr);
  if(run&&!run.done){const st=run.st;
