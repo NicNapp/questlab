@@ -1250,6 +1250,8 @@ CK.forEach(k=>{CL[k].st=OUT[k]});
 /* ---------- Bildplätze: fertige Bilder (z. B. aus ChatGPT) ersetzen die Vektorgrafiken automatisch ----------
    Schlüssel: 'comp-<id>' Begleiter · 'trophy-<klasse>' Trophäe · 'egg-n|g|l' Eier · 'eq-<id>' Ausrüstung */
 const XIMG={};
+/* Begleiter-Bilder der Lehrkraft (img/comp-<id>.webp); fehlt eins, bleibt die Vektorgrafik */
+['aurora','bubbel','mochi','m-gamer','fizz','kiro','m-schauspiel','nyx','luma','m-influencer','m-tiere','m-adventurer','m-fussball','m-musik','shiro','blaze','frosti','nuri','pip','m-scientist','brokki','solaris','taro','m-racer'].forEach(id=>{XIMG['comp-'+id]='img/comp-'+id+'.webp'});
 const compArt=(id,cl,lock)=>XIMG['comp-'+id]?`<img class="${cl||'cmp'}${lock?' lock':''}" src="${XIMG['comp-'+id]}" alt="${CMAP[id].n}">`:compSVG(id,cl,lock);
 const trophyArt=(k,cl)=>XIMG['trophy-'+k]?`<img class="${cl||'tro'}" src="${XIMG['trophy-'+k]}" alt="${TRO[k]}">`:trophySVG(k,cl);
 const eggArt=(t,cl)=>XIMG['egg-'+t]?`<img class="${cl||'egg'}" src="${XIMG['egg-'+t]}" alt="${EGG[t].n}">`:eggSVG(t,cl);
