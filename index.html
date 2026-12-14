@@ -991,6 +991,204 @@ nav.dock button.on small{color:#2a1600!important}
 @media(max-width:640px){.cqpanel{grid-template-columns:78px minmax(0,1fr);gap:8px;padding:10px 10px 10px}.cqn b{font-size:15px}.cqn small{display:none}.cq .cqb .qp{font-size:17px}.cqi{font-size:16px}.cqb{padding:10px 12px 12px;border-radius:18px}.cqbye{grid-template-columns:72px minmax(0,1fr)}}
 .bigq .cqpanel{grid-template-columns:100px minmax(0,1fr)}
 @media(prefers-reduced-motion:reduce){.cqpanel,.cqb,.cqm .cqimg,.cq .cqimg,.merk,.cqi{animation:none!important}}
+/* ================= ATOM-LABOR ================= */
+.labbox{background:radial-gradient(120% 80% at 50% 0%,rgba(62,232,255,.10),transparent 60%),linear-gradient(180deg,#0d0a2a,#120b33)!important;overflow:hidden}
+#labRoot{--lc:#3ee8ff;--lp:#ff4f7b;--lm:#ff6ad5;position:relative}
+/* --- Hub --- */
+.lban{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) 130px;gap:16px;align-items:center;padding:20px 22px;border-radius:22px;overflow:hidden;
+ background:radial-gradient(circle at 15% 50%,rgba(62,232,255,.28),transparent 45%),radial-gradient(circle at 90% 30%,rgba(255,106,213,.3),transparent 45%),linear-gradient(135deg,#1a1150,#0b0824);border:1.5px solid rgba(62,232,255,.45);box-shadow:0 0 40px rgba(62,232,255,.18),inset 0 0 60px rgba(107,60,255,.25)}
+.lban::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.lban::after{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(62,232,255,.12) 90%,transparent);animation:lspin 9s linear infinite;pointer-events:none}
+.lbant{position:relative;z-index:1}
+.lbant small{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--lc);font-size:12px}
+.lbant h2{font-family:'Dela Gothic One',sans-serif;font-size:clamp(30px,6vw,52px);line-height:1;margin:4px 0 6px;letter-spacing:.03em;background:linear-gradient(180deg,#fff 20%,#9ff6ff 55%,#ff8fe0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(62,232,255,.55))}
+.lbant p{margin:0 0 10px;color:#d8d4ff;font-weight:700}
+.lbanst{display:flex;flex-wrap:wrap;gap:8px}.lbanst span{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}.lbanst b{color:#ffe14d}
+.lbanfizz{position:relative;z-index:1;align-self:end}.lbanfizz .cqimg{width:100%;height:auto;display:block;animation:cqbob 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,210,63,.55))}
+.lbanatom{position:relative;width:110px;height:110px;z-index:1}
+.lbanatom i{position:absolute;inset:0;border:2px solid var(--lc);border-radius:50%;transform:rotateX(70deg) rotateZ(0);box-shadow:0 0 12px var(--lc);animation:lorb 3.5s linear infinite}
+.lbanatom i:nth-child(2){transform:rotateX(70deg) rotateY(60deg);border-color:var(--lm);box-shadow:0 0 12px var(--lm);animation-duration:4.2s;animation-name:lorb2}
+.lbanatom i:nth-child(3){transform:rotateX(70deg) rotateY(-60deg);border-color:#ffd23f;box-shadow:0 0 12px #ffd23f;animation-duration:5s;animation-name:lorb3}
+.lbanatom i::after{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px currentColor;color:var(--lc)}
+.lbanatom b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0dc,#ff4f7b 50%,#a3123f);box-shadow:0 0 24px #ff4f7b;animation:lpulse 1.6s ease-in-out infinite}
+@keyframes lorb{to{transform:rotateX(70deg) rotateZ(360deg)}}@keyframes lorb2{to{transform:rotateX(70deg) rotateY(60deg) rotateZ(360deg)}}@keyframes lorb3{to{transform:rotateX(70deg) rotateY(-60deg) rotateZ(360deg)}}
+@keyframes lpulse{50%{transform:scale(1.15)}}@keyframes lspin{to{transform:rotate(360deg)}}
+.lacts{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;margin:16px 0 6px}
+.lact{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));color:#fff;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s;overflow:hidden}
+.lact span{grid-row:1/3;font-size:26px}.lact b{font-size:16px}.lact small{color:var(--mute);font-weight:700;font-size:12.5px}
+.lact:hover:not(:disabled){transform:translateY(-3px);border-color:var(--lc);box-shadow:0 8px 24px rgba(62,232,255,.25)}
+.lact.main{background:linear-gradient(135deg,#ffe14d,#ff9f1a);color:#2a1600;border-color:transparent;box-shadow:0 6px 0 #a35a00,0 10px 30px rgba(255,180,40,.35)}
+.lact.main small{color:#5a3300}.lact.main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:lshine 2.8s ease-in-out infinite}
+@keyframes lshine{0%,60%{left:-60%}100%{left:140%}}
+.lact:disabled{opacity:.45;cursor:default}.lact.done{border-color:#2ee59d}
+.lchap{margin-top:16px;padding:14px 14px 16px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--cc) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 14%,transparent),rgba(255,255,255,.02))}
+.lchap.lock{filter:grayscale(.85);opacity:.55}
+.lchh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.lchic{width:48px;height:48px;display:grid;place-items:center;font-size:26px;border-radius:14px;background:color-mix(in srgb,var(--cc) 30%,#120b33);border:1.5px solid var(--cc);box-shadow:0 0 16px color-mix(in srgb,var(--cc) 50%,transparent)}
+.lchh small{font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--cc);font-size:11px}.lchh h3{font-size:20px;margin:0}.lchh p{margin:0;color:var(--mute);font-size:13.5px;font-weight:700}
+.lchst{font-weight:900;background:rgba(0,0,0,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lpath{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin;position:relative}
+.lnode{flex:0 0 132px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 10px;border-radius:16px;border:1.5px solid rgba(255,255,255,.14);background:rgba(10,6,30,.55);color:#fff;font:inherit;cursor:pointer;text-align:center;transition:transform .15s}
+.lnode b{font-size:13px;line-height:1.2;min-height:32px}
+.lnum{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Dela Gothic One',sans-serif;font-size:18px;background:#241a55;border:2px solid rgba(255,255,255,.25)}
+.lnode.open{border-color:var(--cc);box-shadow:0 0 0 0 var(--cc);animation:lnodeP 2s ease-in-out infinite}.lnode.open .lnum{background:var(--cc);color:#1a1033;border-color:#fff}
+@keyframes lnodeP{50%{box-shadow:0 0 22px 2px color-mix(in srgb,var(--cc) 60%,transparent)}}
+.lnode.done .lnum{background:linear-gradient(180deg,#5af0b0,#1aa86a);border-color:#c9ffe6;color:#062a18}
+.lnode.lock{opacity:.5;cursor:default}.lnode:not(:disabled):hover{transform:translateY(-4px)}
+.lstars i{font-style:normal;color:rgba(255,255,255,.2);font-size:17px}.lstars i.on{color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.8)}
+/* --- Spielfeld --- */
+.ltop{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:12px}
+.ltopt{text-align:center;line-height:1.15}.ltopt small{display:block;color:var(--lc);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ltopt b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:20px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.lstage{position:relative;aspect-ratio:1;max-width:520px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#1b1458 0%,#0d0a2a 62%,#08061c 100%);border:2px solid rgba(62,232,255,.35);box-shadow:0 0 0 6px rgba(62,232,255,.06),0 0 60px rgba(62,232,255,.18),inset 0 0 80px rgba(0,0,0,.6);touch-action:manipulation;transition:box-shadow .3s,border-color .3s}
+.lstage svg{width:100%;height:100%;display:block;overflow:visible}
+.lscan{transform-origin:220px 220px;animation:lspin 14s linear infinite}
+.lcore{transition:r .4s;animation:lpulse2 3s ease-in-out infinite;transform-origin:220px 220px}
+@keyframes lpulse2{50%{opacity:.7}}
+.lnuc{transform-origin:220px 220px;animation:lwob 2.6s ease-in-out infinite}
+@keyframes lwob{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.03) rotate(2deg)}}
+.lpt.nw{animation:lpop .5s cubic-bezier(.3,1.8,.5,1)}.lpt.nw circle:first-child{filter:drop-shadow(0 0 8px #fff)}
+.lel.nw{animation:lpop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes lpop{0%{transform:scale(2.2);opacity:.3}}
+.lpt{transform-box:fill-box}
+.lplus{fill:#fff;font-weight:900;text-anchor:middle;pointer-events:none;opacity:.95}
+.lmin{fill:#063041;font-size:12px;font-weight:900;text-anchor:middle;pointer-events:none}
+.lel circle:first-child{animation:lglow 1.8s ease-in-out infinite}@keyframes lglow{50%{opacity:.5}}
+.lspin{transform-origin:220px 220px;animation:lspin linear infinite}
+.lrc{fill:none;stroke:#3ee8ff;stroke-opacity:.28;stroke-width:1.6;stroke-dasharray:4 7;transition:stroke-opacity .2s,stroke-width .2s}
+.lrhit{fill:none;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
+.lrl{fill:#9ff6ff;font-size:12px;font-weight:900;opacity:.55;pointer-events:none}
+.lring.sel .lrc{stroke-opacity:.95;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 6px #3ee8ff)}.lring.sel .lrl{opacity:1}
+.lring.hov .lrc{stroke:#ffe14d;stroke-opacity:1;stroke-width:4;stroke-dasharray:none;filter:drop-shadow(0 0 8px #ffe14d)}
+.lring.off .lrc{stroke-opacity:.08}.lring.off .lrl{opacity:0}.lring.off .lrhit{pointer-events:none}
+.lnempty{fill:rgba(255,79,123,.08);stroke:#ff4f7b;stroke-dasharray:4 5;stroke-width:2;animation:lpulse 1.4s ease-in-out infinite;transform-origin:220px 220px}
+.lnemptyt{fill:#ff8fa8;font-size:13px;font-weight:900;text-anchor:middle}
+.lstage.drop{border-color:#ffe14d;box-shadow:0 0 0 6px rgba(255,225,77,.15),0 0 70px rgba(255,225,77,.35),inset 0 0 80px rgba(0,0,0,.6)}
+.lstage.unst .lnuc{animation:lshake .18s linear infinite}.lstage.unst{border-color:#ff4f6a;box-shadow:0 0 0 6px rgba(255,79,106,.12),0 0 60px rgba(255,79,106,.35),inset 0 0 80px rgba(0,0,0,.6)}
+.lstage.radio{border-color:#7dff6a;box-shadow:0 0 0 6px rgba(125,255,106,.12),0 0 70px rgba(125,255,106,.4),inset 0 0 80px rgba(0,0,0,.6)}.lstage.radio .lcore{fill:#7dff6a;opacity:.35}
+@keyframes lshake{0%{transform:translate(1.5px,0)}25%{transform:translate(-1.5px,1px)}50%{transform:translate(1px,-1.5px)}75%{transform:translate(-1px,1px)}}
+.lstatus{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:13px}
+.lstatus span{background:rgba(8,6,28,.85);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;color:var(--mute)}
+.lstatus .ok{color:#5af0b0;border-color:#2ee59d}.lstatus .bad{color:#ff8a9a;border-color:#ff4f6a}.lstatus .ra{color:#b6ff8a;border-color:#7dff6a;animation:lpulse 1.2s infinite}
+.lscanbar{position:absolute;left:6%;right:6%;top:0;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#3ee8ff,#fff,#3ee8ff,transparent);box-shadow:0 0 20px 6px rgba(62,232,255,.6);opacity:0;pointer-events:none}
+.lstage.scan .lscanbar{animation:lscanb .9s ease-in-out}.lstage.scan svg{filter:brightness(1.25) hue-rotate(-10deg)}
+@keyframes lscanb{0%{top:2%;opacity:1}50%{top:96%;opacity:1}100%{top:2%;opacity:0}}
+.lstage.nope{animation:lnope .5s}@keyframes lnope{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.ldisp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px auto 0;max-width:520px}
+.ldcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ldcap{--dc:#ff4f7b;position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 9px;border-radius:18px;border:2px solid color-mix(in srgb,var(--dc) 70%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--dc) 28%,#120b33),#0d0a2a);color:#fff;font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 color-mix(in srgb,var(--dc) 45%,#000),0 0 22px color-mix(in srgb,var(--dc) 35%,transparent);transition:transform .1s}
+.ldcap:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--dc) 45%,#000)}
+.ldcap.pump .ldball{animation:lpump .35s}@keyframes lpump{40%{transform:scale(.7)}}
+.ldn{--dc:#9aa9c7}.lde{--dc:#3ee8ff}
+.ldglass{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.2),rgba(255,255,255,.03) 70%);border:1.5px solid rgba(255,255,255,.25);overflow:hidden}
+.ldball{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;animation:cqbob 2.4s ease-in-out infinite}
+.ldp .ldball{background:radial-gradient(circle at 35% 30%,#ffd0dc,#ff4f7b 50%,#a3123f);box-shadow:0 0 14px #ff4f7b}
+.ldn .ldball{background:radial-gradient(circle at 35% 30%,#f4f7ff,#9aa9c7 50%,#46526e);box-shadow:0 0 12px #9aa9c7}
+.lde .ldball{width:22px;height:22px;background:radial-gradient(circle,#fff,#7ff6ff 45%,#0fb8e0);box-shadow:0 0 16px 4px rgba(62,232,255,.7)}
+.ldball em{font-style:normal;font-weight:900;color:#fff;font-size:17px;text-shadow:0 1px 2px rgba(0,0,0,.4)}.lde .ldball em{color:#063041;font-size:14px;text-shadow:none}
+.ldbub{position:absolute;bottom:-8px;left:30%;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);animation:lbub 2.2s ease-in infinite}.ldbub.b2{left:62%;width:4px;height:4px;animation-delay:1.1s}
+@keyframes lbub{to{transform:translateY(-64px);opacity:0}}
+.ldcap b{font-size:15px;margin-top:4px}.ldcap small{font-size:11px;color:var(--mute);font-weight:800}
+.ldminus{width:44px;height:32px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer}
+.ldminus:disabled{opacity:.25;cursor:default}
+.lhelp{max-width:520px;margin:10px auto 0;text-align:center;color:var(--mute);font-size:13px;font-weight:700}
+.lfly{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;z-index:80;pointer-events:none;will-change:transform}
+.lfp{background:radial-gradient(circle at 35% 30%,#ffd0dc,#ff4f7b 50%,#a3123f);box-shadow:0 0 18px 4px rgba(255,79,123,.7)}
+.lfn{background:radial-gradient(circle at 35% 30%,#f4f7ff,#9aa9c7 50%,#46526e);box-shadow:0 0 14px 3px rgba(154,169,199,.6)}
+.lfe{width:18px;height:18px;left:-9px;top:-9px;background:radial-gradient(circle,#fff,#7ff6ff 45%,#0fb8e0);box-shadow:0 0 18px 6px rgba(62,232,255,.8)}
+.lfly.drag{transition:none}body.ldragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.lfizz{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:end;--ink:#10081f}
+.lfizz .cqimg{width:100%;height:auto;filter:drop-shadow(0 0 12px rgba(255,210,63,.45));animation:cqbob 3s ease-in-out infinite}
+.lfizz .cqb{--mc:#ffd23f}.lfizz .cqb p{margin:0;font-weight:800;line-height:1.38}
+.lfizz.talk .cqb{animation:cqpop .4s cubic-bezier(.3,1.6,.5,1)}.lfizz.talk .cqimg{animation:cqjump .7s}
+.lgoalbox{margin-top:14px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12)}
+.lgoalbox>b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lc)}
+.lgoal{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.lgoal li{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:#d8d4ff;transition:color .2s}
+.lgoal li i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;border:2px solid rgba(255,255,255,.3);flex:none;transition:background .2s,border-color .2s}
+.lgoal li.ok{color:#fff}.lgoal li.ok i{background:#2ee59d;border-color:#2ee59d;color:#062a18;animation:lpop .35s}
+.lgoal li.sec i{border-style:dashed;color:#ffd23f}
+.lhud{margin-top:14px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(62,232,255,.08),rgba(255,106,213,.05));border:1.5px solid rgba(62,232,255,.28)}
+.lhudtop{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.ltile{--ec:#555;position:relative;width:72px;height:80px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 55%,#fff),var(--ec) 45%,color-mix(in srgb,var(--ec) 55%,#000));color:#160b2e;border:2px solid rgba(255,255,255,.6);box-shadow:0 0 18px color-mix(in srgb,var(--ec) 60%,transparent),inset 0 -6px 12px rgba(0,0,0,.18)}
+.ltile b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:30px;line-height:1}.ltile small{font-size:10px;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.ltile .lz{position:absolute;left:6px;top:3px;font-size:12px;font-weight:900}
+.ltile.big{width:84px;height:94px}.ltile.big b{font-size:36px}
+.ltile.empty{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.25);color:var(--mute);box-shadow:none}
+.ltile.flip{animation:lflip .55s cubic-bezier(.3,1.4,.5,1)}@keyframes lflip{0%{transform:perspective(400px) rotateY(90deg) scale(.8)}100%{transform:none}}
+.lhinfo{display:flex;flex-direction:column;gap:3px;min-width:0}.lhname{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:21px;line-height:1.1}.lhinfo small{color:var(--mute);font-weight:800}
+.lnota{display:inline-flex;align-items:center;font-size:26px;font-weight:900;line-height:1;color:#fff}
+.lnn{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.05;margin-right:2px}.lnn sup,.lnn sub{vertical-align:baseline;position:static}
+.lnota b{font-family:'Dela Gothic One',sans-serif;font-weight:400}.lnq{font-size:14px;color:#ffe14d;align-self:flex-start}
+.lstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.lstats>div{position:relative;padding:6px 8px 6px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center}
+.lstats b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:20px;line-height:1.1}.lstats small{font-size:11px;font-weight:800;color:var(--mute)}
+.lstats i{position:absolute;left:8px;top:9px;width:10px;height:10px;border-radius:50%}
+.lsp i{background:#ff4f7b;box-shadow:0 0 8px #ff4f7b}.lsn i{background:#9aa9c7}.lse i{background:#3ee8ff;box-shadow:0 0 8px #3ee8ff}
+.lsa b{color:#ffd23f}.lsq b{color:#ff8fe0}.lss b{color:#9ff6ff;font-size:16px;line-height:1.4}
+.lbtns{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.lanal{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border:0;border-radius:18px;font:inherit;font-family:'Dela Gothic One',sans-serif;font-size:20px;color:#04202a;cursor:pointer;background:linear-gradient(180deg,#9ff6ff,#3ee8ff 55%,#14b6d9);box-shadow:0 6px 0 #0b7690,0 0 30px rgba(62,232,255,.45);transition:transform .1s}
+.lanal:active{transform:translateY(4px);box-shadow:0 2px 0 #0b7690}.lanal span{font-size:24px}
+.lhint{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,225,77,.12);border:1.5px dashed #ffe14d;font-weight:800}
+/* --- Erfolg --- */
+.lwin{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(5,3,22,.78);backdrop-filter:blur(6px);animation:cqpop .3s}
+.lwinbox{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:center;padding:26px 20px 20px;border-radius:26px;background:radial-gradient(circle at 50% 0%,rgba(62,232,255,.3),transparent 60%),linear-gradient(180deg,#1d1356,#0d0a2a);border:2px solid #3ee8ff;box-shadow:0 0 60px rgba(62,232,255,.4)}
+.lwinbox h2{position:relative;font-family:'Dela Gothic One',sans-serif;font-size:30px;margin:0 0 6px;background:linear-gradient(180deg,#fff,#ffe14d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,225,77,.6));animation:cqpop .5s cubic-bezier(.3,1.6,.5,1)}
+.lwrays{position:absolute;left:50%;top:70px;width:520px;height:520px;margin-left:-260px;margin-top:-260px;background:repeating-conic-gradient(from 0deg,rgba(255,225,77,.12) 0 10deg,transparent 10deg 24deg);border-radius:50%;animation:lspin 12s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.lwsparks{position:absolute;left:50%;top:70px;pointer-events:none}
+.lwsparks i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe14d;box-shadow:0 0 10px #ffe14d;animation:lspark 1.1s var(--d) cubic-bezier(.2,.8,.3,1) both}
+.lwsparks i:nth-child(3n){background:#3ee8ff;box-shadow:0 0 10px #3ee8ff}.lwsparks i:nth-child(3n+1){background:#ff6ad5;box-shadow:0 0 10px #ff6ad5}
+@keyframes lspark{0%{transform:rotate(var(--a)) translateY(0) scale(1.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-170px) scale(.2);opacity:0}}
+.lwstars{position:relative;display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.lwstars i{font-style:normal;font-size:52px;color:rgba(255,255,255,.15);line-height:1}
+.lwstars i.on{color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.9),0 4px 0 #b37400;animation:lstar .6s cubic-bezier(.3,1.8,.5,1) both}
+.lwstars i:nth-child(2){font-size:64px;transform:translateY(-8px)}
+@keyframes lstar{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{opacity:1}}
+.lwcard{--ec:#555;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px auto 10px;padding:16px;width:min(280px,100%);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 35%,#1a1040),#0f0a2c);border:2px solid var(--ec);box-shadow:0 0 34px color-mix(in srgb,var(--ec) 60%,transparent);animation:lcard .8s .2s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes lcard{0%{transform:perspective(600px) rotateY(180deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.lwcard small{font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ffe14d}.lwcard>b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:24px}.lwcard p{margin:0;font-size:14px;color:#e6e2ff;font-weight:700}
+.lwshine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(120,255,255,.25) 50%,transparent 60%);background-size:250% 100%;animation:lholo 2.4s 1s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes lholo{0%{background-position:150% 0}100%{background-position:-60% 0}}
+.lwlearn{text-align:left;margin:10px 0}.lwrew{position:relative;font-size:18px;margin:8px 0}.lwrew b{color:#ffe14d}.lwrew span{color:var(--mute);font-size:14px}
+/* --- Album --- */
+.lpse{overflow-x:auto;padding:4px 2px 10px}
+.lpsgrid{display:grid;grid-template-columns:26px repeat(8,minmax(62px,1fr));grid-template-rows:26px repeat(4,auto);gap:6px;min-width:560px}
+.lghd{text-align:center;font-weight:900;font-size:13px;color:var(--ec);text-shadow:0 0 8px var(--ec)}.lprow{grid-column:1;display:grid;place-items:center;font-weight:900;color:var(--mute)}
+.lacell{--ec:#555;position:relative;aspect-ratio:.9;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;cursor:pointer;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:rgba(255,255,255,.35);transition:transform .15s}
+.lacell b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:22px}.lacell small{font-size:9.5px;font-weight:900}.lacell .lz{position:absolute;left:5px;top:3px;font-size:10px;font-weight:900}
+.lacell.got{border:2px solid rgba(255,255,255,.55);color:#160b2e;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 55%,#fff),var(--ec) 45%,color-mix(in srgb,var(--ec) 60%,#000));box-shadow:0 0 14px color-mix(in srgb,var(--ec) 55%,transparent)}
+.lacell.got:hover{transform:translateY(-3px) scale(1.04)}
+.lpleg{text-align:center;font-size:13px;margin:4px 0 12px}
+.lcard{--ec:#555;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:16px;border-radius:18px;border:2px solid var(--ec);background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 22%,#140c38),#0d0a2a);box-shadow:0 0 24px color-mix(in srgb,var(--ec) 35%,transparent);animation:cqpop .4s}
+.lcard h3{margin:0;font-size:24px}.lcard p{margin:6px 0 0;font-weight:700}.lcg{color:var(--ec);font-weight:900!important}.lcd{color:var(--mute);font-size:13.5px}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}.lacts{grid-template-columns:1fr 1fr}.lact.main{grid-column:1/-1}}
+@media(max-width:640px){.lban{grid-template-columns:1fr 84px;padding:16px}.lbanatom{display:none}.lbant h2{font-size:30px}.lbant p{font-size:14px}.lnode{flex-basis:112px}
+ .ldglass{width:44px;height:44px}.ldcap b{font-size:13.5px}.lfizz{grid-template-columns:64px minmax(0,1fr)}.lfizz .cqb p{font-size:15px}.lstats b{font-size:17px}.lhname{font-size:18px}.ltopt b{font-size:16px}
+ .lstage{max-width:min(100%,400px)}.lhelp{font-size:12px}.lcard{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.lscan,.lspin,.lnuc,.lban::after,.lbanatom i,.lact.main::after,.lwrays,.ldbub,.lnode.open{animation:none!important}}
+
+
+/* Atom-Labor Feinschliff */
+.lstatus em{font-style:normal;font-family:'Dela Gothic One',sans-serif;font-size:14px;color:#fff;margin-right:2px}
+.lchlock{margin:10px 0 0;color:var(--mute);font-weight:800;font-size:14px}
+.lact{hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:640px){
+ .lacts{grid-template-columns:1fr 1fr;gap:8px}
+ .lact{grid-template-columns:1fr;grid-template-rows:auto;justify-items:center;text-align:center;padding:10px 8px;row-gap:2px}
+ .lact span{grid-row:auto;font-size:24px}.lact b{font-size:14.5px;line-height:1.15}.lact small{font-size:11.5px}
+ .lact.main{grid-template-columns:auto 1fr;justify-items:start;text-align:left}.lact.main span{grid-row:1/3}
+ .lchh{grid-template-columns:auto 1fr}.lchst{grid-column:1/-1;justify-self:start;font-size:13px}
+ .lchh h3{font-size:18px}
+}
+@media(max-width:900px){
+ .lgrid{display:flex;flex-direction:column;gap:12px}.lleft,.lright{display:contents}
+ .lbtns,.lgoalbox,.lhud,.lfizz{width:100%;box-sizing:border-box}.lfizz{order:1}.lstage{order:2;width:100%}.ldisp{order:3;width:100%;margin-top:0}.lgoalbox{order:4;margin-top:0}.lbtns{order:5;margin-top:0}.lhint{order:6;margin-top:0}.lhud{order:7;margin-top:0}.lhelp{order:8;margin-top:0}
+}
+
+.lverb{margin:14px 0 0;padding:10px 14px;border-radius:16px;border:1.5px dashed rgba(255,225,77,.45);background:rgba(255,225,77,.06)}
+.lverb>b{font-size:14px}.lvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lvl span{display:flex;flex-direction:column;align-items:center;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);font-weight:900;font-size:13px;opacity:.55}
+.lvl span small{font-size:10.5px;color:var(--mute);font-weight:800}.lvl span.on{opacity:1;border-color:#ffe14d;box-shadow:0 0 12px rgba(255,225,77,.35);color:#ffe14d}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2970,7 +3168,7 @@ function rdOf(m){const g=m.rd=m.rd||{lv:1,xp:0,pts:0,ad:{},sk:[],day:'',dr:0,win
 function rdStats(m){const g=rdOf(m),C=RDC[g.cls],R=g.run,ru=(R&&R.runes)||[],cnt=k=>ru.filter(x=>x===k).length;
  const wid=(m.gw||{}).hand&&GB[m.gw.hand]&&GB[m.gw.hand].id,aid=(m.gw||{}).armor&&GB[m.gw.armor]&&GB[m.gw.armor].id,bid=(m.gw||{}).back&&GB[m.gw.back]&&GB[m.gw.back].id;
  const back=bid&&RDB[bid]?{id:bid,g:GM[bid],k:RDB[bid][0],v:RDB[bid][1],d:RDB[bid][2]}:null;
- const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});const LG=rdLeg(m);[['klug','in'],['geschickt','ge'],['entschlossen','st'],['freundlich','ch']].forEach(([x,k])=>{if(LG[x])a[k]+=LG[x]});
+ const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});const LG=rdLeg(m);[['klug','in'],['geschickt','ge'],['entschlossen','st'],['freundlich','ch']].forEach(([x,k])=>{if(LG[x])a[k]+=LG[x]});const LBo=labBonus(m).o;Object.keys(LBo).forEach(k=>{if(k in a)a[k]+=LBo[k]});
  let w;if(wid&&RDW[wid]){const G=GM[wid],r=RRAR[G.r];w={id:wid,n:G.n,ic:G.ic,atk:2+r,die:6+2*r,typ:RDW[wid][0],el:RDW[wid][1]}}else{const ty=Object.keys(RWT).sort((x,y)=>C.a[RWT[y].a]-C.a[RWT[x].a])[0];w={n:'Übungswaffe',ic:'🪵',atk:2,die:6,typ:ty,el:'erde'}}
  const er=['feuer','wasser','erde','luft'].filter(k=>cnt(k));if(er.length)w.el=ru.filter(k=>GEL[k]).slice(-1)[0];
  w.atk+=2*cnt('atk')+((R&&R.wb)||0);w.attr=RWT[w.typ].a;w.av=a[w.attr];
@@ -3228,7 +3426,7 @@ function rdSheet(m,st){const g=st.g,lvl=g.lv,C=CL[g.cls];
  <div>${st.ar.ic} <b>${esc(st.ar.n)}</b> <small>${RARMN[st.ar.typ]}: 🛡️ ${st.ar.heavy?`${st.ar.base} : 2 = ${st.ar.b2} (zu schwer für deine Klasse!)`:st.ar.b2}${st.ar.gb?` + ${st.ar.gb} (halbes Geschick)`:''}</small></div>
  ${st.back?`<div>${st.back.g.ic} <b>${esc(st.back.g.n)}</b> <small>${esc(st.back.d)}</small></div>`:'<div class="muted"><small>Kein Rücken-Teil angelegt</small></div>'}
  <div class="rdsum">❤️ ${st.hp} Lebenspunkte · 🛡️ ${st.rus} Rüstung · Deine Klasse trägt bis zu: ${RARMN[st.C.ar]}</div></div>
- ${rdLegHtml(m)}<div class="rdsk">${rdAbCard(m,g)}</div></div></div>`}
+ ${rdLegHtml(m)}${labBonusHtml(m,'rd')}<div class="rdsk">${rdAbCard(m,g)}</div></div></div>`}
 const rdRules=()=>`<details class="ghrules"><summary>📜 So wird gerechnet</summary><p><b>Dein Schaden</b> = Waffe + Attribut + Würfel − Rüstung des Monsters, danach × Element. Mindestens 1.<br><b>Schaden der Monster</b> = ihr Angriff − deine Rüstung, mindestens 0.<br><b>Element:</b> stark = × 2, schwach = : 2 (abgerundet).<br><b>Energie ⚡:</b> +1 jede Runde (Verteidigen gibt +1 extra). Deine Fähigkeit kostet ⚡ 3.<br><b>Gegenstände:</b> einer pro Runde, das kostet keinen Zug.</p>
  <p class="ghcirc">${Object.entries(GBEAT).map(([a,b])=>`${GEL[a].ic} ${GEL[a].n} schlägt ${GEL[b].ic} ${GEL[b].n}`).join(' · ')}</p><p class="muted" style="margin:0">Die Ausrüstung legst du im Reiter „Ausrüstung“ an. Was du dir in School Quest verdienst, macht dich hier stärker.</p></details>`;
 function rdIntent(st,f,E){const I=E.int;if(E.hp<=0||!I)return '';const rusNow=st.rus+(f.def||0)+(f.rusb||0);
@@ -3406,10 +3604,242 @@ function rdLeg(m){const g=rdOf(m),L=stoOf(m).leg||{},sel=(g.leg||[]).filter(k=>l
 function rdLegHtml(m){const g=rdOf(m),L=stoOf(m).leg||{},has=Object.keys(STR).filter(k=>legLv(L[k]||0)>0),sel=g.leg||[],n=legSlots(g),act=rdLeg(m);
  return `<div class="rdleg"><b>📜 Legenden-Merkmale (${Object.keys(act).length}/${n})</b> <small class="muted">Aus deinen Geschichten. ${n<5?`Mehr Plätze ab Level ${n===3?8:15}.`:''}${g.run?' Wechseln nur vor einem Abenteuer.':''}</small>
  ${has.length?`<div class="kpick">${has.map(k=>{const on=sel.includes(k),l=legLv(L[k]);return `<button class="btn sm ${on?'g':'w'}" data-rdleg="${k}" ${g.run?'disabled':''} aria-pressed="${on}" title="${esc(STR[k].e(l))}">${STR[k].ic} ${STR[k].n} ${['','I','II','III'][l]}</button>`}).join('')}</div>${Object.keys(act).length?`<small>${Object.entries(act).map(([k,l])=>STR[k].ic+' '+esc(STR[k].e(l))).join(' · ')}</small>`:''}`:'<p class="muted" style="margin:4px 0">Noch keine. Schreibe Geschichten in der Geschichtenschmiede: Jede Stärke, die deine Figur zeigt, wird zu einem Merkmal.</p>'}</div>`}
+/* =====================================================================
+   ATOM-LABOR (NuT): Atome bauen aus Protonen, Neutronen und Elektronen
+   Schalenmodell 2·8·8·2, Elemente 1–20, Isotope, Ionen, Periodensystem-Album
+   ===================================================================== */
+const ELX=[null,
+ {s:'H',n:'Wasserstoff',g:1,st:[0,1],ra:[2],f:'Das häufigste Element im Universum. Sterne wie unsere Sonne bestehen größtenteils daraus.',iso:{1:'Deuterium',2:'Tritium'}},
+ {s:'He',n:'Helium',g:8,st:[1,2],ra:[],f:'Leichter als Luft: Darum schweben Party-Ballons. Es reagiert mit fast nichts.'},
+ {s:'Li',n:'Lithium',g:1,st:[3,4],ra:[],f:'Steckt im Akku deines Handys. Das leichteste Metall der Welt.'},
+ {s:'Be',n:'Beryllium',g:2,st:[5],ra:[3,6],f:'Sehr leicht und hart. Die Spiegel des James-Webb-Weltraumteleskops bestehen daraus.'},
+ {s:'B',n:'Bor',g:3,st:[5,6],ra:[],f:'Macht Glas hitzefest, zum Beispiel bei Auflaufformen aus Glas.'},
+ {s:'C',n:'Kohlenstoff',g:4,st:[6,7],ra:[8],f:'Baustein des Lebens! Diamant und Bleistiftmine bestehen beide nur aus Kohlenstoff.'},
+ {s:'N',n:'Stickstoff',g:5,st:[7,8],ra:[],f:'Die Luft, die du atmest, besteht zu 78 % aus Stickstoff.'},
+ {s:'O',n:'Sauerstoff',g:6,st:[8,9,10],ra:[],f:'Du atmest ihn gerade ein. Ohne Sauerstoff brennt kein Feuer.'},
+ {s:'F',n:'Fluor',g:7,st:[10],ra:[],f:'Als Fluorid steckt es in Zahnpasta und schützt deine Zähne.'},
+ {s:'Ne',n:'Neon',g:8,st:[10,11,12],ra:[],f:'Leuchtet rot-orange in Leuchtreklamen. Ein Edelgas, das mit nichts reagiert.'},
+ {s:'Na',n:'Natrium',g:1,st:[12],ra:[11],f:'Ein weiches Metall, das mit Wasser zischt. Mit Chlor wird es zu Kochsalz.'},
+ {s:'Mg',n:'Magnesium',g:2,st:[12,13,14],ra:[],f:'Brennt mit grellweißem Licht. Deshalb steckt es in Wunderkerzen.'},
+ {s:'Al',n:'Aluminium',g:3,st:[14],ra:[13],f:'Leicht und rostet kaum: Alufolie, Getränkedosen, Flugzeuge.'},
+ {s:'Si',n:'Silicium',g:4,st:[14,15,16],ra:[],f:'Daraus sind Computerchips. Auch Sand besteht zum großen Teil aus Silicium.'},
+ {s:'P',n:'Phosphor',g:5,st:[16],ra:[17],f:'Sitzt am Reibstreifen der Streichholzschachtel. Auch deine Knochen brauchen Phosphor.'},
+ {s:'S',n:'Schwefel',g:6,st:[16,17,18,20],ra:[19],f:'Gelb und in Verbindungen stinkt er nach faulen Eiern. Vulkane stoßen ihn aus.'},
+ {s:'Cl',n:'Chlor',g:7,st:[18,20],ra:[19],f:'Desinfiziert das Wasser im Schwimmbad. Mit Natrium bildet es Kochsalz.'},
+ {s:'Ar',n:'Argon',g:8,st:[18,20,22],ra:[21],f:'Fast 1 % der Luft ist Argon. In Glühlampen schützt es den Glühdraht.'},
+ {s:'K',n:'Kalium',g:1,st:[20,22],ra:[21],f:'Bananen enthalten viel Kalium. Deine Muskeln und Nerven brauchen es.'},
+ {s:'Ca',n:'Calcium',g:2,st:[20,22,23,24,26,28],ra:[21],f:'Macht Knochen und Zähne stark. Steckt in Milch und in Tafelkreide.'}];
+const LGC={1:'#ff5d73',2:'#ff9f43',3:'#ffd23f',4:'#6fdc8c',5:'#2ed3c6',6:'#3ea8ff',7:'#a07bff',8:'#ff6ad5'};
+const LGN={1:'Alkalimetalle',2:'Erdalkalimetalle',3:'Borgruppe',4:'Kohlenstoffgruppe',5:'Stickstoffgruppe',6:'Sauerstoffgruppe',7:'Halogene',8:'Edelgase'};
+const LCAP=[2,8,8,2],LR=[80,118,154,188],LSPD=[9,13,17,22];
+const LROM=['','I','II','III','IV','V','VI','VII','VIII'];
+const labIdeal=e=>{const o=[0,0,0,0];let r=e;for(let i=0;i<4;i++){o[i]=Math.min(LCAP[i],r);r-=o[i]}return o};
+const labStab=(p,n)=>{const E=ELX[p];if(!E)return 'none';return E.st.includes(n)?'ok':E.ra.includes(n)?'ra':'un'};
+const labPer=z=>z<=2?1:z<=10?2:z<=18?3:4;
+/* Aufträge: p = Element (Protonen), A = Massenzahl, q = Ladung, stab = ok | ra, riddle = Element bleibt geheim */
+const LCH=[
+ {k:1,n:'Funkenstart',d:'Der Kern bestimmt das Element',ic:'⚡',c:'#ffd23f'},
+ {k:2,n:'Massenzahl',d:'Protonen + Neutronen = Massenzahl',ic:'⚖️',c:'#ff9f43'},
+ {k:3,n:'Schalen',d:'Elektronen ordnen sich in Schalen: 2 · 8 · 8',ic:'🌀',c:'#3ea8ff'},
+ {k:4,n:'Isotope',d:'Gleiches Element, andere Neutronenzahl',ic:'☢️',c:'#6fdc8c'},
+ {k:5,n:'Ionen & Rätsel',d:'Geladene Atome und knifflige Fälle',ic:'🧩',c:'#ff6ad5'}];
+const LM=[
+ {id:'h1',ch:1,t:'Das erste Atom',p:1,A:1,say:'Willkommen im Labor! Bau mir das einfachste Atom der Welt: Wasserstoff. Ein Proton in den Kern, ein Elektron in die Hülle.',hint:'Zieh 1 Proton in die Mitte und 1 Elektron auf den inneren Ring. Neutronen brauchst du hier nicht.',learn:'Wasserstoff hat 1 Proton. Die Zahl der Protonen heißt Ordnungszahl und bestimmt, welches Element es ist.'},
+ {id:'he',ch:1,t:'Helium-Ballon',p:2,A:4,say:'Bzzzt! Für meine Party-Ballons brauche ich Helium. Es hat 2 Protonen, 2 Neutronen und 2 Elektronen.',hint:'2 Protonen, 2 Neutronen, 2 Elektronen. Die Elektronen kommen beide auf die innere Schale.',learn:'Helium-4: 2 Protonen und 2 Neutronen im Kern. Die innere Schale ist mit 2 Elektronen voll.'},
+ {id:'li',ch:1,t:'Akku-Element',p:3,say:'Handy-Akkus brauchen Lithium! Lithium hat 3 Protonen. Wie viele Neutronen machen den Kern stabil? Probier es aus!',hint:'3 Protonen und 4 Neutronen ergeben einen stabilen Kern. Achtung: Die innere Schale fasst nur 2 Elektronen.',learn:'Lithium hat 3 Elektronen: 2 auf der ersten Schale, 1 auf der zweiten. Zu wenige oder zu viele Neutronen machen den Kern instabil.'},
+ {id:'c',ch:1,t:'Baustein des Lebens',p:6,say:'Jetzt etwas Großes: Kohlenstoff! Aus ihm bestehen Diamanten und auch du. Finde heraus, wie viele Protonen er hat.',hint:'Kohlenstoff hat die Ordnungszahl 6. Schau oben in die Elementanzeige, während du Protonen hinzufügst.',learn:'Kohlenstoff: 6 Protonen, meist 6 Neutronen, 6 Elektronen (2 · 4).'},
+ {id:'o',ch:1,t:'Atemluft',p:8,say:'Ohne dieses Element kannst du nicht atmen und kein Feuer brennt: Sauerstoff! Baue ein stabiles, neutrales Sauerstoff-Atom.',hint:'Sauerstoff hat 8 Protonen. Mit 8 Neutronen ist der Kern stabil. 8 Elektronen: 2 innen, 6 außen.',learn:'Sauerstoff hat 6 Außenelektronen. Darum steht er in der VI. Hauptgruppe.'},
+ {id:'m4',ch:2,t:'Massenzahl 4',A:4,p:2,riddle:1,say:'Die Massenzahl ist die Summe aus Protonen und Neutronen. Baue ein stabiles, neutrales Atom mit der Massenzahl 4!',hint:'Massenzahl 4 = 2 Protonen + 2 Neutronen. Welches Element ist das?',learn:'Massenzahl = Protonen + Neutronen. Elektronen sind so leicht, dass sie nicht mitzählen.'},
+ {id:'na',ch:2,t:'Natrium-23',p:11,A:23,say:'Natrium hat die Massenzahl 23. Rechne aus, wie viele Neutronen im Kern sitzen, und bau es!',hint:'Natrium hat 11 Protonen. 23 − 11 = 12 Neutronen.',learn:'Neutronen = Massenzahl − Protonen. Bei Natrium-23: 23 − 11 = 12.'},
+ {id:'n14',ch:2,t:'Gleiche Masse, anderes Element',A:14,p:7,riddle:1,say:'Kohlenstoff-14 kennst du vielleicht schon. Ich suche aber ein STABILES Atom mit Massenzahl 14, das KEIN Kohlenstoff ist!',hint:'Probier ein Proton mehr als Kohlenstoff. 7 Protonen + 7 Neutronen = 14.',learn:'Stickstoff-14 und Kohlenstoff-14 haben die gleiche Massenzahl, sind aber verschiedene Elemente: Es zählt nur die Protonenzahl.'},
+ {id:'al',ch:2,t:'Alu-Dose',p:13,A:27,say:'Recycling-Zeit! Baue Aluminium-27, das Metall aus Getränkedosen.',hint:'Aluminium hat 13 Protonen, also 27 − 13 = 14 Neutronen. Elektronen: 2 · 8 · 3.',learn:'Aluminium: 13 Protonen, 14 Neutronen, Elektronen 2 · 8 · 3. Drei Außenelektronen: III. Hauptgruppe.'},
+ {id:'ne',ch:3,t:'Leuchtreklame',p:10,A:20,say:'Neon leuchtet in Werbeschildern. Bau Neon-20 und fülle die Schalen richtig: erst innen, dann außen!',hint:'10 Protonen, 10 Neutronen. Elektronen: 2 auf die erste Schale, 8 auf die zweite.',learn:'Neon hat zwei VOLLE Schalen (2 · 8). Volle Außenschalen machen Edelgase so reaktionsträge.'},
+ {id:'na3',ch:3,t:'Einsamer Außenseiter',p:11,riddle:1,say:'Rätsel: Ich habe 3 Schalen und genau 1 Außenelektron. Außerdem bin ich ein stabiles, neutrales Atom. Wer bin ich?',hint:'2 · 8 · 1 = 11 Elektronen. Also auch 11 Protonen.',learn:'Natrium (2 · 8 · 1) hat ein einzelnes Außenelektron. Alle Elemente der I. Hauptgruppe haben 1 Außenelektron.'},
+ {id:'ar',ch:3,t:'Edelgas-Jagd',p:18,riddle:1,say:'Ich suche das Edelgas mit drei vollen Schalen. Bau es stabil und neutral!',hint:'Drei volle Schalen: 2 + 8 + 8 = 18 Elektronen. Argon-40 hat 22 Neutronen.',learn:'Argon: 2 · 8 · 8. Edelgase haben immer eine volle Außenschale.'},
+ {id:'ca',ch:3,t:'Starke Knochen',p:20,A:40,say:'Calcium macht deine Knochen stark. Bau Calcium-40. Diesmal brauchst du vier Schalen!',hint:'20 Protonen, 20 Neutronen. Elektronen: 2 · 8 · 8 · 2.',learn:'Calcium hat 2 Außenelektronen auf der 4. Schale: II. Hauptgruppe, 4. Periode.'},
+ {id:'d',ch:4,t:'Schwerer Wasserstoff',p:1,A:2,say:'Isotope sind Atome des gleichen Elements mit unterschiedlich vielen Neutronen. Baue schweren Wasserstoff, das Deuterium!',hint:'Deuterium: 1 Proton und 1 Neutron.',learn:'Deuterium (Wasserstoff-2) hat ein Neutron mehr als normaler Wasserstoff. Es ist trotzdem Wasserstoff.'},
+ {id:'c14',ch:4,t:'Die Zeitmaschine',p:6,A:14,stab:'ra',say:'Mit Kohlenstoff-14 bestimmen Forschende, wie alt Mumien und Knochen sind. Er ist radioaktiv. Bau ihn!',hint:'6 Protonen, 14 − 6 = 8 Neutronen.',learn:'Kohlenstoff-14 ist radioaktiv: Er zerfällt sehr langsam. In 5730 Jahren ist die Hälfte zerfallen. So misst man das Alter von Funden.'},
+ {id:'cl37',ch:4,t:'Chlor-Zwilling',p:17,A:37,say:'Chlor kommt in der Natur als Chlor-35 und Chlor-37 vor. Bau den schwereren Zwilling!',hint:'17 Protonen, 37 − 17 = 20 Neutronen. Elektronen: 2 · 8 · 7.',learn:'Chlor-35 und Chlor-37 sind Isotope: beide 17 Protonen, aber 18 oder 20 Neutronen.'},
+ {id:'mg26',ch:4,t:'Wunderkerzen-Isotop',p:12,A:26,say:'Magnesium hat drei stabile Isotope: 24, 25 und 26. Bau das schwerste!',hint:'12 Protonen, 26 − 12 = 14 Neutronen. Elektronen: 2 · 8 · 2.',learn:'Isotope haben gleiche chemische Eigenschaften, weil die Elektronenhülle gleich ist. Nur die Masse unterscheidet sich.'},
+ {id:'nap',ch:5,t:'Positiv geladen',p:11,A:23,q:1,say:'Natrium gibt gern sein einsames Außenelektron ab. Bau ein Natrium-Ion mit der Ladung 1+!',hint:'11 Protonen, 12 Neutronen, aber nur 10 Elektronen (2 · 8). Ein Elektron weniger = 1+.',learn:'Na⁺: 11 Protonen (+) und 10 Elektronen (−) ergeben die Ladung 1+. Das Ion hat jetzt eine volle Außenschale wie Neon.'},
+ {id:'clm',ch:5,t:'Negativ geladen',p:17,A:35,q:-1,say:'Chlor schnappt sich gern ein Elektron. Bau das Chlorid-Ion Cl⁻ aus Chlor-35!',hint:'17 Protonen, 18 Neutronen, 18 Elektronen (2 · 8 · 8).',learn:'Cl⁻ hat ein Elektron mehr als Protonen. Natrium-Ionen und Chlorid-Ionen zusammen ergeben Kochsalz (NaCl).'},
+ {id:'mgr',ch:5,t:'Rätsel: Blitzlicht',p:12,riddle:1,say:'Rätsel: Ich bin ein Metall aus der II. Hauptgruppe und habe 3 Schalen. Bau mich stabil und neutral!',hint:'II. Hauptgruppe = 2 Außenelektronen. 3 Schalen: 2 · 8 · 2 = 12.',learn:'Hauptgruppe = Zahl der Außenelektronen, Periode = Zahl der Schalen. Magnesium: II. Hauptgruppe, 3. Periode.'},
+ {id:'nr',ch:5,t:'Rätsel: Luftgeist',p:7,riddle:1,say:'Rätsel: Ich habe 2 Schalen und 5 Außenelektronen. Du atmest mich ständig ein, aber dein Körper braucht mich nicht zum Atmen.',hint:'2 · 5 = 7 Elektronen, also 7 Protonen.',learn:'Stickstoff: 2 · 5. V. Hauptgruppe, 2. Periode. 78 % der Luft.'},
+ {id:'s32',ch:5,t:'Rätsel: Vulkanduft',A:32,p:16,riddle:1,say:'Rätsel: Meine Massenzahl ist 32 und ich habe genauso viele Neutronen wie Protonen. Ich rieche in Verbindungen nach faulen Eiern.',hint:'32 geteilt durch 2 = 16 Protonen und 16 Neutronen.',learn:'Schwefel-32: 16 Protonen, 16 Neutronen, Elektronen 2 · 8 · 6.'},
+ {id:'k39',ch:5,t:'Finale: Bananen-Power',p:19,A:39,say:'Letzter Auftrag, Profi! Bau Kalium-39. Es hat 4 Schalen und steckt in jeder Banane.',hint:'19 Protonen, 20 Neutronen. Elektronen: 2 · 8 · 8 · 1.',learn:'Kalium: I. Hauptgruppe, 4. Periode. Wie Natrium hat es nur 1 Außenelektron und reagiert heftig mit Wasser.'}];
+const LMI=Object.fromEntries(LM.map((x,i)=>[x.id,i]));
+let LAB={v:'hub'};
+/* Fächer-Verbund: Entdeckte Elemente stärken die Figur im Mathe-Dungeon */
+const LBM=[[4,'in','Forschergeist'],[8,'au','Zähe Teilchen'],[12,'ge','Flinke Elektronen'],[16,'st','Kernkraft'],[20,'ch','Meister des Periodensystems']];
+function labBonus(m){const al=(m.lab&&m.lab.al)||{},n=Object.keys(al).length,o={},L=[];LBM.forEach(([k,a,t])=>{if(n>=k){o[a]=(o[a]||0)+1;L.push([a,t])}});
+ if(al[2]&&al[10]&&al[18]){o.au=(o.au||0)+1;L.push(['au','Edelgas-Hülle'])}return {o,L,n,nx:LBM.find(x=>x[0]>n)}}
+function labBonusHtml(m,where){const B=labBonus(m);if(where==='rd')return `<div class="rdleg lbx"><b>⚛️ Element-Kristalle aus dem Atom-Labor (${B.n}/20)</b> <small class="muted">${B.L.length?B.L.map(([a,t])=>`${RAT[a].ic} +1 ${RAT[a].k} (${t})`).join(' · '):'Entdecke Elemente im Atom-Labor (NuT), dann wird deine Figur hier stärker.'}${B.nx?` · Nächster Kristall bei ${B.nx[0]} Elementen: +1 ${RAT[B.nx[1]].k}`:''}</small></div>`;
+ return `<div class="lverb"><b>🔗 Bonus im Random Dungeon (Mathe)</b><div class="lvl">${LBM.map(([k,a,t])=>`<span class="${B.n>=k?'on':''}">${RAT[a].ic} +1 ${RAT[a].k}<small>${k} Elemente</small></span>`).join('')}<span class="${labOf(m).al[2]&&labOf(m).al[10]&&labOf(m).al[18]?'on':''}">${RAT.au.ic} +1 ${RAT.au.k}<small>He + Ne + Ar</small></span></div></div>`}
+const labOf=m=>{m.lab=m.lab||{};const L=m.lab;L.done=L.done||{};L.al=L.al||{};L.day=L.day||{};return L};
+const labNew=(v,mid)=>{LAB={v,mid,p:0,n:0,sh:[0,0,0,0],sel:0,tries:0,hint:0,last:null,fb:null}};
+const labE=()=>LAB.sh.reduce((a,b)=>a+b,0);
+const labSt=()=>{const p=LAB.p,n=LAB.n,e=labE();return {p,n,e,A:p+n,q:p-e,stab:labStab(p,n),cfg:LAB.sh.join()===labIdeal(e).join()}};
+const labStars=m=>Object.values(labOf(m).done).reduce((a,b)=>a+b,0);
+const labUnl=(m,i)=>i===0||!!labOf(m).done[LM[i-1].id];
+const labDaySpec=m=>{const d=today(),r=rng(hstr(d+':'+m.tag+':lab'));const z=1+Math.floor(r()*20),E=ELX[z],n=E.st[Math.floor(r()*E.st.length)];return {id:'day',ch:0,t:'Tagesexperiment',p:z,A:z+n,say:`Heute im Labor: Baue ${E.n}-${z+n}, stabil und neutral. Das schaffst du!`,hint:`${E.n} hat ${z} Protonen. ${z+n} − ${z} = ${n} Neutronen.`,learn:`${E.n}-${z+n}: ${z} Protonen, ${n} Neutronen, Elektronen ${labIdeal(z).filter(x=>x).join(' · ')}.`}};
+const labSpec=()=>LAB.mid==='day'?labDaySpec(me()):LM[LMI[LAB.mid]];
+/* Checkliste: [Text, erfüllt?, geheim?] */
+function labChecks(M,s){const L=[],q=M.q||0,want=M.stab||'ok';
+ if(M.p)L.push([M.riddle?'Gesuchtes Element':`Element: ${ELX[M.p].n}`,s.p===M.p,!!M.riddle]);
+ if(M.A)L.push([`Massenzahl ${M.A}`,s.A===M.A,0]);
+ L.push([want==='ra'?'Kern radioaktiv ☢':'Kern stabil',s.stab===want,0]);
+ L.push([q===0?'Atom neutral':`Ladung ${Math.abs(q)}${q>0?'+':'−'}`,s.e>0&&s.q===q,0]);
+ L.push(['Elektronen richtig auf den Schalen',s.e>0&&s.cfg,0]);return L}
+function labWhy(M,s){const q=M.q||0,want=M.stab||'ok',E=M.p&&ELX[M.p];
+ if(!s.p)return 'Da ist ja noch gar nichts! Zieh zuerst Protonen in den Kern.';
+ if(M.p&&s.p!==M.p)return M.riddle?`Das ist ${ELX[s.p]?ELX[s.p].n:'kein Element'}. Lies das Rätsel nochmal genau!`:`Das ist ${ELX[s.p].n}, nicht ${E.n}. Die Zahl der Protonen entscheidet!`;
+ if(M.A&&s.A!==M.A)return `Die Massenzahl ist ${s.A} (${s.p} ${s.p===1?'Proton':'Protonen'} + ${s.n} ${s.n===1?'Neutron':'Neutronen'}). Gesucht ist ${M.A}.`;
+ if(s.stab!==want)return want==='ra'?'Dieser Kern ist nicht der radioaktive, den ich suche.':s.stab==='ra'?'Vorsicht, dieser Kern ist radioaktiv! Ich brauche einen stabilen. Probier eine andere Neutronenzahl.':'Der Kern ist instabil und würde sofort zerfallen. Ändere die Zahl der Neutronen.';
+ if(s.q!==q)return q===0?`Noch geladen: ${s.p} ${s.p===1?'Proton':'Protonen'}, aber ${s.e} ${s.e===1?'Elektron':'Elektronen'}. Neutral heißt: gleich viele.`:`Die Ladung stimmt nicht. Ladung = Protonen − Elektronen = ${s.p} − ${s.e} = ${s.q>0?'+':''}${s.q}.`;
+ if(!s.cfg)return `Die Elektronen sitzen falsch. Erst die innere Schale füllen (2), dann die nächste (8), dann (8), dann (2). Richtig wäre: ${labIdeal(s.e).filter(x=>x).join(' · ')}.`;
+ return ''}
+/* ---------- Zeichnen ---------- */
+function labNuc(){const p=LAB.p,n=LAB.n,N=p+n;if(!N)return `<circle cx="220" cy="220" r="26" class="lnempty"/><text x="220" y="226" class="lnemptyt">Kern</text>`;
+ const r=Math.max(6.6,12.5-N*0.16),sp=r*1.08,arr=[];let a=p,b=n;
+ let pc=0;for(let i=0;i<N;i++){const takeP=pc<p&&(i-pc>=n||(pc+.5)/(i+1)<p/N);if(takeP){arr.push('p');pc++}else arr.push('n')}
+ let o='';for(let i=N-1;i>=0;i--){const rr=sp*Math.sqrt(i+.35),th=i*2.39996+.6,x=220+rr*Math.cos(th),y=220+rr*Math.sin(th),k=arr[i],nw=LAB.last===k&&(k==='p'?i===arr.lastIndexOf('p'):i===arr.lastIndexOf('n'));
+  o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lpt ${nw?'nw':''}"><circle r="${r.toFixed(1)}" fill="url(#lg${k})"/><circle r="${(r*.38).toFixed(1)}" cx="${(-r*.32).toFixed(1)}" cy="${(-r*.34).toFixed(1)}" fill="#fff" opacity=".55"/>${k==='p'&&r>7?`<text y="${(r*.36).toFixed(1)}" class="lplus" style="font-size:${(r*1.15).toFixed(1)}px">+</text>`:''}</g></g>`}
+ return o}
+function labShell(i){const c=LAB.sh[i];let o='';for(let k=0;k<c;k++){const a=-Math.PI/2+k*2*Math.PI/c+(i*.5),x=220+LR[i]*Math.cos(a),y=220+LR[i]*Math.sin(a),nw=LAB.last==='e'+i&&k===c-1;o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="lel ${nw?'nw':''}"><circle r="15" fill="url(#lgeg)"/><circle r="8.5" fill="url(#lge)"/><text y="3.4" class="lmin">−</text></g></g>`}return o}
+function labRings(){const e=labE(),use=Math.min(4,Math.max(1,LAB.sh.reduce((a,c,i)=>c?i+1:a,0)+1));let o='';
+ for(let i=0;i<4;i++){const on=i<use,sel=LAB.sel===i;o+=`<g class="lring ${on?'':'off'} ${sel?'sel':''}" data-ring="${i}"><circle cx="220" cy="220" r="${LR[i]}" class="lrc"/><circle cx="220" cy="220" r="${LR[i]}" class="lrhit"/><text x="${220+LR[i]*Math.cos(-0.78)+6}" y="${220+LR[i]*Math.sin(-0.78)-6}" class="lrl">${LAB.sh[i]}/${LCAP[i]}</text></g>`}
+ return o}
+function labStage(){const s=labSt(),cls=s.stab==='un'?'unst':s.stab==='ra'?'radio':'';
+ return `<div class="lstage ${cls}" id="labStage"><svg viewBox="0 0 440 440" role="img" aria-label="Atommodell: ${s.p} Protonen, ${s.n} Neutronen, ${s.e} Elektronen">
+ <defs><radialGradient id="lgp" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd0dc"/><stop offset=".45" stop-color="#ff4f7b"/><stop offset="1" stop-color="#a3123f"/></radialGradient>
+ <radialGradient id="lgn" cx=".35" cy=".3"><stop offset="0" stop-color="#f4f7ff"/><stop offset=".5" stop-color="#9aa9c7"/><stop offset="1" stop-color="#46526e"/></radialGradient>
+ <radialGradient id="lge"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#7ff6ff"/><stop offset="1" stop-color="#0fb8e0"/></radialGradient>
+ <radialGradient id="lgeg"><stop offset="0" stop-color="#3ee8ff" stop-opacity=".55"/><stop offset="1" stop-color="#3ee8ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lgcore"><stop offset="0" stop-color="#ff6ad5" stop-opacity=".45"/><stop offset=".6" stop-color="#6b3cff" stop-opacity=".12"/><stop offset="1" stop-color="#6b3cff" stop-opacity="0"/></radialGradient>
+ <pattern id="lghex" width="22" height="38" patternUnits="userSpaceOnUse"><path d="M11 0l11 6.3v12.7L11 25.4 0 19V6.3zM11 25.4V38" fill="none" stroke="#3ee8ff" stroke-opacity=".07"/></pattern></defs>
+ <rect width="440" height="440" fill="url(#lghex)"/>
+ <g class="lscan"><circle cx="220" cy="220" r="210" fill="none" stroke="#3ee8ff" stroke-opacity=".18" stroke-dasharray="2 10"/><path d="M220 10a210 210 0 0 1 148 61" fill="none" stroke="#3ee8ff" stroke-width="3" stroke-opacity=".5" stroke-linecap="round"/></g>
+ <circle cx="220" cy="220" r="${s.p+s.n?Math.min(110,40+(s.p+s.n)*1.6):50}" fill="url(#lgcore)" class="lcore"/>
+ <g id="labRings">${labRings()}</g>
+ ${[0,1,2,3].map(i=>`<g class="lspin" style="animation-duration:${LSPD[i]}s;${i%2?'animation-direction:reverse':''}"><g id="labSh${i}">${labShell(i)}</g></g>`).join('')}
+ <g id="labNuc" class="lnuc">${labNuc()}</g>
+ </svg><div class="lscanbar"></div><div class="lstatus" id="labStatus">${labStatus(s)}</div></div>`}
+function labStatus(s){if(!s.p&&!s.n)return '<span>Zieh Teilchen auf das Atom</span>';const E=ELX[s.p],nm=E?`<em>${E.s}</em> ${E.n}-${s.A} · `:'';
+ return s.stab==='un'?`<span class="bad">${nm}⚠ instabil</span>`:s.stab==='ra'?`<span class="ra">${nm}☢ radioaktiv</span>`:s.stab==='ok'?`<span class="ok">${nm}✔ stabil</span>`:'<span class="bad">Kein Element: Protonen fehlen</span>'}
+function labTile(p,big){const E=ELX[p];if(!E)return `<div class="ltile empty ${big?'big':''}"><b>?</b><small>Kein Element</small></div>`;
+ return `<div class="ltile ${big?'big':''}" style="--ec:${LGC[E.g]}"><span class="lz">${p}</span><b>${E.s}</b><small>${E.n}</small></div>`}
+function labNota(s){const E=ELX[s.p];if(!E)return '';const q=s.q;return `<span class="lnota"><span class="lnn"><sup>${s.A}</sup><sub>${s.p}</sub></span><b>${E.s}</b>${q?`<sup class="lnq">${Math.abs(q)>1?Math.abs(q):''}${q>0?'+':'−'}</sup>`:''}</span>`}
+function labHud(){const s=labSt(),E=ELX[s.p];
+ return `<div class="lhudtop">${labTile(s.p,1)}<div class="lhinfo"><b class="lhname">${E?E.n+(E.iso&&E.iso[s.n]?' ('+E.iso[s.n]+')':''):'Noch kein Element'}</b>${E?`${labNota(s)}<small>${LROM[E.g]}. Hauptgruppe · ${labPer(s.p)}. Periode</small>`:'<small>Füge Protonen hinzu</small>'}</div></div>
+ <div class="lstats"><div class="lsp"><i></i><b>${s.p}</b><small>Protonen</small></div><div class="lsn"><i></i><b>${s.n}</b><small>Neutronen</small></div><div class="lse"><i></i><b>${s.e}</b><small>Elektronen</small></div>
+ <div class="lsa"><b>${s.A}</b><small>Massenzahl</small></div><div class="lsq"><b>${s.q>0?'+':''}${s.q?s.q:'0'}</b><small>Ladung</small></div><div class="lss"><b>${s.e?LAB.sh.filter(x=>x).join('·'):'–'}</b><small>Schalen</small></div></div>`}
+function labGoal(){const M=labSpec();if(!M)return '';const s=labSt();
+ return `<ul class="lgoal">${labChecks(M,s).map(([t,ok,sec])=>`<li class="${sec?'sec':ok?'ok':''}"><i>${sec?'?':ok?'✔':''}</i>${esc(t)}</li>`).join('')}</ul>`}
+function labDisp(){const s=labSt();return `<div class="ldisp">
+ ${[['p','Proton','+','Kern'],['n','Neutron','0','Kern'],['e','Elektron','−','Hülle']].map(([k,n,c,w])=>`<div class="ldcol"><button class="ldcap ld${k}" data-disp="${k}" aria-label="${n} hinzufügen"><span class="ldglass"><span class="ldball"><em>${c}</em></span><span class="ldbub"></span><span class="ldbub b2"></span></span><b>${n}</b><small>→ ${w}</small></button><button class="ldminus" data-lab="rem" data-v="${k}" aria-label="${n} entfernen" ${(k==='p'?s.p:k==='n'?s.n:s.e)?'':'disabled'}>−</button></div>`).join('')}</div>`}
+function labUpd(){if(!$('#labStage'))return;const s=labSt(),st=$('#labStage');
+ $('#labNuc').innerHTML=labNuc();for(let i=0;i<4;i++)$('#labSh'+i).innerHTML=labShell(i);$('#labRings').innerHTML=labRings();
+ st.classList.toggle('unst',s.stab==='un');st.classList.toggle('radio',s.stab==='ra');$('#labStatus').innerHTML=labStatus(s);
+ const c=st.querySelector('.lcore');if(c)c.setAttribute('r',s.p+s.n?Math.min(110,40+(s.p+s.n)*1.6):50);
+ const h=$('#labHud');if(h){const old=h.dataset.p;h.innerHTML=labHud();if(old!==String(s.p)&&s.p){const t=h.querySelector('.ltile');t&&t.classList.add('flip')}h.dataset.p=s.p}
+ const g=$('#labGoalBox');if(g){g.innerHTML=labGoal();const M=labSpec();if(M&&!labWhy(M,s)&&LAB.fb!=='✔ Alle Ziele erfüllt! Tippe auf „Analysieren“.'){LAB.fb='✔ Alle Ziele erfüllt! Tippe auf „Analysieren“.';labSayUp()}}
+ document.querySelectorAll('.ldminus').forEach(b=>{const k=b.dataset.v;b.disabled=!(k==='p'?s.p:k==='n'?s.n:s.e)})}
+/* ---------- Ansichten ---------- */
+function labBody(m){const L=labOf(m);if(LAB.v==='play'||LAB.v==='free')return labPlay(m);if(LAB.v==='album')return labAlbum(m);
+ const st=labStars(m),al=Object.keys(L.al).length,nx=LM.findIndex((x,i)=>!L.done[x.id]&&labUnl(m,i)),dd=L.day.d===today(),dayOk=!!L.done.o;
+ return `<div class="lhub">
+ <div class="lban"><div class="lbanatom" aria-hidden="true"><i></i><i></i><i></i><b></b></div><div class="lbant"><small>NuT · Fizz' Geheimlabor</small><h2>ATOM-LABOR</h2><p>Bau Atome Teilchen für Teilchen. Entdecke alle Elemente von Wasserstoff bis Calcium!</p>
+ <div class="lbanst"><span>⚛️ <b>${al}</b>/20 Elemente</span><span>⭐ <b>${st}</b>/${LM.length*3} Sterne</span><span>🧪 <b>${Object.keys(L.done).length}</b>/${LM.length} Aufträge</span></div></div>
+ <div class="lbanfizz">${compArt('fizz','cqimg')}</div></div>
+ ${labBonusHtml(m)}<div class="lacts">${nx>=0?`<button class="lact main" data-lab="go" data-v="${LM[nx].id}"><span>▶</span><b>${Object.keys(L.done).length?'Weiter forschen':'Labor starten'}</b><small>${esc(LM[nx].t)}</small></button>`:`<button class="lact main" data-lab="free"><span>🏆</span><b>Alle Aufträge geschafft!</b><small>Ab ins freie Labor</small></button>`}
+ <button class="lact" data-lab="free"><span>🧪</span><b>Freies Labor</b><small>Bau, was du willst</small></button>
+ <button class="lact" data-lab="album"><span>📖</span><b>Periodensystem</b><small>${al}/20 entdeckt</small></button>
+ <button class="lact ${dd?'done':''}" data-lab="day" ${dayOk&&!dd?'':dayOk?'':'disabled'}><span>⚡</span><b>Tagesexperiment</b><small>${!dayOk?'Ab Auftrag „Atemluft“':dd?'Heute geschafft ✔':'+15 XP · +10 Münzen'}</small></button></div>
+ ${LCH.map(C=>{const ms=LM.map((x,i)=>[x,i]).filter(([x])=>x.ch===C.k),got=ms.reduce((a,[x])=>a+(L.done[x.id]||0),0),open=labUnl(m,ms[0][1]);
+  return `<section class="lchap ${open?'':'lock'}" style="--cc:${C.c}"><div class="lchh"><span class="lchic">${C.ic}</span><div><small>Kapitel ${C.k}</small><h3>${C.n}</h3><p>${C.d}</p></div><span class="lchst">⭐ ${got}/${ms.length*3}</span></div>
+  ${open?`<div class="lpath">${ms.map(([x,i])=>{const u=labUnl(m,i),d=L.done[x.id];return `<button class="lnode ${d?'done':u?'open':'lock'}" data-lab="go" data-v="${x.id}" ${u?'':'disabled'} title="${esc(x.t)}"><span class="lnum">${u?i+1:'🔒'}</span><b>${esc(x.t)}</b><span class="lstars">${[1,2,3].map(k=>`<i class="${d>=k?'on':''}">★</i>`).join('')}</span></button>`}).join('')}</div>`:`<p class="lchlock">🔒 Schließe zuerst Kapitel ${C.k-1} ab.</p>`}</section>`}).join('')}
+ </div>`}
+function labPlay(m){const M=LAB.v==='free'?null:labSpec(),idx=M&&LAB.mid!=='day'?LMI[M.id]:-1,C=M&&LCH.find(c=>c.k===M.ch);
+ return `<div class="lplay">
+ <div class="ltop"><button class="btn w sm" data-lab="hub">← Labor</button><div class="ltopt">${M?`<small>${LAB.mid==='day'?'⚡ Tagesexperiment':`Kapitel ${M.ch} · Auftrag ${idx+1}/${LM.length}`}</small><b>${esc(M.t)}</b>`:'<small>Sandbox</small><b>Freies Labor</b>'}</div><button class="btn w sm" data-lab="reset" title="Alles leeren">↺ Leeren</button></div>
+ <div class="lgrid"><div class="lleft">${labStage()}${labDisp()}<p class="lhelp">Tippe eine Kapsel an oder <b>zieh</b> das Teilchen aufs Atom. Elektronen landen auf dem leuchtenden Ring: Tippe einen Ring an, um ihn auszuwählen.</p></div>
+ <div class="lright"><div class="lfizz" style="--mc:${C?C.c:'#ffd23f'}">${compArt('fizz','cqimg')}<div class="cqb"><small class="cqi">${M?'Fizz’ Auftrag':'Fizz sagt'}</small><p id="labSay">${esc(LAB.fb||(M?M.say:'Hier kannst du frei forschen. Bau ein Atom und tippe auf „Analysieren“. Jedes neue Element landet in deinem Periodensystem!'))}</p></div></div>
+ ${M?`<div class="lgoalbox"><b>Ziel</b><div id="labGoalBox">${labGoal()}</div></div>`:''}
+ <div class="lhud" id="labHud" data-p="${LAB.p}">${labHud()}</div>
+ <div class="lbtns"><button class="lanal" data-lab="check"><span>🔬</span> Analysieren</button>${M&&!LAB.hint?`<button class="btn w" data-lab="hint">💡 Tipp</button>`:''}</div>
+ ${M&&LAB.hint?`<div class="lhint">💡 ${esc(M.hint)}</div>`:''}</div></div></div>`}
+function labAlbum(m){const L=labOf(m),cells=[];for(let z=1;z<=20;z++){const E=ELX[z],per=labPer(z),col=E.g;cells.push(`<button class="lacell ${L.al[z]?'got':''}" style="grid-row:${per+1};grid-column:${col+1};--ec:${LGC[col]}" data-lab="el" data-v="${z}" ${L.al[z]?'':'aria-label="Noch nicht entdeckt"'}><span class="lz">${z}</span><b>${L.al[z]?E.s:'?'}</b><small>${L.al[z]?E.n:'???'}</small></button>`)}
+ const sel=LAB.el&&L.al[LAB.el]?LAB.el:0,E=sel&&ELX[sel];
+ return `<div class="lalb"><div class="ltop"><button class="btn w sm" data-lab="hub">← Labor</button><div class="ltopt"><small>Deine Sammlung</small><b>Periodensystem · ${Object.keys(L.al).length}/20</b></div><span></span></div>
+ <div class="lpse"><div class="lpsgrid"><span class="lpcorner"></span>${[1,2,3,4,5,6,7,8].map(g=>`<span class="lghd" style="grid-column:${g+1};--ec:${LGC[g]}">${LROM[g]}</span>`).join('')}${[1,2,3,4].map(r=>`<span class="lprow" style="grid-row:${r+1}">${r}</span>`).join('')}${cells.join('')}</div></div>
+ <p class="muted lpleg">Spalten = Hauptgruppen (so viele Außenelektronen) · Zeilen = Perioden (so viele Schalen)</p>
+ ${E?`<div class="lcard" style="--ec:${LGC[E.g]}">${labTile(sel,1)}<div><h3>${E.n}</h3><p class="lcg">${LGN[E.g]}${sel===1?' (Sonderfall: kein Metall)':''} · ${LROM[E.g]}. Hauptgruppe · ${labPer(sel)}. Periode</p><p>${esc(E.f)}</p><p class="lcd"><b>${sel}</b> Protonen · <b>${sel}</b> Elektronen (${labIdeal(sel).filter(x=>x).join(' · ')}) · stabile Isotope: ${E.st.map(n=>E.s+'-'+(sel+n)).join(', ')}</p></div></div>`:`<p class="muted" style="text-align:center">Tippe auf ein entdecktes Element. Neue Elemente entdeckst du in Aufträgen oder im freien Labor.</p>`}</div>`}
+/* ---------- Aktionen ---------- */
+function labAdd(k,shell){const s=labSt();
+ if(k==='p'){if(s.p>=20)return toast('Mehr als 20 Protonen passen nicht in dieses Labor');LAB.p++}
+ if(k==='n'){if(s.n>=30)return toast('Genug Neutronen!');LAB.n++}
+ if(k==='e'){let i=shell==null?LAB.sel:shell;if(LAB.sh[i]>=LCAP[i]){const j=LAB.sh.findIndex((c,x)=>c<LCAP[x]);if(j<0)return toast('Alle Schalen sind voll');if(shell!=null)toast(`Schale ${i+1} ist voll (max. ${LCAP[i]})`);i=j}LAB.sh[i]++;LAB.last='e'+i;
+  const nx=LAB.sh.findIndex((c,x)=>c<LCAP[x]);if(LAB.sh[LAB.sel]>=LCAP[LAB.sel]&&nx>=0)LAB.sel=nx}
+ else LAB.last=k;labTone(k);labUpd();setTimeout(()=>{LAB.last=null},500)}
+function labTone(k){if(!sndOn())return;try{const e=labE();if(k==='p')tone(NOTE(60+LAB.p%12),0,.12,'triangle',.1);else if(k==='n')tone(NOTE(48+LAB.n%12),0,.12,'sine',.12);else tone(NOTE(76+e%12),0,.1,'sine',.09);tone(NOTE(84),.04,.06,'triangle',.04)}catch(e){}}
+function labRem(k){if(k==='p'&&LAB.p)LAB.p--;if(k==='n'&&LAB.n)LAB.n--;if(k==='e'){let i=LAB.sh[LAB.sel]?LAB.sel:3-[...LAB.sh].reverse().findIndex(c=>c>0);if(i>3||!LAB.sh[i])return;LAB.sh[i]--;LAB.sel=Math.min(LAB.sel,LAB.sh.findIndex((c,x)=>c<LCAP[x]))}
+ LAB.last=null;sfx('tap');labUpd()}
+function labFly(k,from,to,done){const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red||!from||!to)return done();
+ const el=document.createElement('div');el.className='lfly lf'+k;document.body.appendChild(el);const x0=from.x,y0=from.y,x1=to.x,y1=to.y,mx=(x0+x1)/2,my=Math.min(y0,y1)-80;
+ const a=el.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:.4},{transform:`translate(${mx}px,${my}px) scale(1.25)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:430,easing:'cubic-bezier(.45,.05,.4,1)'});
+ a.onfinish=()=>{el.remove();done()}}
+function labTarget(k,shell){const sv=$('#labStage svg');if(!sv)return null;const r=sv.getBoundingClientRect(),sc=r.width/440;if(k!=='e')return {x:r.left+220*sc,y:r.top+220*sc};const i=shell==null?LAB.sel:shell;return {x:r.left+220*sc,y:r.top+(220-LR[i])*sc}}
+function labLaunch(k,btn,shell){const b=btn.getBoundingClientRect();btn.classList.remove('pump');void btn.offsetWidth;btn.classList.add('pump');labFly(k,{x:b.left+b.width/2,y:b.top+b.height*.35},labTarget(k,shell),()=>labAdd(k,shell))}
+function labCheck(m){const st=$('#labStage');if(!st||LAB.busy)return;LAB.busy=1;st.classList.remove('scan');void st.offsetWidth;st.classList.add('scan');sfx('whoosh');
+ setTimeout(()=>{LAB.busy=0;st.classList.remove('scan');const s=labSt(),M=LAB.v==='free'?null:labSpec();
+  if(!M){const real=s.p&&(s.stab==='ok'||s.stab==='ra')&&s.q===0&&s.cfg;if(!real){LAB.fb=!s.p?'Bau erst ein Atom!':s.stab==='un'?'Analyse: Dieser Kern ist instabil und zerfällt sofort. Ändere die Neutronen.':s.q!==0?`Analyse: Das ist ein Ion mit der Ladung ${s.q>0?'+':''}${s.q}. Für das Periodensystem brauche ich ein neutrales Atom.`:labWhy({p:s.p},s);sfx('wrong');labSayUp();return}
+   const nw=labDisc(m,s.p);LAB.fb=`Analyse: ${ELX[s.p].n}-${s.A}${ELX[s.p].iso&&ELX[s.p].iso[s.n]?' ('+ELX[s.p].iso[s.n]+')':''}. ${s.stab==='ra'?'Radioaktiv! ':''}${nw?'NEU entdeckt!':'Kennst du schon.'}`;labSayUp();save();if(nw)labWin(m,null,0,{el:s.p});else sfx('right');return}
+  const why=labWhy(M,s);if(why){LAB.tries++;LAB.fb=why;sfx('wrong');st.classList.add('nope');setTimeout(()=>st.classList.remove('nope'),600);labSayUp();return}
+  const L=labOf(m);let stars=LAB.hint?(LAB.tries?1:2):LAB.tries===0?3:LAB.tries<=2?2:1,xp=0,co=0,first=false;
+  if(LAB.mid==='day'){if(L.day.d!==today()){L.day={d:today()};xp=15;co=10;first=true}}
+  else{const old=L.done[M.id]||0;first=!old;if(stars>old)L.done[M.id]=stars;if(first){xp=8+M.ch*4;co=3+stars}}
+  const nw=labDisc(m,s.p);if(nw)co+=5;if(xp)gain(m,xp);m.coins+=co;const bp=first?bpAdd(m,10):0;save();labWin(m,M,stars,{xp,co,bp,el:nw?s.p:0,first})},950)}
+function labDisc(m,z){const L=labOf(m);if(L.al[z])return false;L.al[z]=Date.now();return true}
+function labSayUp(){const e=$('#labSay');if(e){e.textContent=LAB.fb;const b=e.closest('.lfizz');b&&(b.classList.remove('talk'),void b.offsetWidth,b.classList.add('talk'))}}
+function labWin(m,M,stars,R){const E=R.el&&ELX[R.el],idx=M&&LAB.mid!=='day'?LMI[M.id]:-1,nx=idx>=0&&idx<LM.length-1?LM[idx+1]:null;
+ const d=document.createElement('div');d.className='lwin';d.innerHTML=`<div class="lwinbox"><div class="lwrays"></div><div class="lwsparks">${Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${(i%5)*.06}s"></i>`).join('')}</div>
+ <h2>${M?'Auftrag geschafft!':'Neues Element!'}</h2>${M?`<div class="lwstars">${[1,2,3].map(k=>`<i class="${stars>=k?'on':''}" style="animation-delay:${.35+k*.25}s">★</i>`).join('')}</div>`:''}
+ ${E?`<div class="lwcard" style="--ec:${LGC[E.g]}"><div class="lwshine"></div><small>✨ Entdeckt</small>${labTile(R.el,1)}<b>${E.n}</b><p>${esc(E.f)}</p></div>`:''}
+ ${M?`<div class="merk lwlearn"><b>📌 Merkzettel von Fizz</b><span>${esc(M.learn)}</span></div>`:''}
+ ${R.xp||R.co?`<p class="lwrew">${R.xp?`<b>+${R.xp} XP</b>`:''}${R.co?` <b>+${R.co} Münzen</b>`:''}${R.bp?` <span>❄️ +${R.bp}</span>`:''}</p>`:M&&!R.first?'<p class="lwrew"><span>Belohnung gab es schon beim ersten Mal. Mehr Sterne zählen trotzdem!</span></p>':''}
+ <div class="row" style="justify-content:center;gap:10px;margin-top:6px">${nx&&labUnl(m,idx+1)?`<button class="btn p" data-lab="go" data-v="${nx.id}">Nächster Auftrag ▶</button>`:''}${M?'':'<button class="btn p" data-lab="wclose">Weiter bauen</button>'}<button class="btn w" data-lab="hub">Zum Labor</button></div></div>`;
+ document.body.appendChild(d);sfx(E?'legend':'fanfare');if(stars)for(let k=1;k<=stars;k++)setTimeout(()=>sfx('coin'),400+k*250)}
+function labClick(a,v,t){const m=me();if(!m)return;
+ if(a==='go'){$('.lwin')?.remove();const i=LMI[v];if(i==null||!labUnl(m,i))return;labNew('play',v);sfx('tap');render();return scrollLab()}
+ if(a==='free'){labNew('free');sfx('tap');render();return scrollLab()}
+ if(a==='day'){if(!labOf(m).done.o)return toast('Schalte zuerst den Auftrag „Atemluft“ frei');if(labOf(m).day.d===today())return toast('Das Tagesexperiment hast du heute schon geschafft');labNew('play','day');render();return scrollLab()}
+ if(a==='hub'){$('.lwin')?.remove();LAB={v:'hub'};render();return scrollLab()}
+ if(a==='album'){LAB={v:'album',el:0};render();return scrollLab()}
+ if(a==='el'){if(!labOf(m).al[+v])return toast('Dieses Element hast du noch nicht entdeckt');LAB.el=+v;sfx('tap');render();return}
+ if(a==='wclose'){$('.lwin')?.remove();return}
+ if(a==='rem')return labRem(v);
+ if(a==='reset'){LAB.p=0;LAB.n=0;LAB.sh=[0,0,0,0];LAB.sel=0;LAB.fb=null;sfx('whoosh');labUpd();return}
+ if(a==='hint'){LAB.hint=1;LAB.fb='Okay, kleiner Tipp: Schau unter den Knöpfen!';render();return}
+ if(a==='check')return labCheck(m)}
+function scrollLab(){const r=$('#labRoot');if(r&&r.getBoundingClientRect().top<0)r.scrollIntoView({block:'start'})}
+/* Ziehen und Tippen (Maus, Finger, Stift) */
+let LDRAG=null;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-disp]');if(!b||!$('#labStage'))return;LDRAG={k:b.dataset.disp,b,x:e.clientX,y:e.clientY,moved:false,el:null,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{const D=LDRAG;if(!D||e.pointerId!==D.id)return;if(!D.moved&&Math.hypot(e.clientX-D.x,e.clientY-D.y)>8){D.moved=true;D.el=document.createElement('div');D.el.className='lfly lf'+D.k+' drag';document.body.appendChild(D.el);document.body.classList.add('ldragging')}
+ if(D.moved){e.preventDefault();D.el.style.transform=`translate(${e.clientX}px,${e.clientY}px) scale(1.15)`;const st=$('#labStage');if(st){const r=st.getBoundingClientRect(),inside=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;st.classList.toggle('drop',inside);
+  if(D.k==='e'){const sv=st.querySelector('svg').getBoundingClientRect(),sc=sv.width/440,dist=Math.hypot(e.clientX-(sv.left+220*sc),e.clientY-(sv.top+220*sc))/sc;let best=0;LR.forEach((R,i)=>{if(Math.abs(dist-R)<Math.abs(dist-LR[best]))best=i});D.ring=inside?best:null;document.querySelectorAll('.lring').forEach((g,i)=>g.classList.toggle('hov',inside&&i===best))}}}},{passive:false});
+document.addEventListener('pointerup',e=>{const D=LDRAG;if(!D||e.pointerId!==D.id)return;LDRAG=null;document.body.classList.remove('ldragging');document.querySelectorAll('.lring.hov').forEach(g=>g.classList.remove('hov'));const st=$('#labStage');st&&st.classList.remove('drop');
+ if(!D.moved){labLaunch(D.k,D.b);return}
+ D.el.remove();if(!st)return;const r=st.getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom){if(D.k==='e'&&D.ring!=null){LAB.sel=D.ring;labAdd('e',D.ring)}else labAdd(D.k)}});
+document.addEventListener('pointercancel',()=>{if(LDRAG){LDRAG.el&&LDRAG.el.remove();LDRAG=null;document.body.classList.remove('ldragging')}});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-disp]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();labLaunch(b.dataset.disp,b)}});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-ring]');if(!g||!$('#labStage'))return;const i=+g.dataset.ring;if(g.classList.contains('off'))return;LAB.sel=i;sfx('tap');$('#labRings').innerHTML=labRings()});
+
 function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
  if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
+ if(S.game==='nut')return `<div class="box sec labbox"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="labRoot" style="margin-top:10px">${labBody(m)}</div></div>`;
  if(S.game==='deutsch')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="stRoot" style="margin-top:10px">${stBody(m)}</div></div>`;
- const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','✍️','Geschichtenschmiede','Deutsch','Erfinde Geschichten mit deiner Figur, allein oder als Kettengeschichte. Gezeigte Stärken werden zu Legenden-Merkmalen.',1],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Teilchen kombinieren, Elemente entdecken.',0]];
+ const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','✍️','Geschichtenschmiede','Deutsch','Erfinde Geschichten mit deiner Figur, allein oder als Kettengeschichte. Gezeigte Stärken werden zu Legenden-Merkmalen.',1],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Baue Atome aus Protonen, Neutronen und Elektronen. Entdecke alle Elemente bis Calcium.',1]];
  return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>`}
 
 /* ---------- Bildschirmzeit: zählt nur, wenn ein Kind angemeldet ist, die Seite sichtbar ist und es in den letzten 90 s etwas getippt hat ---------- */
@@ -4259,6 +4689,7 @@ document.addEventListener('click',e=>{
  if(d.arteam&&m){const t=arTeam(m),id=d.arteam;if(t.includes(id)){toast('Tippe auf einen anderen Begleiter, um ihn ins Team zu holen');return}t.shift();t.push(id);m.arT=t;sfx('tap');save();return render()}
  if(d.arsub&&m){arOf(m).sub=d.arsub;save();return render()}
  if(d.arfight!==undefined&&m){const i=+d.arfight;if(i>arOf(m).best)return;return arStart(m,i)}
+ if(d.lab!==undefined){labClick(d.lab,d.v,t);return}
  if(d.game!==undefined){S.game=d.game;save();return render()}
  if(m&&Object.keys(d).some(k=>k.startsWith('rd'))){if(RDBUSY)return;const g=rdOf(m),R=g.run,f=R&&R.f;
   if(d.rdpt){if(g.pts<=0)return;g.ad[d.rdpt]=(g.ad[d.rdpt]||0)+1;g.pts--;if(R&&d.rdpt==='au')R.hp+=3;sfx('unlock');save();return rdDraw()}
