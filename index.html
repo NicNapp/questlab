@@ -1429,6 +1429,16 @@ nav.dock button.on small{color:#2a1600!important}
 .hero{padding-bottom:22px}
 .stage.cf .fig{margin-top:120px!important;margin-bottom:34px!important}
 @media(max-width:640px){.stage .cfo{border-width:30px;border-image-width:30px}.stage .cflv{width:48px;height:48px;font-size:19px}}
+.stage .stback{position:absolute;left:50%;bottom:34px;width:400px;height:440px;margin-left:-200px;pointer-events:none}
+.stage .stback svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(10,6,40,.45))}
+.scene .wgflap{transform-box:view-box;transform-origin:212px 160px;animation:wgf 3.2s ease-in-out infinite}
+@keyframes wgf{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+.scene .wgcape{transform-box:view-box;transform-origin:200px 130px;animation:wgc 4.5s ease-in-out infinite}
+@keyframes wgc{0%,100%{transform:skewX(0) scaleX(1)}50%{transform:skewX(-2.5deg) scaleX(1.04)}}
+.eqi.wgi{display:inline-grid;place-items:center;width:84px;height:84px}.eqi.wgi svg{width:100%;height:100%}.slot .eqi.wgi{width:64px;height:64px}
+.wgsec{background:linear-gradient(160deg,rgba(255,210,63,.1),transparent 60%)}
+@media(prefers-reduced-motion:reduce){.scene .wgflap,.scene .wgcape{animation:none}}
+/*CFCSS-END*/
 /* Rahmen: Glanz und Leuchten */
 .stage .cfo{--bw:40px}
 @media(max-width:640px){.stage .cfo{--bw:30px}}
@@ -2360,7 +2370,7 @@ const trophyArt=(k,cl)=>XIMG['trophy-'+k]?`<img class="${cl||'tro'}" src="${XIMG
 const eggArt=(t,cl)=>XIMG['egg-'+t]?`<img class="${cl||'egg'}" src="${XIMG['egg-'+t]}" alt="${EGG[t].n}">`:eggSVG(t,cl);
 
 /* ---------- Ausrüstung ---------- */
-const SLN={hand:'Waffe / Werkzeug',acc:'Accessoire',charm:'Glücksbringer'};
+const SLN={hand:'Waffe / Werkzeug',acc:'Accessoire',charm:'Glücksbringer',wing:'Flügel & Umhang'};
 const EQ=[
  {id:'holzschwert',n:'Holzschwert',sl:'hand',ic:'🗡️',r:'c',p:60,ab:{k:'diff',s:'leicht',v:.04}},
  {id:'zauberstab',n:'Kristall-Zauberstab',sl:'hand',ic:'🪄',r:'r',p:160,ab:{k:'tag',s:'denken',v:.06}},
@@ -2377,13 +2387,83 @@ const EQ=[
  {id:'polarschal',n:'Polar-Schal',sl:'acc',ic:'🧣',r:'r',bp:27,ab:{k:'len',s:'kurz',v:.06}},
  {id:'eiszapfenstab',n:'Eiszapfen-Stab',sl:'hand',ic:'🧊',r:'e',bp:32,ab:{k:'diff',s:'experte',v:.08}},
  {id:'nordlichtamulett',n:'Nordlicht-Amulett',sl:'charm',ic:'🔮',r:'e',bp:35,ab:{k:'coin',v:.10}},
- {id:'gletscherfluegel',n:'Gletscher-Flügel',sl:'acc',ic:'🪽',r:'l',bp:39,ab:{k:'xp',v:.06}},
+ {id:'gletscherfluegel',n:'Gletscher-Flügel',sl:'wing',ic:'🪽',r:'l',bp:39,ab:{k:'xp',v:.06}},
+ /* Flügel & Umhänge: nur über sehr schwere Ziele (sbStat-Schlüssel), nicht kaufbar */
+ {id:'w-engel',n:'Engelsflügel',sl:'wing',ic:'🪽',r:'l',g:{k:'helps',n:20,d:'Hilf 20-mal anderen (von der Lehrkraft bestätigt)'},ab:{k:'xp',v:.05}},
+ {id:'w-daemon',n:'Dämonenschwingen',sl:'wing',ic:'🦇',r:'l',g:{k:'boss',n:12,d:'Besiege 12 Wochen-Bosse mit'},ab:{k:'diff',s:'experte',v:.08}},
+ {id:'w-fee',n:'Feenflügel',sl:'wing',ic:'🧚',r:'l',g:{k:'days',n:40,d:'Übe an 40 verschiedenen Tagen'},ab:{k:'pass',v:.08}},
+ {id:'w-drache',n:'Drachenschwingen',sl:'wing',ic:'🐉',r:'l',g:{k:'exp',n:60,d:'Schaffe 60 Experten-Quests'},ab:{k:'diff',s:'experte',v:.08}},
+ {id:'w-holo',n:'Holo-Schwingen',sl:'wing',ic:'💠',r:'l',g:{k:'perf',n:50,d:'Schaffe 50 Quests ganz ohne Fehler'},ab:{k:'coin',v:.10}},
+ {id:'w-stern',n:'Sternenflügel',sl:'wing',ic:'🌌',r:'l',g:{k:'sub4',n:85,d:'Erreiche in allen 4 Fächern mindestens 85 %'},ab:{k:'xp',v:.06}},
+ {id:'w-phoenix',n:'Phönixschwingen',sl:'wing',ic:'🔥',r:'l',g:{k:'all',n:250,d:'Schaffe insgesamt 250 Quests'},ab:{k:'xp',v:.08}},
+ {id:'u-koenig',n:'Königsumhang',sl:'wing',ic:'👑',r:'l',g:{k:'rank',n:10,d:'Meistere eine Klasse (Rang 10)'},ab:{k:'coin',v:.10}},
+ {id:'u-held',n:'Heldenumhang',sl:'wing',ic:'🦸',r:'l',g:{k:'Deutsch',n:60,d:'Schaffe 60 Deutsch-Quests'},ab:{k:'sub',s:'Deutsch',v:.08}},
+ {id:'u-schatten',n:'Schattenumhang',sl:'wing',ic:'🌑',r:'l',g:{k:'Mathe',n:60,d:'Schaffe 60 Mathe-Quests'},ab:{k:'sub',s:'Mathe',v:.08}},
+ {id:'u-flamme',n:'Flammenumhang',sl:'wing',ic:'🔥',r:'l',g:{k:'NuT',n:60,d:'Schaffe 60 NuT-Quests'},ab:{k:'sub',s:'NuT',v:.08}},
+ {id:'u-nordwind',n:'Nordwind-Umhang',sl:'wing',ic:'🌬️',r:'l',g:{k:'Englisch',n:60,d:'Schaffe 60 Englisch-Quests'},ab:{k:'sub',s:'Englisch',v:.08}},
  {id:'phoenix',n:'Phönixfeder',sl:'charm',ic:'🔥',r:'l',p:450,ab:{k:'xp',v:.06}}
 ];
 const CEQ={fussball:[['Trainingsball','⚽'],['Goldene Kickschuhe','👟'],['Meteor-Ball','☄️']],influencer:[['Selfie-Stick','🤳'],['Ringlicht','💡'],['Goldenes Handy','📱']],fashion:[['Maßband','📏'],['Diamant-Schere','✂️'],['Goldene Nähnadel','🧵']],schauspiel:[['Drehbuch','📜'],['Regie-Klappe','🎬'],['Masken der Legende','🎭']],gamer:[['Controller','🎮'],['Pro-Headset','🎧'],['Goldener Arcade-Stick','🕹️']],musik:[['Mikrofon','🎤'],['E-Gitarre','🎸'],['Goldene Schallplatte','📀']],adventurer:[['Kompass','🧭'],['Fernglas','🔭'],['Uralte Schatzkarte','🗺️']],racer:[['Schraubenschlüssel','🔧'],['Zielflagge','🏁'],['Goldener Turbo-Bolide','🏎️']],tiere:[['Leckerli-Beutel','🦴'],['Pfoten-Pfeife','📯'],['Krone der Wildnis','👑']],scientist:[['Lupe','🔍'],['Reagenzglas','🧪'],['Goldenes Atom','⚛️']]};
 CK.forEach(k=>CEQ[k].forEach(([n,ic],j)=>EQ.push({id:k+'-'+j,n,sl:'hand',ic,r:['r','e','l'][j],p:[90,220,420][j],rk:[2,5,8][j],cls:k,ab:{k:'perk',v:[.05,.08,.12][j]}})));
 const EQM=Object.fromEntries(EQ.map(e=>[e.id,e]));
-const eqArt=(it,cl)=>XIMG['eq-'+it.id]?`<img class="${cl||'eqi'}" src="${XIMG['eq-'+it.id]}" alt="${it.n}">`:`<span class="${cl||'eqi'}" aria-hidden="true">${it.ic}</span>`;
+const eqArt=(it,cl)=>it.sl==='wing'&&!XIMG['eq-'+it.id]?`<span class="${cl||'eqi'} wgi" aria-hidden="true">${backSVG(it.id,0)}</span>`:XIMG['eq-'+it.id]?`<img class="${cl||'eqi'}" src="${XIMG['eq-'+it.id]}" alt="${it.n}">`:`<span class="${cl||'eqi'}" aria-hidden="true">${it.ic}</span>`;
+
+/* ---------- Flügel & Umhänge: 4. Slot, sichtbar hinter der Figur auf der Sammelkarte ----------
+   Zeichenfläche 400×440 (wie die Figur 410 px hoch + Luft), Schulterpunkt etwa (200,150). Rechte Seite wird gezeichnet und gespiegelt. */
+let WGN=0;
+const WGD={
+ 'w-engel':{t:'feder',c:['#ffffff','#f4f0ff','#d8d0f0'],e:'#b8a8e0',gl:'#fff6c2'},
+ 'w-daemon':{t:'haut',c:['#3a0a1e','#8a1030','#ff3a4a'],e:'#1a0410',bone:'#2a0614',gl:'#ff2a3a'},
+ 'w-fee':{t:'fee',c:['#bff6ff','#ffc2f0','#e6d0ff'],e:'#ffffff',gl:'#ffe6fa'},
+ 'w-drache':{t:'haut',c:['#0e3a2a','#1f8a5a','#c8f05a'],e:'#0a2418',bone:'#3a2a10',gl:'#9aff6a'},
+ 'w-holo':{t:'holo',c:['#0a1a3a','#3ee8ff','#ff4fa3'],e:'#3ee8ff',gl:'#3ee8ff'},
+ 'w-stern':{t:'feder',c:['#2a2a8a','#141450','#07072a'],e:'#8a8aff',gl:'#b8b8ff',stars:1},
+ 'w-phoenix':{t:'feder',c:['#fff3a0','#ffb03a','#ff3a1a'],e:'#c21a0a',gl:'#ffb03a',fire:1},
+ gletscherfluegel:{t:'eis',c:['#ffffff','#bfefff','#5ac8f0'],e:'#2a8ac0',gl:'#bff6ff'},
+ 'u-koenig':{t:'umhang',c:['#c2182a','#6a0a14'],lin:'#fff6e6',trim:'#ffd23f',kragen:1},
+ 'u-held':{t:'umhang',c:['#2a5ad8','#12226a'],lin:'#ffd23f',trim:'#ffd23f'},
+ 'u-schatten':{t:'umhang',c:['#3a1a6a','#0a0420'],lin:'#7a3ab8',trim:'#b46bff',stars:1},
+ 'u-flamme':{t:'umhang',c:['#ff8a1a','#8a0a0a'],lin:'#ffd84a',trim:'#ffd84a',fire:1},
+ 'u-nordwind':{t:'umhang',c:['#3fd6c8','#0e3a6a'],lin:'#e6fbff',trim:'#ffffff',flakes:1}
+};
+function backSVG(id,an){const D=WGD[id];if(!D)return '';const u='wg'+(++WGN),c=D.c;let defs='',R='';
+ const lgW=(n,a,b,x2,y2)=>{defs+=`<linearGradient id="${u}${n}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;return `url(#${u}${n})`};
+ const A=[212,160],C=[262,30],T=[338,-26];
+ const arm=t=>[(1-t)*(1-t)*A[0]+2*(1-t)*t*C[0]+t*t*T[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*C[1]+t*t*T[1]];
+ if(D.t==='feder'||D.t==='eis'){
+  const rows=[[12,[78,158],11,c[2],108,62],[10,[48,96],12,c[1],112,70],[8,[24,48],12,c[0],116,80]];
+  rows.forEach(([n,[l0,l1],w,col,a0,a1],ri)=>{for(let i=0;i<n;i++){const t=.04+i/(n-1)*.92,[x,y]=arm(t),L=l0+(l1-l0)*Math.pow(t,.8)-ri*4,a=a0+(a1-a0)*t;
+   const sh=D.t==='eis'?`M0 ${-w*.55}L${L*.72} ${-w*.5}L${L} 0L${L*.72} ${w*.5}L0 ${w*.55}Z`:`M0 0Q${L*.45} ${-w} ${L} 0Q${L*.45} ${w} 0 0Z`;
+   R+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="${sh}" fill="${ri===0&&D.fire?lgW('f'+i,c[1],c[2],1,0):col}" stroke="${D.e}" stroke-width="1.6" stroke-linejoin="round"/>${D.t==='eis'?`<path d="M0 0L${L} 0" stroke="#fff" stroke-width="1.2" opacity=".8"/>`:`<path d="M2 0L${(L*.8).toFixed(0)} 0" stroke="${D.e}" stroke-width="1" opacity=".6"/>`}${D.stars&&i%2?`<circle cx="${(L*.6).toFixed(0)}" cy="0" r="1.8" fill="#fff"/>`:''}</g>`}});
+  const P=[0,.25,.5,.75,1].map(arm).map(p=>p.map(v=>v.toFixed(0)).join(' '));
+  R+=`<path d="M${P[0]}Q${C[0]} ${C[1]} ${T[0]} ${T[1]}" fill="none" stroke="${D.e}" stroke-width="20" stroke-linecap="round"/><path d="M${P[0]}Q${C[0]} ${C[1]} ${T[0]} ${T[1]}" fill="none" stroke="${c[0]}" stroke-width="16" stroke-linecap="round"/>`;
+  if(D.fire)R+=[.3,.55,.8,1].map((t,j)=>{const [x,y]=arm(t);return `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" d="M0 0Q-6-10-2-22Q2-14 6-18Q8-8 0 0Z" fill="#ffd84a"${an?` class="sx-k" style="animation-duration:${1.2+j*.3}s"`:''}/>`}).join('');
+ } else if(D.t==='haut'||D.t==='holo'){
+  const E=[272,44],F=[[384,96],[364,186],[296,236]];
+  const mem=`M${A}L${E}L${T}Q${336} ${50} ${F[0]}Q${334} ${140} ${F[1]}Q${306} ${190} ${F[2]}Q${250} ${210} ${A}Z`.replace(/,/g,' ');
+  R+=`<path d="${mem}" fill="${D.t==='holo'?c[0]:lgW('m',c[2],c[1],1,1)}" fill-opacity="${D.t==='holo'?.55:1}" stroke="${D.e}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(D.t==='holo'){R+=Array.from({length:6},(_,i)=>`<path d="M${A[0]} ${A[1]}L${(330+i*8).toFixed(0)} ${(10+i*40).toFixed(0)}" stroke="${i%2?c[2]:c[1]}" stroke-width="1.2" opacity=".7"/>`).join('')+[[310,60],[340,110],[300,130],[330,170],[280,190]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0-9L8-4.5V4.5L0 9L-8 4.5V-4.5Z" fill="none" stroke="${c[1]}" stroke-width="1.2" opacity=".8"/>`).join('');
+   R=`<g${an?' class="sx-k" style="animation-duration:4s"':''}>${R}</g>`}
+  const bone=D.t==='holo'?c[1]:D.bone;
+  R+=`<g fill="none" stroke="${bone}" stroke-linecap="round" stroke-linejoin="round"><path d="M${A[0]} ${A[1]}L${E[0]} ${E[1]}L${T[0]} ${T[1]}" stroke-width="9"/>${F.map(f=>`<path d="M${E[0]} ${E[1]}L${f[0]} ${f[1]}" stroke-width="4"/>`).join('')}</g><path d="M${T[0]} ${T[1]}l4-18l5 17z" fill="${bone}"/><circle cx="${E[0]}" cy="${E[1]}" r="6" fill="${bone}"/>`;
+ } else if(D.t==='fee'){
+  R+=`<path d="M206 150C232 30 330-50 366 0C392 60 330 140 206 158Z" fill="${lgW('a',c[0],c[1],1,1)}" fill-opacity=".72" stroke="#fff" stroke-width="2"/><path d="M206 160C300 170 360 250 320 290C280 320 230 240 206 168Z" fill="${lgW('b',c[2],c[1],1,1)}" fill-opacity=".72" stroke="#fff" stroke-width="2"/>`
+   +`<g stroke="#fff" stroke-width="1.2" fill="none" opacity=".75"><path d="M210 154Q280 60 340 0M210 154Q310 80 370 50M210 154Q300 130 350 120M210 164Q280 200 320 270M210 164Q260 220 280 280"/></g>`
+   +[[320,40,5],[350,70,3],[290,90,4],[290,220,4],[320,250,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`).join('');
+ } else if(D.t==='umhang'){
+  const hem=`L334 404Q304 422 274 410Q244 428 214 414Q200 426 186 414Q156 428 126 410Q96 422 66 404`;
+  let cp=`<path d="M150 132Q200 118 250 132L342 408Q300 432 200 428Q100 432 58 408Z" fill="${D.lin}"/>`
+   +`<path d="M152 132Q200 120 248 132${hem}Z" fill="${lgW('c',c[0],c[1],0,1)}" stroke="${D.trim}" stroke-width="3" stroke-linejoin="round"/>`
+   +`<path d="M156 140L84 400M244 140L316 400M178 136L150 404M222 136L250 404" stroke="#000" stroke-opacity=".18" stroke-width="10"/><path d="M200 136V410" stroke="#000" stroke-opacity=".12" stroke-width="14"/>`;
+  if(D.kragen)cp=`<path d="M150 140L122 70Q166 90 200 108Q234 90 278 70L250 140Z" fill="#fff6e6" stroke="${D.trim}" stroke-width="3"/>${[146,170,230,254].map(x=>`<circle cx="${x}" cy="${x<200?100+(x-146)*.3:100+(254-x)*.3}" r="2.5" fill="#1a1a1a"/>`).join('')}`+cp;
+  if(D.stars)cp+=Array.from({length:22},(_,i)=>`<circle cx="${(80+(i*53)%240).toFixed(0)}" cy="${(170+(i*37)%230).toFixed(0)}" r="${i%4?1.4:2.4}" fill="#fff"${an&&i%3===0?` class="sx-t" style="animation-duration:${2+i%4}s"`:''}/>`).join('');
+  if(D.flakes)cp+=Array.from({length:10},(_,i)=>`<g transform="translate(${90+(i*41)%220} ${190+(i*67)%200})" stroke="#fff" stroke-width="1.4" opacity=".8"><path d="M-5 0H5M-2.5-4.3L2.5 4.3M2.5-4.3L-2.5 4.3"/></g>`).join('');
+  if(D.fire)cp+=Array.from({length:9},(_,i)=>`<path transform="translate(${76+i*31} ${412-(i%2)*6})" d="M0 0Q-8-12-3-26Q1-16 6-22Q10-10 0 0Z" fill="${i%2?'#ffd84a':'#ff8a1a'}"${an?` class="sx-k" style="animation-duration:${1+i%3*.4}s"`:''}/>`).join('');
+  return `<svg viewBox="0 0 400 440" class="bksvg scene" aria-hidden="true"><defs>${defs}</defs><g${an?' class="wgcape"':''}>${cp}</g></svg>`;
+ }
+ const gl=`<radialGradient id="${u}g"><stop offset="0" stop-color="${D.gl}" stop-opacity=".55"/><stop offset="1" stop-color="${D.gl}" stop-opacity="0"/></radialGradient>`;defs+=gl;
+ const wing=`<g${an?' class="wgflap"':''}>${R}</g>`;
+ return `<svg viewBox="0 0 400 440" class="bksvg scene" aria-hidden="true"><defs>${defs}</defs><ellipse cx="200" cy="150" rx="200" ry="140" fill="url(#${u}g)"${an?' class="sx-p" style="--o1:.5"':''}/>${wing}<g transform="matrix(-1 0 0 1 400 0)">${wing}</g></svg>`}
 
 /* ---------- Figuren-Ausrüstung: sichtbar an der Baukasten-Figur (Hand vorne, Rüstung statt Kleidung, Rücken hinter der Figur) ---------- */
 /* b = Baukasten-Bild (img/bk/<b>.webp, kommt aus dem Bilderplan), w = Welt, u = Freischaltung: p Münzen | g Ziel (wie Sammelbuch) | boss Beute */
@@ -2435,7 +2515,8 @@ const gOwn=(m,id)=>(m.gear||[]).includes(id);
 const gImg=g=>!!BK.items[g.b];
 const gBossName=id=>{const B=BOSSES.find(x=>x.id===id);return B?B.n.split(',')[0]:id};
 /* Ziele prüfen (läuft mit sbCheck) */
-function gearCheck(m,s){let ch=0;GEAR.forEach(g=>{if(!g.g||gOwn(m,g.id))return;if((s[g.g.k]||0)>=g.g.n){m.gear.push(g.id);ch=1;
+function gearCheck(m,s){let ch=0;EQ.forEach(e=>{if(!e.g||(m.items||[]).includes(e.id))return;if((s[e.g.k]||0)>=e.g.n){m.items.push(e.id);ch=1;
+  celQ(m,{k:'pass',kick:'Legendär freigeschaltet!',big:e.n,sub:e.g.d+': geschafft! Jetzt im Bereich Ausrüstung anlegen.',rw:[card(eqArt(e,'eqi big'),e.n,SLN[e.sl],e.r)]})}});GEAR.forEach(g=>{if(!g.g||gOwn(m,g.id))return;if((s[g.g.k]||0)>=g.g.n){m.gear.push(g.id);ch=1;
  celQ(m,{k:'pass',kick:'Ausrüstung freigeschaltet!',big:g.n,sub:g.g.d+': geschafft!',rw:[card(`<span class="eqi big">${g.ic}</span>`,g.n,GW[g.w][0]+' · '+GSL[g.sl],g.r)]})}});return ch}
 function gearWear(m,id){const g=GM[id];if(!g||!gOwn(m,id))return;const w=m.gw=m.gw||{};w[g.sl]=w[g.sl]===g.b?'':g.b}
 /* Kampf-Look: Alltagsfigur + angelegte Ausrüstung. Nur beim Wochen-Boss, auf dem Boss-Treppchen und später im Abenteuer */
@@ -2455,7 +2536,7 @@ function gearSec(m){const s=sbStat(m),av=m.gw||{},wf=S.gw||'alle';
  ${['hand','armor','back'].map(sl=>`<h3 class="rh" style="margin:14px 0 8px">${GSL[sl]}${sl==='armor'?' <small>ersetzt Oberteil und Hose</small>':sl==='back'?' <small>hinter der Figur</small>':''}</h3><div class="ggrid">${L.filter(g=>g.sl===sl).map(card1).join('')}</div>`).join('')}</div>`}
 
 /* ---------- Konto-Migration ---------- */
-function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.ce=u.ce||{};u.items=u.items||[];u.eq=u.eq||{};u.gear=u.gear||[];u.gw=u.gw||{};u.cq=u.cq||[];u.owned=u.owned||[];
+function mig(u){if(!u)return u;u.eggs=u.eggs||{n:1,g:0,l:0};u.comp=u.comp||{};u.ce=u.ce||{};u.items=u.items||[];u.eq=u.eq||{};if(u.eq.acc==='gletscherfluegel'){u.eq.acc=null;u.eq.wing=u.eq.wing||'gletscherfluegel'}u.gear=u.gear||[];u.gw=u.gw||{};u.cq=u.cq||[];u.owned=u.owned||[];
  if(u.rkPend)delete u.rkPend;if(u.aura==null)u.aura=1;
  CK.forEach(k=>{if(rnk(u,k)>=10)u.comp['m-'+k]=1});return u}
 
@@ -2660,14 +2741,15 @@ function compTab(){const m=me(),act=m.cAct&&ownComp(m,m.cAct)?CMAP[m.cAct]:null,
  ${groups.map(g=>{const L=COMP.filter(c=>c.r===g);return `<h3 class="rh r-${g}">${RAR[g].n} <small>${L.filter(c=>ownComp(m,c.id)).length}/${L.length}</small></h3><div class="cgrid">${L.map(c=>{const o=ownComp(m,c.id),on=m.cAct===c.id;return `<div class="ccard r-${c.r} ${o?'':'locked'} ${on?'on':''}"><div class="cpic">${compArt(c.id,'cmp',!o)}</div><b>${c.n}</b><small>${c.t}</small>${o?`<small class="cab">${abTxt(c.ab,c.r==='m'||c.r==='s'?1:STARM[m.comp[c.id]||1])}</small>${m.comp[c.id]>1?`<span class="stars">${'★'.repeat(m.comp[c.id])}</span>`:''}`:''}${goal(c)}${o?`<button class="btn ${on?'':'w'}" data-cact="${c.id}">${on?'Begleiter':'Mitnehmen'}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
 
 /* ---------- Ausrüstung ---------- */
-function gearTab(){const m=me(),R=rnk(m);const GS=gearSec(m);
+function gearTab(){const m=me(),R=rnk(m);const GS=gearSec(m),ST=sbStat(m);
  const it=e=>{const own=m.items.includes(e.id),on=m.eq[e.sl]===e.id,lockR=e.rk&&R<e.rk,wrong=e.cls&&e.cls!==m.cls;
-  return `<div class="gcard r-${e.r} ${own?'':'nown'} ${on?'on':''}"><div class="gpic">${eqArt(e,'eqi big')}</div><div class="gtx"><b>${e.n}</b><small>${RAR[e.r].n} · ${SLN[e.sl]}</small><small class="cab">${abTxt(e.ab)}</small></div><div class="gact">${own?(wrong?'<span class="muted">Nur für '+CL[e.cls].n+'</span>':`<button class="btn ${on?'':'w'}" data-equip="${e.id}">${on?'Ausgerüstet':'Ausrüsten'}</button>`):e.bp?`<span class="chip">Battle Pass · Stufe ${e.bp}</span>`:lockR?`<span class="chip">ab Rang ${e.rk}</span>`:`<button class="btn" data-buyeq="${e.id}" ${m.coins<e.p?'disabled':''}>${e.p} Münzen</button>`}</div></div>`};
+  return `<div class="gcard r-${e.r} ${own?'':'nown'} ${on?'on':''}"><div class="gpic">${eqArt(e,'eqi big')}</div><div class="gtx"><b>${e.n}</b><small>${RAR[e.r].n} · ${SLN[e.sl]}</small><small class="cab">${abTxt(e.ab)}</small></div><div class="gact">${own?(wrong?'<span class="muted">Nur für '+CL[e.cls].n+'</span>':`<button class="btn ${on?'':'w'}" data-equip="${e.id}">${on?'Ausgerüstet':'Ausrüsten'}</button>`):e.g?(()=>{const v=Math.min(ST[e.g.k]||0,e.g.n);return `<small class="sbg">🔒 ${e.g.d}</small><div class="bar sbbar"><i style="width:${v/e.g.n*100}%"></i></div><small class="sbn">${v} / ${e.g.n}</small>`})():e.bp?`<span class="chip">Battle Pass · Stufe ${e.bp}</span>`:lockR?`<span class="chip">ab Rang ${e.rk}</span>`:`<button class="btn" data-buyeq="${e.id}" ${m.coins<e.p?'disabled':''}>${e.p} Münzen</button>`}</div></div>`};
  const slot=s=>{const e=EQM[m.eq[s]],ok=e&&(!e.cls||e.cls===m.cls);return `<div class="slot ${ok?'r-'+e.r:''}"><div class="spic">${ok?eqArt(e,'eqi big'):'<span class="eqi big" style="opacity:.25">＋</span>'}</div><small>${SLN[s]}</small><b>${ok?e.n:'leer'}</b></div>`};
  const B=boni(m);
- return GS+`<div class="box sec"><h2>Bonus-Gegenstände</h2><p class="muted" style="margin-top:0">Diese Gegenstände sieht man nicht an der Figur. Dafür geben sie dir kleine Boni.</p><div class="slots">${['hand','acc','charm'].map(slot).join('')}</div>
+ return GS+`<div class="box sec"><h2>Bonus-Gegenstände</h2><p class="muted" style="margin-top:0">Geben dir kleine Boni. Flügel und Umhänge sieht man sogar auf deiner Sammelkarte.</p><div class="slots">${['hand','acc','charm','wing'].map(slot).join('')}</div>
  <div class="abx" style="margin-top:12px"><b>✦ Aktive Boni</b>${B.length?B.map(b=>`<small><b>${esc(b.src)}:</b> ${abTxt(b,b.mu)}</small>`).join(''):'<small>Noch keine. Rüste Gegenstände aus oder nimm einen Begleiter mit.</small>'}${B.length?'<small>Alle XP-Boni zusammen höchstens +50 %.</small>':''}</div></div>
  <div class="box sec"><h2>Klassen-Ausrüstung: ${CL[m.cls].n}</h2><p class="muted" style="margin-top:0">Verstärkt deinen Klassen-Bonus (${CL[m.cls].pn.replace('+10 % XP auf ','')}). Wird mit höherem Rang freigeschaltet.</p><div class="ggrid">${EQ.filter(e=>e.cls===m.cls).map(it).join('')}</div></div>
+ <div class="box sec wgsec"><h2>Flügel & Umhänge <span class="chip">${EQ.filter(e=>e.sl==='wing'&&m.items.includes(e.id)).length} / ${EQ.filter(e=>e.sl==='wing').length}</span></h2><p class="muted" style="margin-top:0">Legendär und richtig schwer zu bekommen: Sie wachsen hinter deiner Figur auf der Sammelkarte. Man kann sie nicht kaufen, nur verdienen.</p><div class="ggrid">${EQ.filter(e=>e.sl==='wing').map(it).join('')}</div></div>
  ${['hand','acc','charm'].map(s=>`<div class="box sec"><h2>${{hand:'Waffen & Zauberstäbe',acc:'Accessoires',charm:'Glücksbringer'}[s]}</h2><div class="ggrid">${EQ.filter(e=>e.sl===s&&!e.cls).map(it).join('')}</div></div>`).join('')}
  ${EQ.some(e=>e.cls&&e.cls!==m.cls&&m.items.includes(e.id))?`<div class="box sec"><h2>Aus anderen Klassen</h2><div class="ggrid">${EQ.filter(e=>e.cls&&e.cls!==m.cls&&m.items.includes(e.id)).map(it).join('')}</div></div>`:''}`}
 
@@ -2735,7 +2817,7 @@ function celShow(ev){const m=me();celOpen=1;const el=document.createElement('div
  const g=s=>m&&m.gen?G(s,m.gen):s;
  let inner;
  if(ev.k==='hatch'){const c=CMAP[ev.id];inner=`<div class="celk"><span class="k1">Ei wird ausgebrütet …</span><span class="k2">${ev.res==='new'?'Neuer Begleiter!':'Wiedersehen!'}</span></div><div class="hst"><div class="hegg">${eggArt(ev.egg,'egg')}</div><div class="hcmp r-${c.r}">${compArt(c.id,'cmp big')}</div></div><div class="hrev"><span class="chip r-${c.r}">${RAR[c.r].n}</span><div class="celbig sm">${c.n}</div><div class="celsub">${c.t}</div><p class="celtx">${ev.res==='new'?'Neu in deinem Sammelalbum!':ev.res==='star'?`Schon da: ${c.n} bekommt einen Stern (${'★'.repeat(ev.st)})!`:'Schon mit ★★★: +50 Münzen'}</p><div class="abx" style="text-align:left"><b>✦ Unterstützung</b><small>${abTxt(c.ab,STARM[ev.st||1])}</small></div><div class="row" style="justify-content:center;margin-top:14px">${ev.res!=='coins'&&m.cAct!==c.id?`<button class="btn p" data-celact="${c.id}">Als Begleiter mitnehmen</button>`:''}<button class="btn" data-celclose>Super!</button></div></div>`}
- else inner=`<div class="celk">${g(ev.kick)}</div>${ev.k==='legend'?`<div class="celtro">${trophyArt(ev.cls,'tro big')}</div>`:''}${ev.k==='boss'&&ev.svg?`<div class="celtro">${ev.svg}</div>`:''}<div class="celbig">${g(ev.big)}</div>${ev.sub?`<div class="celsub">${esc(g(ev.sub))}</div>`:''}
+ else inner=`<div class="celk">${g(ev.kick)}</div>${ev.k==='legend'?`<div class="celtro">${trophyArt(ev.cls,'tro big')}</div>`:''}${ev.k==='boss'&&ev.svg?`<div class="celtro">${ev.svg}</div>`:''}<div class="celbig"${String(g(ev.big)).length>9?` style="font-size:clamp(24px,${(118/String(g(ev.big)).length).toFixed(1)}vw,108px)"`:''}>${g(ev.big)}</div>${ev.sub?`<div class="celsub">${esc(g(ev.sub))}</div>`:''}
   ${ev.rw&&ev.rw.length?`<div class="celrwh">Freigeschaltet</div><div class="celrw">${ev.rw.map((c,i)=>`<div class="rwc pop r-${c.r}" style="animation-delay:${.9+i*.28}s"><div class="rwi">${c.ic}</div><div><b>${esc(g(c.n))}</b><small>${esc(c.s)} · ${RAR[c.r].n}</small></div></div>`).join('')}</div>`:''}
   <button class="btn p celgo" data-celclose style="animation-delay:${1.1+(ev.rw?ev.rw.length:0)*.28}s">Weiter</button>`;
  el.innerHTML=`<canvas class="celcv"></canvas><div class="celrays"></div><div class="celbox">${inner}</div>`;
@@ -5502,10 +5584,10 @@ function render(){
  const subs=SECS.map(x=>[x[0],x[1],x[2],x[3].filter(t=>!(t[0]==='podium'&&S.podOff)&&ulHas(m,t[0]))]);
  const TF={me:()=>heroH,quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab]||!ulHas(m,S.tab))S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
- const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
+ const bw=EQM[(m.eq||{}).wing],bwOn=bw&&m.items.includes(bw.id),ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  const cfr=cfCur(m,R);
  const heroH=` <section class="hero">
-  <div class="box stage cf cfx-${CFR[cfr].fx||'x'} ${ws===3&&!bkOn(m)?'lgd':''}" style="${cfVars(cfr)}"><i class="cfo" style="border-image-source:${cfSrc(cfr)}"></i>${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<div class="sttag"><div class="cfplq"><b class="gft" data-t="${esc(m.title)}">${esc(m.title)}</b></div><span class="gfs">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div><div class="cfname"><span class="cflv"><small>LV</small>${L.l}</span><b>${esc(m.tag)}</b><span class="cftier">${CFR[cfr].n}</span></div></div>
+  <div class="box stage cf cfx-${CFR[cfr].fx||'x'} ${ws===3&&!bkOn(m)?'lgd':''}" style="${cfVars(cfr)}"><i class="cfo" style="border-image-source:${cfSrc(cfr)}"></i>${scene(m.bg||c.bg,st,1)}${aura?`<div class="aura">${Array.from({length:10},(_,i)=>`<i style="left:${6+i*9.5}%;animation-delay:${(i*.43)%4}s"></i>`).join('')}</div>`:''}${bwOn?`<div class="stback">${backSVG(bw.id,1)}</div>`:''}${bkOn(m)?bkFig(m):figure(m.cls,m.fig,ws,'fig',look(m))}${ca?`<div class="stcomp">${compArt(ca,'cmp')}</div>`:''}${eqs.length?`<div class="steq">${eqs.map(e=>`<span class="r-${e.r}" title="${e.n}">${eqArt(e,'eqi')}</span>`).join('')}</div>`:''}<div class="sttag"><div class="cfplq"><b class="gft" data-t="${esc(m.title)}">${esc(m.title)}</b></div><span class="gfs">${c.n} · Rang ${R}: ${c.rk[R-1]}${ws<st?' · Outfit: '+c.st[ws]:ws===3?' · '+c.st[3]:''}</span></div><div class="cfname"><span class="cflv"><small>LV</small>${L.l}</span><b>${esc(m.tag)}</b><span class="cftier">${CFR[cfr].n}</span></div></div>
   <div class="box who">
    <div class="row"><span class="ttl">${esc(m.title)}</span>${boost?'<span class="boost">Helfer-Boost: +25 % XP heute</span>':''}</div>
    <h1>${esc(m.tag)}</h1>
