@@ -136,6 +136,61 @@ body.notes-on .md{max-height:calc(56vh - 20px)}
 .dpad{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .dpad .nbar{padding:6px}
 #dcv{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair;background:#fff}
+.ghmenu h3{margin:16px 0 8px}
+.ghpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ghpc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:2px solid color-mix(in srgb,var(--hc) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 14%,transparent),rgba(0,0,0,.2));color:inherit;cursor:pointer;font:inherit}
+.ghpc.on{border-color:var(--hc);box-shadow:0 0 0 3px color-mix(in srgb,var(--hc) 45%,transparent),0 0 24px color-mix(in srgb,var(--hc) 40%,transparent)}
+.ghpc small{opacity:.9;line-height:1.35}
+.ghic{font-size:26px;line-height:1}.ghic.big{font-size:40px}
+.ghhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.ghsteps{display:flex;gap:5px;flex:1 1 160px}.ghsteps i{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.12);font-style:normal;font-size:16px;line-height:0;display:flex;align-items:center;justify-content:center}.ghsteps i.y{background:#2ee59d}.ghsteps i.c{background:#ffd84a}
+.ghfield{border-radius:16px;padding:14px;background:radial-gradient(ellipse at 50% 0%,rgba(120,90,60,.35),transparent 70%),linear-gradient(180deg,#1a1230,#0d0a1c);border:1px solid rgba(255,255,255,.1)}
+.ghen,.ghparty{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ghmid{text-align:center;margin:10px 0;font-weight:800;letter-spacing:.06em;opacity:.8}
+.ghh,.ghe{text-align:left;font:inherit;color:inherit;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);cursor:pointer;position:relative}
+.ghh{border-color:color-mix(in srgb,var(--hc) 50%,transparent)}.ghh.sel{box-shadow:0 0 0 3px var(--hc),0 0 20px color-mix(in srgb,var(--hc) 50%,transparent)}
+.ghh:disabled,.ghe:disabled{cursor:default}.ghh.ko{opacity:.45;filter:grayscale(1)}.ghe.dead{opacity:.3;filter:grayscale(1)}
+.ghh.tgt,.ghe.tgt{animation:ghp 1s ease-in-out infinite;border-color:#ffd84a}@keyframes ghp{50%{box-shadow:0 0 0 4px rgba(255,216,74,.6)}}
+.ghe{border-color:rgba(255,79,106,.4)}.ghe.boss{border-color:#ffd84a;background:rgba(255,216,74,.08)}.ghe .ghic{font-size:34px}
+.ghtop{display:flex;align-items:center;gap:8px}.ghtop b{flex:1;font-size:15px;line-height:1.15}
+.ghdie{background:#fff;color:#1a1440;border-radius:8px;padding:2px 7px;font-weight:800;font-size:15px}
+.ghbar{position:relative;height:16px;border-radius:8px;background:rgba(0,0,0,.45);overflow:hidden}.ghbar i{position:absolute;inset:0 auto 0 0;border-radius:8px;transition:width .4s}.ghbar span{position:relative;display:block;text-align:center;font-size:12px;font-weight:800;line-height:16px;text-shadow:0 1px 2px #000}
+.ghst{display:flex;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px;align-items:center}
+.ghel{display:inline-block;padding:0 4px;border-radius:6px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.ghint{font-size:13px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(255,79,106,.18);border:1px dashed rgba(255,79,106,.6)}.ghint.all{background:rgba(255,216,74,.18);border-color:#ffd84a}
+.ghplan{font-size:13px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(46,229,157,.14)}.ghplan i{opacity:.6;font-weight:500}
+.ghact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06)}
+.ghlog{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.3);font-size:14px;line-height:1.6}.ghlog .ghlh{display:block}
+.ghgood{color:#2ee59d;font-weight:800}.ghbad{color:#ff6b81;font-weight:800}
+.ghrules{margin-top:12px;font-size:14px}.ghrules summary{cursor:pointer;font-weight:700}.ghcirc{font-weight:700}
+.ghroom h2{margin:6px 0}.ghmsg{font-weight:700}
+.ghloot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.ghli{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;font:inherit;color:inherit;padding:12px;border-radius:14px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);cursor:pointer}
+.ghli.on{border-color:#ffd84a;box-shadow:0 0 0 3px rgba(255,216,74,.4)}.ghli.sold{opacity:.35}.ghli.boss{border-color:#ffd84a;background:rgba(255,216,74,.1)}.ghli small{opacity:.85}
+.ghit{display:flex;flex-direction:column;gap:2px;font-size:16px}
+.ghprice{font-weight:800;color:#ffd84a}.ghprice s{opacity:.7;color:#fff;margin-right:4px}
+.ghend.win h2{color:#ffd84a}
+.rdsheet{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:16px;align-items:start;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+@media(max-width:620px){.rdsheet{grid-template-columns:1fr}}
+.rdfig{position:relative;background:radial-gradient(ellipse at 50% 80%,rgba(255,170,90,.25),transparent 70%),linear-gradient(180deg,#22183a,#120d22);border-radius:14px;min-height:220px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.rdfig .fig{max-height:300px;width:auto;max-width:100%}.rdfig .gbadge{position:absolute;top:6px;right:6px}
+.rdfig.sm{min-height:0;width:110px;height:140px;flex:none}.rdfig.sm .fig{max-height:140px}
+.rdlv{font-family:'Dela Gothic One',Impact,sans-serif;font-size:22px}
+.rdxp{margin:6px 0}.rdxp small{opacity:.8}
+.rdattr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.rdattr>div{background:rgba(0,0,0,.25);border-radius:10px;padding:6px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}.rdattr span{font-size:12px;font-weight:700;opacity:.85}.rdattr b{font-size:22px}
+.rdgear{display:flex;flex-direction:column;gap:5px;font-size:15px}.rdgear small{opacity:.85}.rdsum{font-weight:700;margin-top:4px}
+.rdsk{grid-column:1/-1;font-size:14px;line-height:1.5;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.rdnote{background:rgba(255,216,74,.15);border:1px solid #ffd84a;padding:8px 12px;border-radius:10px;font-weight:700}
+.rdpick{margin-top:12px}.rdpick h3{margin:0 0 6px}
+.rdtorch{display:inline-flex;align-items:center;gap:4px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,138,61,.15);border:1px solid rgba(255,138,61,.5)}
+.rdfl{display:inline-block;transform:scale(calc(.6 + .5*var(--p)));filter:saturate(calc(.3 + var(--p)));animation:rdfl 1.4s ease-in-out infinite}@keyframes rdfl{50%{transform:scale(calc(.65 + .5*var(--p))) rotate(-4deg)}}
+.rdme{display:flex;gap:12px;align-items:flex-end}.rdhp{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.05)}.rdhp .ghbar{flex:1 1 160px}
+.rdelc{display:inline-flex;gap:4px}
+.rdev{font-size:17px;line-height:1.5}
+.rdmore{margin-top:12px}.rdmore summary{cursor:pointer;font-weight:700}
+.tmbig{flex:1 1 120px;background:rgba(255,255,255,.05);border-radius:12px;padding:10px}.tmbig small{display:block;opacity:.8}.tmbig b{font-size:20px}
+.tmchart{display:flex;gap:8px;height:130px;align-items:stretch;margin-top:12px}.tmchart>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.tmchart span{width:70%;min-height:2px;background:linear-gradient(180deg,#38d9ff,#b46bff);border-radius:6px 6px 2px 2px}.tmchart small{font-weight:700}.tmchart em{font-style:normal;font-size:12px;opacity:.8}
+.tmareas{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -1469,6 +1524,7 @@ const MIS=[
  {id:'d9',per:'d',ic:'🧱',n:'Wehre in der Arena eine Spezial-Attacke ab',g:1,pts:25,f:m=>evN(m,'arb','d')},
  {id:'d10',per:'d',ic:'🐉',n:'Lande heute einen Treffer am Wochen-Boss',g:1,pts:30,ok:bossOpenToday,f:m=>evN(m,'boss','d')},
  {id:'d11',per:'d',ic:'📚',n:'Lies heute einen Wissen-Text',g:1,pts:15,f:m=>evN(m,'read','d')},
+ {id:'d13',per:'d',ic:'👺',n:'Wage dich heute in den Random Dungeon (Spiele)',g:1,pts:20,f:m=>evN(m,'gob','d')},
  {id:'d12',per:'d',ic:'⚡',n:'Schließe heute eine kurze Quest ab',g:1,pts:20,f:m=>qPer(m,'d',q=>q.len==='kurz').length},
  {id:'w1',per:'w',fix:1,ic:'🏆',n:'Schließe diese Woche 5 Quests ab',g:5,pts:90,f:m=>qPer(m,'w').length},
  {id:'w5',per:'w',fix:1,ic:'🤝',n:'Hilf jemandem (von der Lehrkraft bestätigt)',g:1,pts:80,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length},
@@ -1488,6 +1544,7 @@ const MIS=[
  {id:'w15',per:'w',ic:'🤝',n:'Hilf 2-mal (von der Lehrkraft bestätigt)',g:2,pts:130,f:m=>(m.helpT||[]).filter(t=>t>=monday().getTime()).length},
  {id:'w16',per:'w',ic:'👥',n:'Schließe eine Team-Quest ab',g:1,pts:80,f:m=>qPer(m,'w',q=>q.s==='Team').length},
  {id:'w18',per:'w',ic:'🎨',n:'Schafft eine Kreativ-Aufgabe in der Gruppe (Sport, Kunst oder Musik)',g:1,pts:100,f:m=>evN(m,'kre','w')},
+ {id:'w19',per:'w',ic:'👹',n:'Besiege einen Endgegner im Random Dungeon',g:1,pts:100,f:m=>evN(m,'gobw','w')},
  {id:'w17',per:'w',ic:'📚',n:'Lies 3 Wissen-Texte',g:3,pts:60,f:m=>evN(m,'read','w')}];
 const MISN={d:4,w:7};
 /* Auswahl: gleich für die ganze Klasse, wechselt täglich bzw. montags; einmal gezogen bleibt sie stehen */
@@ -2348,6 +2405,7 @@ function kidProfile(tag,self){const K=self?[]:kids(),m0=self&&me(),k=self?{tag:m
  <section class="box sec"><h2>Themen und Stufen</h2><div class="scroll"><table class="tsg"><thead><tr><th>Thema</th>${['leicht','mittel','experte'].map(d=>`<th>${DN[d]}</th>`).join('')}</tr></thead><tbody>${TH.map(t=>`<tr><td><b>${t.n}</b></td>${t.c.map(c=>`<td>${c.n?`<span class="cell" style="--c:${bcol(c.a)}">${pct(c.a)}</span><small class="muted"> ${c.n}</small>`:'<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4" class="muted">Noch keine Quests.</td></tr>'}</tbody></table></div>
  ${TY.length?`<h3 style="margin:16px 0 6px">Nach Aufgabentyp</h3><div class="sbars">${TY.map((x,j)=>`<div class="sbr"><span class="sbl">${TYN[x.t]}</span><div class="sbt"><i style="width:${Math.max(2,x.a*100)}%;background:${j===0?'var(--pink)':'#8fa0c8'}"></i></div><span class="sbv">${pct(x.a)}</span><span class="chip">${x.n}</span></div>`).join('')}</div>`:''}</section>
  ${self?'':`<section class="box sec"><h2>Häufigste Fehler</h2>${ER.length?ER.map(({x,c,tries,last})=>`<div class="err1"><div class="row" style="gap:6px">${sub(x.sub)}<b>${esc(x.Q.t)}</b><span class="muted">· ${DN[x.d]} · Aufgabe ${x.i+1} · ${TYN[x.ty]}</span></div><p>${esc(x.st.p)}</p>${x.a!=null&&x.a!==''?`<div class="aw"><span>Antwort: <b class="no">${esc(x.a)}</b></span>${x.so?`<span>Richtig: <b class="yes">${esc(x.so)}</b></span>`:''}</div>`:''}<small class="muted">${c} von ${tries} ${tries>1?'Versuchen':'Versuch'} nicht ganz richtig · zuletzt ${ago(last)}${x.h?' · mit Tipp':''}</small></div>`).join(''):'<p class="muted">Keine Fehler. Stark!</p>'}${k.demo?'<p class="muted" style="font-size:13px">Bei Beispieldaten gibt es keine gespeicherten Antworten. Bei echten Konten siehst du hier die Antwort des Kindes und die richtige Lösung.</p>':''}</section>`}
+ ${timeBox(self?me():S.users[tag],self)}
  <section class="box sec"><details><summary><b>Alle bearbeiteten Quests (${k.log.length})</b></summary>${[...k.log].sort((a,b)=>b.t-a.t).map(e=>{const Q=S.quests.find(q=>q.id===e.q);if(!Q)return '';const s=e.sc.filter(v=>v!=null),a=avgOf(s);
   return `<div class="hb"><div>${sub(Q.s)}<b>${esc(Q.t)}</b> · ${DN[Q.d]} · ${Q.steps.length} Aufg.<br><span class="muted">${ago(e.t)}</span></div><div><div class="row" style="gap:3px">${e.sc.map((v,i)=>`<span class="sq sm2" title="Aufgabe ${i+1}: ${TYN[Q.steps[i].type]}" style="background:${v==null?'var(--soft)':bcol(v)}"></span>`).join('')}</div><small class="muted">${a==null?'wird geprüft':pct(a)+' richtig'}</small></div></div>`}).join('')}</details></section>`}
 /* Wochen-Linien zeichnen (in echter Breite, mit Hover) */
@@ -2608,6 +2666,262 @@ function notesReset(){if(NP)NP.clear();notesShow(false)}
 /* Zeichen-Aufgabe (ersetzt Foto-Abgabe): Kinder zeichnen in der App statt zu fotografieren */
 let DP=null;
 
+/* ---------- Spiele-Hub + „Random Dungeon“ (Mathe): eigene Figur im Kampf-Look, Klasse aus School Quest, Attribute wie im Rollenspiel ---------- */
+/* Dein Schaden = (Waffe + Attribut + Würfel − Rüstung) × Element, abgerundet, mindestens 1. Schaden der Monster = Angriff − deine Rüstung, mindestens 0. */
+const GEL={feuer:{ic:'🔥',n:'Feuer',c:'#ff7a3d'},wasser:{ic:'💧',n:'Wasser',c:'#38a8ff'},erde:{ic:'🪨',n:'Erde',c:'#c79a5a'},luft:{ic:'🌪️',n:'Luft',c:'#7fe0b8'}};
+const GBEAT={feuer:'luft',luft:'erde',erde:'wasser',wasser:'feuer'};
+const gMul=(a,d)=>GBEAT[a]===d?2:GBEAT[d]===a?.5:1;
+const RAT={st:{n:'Stärke',k:'STÄ',ic:'💪',d:'Schaden mit Nahkampf-Waffen'},ge:{n:'Geschick',k:'GES',ic:'🎯',d:'Schaden mit Fernwaffen, Rüstung bei leichter Kleidung, Fallen ausweichen'},in:{n:'Intelligenz',k:'INT',ic:'🧠',d:'Schaden mit Zauber-Waffen'},ch:{n:'Charisma',k:'CHA',ic:'💬',d:'Schaden mit Charme-Waffen, Rabatt beim Händler, Überreden'},au:{n:'Ausdauer',k:'AUS',ic:'❤️',d:'Lebenspunkte: 20 + AUS × 3 + 4 pro Level'}};
+const RAK=Object.keys(RAT);
+/* Klassen = die 10 School-Quest-Klassen: Grundwerte (Summe 20), Rüstungstyp, Spezialfähigkeit (1× pro Kampf) */
+const RDC={
+ fussball:{a:{st:5,ge:5,in:2,ch:3,au:5},ar:'mittel',sp:{n:'Volleyschuss',d:'Angriff mit doppeltem Würfel (zweimal würfeln, addieren).'}},
+ influencer:{a:{st:2,ge:4,in:3,ch:7,au:4},ar:'leicht',sp:{n:'Live-Stream',d:'Alle Monster sind abgelenkt: Ihr nächster Angriff wird halbiert (abgerundet).'}},
+ fashion:{a:{st:2,ge:5,in:4,ch:6,au:3},ar:'leicht',sp:{n:'Maßgeschneidert',d:'+3 Rüstung bis zum Ende des Kampfes.'}},
+ schauspiel:{a:{st:3,ge:4,in:3,ch:6,au:4},ar:'leicht',sp:{n:'Täuschung',d:'Ein Monster greift diese Runde ins Leere.'}},
+ gamer:{a:{st:2,ge:6,in:6,ch:2,au:4},ar:'leicht',sp:{n:'Combo',d:'Zwei Angriffe, jeder mit halbem Schaden (abgerundet).'}},
+ musik:{a:{st:2,ge:4,in:5,ch:6,au:3},ar:'leicht',sp:{n:'Heilende Melodie',d:'Heilt dich um Würfel + Charisma.'}},
+ adventurer:{a:{st:5,ge:5,in:3,ch:2,au:5},ar:'schwer',sp:{n:'Präziser Wurf',d:'Angriff, der die Rüstung des Monsters ignoriert.'}},
+ racer:{a:{st:4,ge:7,in:3,ch:2,au:4},ar:'mittel',sp:{n:'Turbo-Rammstoß',d:'Angriff + Geschick extra, du selbst bekommst 3 Schaden.'}},
+ tiere:{a:{st:4,ge:4,in:3,ch:4,au:5},ar:'mittel',sp:{n:'Begleiter rufen',d:'Dein Begleiter greift mit 2 Würfeln (W6) an, ohne Rüstung abzuziehen.'}},
+ scientist:{a:{st:2,ge:3,in:7,ch:3,au:5},ar:'leicht',sp:{n:'Säure-Experiment',d:'Ein Monster verliert dauerhaft 3 Rüstung (nicht unter 0).'}}};
+const RARMN={leicht:'leichte Rüstung',mittel:'mittlere Rüstung',schwer:'schwere Rüstung'},RARMV={leicht:1,mittel:2,schwer:3};
+/* Werte der Kampf-Look-Teile: Waffen [Art, Element], Rüstungen [Typ], Rücken [Effekt] */
+const RWT={nah:{n:'Nahkampf',a:'st'},fern:{n:'Fernkampf',a:'ge'},magie:{n:'Zauber',a:'in'},charme:{n:'Charme',a:'ch'}};
+const RDW={ritterschwert:['nah','erde'],holzbogen:['fern','luft'],sternstab:['magie','luft'],runenhammer:['nah','erde'],dreizack:['nah','wasser'],laserschluessel:['nah','feuer'],drohnenfernbedienung:['fern','luft'],holotablet:['magie','wasser'],plasmaklinge:['nah','feuer'],quantenwuerfel:['magie','erde'],influencerhandy:['charme','luft'],basketball:['fern','erde'],mikrofon:['charme','luft'],malerpalette:['magie','wasser'],kamera:['charme','feuer'],pokal:['nah','erde']};
+const RDA={lederruestung:'mittel',elfenruestung:'leicht',magierrobe:'leicht',mondruestung:'schwer',drachenruestung:'schwer',techweste:'leicht',raumanzug:'mittel',cyberninja:'leicht',exoruestung:'schwer',trainingsanzug:'leicht',kochjacke:'leicht',galaoutfit:'leicht',rockstar:'mittel'};
+const RDB={heldenumhang:['rus',2,'+2 Rüstung'],hydraschild:['rus',3,'+3 Rüstung'],feenfluegel:['dodge',3,'Jeder 3. Angriff gegen dich geht daneben'],phoenixfluegel:['phoenix',1,'Einmal pro Abenteuer stehst du mit halben Lebenspunkten wieder auf'],antennenrucksack:['die',1,'+1 auf jeden Würfelwurf'],holofluegel:['dodge',3,'Jeder 3. Angriff gegen dich geht daneben'],jetpack:['first',2,'Dein erster Angriff in jedem Kampf macht doppelten Schaden'],hoverboard:['ge',2,'+2 Geschick'],egitarre:['ch',2,'+2 Charisma'],surfbrett:['wres',1,'Wasser-Angriffe gegen dich werden halbiert'],goldskate:['gold',25,'+25 % Gold']};
+const RRAR={c:0,r:1,e:2,l:3};
+const RSK=[ /* Fähigkeiten-Baum: bei diesen Leveln wählst du 1 von 2 */
+ {lv:3,o:[{id:'kraft',n:'Kraftschlag',d:'Angriff + deine Stärke noch einmal obendrauf (1× pro Kampf).',act:1},{id:'doppel',n:'Schnellschuss',d:'Zwei Angriffe auf verschiedene oder dasselbe Monster, je halber Schaden (1× pro Kampf).',act:1}]},
+ {lv:5,o:[{id:'atem',n:'Zweiter Atem',d:'Heilt 30 % deiner höchsten Lebenspunkte, abgerundet (1× pro Kampf).',act:1},{id:'eisen',n:'Eisenhaut',d:'Verteidigen gibt +8 statt +4 Rüstung.'}]},
+ {lv:7,o:[{id:'gift',n:'Giftklinge',d:'Das Monster verliert 3 Runden lang je 4 Lebenspunkte (1× pro Kampf).',act:1},{id:'rune',n:'Element-Meister',d:'Du darfst vor jedem Angriff das Element deiner Waffe wählen.'}]},
+ {lv:9,o:[{id:'krit',n:'Kritischer Blick',d:'Würfelst du die höchste Zahl, machst du dreifachen Schaden.'},{id:'feilschen',n:'Feilschen',d:'Beim Händler zusätzlich −15 %.'}]},
+ {lv:12,o:[{id:'konter',n:'Konter',d:'Wenn du verteidigst, bekommt der Angreifer den abgehaltenen Schaden.'},{id:'vampir',n:'Vampirbiss',d:'Du heilst dich um ein Viertel deines Schadens (abgerundet).'}]},
+ {lv:15,o:[{id:'meteor',n:'Meteor',d:'Alle Monster bekommen deinen dreifachen Würfelwurf als Schaden (1× pro Abenteuer).',act:1},{id:'zaeh',n:'Unverwüstlich',d:'+20 höchste Lebenspunkte.'}]}];
+const RSKM=Object.fromEntries(RSK.flatMap(x=>x.o).map(o=>[o.id,o]));
+const RDXP=l=>40+l*30; /* XP bis zum nächsten Level */
+const RMAXL=20;
+const RMON={
+ ratte:{n:'Höhlenratte',ic:'🐀',hp:10,rus:0,atk:3,el:'erde',xp:6,g:3},spaeher:{n:'Goblin-Späher',ic:'👺',hp:14,rus:1,atk:4,el:'luft',xp:8,g:5},schild:{n:'Goblin-Schildträger',ic:'🪖',hp:16,rus:4,atk:3,el:'erde',xp:9,g:6,shield:1},
+ schleim:{n:'Wasserschleim',ic:'🫧',hp:18,rus:0,atk:4,el:'wasser',xp:8,g:4},fleder:{n:'Fledermaus',ic:'🦇',hp:11,rus:1,atk:4,el:'luft',xp:7,g:4},imp:{n:'Feuer-Imp',ic:'😈',hp:13,rus:2,atk:5,el:'feuer',xp:10,g:6},
+ spinne:{n:'Höhlenspinne',ic:'🕷️',hp:14,rus:2,atk:4,el:'erde',xp:9,g:5},skelett:{n:'Skelett-Wache',ic:'💀',hp:16,rus:3,atk:5,el:'erde',xp:11,g:6,shield:1},geist:{n:'Irrlicht',ic:'👻',hp:12,rus:5,atk:5,el:'luft',xp:11,g:7},
+ troll:{n:'Höhlentroll',ic:'🧌',hp:34,rus:3,atk:7,el:'erde',xp:30,g:15,elite:1,charge:1},schamane:{n:'Goblin-Schamane',ic:'🧙',hp:26,rus:2,atk:6,el:'feuer',xp:28,g:14,elite:1,heal:1},golem:{n:'Kristall-Golem',ic:'🗿',hp:40,rus:6,atk:6,el:'wasser',xp:32,g:16,elite:1},
+ koenig:{n:'Goblin-König',ic:'👹',hp:70,rus:3,atk:8,el:'erde',xp:70,g:35,boss:1},kspinne:{n:'Kristallspinnen-Königin',ic:'🕸️',hp:62,rus:4,atk:7,el:'wasser',xp:70,g:35,boss:1,heal:1},drache:{n:'Glutdrache',ic:'🐉',hp:80,rus:4,atk:9,el:'feuer',xp:90,g:45,boss:1,charge:1}};
+const RNORM=['ratte','spaeher','schild','schleim','fleder','imp','spinne','skelett','geist'];
+const RRUNE={st:{n:'Rune der Stärke',ic:'💪',d:'+2 Stärke'},ge:{n:'Rune des Geschicks',ic:'🎯',d:'+2 Geschick'},in:{n:'Rune der Weisheit',ic:'🧠',d:'+2 Intelligenz'},ch:{n:'Rune des Charmes',ic:'💬',d:'+2 Charisma'},rus:{n:'Schutzrune',ic:'🔰',d:'+2 Rüstung'},hp:{n:'Lebensrune',ic:'❤️',d:'+10 höchste Lebenspunkte'},feuer:{n:'Feuer-Rune',ic:'🔥',d:'Deine Waffe wird Feuer'},wasser:{n:'Wasser-Rune',ic:'💧',d:'Deine Waffe wird Wasser'},erde:{n:'Erd-Rune',ic:'🪨',d:'Deine Waffe wird Erde'},luft:{n:'Luft-Rune',ic:'🌪️',d:'Deine Waffe wird Luft'},atk:{n:'Wetzstein',ic:'🪨',d:'+2 Waffenschaden'}};
+const RROOM={kampf:{ic:'⚔️',n:'Kampf',d:'1 bis 3 Monster. Bringt Gold und Erfahrung.'},elite:{ic:'💀',n:'Elite-Kampf',d:'Ein starkes Monster mit Begleitung. Viel Erfahrung.'},schatz:{ic:'💎',n:'Schatzkammer',d:'Wähle 1 von 3 Schätzen.'},rast:{ic:'🔥',n:'Lagerfeuer',d:'Ausruhen oder die Waffe schärfen.'},haendler:{ic:'🛒',n:'Händler',d:'Tränke und Runen. Dein Charisma senkt den Preis.'},ereignis:{ic:'❓',n:'Unbekannt',d:'Ein Ereignis. Denk nach, bevor du entscheidest!'}};
+const RDDAY=2,rdRw=w=>w?{co:40,bp:60}:{co:12,bp:20};
+const rnd=n=>Math.floor(Math.random()*n),pickR=a=>a[rnd(a.length)];
+const wpick=o=>{const t=Object.values(o).reduce((a,b)=>a+b,0);let r=Math.random()*t;for(const [k,v] of Object.entries(o)){r-=v;if(r<0)return k}return Object.keys(o)[0]};
+function rdOf(m){const g=m.rd=m.rd||{lv:1,xp:0,pts:0,ad:{},sk:[],day:'',dr:0,wins:0,runs:0,best:0,run:null,tm:{}};
+ if(!g.cls||!RDC[g.cls])g.cls=RDC[m.cls]?m.cls:'adventurer';if(g.day!==today()){g.day=today();g.dr=0}return g}
+/* ---------- Werte des Helden ---------- */
+function rdStats(m){const g=rdOf(m),C=RDC[g.cls],R=g.run,ru=(R&&R.runes)||[],cnt=k=>ru.filter(x=>x===k).length;
+ const wid=(m.gw||{}).hand&&GB[m.gw.hand]&&GB[m.gw.hand].id,aid=(m.gw||{}).armor&&GB[m.gw.armor]&&GB[m.gw.armor].id,bid=(m.gw||{}).back&&GB[m.gw.back]&&GB[m.gw.back].id;
+ const back=bid&&RDB[bid]?{id:bid,g:GM[bid],k:RDB[bid][0],v:RDB[bid][1],d:RDB[bid][2]}:null;
+ const a={};RAK.forEach(k=>{a[k]=C.a[k]+(g.ad[k]||0)+2*cnt(k)+(back&&back.k===k?back.v:0)});
+ let w;if(wid&&RDW[wid]){const G=GM[wid],r=RRAR[G.r];w={id:wid,n:G.n,ic:G.ic,atk:2+r,die:6+2*r,typ:RDW[wid][0],el:RDW[wid][1]}}else{const ty=Object.keys(RWT).sort((x,y)=>C.a[RWT[y].a]-C.a[RWT[x].a])[0];w={n:'Übungswaffe',ic:'🪵',atk:2,die:6,typ:ty,el:'erde'}}
+ const er=['feuer','wasser','erde','luft'].filter(k=>cnt(k));if(er.length)w.el=ru.filter(k=>GEL[k]).slice(-1)[0];
+ if(R&&R.el)w.el=R.el;w.atk+=2*cnt('atk')+((R&&R.wb)||0);w.attr=RWT[w.typ].a;w.av=a[w.attr];
+ let ar;const gh=Math.floor(a.ge/2);
+ if(aid&&RDA[aid]){const G=GM[aid],t=RDA[aid],base=2+RRAR[G.r]+RARMV[t]-1,heavy=RARMV[t]>RARMV[C.ar],gb=t==='leicht'?gh:t==='mittel'?Math.min(2,gh):0,b2=heavy?Math.floor(base/2):base;
+  ar={id:aid,n:G.n,ic:G.ic,typ:t,base,heavy,b2,gb,rus:b2+gb}}else ar={n:'Alltagskleidung',ic:'👕',typ:'leicht',base:0,b2:0,gb:gh,rus:gh,heavy:false};
+ const rus=ar.rus+(back&&back.k==='rus'?back.v:0)+2*cnt('rus');
+ const hp=20+a.au*3+(g.lv-1)*4+(g.sk.includes('zaeh')?20:0)+10*cnt('hp');
+ return {g,C,a,w,ar,back,rus,hp,cha:Math.min(40,Math.max(0,(a.ch-2)*5)+(g.sk.includes('feilschen')?15:0))}}
+/* ---------- Abenteuer erzeugen ---------- */
+function rdGenMap(){const n=7,map=[];for(let i=0;i<n;i++){const w={kampf:4,ereignis:2,schatz:1.2,haendler:i>0?1:0,rast:i>=2?1.2:0,elite:i>=2?1.6:0},k=i===0?2:2+rnd(2),o=new Set();let tr=0;while(o.size<k&&tr++<40)o.add(wpick(w));map.push([...o])}return map}
+function rdStart(m){const g=rdOf(m);if(rdTimeLeft(m)<=0)return toast('Die Fackel ist für heute erloschen');const st=rdStats(m);
+ g.run={step:0,gold:10,pot:2,runes:[],hp:st.hp,map:rdGenMap(),boss:pickR(g.lv>=5?['koenig','kspinne','drache']:['koenig','kspinne']),ph:'map',xp:0,msg:'Die Fackel flackert. Vor dir teilt sich der Gang. Wohin gehst du?',ph2:0};g.runs++;
+ const rs=rdStats(m);g.run.hp=rs.hp;save();sfx('whoosh');rdDraw()}
+function rdMon(t,lv){const b=RMON[t],k=lv-1;return {t,n:b.n,ic:b.ic,el:b.el,hp:Math.round(b.hp*(1+.18*k)),mx:Math.round(b.hp*(1+.18*k)),rus:b.rus+Math.floor(k/3),atk:b.atk+Math.floor(k/2),xp:Math.round(b.xp*(1+.1*k)),g:b.g+k,boss:b.boss,elite:b.elite,heal:b.heal,charge:b.charge,shield:b.shield,ps:0}}
+function rdFight(m,type){const g=rdOf(m),R=g.run,lv=g.lv;let l;
+ if(type==='boss')l=[R.boss];else if(type==='elite')l=[pickR(['troll','schamane','golem']),pickR(RNORM)];else{const n=R.step<2||lv<3?1+rnd(2):1+rnd(3);l=Array.from({length:n},()=>pickR(RNORM))}
+ R.f={type,en:l.map(t=>rdMon(t,lv)),rd:0,log:[],used:{},rusb:0,cnt:0,first:1};R.ph='fight';rdRound(m)}
+function rdRound(m){const R=rdOf(m).run,f=R.f;f.rd++;f.def=0;f.act=null;f.dodge=0;f.dist=0;
+ f.en.forEach(E=>{if(E.hp<=0)return;if(E.ps>0){/*Gift*/}
+  if(E.boss&&f.rd%3===0){E.int={k:'big',atk:E.atk+5};return}
+  if(E.charge){if(E.int&&E.int.k==='charge'){E.int={k:'smash',atk:E.atk*2};return}if(f.rd%3===2){E.int={k:'charge'};return}}
+  if(E.heal&&f.en.some(x=>x.hp>0&&x.hp<x.mx/2)&&f.rd%2===0){E.int={k:'heal',v:8};return}
+  if(E.shield&&f.rd%3===0){E.int={k:'shield',v:3};return}
+  E.int={k:'hit',atk:E.atk}})}
+const rdAl=l=>l.filter(x=>x.hp>0);
+function rdRoll(st,n){const x=1+rnd(n)+(st.back&&st.back.k==='die'?1:0);return x}
+function rdHit(m,st,E,o){const f=rdOf(m).run.f,w=st.w,d=o.d!=null?o.d:rdRoll(st,w.die),el=o.el||w.el,mu=gMul(el,E.el),r=o.pierce?0:E.rus,bonus=o.bonus||0;
+ const raw=w.atk+w.av+bonus+d-r;let v=Math.max(1,raw)*mu;const fx=[];
+ if(f.first&&st.back&&st.back.k==='first'){v*=2;fx.push('× 2')}
+ if(rdOf(m).sk.includes('krit')&&d>=w.die){v*=3;fx.push('× 3 krit')}
+ if(o.half){v=v/2;fx.push(': 2')}v=Math.max(1,Math.floor(v));
+ const ft=`(⚔️${w.atk} + ${RAT[w.attr].ic}${w.av}${bonus?` + ${bonus}`:''} + 🎲${d} − 🛡️${r})${mu!==1?' × '+(mu===2?'2':'½'):''}${fx.length?' '+fx.join(' '):''} = <b>${v}</b>${raw<1?' (mindestens 1)':''}`;
+ return {v,ft,mu,el}}
+function rdApply(m,E,h,lbl,L){E.hp=Math.max(0,E.hp-h.v);L.push(`${lbl} → ${E.ic} ${E.n}: ${h.ft}${h.mu>1?' <span class="ghgood">sehr effektiv!</span>':h.mu<1?' <span class="ghbad">wenig effektiv</span>':''}${E.hp<=0?' · <b>besiegt!</b>':''}`);
+ const g=rdOf(m),R=g.run;if(g.sk.includes('vampir')){const v=Math.floor(h.v/4);if(v){const st=rdStats(m);R.hp=Math.min(st.hp,R.hp+v);L.push(`🦷 Vampirbiss: ${h.v} : 4 = ${v} Heilung`)}}}
+/* Aktionen: atk (Ziel), def, pot, sp (Spezial), Fähigkeiten-IDs */
+function rdAct(m,a,t){const g=rdOf(m),R=g.run,f=R.f,st=rdStats(m),L=[],me=`🧑 Du`,E=t!=null?f.en[t]:null;
+ const tg=()=>E&&E.hp>0?E:rdAl(f.en)[0];
+ if(a==='atk'){rdApply(m,tg(),rdHit(m,st,tg(),{el:f.elc}),me,L)}
+ else if(a==='def'){f.def=g.sk.includes('eisen')?8:4;L.push(`🛡️ Du verteidigst dich: +${f.def} Rüstung in dieser Runde`)}
+ else if(a==='pot'){if(R.pot<=0)return toast('Keine Tränke mehr');R.pot--;const v=Math.floor(st.hp*40/100),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);L.push(`🧪 Heiltrank: 40 % von ${st.hp} = ${v} · ${b} → ${R.hp}`)}
+ else{if(f.used[a])return toast('Diese Fähigkeit hast du in diesem Kampf schon benutzt');if(a==='meteor'&&R.meteor)return toast('Meteor gibt es nur einmal pro Abenteuer');f.used[a]=1;const C=st.C,cls=g.cls;
+  if(a==='sp'){const n=C.sp.n;
+   if(cls==='fussball'){const d1=rdRoll(st,st.w.die),d2=rdRoll(st,st.w.die);rdApply(m,tg(),rdHit(m,st,tg(),{d:d1+d2,el:f.elc}),`⚽ ${n} (🎲${d1} + 🎲${d2})`,L)}
+   else if(cls==='influencer'){f.dist=1;L.push(`📱 ${n}: Alle Monster schauen zu. Ihr nächster Angriff wird halbiert.`)}
+   else if(cls==='fashion'){f.rusb+=3;L.push(`🧵 ${n}: +3 Rüstung bis zum Kampfende`)}
+   else if(cls==='schauspiel'){const T=tg();T.fool=1;L.push(`🎭 ${n}: ${T.n} greift diese Runde ins Leere`)}
+   else if(cls==='gamer'){const T=tg();rdApply(m,T,rdHit(m,st,T,{half:1,el:f.elc}),`🎮 ${n} 1`,L);const T2=tg();if(T2&&T2.hp>0)rdApply(m,T2,rdHit(m,st,T2,{half:1,el:f.elc}),`🎮 ${n} 2`,L)}
+   else if(cls==='musik'){const d=rdRoll(st,6),v=d+st.a.ch,b=R.hp;R.hp=Math.min(st.hp,R.hp+v);L.push(`🎵 ${n}: 🎲${d} + 💬${st.a.ch} = ${v} · ${b} → ${R.hp}`)}
+   else if(cls==='adventurer'){rdApply(m,tg(),rdHit(m,st,tg(),{pierce:1,el:f.elc}),`🧭 ${n}`,L)}
+   else if(cls==='racer'){rdApply(m,tg(),rdHit(m,st,tg(),{bonus:st.a.ge,el:f.elc}),`🏎️ ${n}`,L);R.hp=Math.max(0,R.hp-3);L.push('🏎️ Rückstoß: −3 für dich')}
+   else if(cls==='tiere'){const T=tg(),d1=1+rnd(6),d2=1+rnd(6),v=d1+d2,cp=m.cAct&&CMAP[m.cAct]?CMAP[m.cAct].n:'Dein Begleiter';T.hp=Math.max(0,T.hp-v);L.push(`🐾 ${cp} → ${T.ic} ${T.n}: 🎲${d1} + 🎲${d2} = <b>${v}</b>${T.hp<=0?' · <b>besiegt!</b>':''}`)}
+   else if(cls==='scientist'){const T=tg(),b=T.rus;T.rus=Math.max(0,T.rus-3);L.push(`🧪 ${n}: Rüstung von ${T.n} ${b} − 3 = ${T.rus}`)}}
+  else if(a==='kraft')rdApply(m,tg(),rdHit(m,st,tg(),{bonus:st.a.st,el:f.elc}),'💥 Kraftschlag',L);
+  else if(a==='doppel'){const T=tg();rdApply(m,T,rdHit(m,st,T,{half:1,el:f.elc}),'🏹 Schnellschuss 1',L);const T2=tg();if(T2&&T2.hp>0)rdApply(m,T2,rdHit(m,st,T2,{half:1,el:f.elc}),'🏹 Schnellschuss 2',L)}
+  else if(a==='atem'){const v=Math.floor(st.hp*30/100),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);L.push(`🌬️ Zweiter Atem: 30 % von ${st.hp} = ${v} · ${b} → ${R.hp}`)}
+  else if(a==='gift'){const T=tg();T.ps=3;L.push(`🧪 Giftklinge: ${T.n} verliert 3 Runden lang je 4 Lebenspunkte`)}
+  else if(a==='meteor'){R.meteor=1;const d=rdRoll(st,st.w.die),v=d*3;rdAl(f.en).forEach(T=>{T.hp=Math.max(0,T.hp-v);L.push(`☄️ Meteor → ${T.ic} ${T.n}: 🎲${d} × 3 = <b>${v}</b>${T.hp<=0?' · <b>besiegt!</b>':''}`)})}}
+ f.first=0;f.elc=null;
+ if(!rdAl(f.en).length){f.log=L;return rdWin(m)}
+ /* Monster sind dran */
+ const rusNow=st.rus+f.def+f.rusb;
+ f.en.forEach(E=>{if(E.hp<=0||!E.int)return;const I=E.int;
+  if(E.ps>0){E.hp=Math.max(0,E.hp-4);E.ps--;L.push(`☠️ Gift: ${E.n} −4${E.hp<=0?' · besiegt!':''}`);if(E.hp<=0)return}
+  if(I.k==='charge'){L.push(`${E.ic} ${E.n} holt Schwung … nächste Runde kommt ein doppelter Schlag!`);return}
+  if(I.k==='heal'){const T=rdAl(f.en).reduce((a,b)=>b.hp/b.mx<a.hp/a.mx?b:a);T.hp=Math.min(T.mx,T.hp+I.v);L.push(`${E.ic} ${E.n} heilt ${T.n} um ${I.v}`);return}
+  if(I.k==='shield'){E.rus+=I.v;L.push(`${E.ic} ${E.n} hebt den Schild: Rüstung +${I.v} (jetzt ${E.rus})`);return}
+  if(E.fool){E.fool=0;L.push(`${E.ic} ${E.n} schlägt ins Leere!`);return}
+  f.cnt++;if(st.back&&st.back.k==='dodge'&&f.cnt%st.back.v===0){L.push(`🪽 Ausgewichen! ${E.n} verfehlt dich.`);return}
+  let at=I.atk,nt='';if(f.dist){at=Math.floor(at/2);nt=' (halbiert)'}if(st.back&&st.back.k==='wres'&&E.el==='wasser'){at=Math.floor(at/2);nt+=' (Surfbrett)'}
+  const v=Math.max(0,at-rusNow),bl=Math.min(at,rusNow);R.hp=Math.max(0,R.hp-v);
+  L.push(`${E.ic} ${E.n}${I.k==='big'?' (Großangriff)':I.k==='smash'?' (Doppelschlag)':''} → dich: ${at}${nt} − 🛡️${rusNow} = <b>${v}</b>`);
+  if(f.def&&g.sk.includes('konter')&&bl>0){E.hp=Math.max(0,E.hp-bl);L.push(`↩️ Konter: ${E.n} bekommt ${bl}${E.hp<=0?' · besiegt!':''}`)}});
+ f.dist=0;
+ if(R.hp<=0&&st.back&&st.back.k==='phoenix'&&!R.phx){R.phx=1;R.hp=Math.floor(st.hp/2);L.push(`🔥 Phönix-Flügel: Du stehst mit ${R.hp} Lebenspunkten wieder auf!`)}
+ f.log=L;if(R.hp<=0)return rdEnd(m,0);if(!rdAl(f.en).length)return rdWin(m);
+ rdRound(m);save();sfx('hit');rdDraw()}
+function rdGainXp(m,x){const g=rdOf(m),out=[];g.xp+=x;while(g.lv<RMAXL&&g.xp>=RDXP(g.lv)){g.xp-=RDXP(g.lv);g.lv++;g.pts++;out.push(g.lv)}return out}
+function rdWin(m){const g=rdOf(m),R=g.run,f=R.f,go=Math.round(f.en.reduce((a,E)=>a+E.g,0)*(rdStats(m).back&&rdStats(m).back.k==='gold'?1.25:1)),xp=f.en.reduce((a,E)=>a+E.xp,0);R.gold+=go;R.xp+=xp;const up=rdGainXp(m,xp);sfx('fanfare');
+ if(up.length){R.hp+=4*up.length;celQ(m,{k:'level',kick:'Random Dungeon',big:'Level '+g.lv,sub:'Neuer Attributpunkt'+(RSK.some(s=>up.includes(s.lv))?' und eine neue Fähigkeit':''),rw:[]})}
+ if(f.type==='boss')return rdEnd(m,1);
+ const mh=rdStats(m).hp,hb=R.hp,he=Math.floor(mh*15/100);R.hp=Math.min(mh,R.hp+he);
+ R.last=f.log;if(!f.ns)R.step++;R.f=null;R.msg=`Sieg! +${go} Gold, +${xp} Erfahrung.${up.length?' <b>Level-Aufstieg auf '+g.lv+'!</b>':''} Verschnaufpause: 15 % von ${mh} = +${he} Lebenspunkte (${hb} → ${R.hp}).`;
+ if(f.type==='elite'){R.ph='loot';R.loot=rdTreasure(m,1)}else R.ph='map';save();rdDraw();setTimeout(celCheck,300)}
+function rdEnd(m,win){const g=rdOf(m),R=g.run;R.ph='end';R.win=win;R.rw=null;evAdd(m,'gob');
+ if(win){g.wins++;evAdd(m,'gobw')}g.best=Math.max(g.best,R.step+(win?1:0));
+ if(g.dr<RDDAY){g.dr++;const r=rdRw(win);m.coins+=r.co;R.rw={co:r.co,bp:bpAdd(m,r.bp)}}
+ save();if(!win)sfx('miss');rdDraw();setTimeout(celCheck,300)}
+function rdTreasure(m,el){const ks=shuf(Object.keys(RRUNE)).slice(0,el?2:1);const o=ks.map(k=>({k:'rune',v:k}));o.push(pickR([{k:'gold',v:15+rnd(4)*5},{k:'pot',v:2}]));return o.slice(0,3)}
+/* Ereignisse: Entscheidungen mit Rechnung im Kopf */
+const RDEV=[
+ {id:'bruecke',ic:'🌉',n:'Die alte Hängebrücke',mk:(m,st)=>{const kg=42,ar={leicht:5,mittel:10,schwer:18}[st.ar.typ],ruck=4+rnd(4),max=50+rnd(4)*5;return {t:`Ein Schild: „Trägt höchstens <b>${max} kg</b>.“ Du wiegst ${kg} kg, deine Rüstung (${st.ar.typ}) ${ar} kg, dein Rucksack ${ruck} kg.`,o:[{n:'Über die Brücke',ok:kg+ar+ruck<=max,win:'Die Brücke hält! Auf der anderen Seite liegen 20 Gold.',lose:'KRACK! Die Brücke reißt. Du verlierst 30 % deiner Lebenspunkte.',g:20,dmg:30},{n:'Den Umweg nehmen (Kampf)',fight:1}]}}},
+ {id:'brunnen',ic:'⛲',n:'Der Zauberbrunnen',mk:()=>({t:'Wer trinkt, würfelt einen W6: <b>gerade Zahl</b> = +50 % Lebenspunkte, <b>ungerade Zahl</b> = −6 Lebenspunkte.',o:[{n:'Trinken',roll:1},{n:'Weitergehen',skip:1}]})},
+ {id:'wache',ic:'💂',n:'Die Goblin-Wache',mk:(m,st)=>{const z=10+rnd(3);return {t:`Die Wache lässt dich durch, wenn dein <b>Charisma + W6</b> mindestens <b>${z}</b> ergibt. Dein Charisma ist ${st.a.ch}. Klappt es nicht, wird gekämpft.`,o:[{n:'Überreden',chk:'ch',z,win:'Die Wache lacht und gibt dir sogar 15 Gold.',g:15},{n:'Gleich angreifen',fight:1}]}}},
+ {id:'falle',ic:'🕳️',n:'Die Falltür',mk:(m,st)=>{const z=8+rnd(2);return {t:`Vor dir eine Falltür. <b>Springen:</b> Geschick + W6 muss mindestens <b>${z}</b> sein, sonst −10 Lebenspunkte. <b>Klettern:</b> sicher, aber −4 Lebenspunkte. Dein Geschick ist ${st.a.ge}.`,o:[{n:'Springen',chk:'ge',z,win:'Geschafft! Elegant gelandet.',dmgF:10},{n:'Klettern',flat:4}]}}},
+ {id:'altar',ic:'🗿',n:'Der Kraft-Altar',mk:(m,st)=>{const p=pickR([10,20,25]);return {t:`Der Altar verlangt <b>${p} %</b> deiner höchsten Lebenspunkte (${st.hp}). Dafür bekommst du eine zufällige Rune für dieses Abenteuer.`,o:[{n:'Opfern',pay:p},{n:'Lieber nicht',skip:1}]}}},
+ {id:'tausch',ic:'🧌',n:'Der Tausch-Troll',mk:(m)=>{const R=rdOf(m).run,pr=pickR([18,24,30]);return {t:`„${pr} Gold für 3 Heiltränke!“ Ein Heiltrank kostet beim Händler sonst 12 Gold. Du hast ${R.gold} Gold.`,o:[{n:'Tauschen',buy:pr},{n:'Ablehnen',skip:1}]}}}];
+function rdEvent(m){const g=rdOf(m),R=g.run,E=pickR(RDEV),st=rdStats(m),x=E.mk(m,st);R.ev={id:E.id,ic:E.ic,n:E.n,t:x.t,o:x.o};R.ph='event'}
+function rdEvChoose(m,j){const g=rdOf(m),R=g.run,o=R.ev.o[j],st=rdStats(m);if(!o)return;let msg='';
+ if(o.fight){R.ev=null;rdFight(m,'kampf');R.f.ns=1;save();return rdDraw()}
+ if(o.skip)msg='Du gehst weiter.';
+ if(o.ok!==undefined){if(o.ok){R.gold+=o.g;msg=o.win}else{const v=Math.floor(st.hp*o.dmg/100);R.hp=Math.max(1,R.hp-v);msg=o.lose+` (${o.dmg} % von ${st.hp} = ${v})`}}
+ if(o.roll){const d=1+rnd(6);if(d%2===0){const v=Math.floor(st.hp/2),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);msg=`🎲 ${d} ist gerade: +${v} Lebenspunkte (${b} → ${R.hp}).`}else{R.hp=Math.max(1,R.hp-6);msg=`🎲 ${d} ist ungerade: −6 Lebenspunkte.`}}
+ if(o.chk){const d=1+rnd(6),v=st.a[o.chk]+d;if(v>=o.z){if(o.g)R.gold+=o.g;msg=`${RAT[o.chk].ic}${st.a[o.chk]} + 🎲${d} = ${v} ≥ ${o.z}. ${o.win}`}else{if(o.dmgF){R.hp=Math.max(1,R.hp-o.dmgF);msg=`${RAT[o.chk].ic}${st.a[o.chk]} + 🎲${d} = ${v}, das ist weniger als ${o.z}. Autsch: −${o.dmgF} Lebenspunkte.`}else{R.ev=null;rdFight(m,'kampf');R.f.ns=1;R.f.log=[`${RAT[o.chk].ic}${st.a[o.chk]} + 🎲${d} = ${v}, das ist weniger als ${o.z}. Die Wache greift an!`];save();return rdDraw()}}}
+ if(o.flat){R.hp=Math.max(1,R.hp-o.flat);msg=`Du kletterst vorsichtig hinüber: −${o.flat} Lebenspunkte.`}
+ if(o.pay){const v=Math.floor(st.hp*o.pay/100),k=pickR(Object.keys(RRUNE));R.hp=Math.max(1,R.hp-v);R.runes.push(k);msg=`Du opferst ${o.pay} % von ${st.hp} = ${v} Lebenspunkte und erhältst: ${RRUNE[k].ic} ${RRUNE[k].n} (${RRUNE[k].d}).`}
+ if(o.buy){if(R.gold<o.buy){sfx('miss');return toast('Zu wenig Gold!')}R.gold-=o.buy;R.pot+=3;msg=`Getauscht: −${o.buy} Gold, +3 Heiltränke.`}
+ R.ev=null;R.ph='map';R.msg=msg;save();rdDraw()}
+function rdRoom(m,t){const g=rdOf(m),R=g.run;if(rdTimeLeft(m)<=0)return toast('Die Fackel ist für heute erloschen. Morgen geht es weiter!');R.msg='';R.last=null;
+ if(t==='boss'){rdFight(m,'boss');save();return rdDraw()}
+ if(t==='kampf'||t==='elite'){rdFight(m,t);save();return rdDraw()}
+ R.step++;
+ if(t==='schatz'){R.ph='loot';R.loot=rdTreasure(m,0)}
+ else if(t==='rast')R.ph='rast';
+ else if(t==='haendler'){R.ph='shop';R.shop=[{k:'pot',p:pickR([20,40]),n:2},...shuf(Object.keys(RRUNE)).slice(0,3).map(k=>({k:'rune',v:k,p:pickR([40,60,80])}))].map(s=>({...s,d:pickR([0,10,20,25])}))}
+ else if(t==='ereignis')rdEvent(m);
+ save();rdDraw()}
+const rdPrice=(m,s)=>{const t=Math.min(60,s.d+rdStats(m).cha);return {t,v:s.p*(100-t)/100}};
+function rdTake(m,o){const R=rdOf(m).run;if(o.k==='gold'){R.gold+=o.v;return `+${o.v} Gold`}if(o.k==='pot'){R.pot+=o.v||o.n||1;return `+${o.v||o.n} Heiltränke`}
+ if(o.k==='rune'){R.runes.push(o.v);const st=rdStats(m);if(o.v==='hp')R.hp+=10;return `${RRUNE[o.v].ic} ${RRUNE[o.v].n}: ${RRUNE[o.v].d}`}return ''}
+const rdOptTxt=o=>o.k==='gold'?`💰 <b>${o.v} Gold</b>`:o.k==='pot'?`🧪 <b>${o.v||o.n} Heiltränke</b><small>je 40 % Heilung</small>`:`${RRUNE[o.v].ic} <b>${RRUNE[o.v].n}</b><small>${RRUNE[o.v].d} (dieses Abenteuer)</small>`;
+/* ---------- Zeit-Fackel ---------- */
+const rdMaxMin=()=>S.rdMax||30;
+const rdUsed=m=>((rdOf(m).tm||{})[today()]||0);
+const rdTimeLeft=m=>Math.max(0,rdMaxMin()*60-rdUsed(m));
+/* ---------- Darstellung ---------- */
+const ghEl=el=>`<span class="ghel" style="--c:${GEL[el].c}" title="${GEL[el].n}">${GEL[el].ic}</span>`;
+const ghBar=(v,mx,c)=>`<div class="ghbar"><i style="width:${Math.max(0,Math.min(1,v/mx))*100}%;background:${c||'#2ee59d'}"></i><span>${v} / ${mx}</span></div>`;
+function rdTorch(m){const l=rdTimeLeft(m),mx=rdMaxMin()*60;return `<span class="rdtorch" title="Dungeon-Zeit heute"><span class="rdfl" style="--p:${l/mx}">🔥</span>${Math.ceil(l/60)} Min.</span>`}
+function rdSheet(m,st){const g=st.g,lvl=g.lv,C=CL[g.cls],sk=g.sk.map(id=>RSKM[id]);
+ return `<div class="rdsheet"><div class="rdfig">${heroFig(m,'fig')}</div><div class="rdinfo"><div class="row" style="gap:8px;align-items:center"><span class="chip" style="background:${C.c};color:#fff;border:0">${esc(G(C.n,m.gen))}</span><b class="rdlv">Level ${lvl}</b></div>
+ ${lvl<RMAXL?`<div class="rdxp"><small>Erfahrung ${g.xp} / ${RDXP(lvl)}</small>${ghBar(g.xp,RDXP(lvl),'#b46bff')}</div>`:''}
+ <div class="rdattr">${RAK.map(k=>`<div title="${esc(RAT[k].d)}"><span>${RAT[k].ic} ${RAT[k].k}</span><b>${st.a[k]}</b>${g.pts?`<button class="btn sm p" data-rdpt="${k}" aria-label="${RAT[k].n} erhöhen">+</button>`:''}</div>`).join('')}</div>
+ ${g.pts?`<p class="rdnote">⭐ Du hast <b>${g.pts}</b> Attributpunkt${g.pts>1?'e':''} zu verteilen!</p>`:''}
+ <div class="rdgear"><div>${st.w.ic} <b>${esc(st.w.n)}</b> <small>${RWT[st.w.typ].n} · ⚔️ ${st.w.atk} + ${RAT[st.w.attr].k} · 🎲 W${st.w.die} ${ghEl(st.w.el)}</small></div>
+ <div>${st.ar.ic} <b>${esc(st.ar.n)}</b> <small>${RARMN[st.ar.typ]}: 🛡️ ${st.ar.heavy?`${st.ar.base} : 2 = ${st.ar.b2} (zu schwer für deine Klasse!)`:st.ar.b2}${st.ar.gb?` + ${st.ar.gb} (halbes Geschick)`:''}</small></div>
+ ${st.back?`<div>${st.back.g.ic} <b>${esc(st.back.g.n)}</b> <small>${esc(st.back.d)}</small></div>`:'<div class="muted"><small>Kein Rücken-Teil angelegt</small></div>'}
+ <div class="rdsum">❤️ ${st.hp} Lebenspunkte · 🛡️ ${st.rus} Rüstung · Deine Klasse trägt bis zu: ${RARMN[st.C.ar]}</div></div>
+ <div class="rdsk"><b>Spezialfähigkeit:</b> ${esc(st.C.sp.n)} <small>${esc(st.C.sp.d)}</small>${sk.map(s=>`<br><b>${esc(s.n)}:</b> <small>${esc(s.d)}</small>`).join('')}</div></div></div>`}
+function rdSkillPick(g){const due=RSK.find(s=>s.lv<=g.lv&&!s.o.some(o=>g.sk.includes(o.id)));if(!due)return '';
+ return `<div class="rdpick"><h3>🌟 Neue Fähigkeit (Level ${due.lv}): Wähle eine</h3><div class="ghloot">${due.o.map(o=>`<button class="ghli" data-rdsk="${o.id}"><b>${esc(o.n)}</b><small>${esc(o.d)}</small></button>`).join('')}</div></div>`}
+const rdRules=()=>`<details class="ghrules"><summary>📜 Regeln und Element-Kreis</summary><p><b>Dein Schaden</b> = (Waffe + Attribut + Würfel − Rüstung des Monsters) × Element. Abgerundet, mindestens 1.<br><b>Schaden der Monster</b> = ihr Angriff − deine Rüstung, mindestens 0.<br><b>Element:</b> stark = × 2, schwach = × ½. <b>Verteidigen:</b> +4 Rüstung für eine Runde.</p>
+ <p class="ghcirc">${Object.entries(GBEAT).map(([a,b])=>`${GEL[a].ic} ${GEL[a].n} schlägt ${GEL[b].ic} ${GEL[b].n}`).join(' · ')}</p><p class="muted" style="margin:0">Die Ausrüstung legst du im Reiter „Ausrüstung“ an. Was du dir in School Quest verdienst, macht dich hier stärker.</p></details>`;
+function rdMonCard(R,E,j){const f=R.f,tg=f.act==='target'&&E.hp>0,I=E.int;
+ const it=E.hp<=0||!I?'':I.k==='big'?`<div class="ghint all">💥 Großangriff ${I.atk}</div>`:I.k==='smash'?`<div class="ghint all">💥 Doppelschlag ${I.atk}</div>`:I.k==='charge'?`<div class="ghint">⏳ holt Schwung</div>`:I.k==='heal'?`<div class="ghint">💚 heilt (${I.v})</div>`:I.k==='shield'?`<div class="ghint">🛡️ Schild +${I.v}</div>`:`<div class="ghint">⚔️ ${I.atk} auf dich</div>`;
+ return `<button class="ghe ${E.hp<=0?'dead':''} ${tg?'tgt':''} ${E.boss?'boss':''}" ${tg?`data-rdt="${j}"`:'disabled'}><div class="ghtop"><span class="ghic">${E.ic}</span><b>${E.n}</b>${ghEl(E.el)}</div>${ghBar(E.hp,E.mx,'#ff4f6a')}<div class="ghst"><span>🛡️ ${E.rus}</span>${E.ps?`<span>☠️ ${E.ps}</span>`:''}</div>${it}</button>`}
+function rdBody(m){const g=rdOf(m),R=g.run,st=rdStats(m),tl=rdTimeLeft(m);
+ const top=`<div class="ghhead"><b>🗝️ Random Dungeon</b>${R?`<div class="ghsteps">${[...R.map,['boss']].map((o,i)=>`<i class="${i<R.step?'y':i===R.step?'c':''}">${i===R.map.length?'👑':''}</i>`).join('')}</div><span class="chip">💰 ${R.gold}</span><span class="chip">🧪 ${R.pot}</span>`:'<span style="flex:1"></span>'}${rdTorch(m)}${R&&R.ph!=='end'?'<button class="btn w sm" data-rdquit="1">Aufgeben</button>':''}</div>`;
+ if(!R)return top+`<p class="muted" style="margin-top:0">Deine eigene Figur im Kampf-Look erkundet einen Dungeon, der jedes Mal neu entsteht. Hier gibt es keine Aufgaben: Wer gut rechnet und plant, kommt weiter. Erfahrung, Level und Fähigkeiten bleiben dauerhaft.</p>
+  ${rdSheet(m,st)}${rdSkillPick(g)}
+  <div class="row" style="align-items:center;margin-top:12px">${tl>0?'<button class="btn p" data-rdstart="1">Abenteuer starten</button>':'<span class="chip">🌙 Die Fackel ist für heute erloschen. Morgen geht es weiter!</span>'}<span class="muted">Belohnte Abenteuer heute: ${Math.max(0,RDDAY-g.dr)} von ${RDDAY} · Bisher ${g.runs} Abenteuer, ${g.wins} Siege</span></div>${rdRules()}`;
+ const hpb=`<div class="rdhp"><b>❤️ Du</b>${ghBar(R.hp,st.hp)}<span class="chip">🛡️ ${st.rus}${R.f&&(R.f.def||R.f.rusb)?' + '+(R.f.def+R.f.rusb):''}</span><span class="chip">⚔️ ${st.w.atk} + ${RAT[st.w.attr].ic}${st.w.av} · 🎲 W${st.w.die} ${ghEl(st.w.el)}</span>${R.runes.length?`<span class="chip">${R.runes.map(k=>RRUNE[k].ic).join('')}</span>`:''}</div>`;
+ if(R.ph==='fight'){const f=R.f,sk=g.sk.filter(id=>RSKM[id].act);
+  const btn=(a,l,ti,dis)=>`<button class="btn ${f.pend===a?'p':'w'}" data-rda="${a}" ${dis?'disabled':''} title="${esc(ti||'')}">${l}</button>`;
+  return top+`<div class="ghfield rdfield"><div class="ghen">${f.en.map((E,j)=>rdMonCard(R,E,j)).join('')}</div><div class="ghmid">Runde ${f.rd}${f.type==='boss'?' · Endgegner':f.type==='elite'?' · Elite':''}</div><div class="rdme"><div class="rdfig sm">${heroFig(m,'fig')}</div>${hpb}</div></div>
+  <div class="ghact">${f.act==='target'?`<span><b>Tippe auf ein Monster.</b></span><button class="btn w sm" data-rda="back">Zurück</button>`:`<span>Dein Zug:</span>${btn('atk','⚔️ Angreifen')}${btn('def','🛡️ Verteidigen','+'+(g.sk.includes('eisen')?8:4)+' Rüstung für diese Runde')}${btn('pot','🧪 Trank ('+R.pot+')','Heilt 40 % deiner Lebenspunkte',R.pot<=0)}${btn('sp','✨ '+st.C.sp.n,st.C.sp.d,f.used.sp)}${sk.map(id=>btn(id,'🌟 '+RSKM[id].n,RSKM[id].d,f.used[id]||(id==='meteor'&&R.meteor))).join('')}${g.sk.includes('rune')?`<span class="rdelc">${Object.keys(GEL).map(k=>`<button class="btn sm ${f.elc===k?'p':'w'}" data-rdel="${k}" title="Element für den nächsten Angriff">${GEL[k].ic}</button>`).join('')}</span>`:''}`}</div>
+  ${f.log.length?`<div class="ghlog"><b class="ghlh">Letzte Runde</b>${f.log.map(x=>`<div>${x}</div>`).join('')}</div>`:''}${rdRules()}`}
+ if(R.ph==='loot')return top+`<div class="ghroom"><h2>💎 Schatz</h2>${R.msg?`<p>${R.msg}</p>`:''}<p class="muted" style="margin-top:0">Wähle einen Schatz. Runen gelten bis zum Ende dieses Abenteuers.</p><div class="ghloot">${R.loot.map((o,j)=>`<button class="ghli" data-rdl="${j}">${rdOptTxt(o)}</button>`).join('')}</div>${hpb}</div>`;
+ if(R.ph==='shop')return top+`<div class="ghroom"><h2>🛒 Der Händler</h2><p class="muted" style="margin-top:0">Dein Charisma gibt dir <b>${st.cha} %</b> Rabatt${st.cha?' zusätzlich zum Angebot':''}. Rechne aus, ob dein Gold reicht!</p>
+  <div class="ghloot">${R.shop.map((s,j)=>`<button class="ghli ${s.sold?'sold':''}" ${s.sold?'disabled':''} data-rdb="${j}">${rdOptTxt(s)}<span class="ghprice">${s.p} Gold${s.d?` · Angebot −${s.d} %`:''}${st.cha?` · Charisma −${st.cha} %`:''}</span></button>`).join('')}</div>${hpb}<div class="row" style="margin-top:12px"><button class="btn p" data-rdnext="1">Weiterziehen</button></div></div>`;
+ if(R.ph==='rast')return top+`<div class="ghroom"><h2>🔥 Lagerfeuer</h2><p>Du kannst nur <b>eins</b> machen:</p><div class="ghloot"><button class="ghli" data-rdrest="heal"><b>💤 Ausruhen</b><small>Heilt die Hälfte deiner höchsten Lebenspunkte (${st.hp} : 2 = ${Math.floor(st.hp/2)}).</small></button><button class="ghli" data-rdrest="forge"><b>⚒️ Waffe schärfen</b><small>+3 Waffenschaden für dieses Abenteuer.</small></button></div>${hpb}</div>`;
+ if(R.ph==='event'){const E=R.ev;return top+`<div class="ghroom"><h2>${E.ic} ${E.n}</h2><p class="rdev">${E.t}</p><div class="ghloot">${E.o.map((o,j)=>`<button class="ghli" data-rdev="${j}"><b>${esc(o.n)}</b></button>`).join('')}</div>${hpb}</div>`}
+ if(R.ph==='end')return top+`<div class="ghroom ghend ${R.win?'win':''}"><h2>${R.win?'👑 '+RMON[R.boss].n+' ist besiegt!':'💀 Du bist erschöpft'}</h2>
+  <p>${R.win?'Was für ein Abenteuer!':`Du bist bis Raum ${R.step+1} gekommen. Tipp: Achte auf die Ankündigungen der Monster und verteidige dich rechtzeitig.`} In diesem Abenteuer: <b>+${R.xp} Erfahrung</b> (bleibt dir erhalten).</p>
+  ${R.rw?`<p><b>+${R.rw.co} Münzen · +${R.rw.bp} Pass-Punkte</b></p>`:'<p class="muted">Heute gibt es keine Münzen mehr. Erfahrung sammelst du trotzdem.</p>'}
+  ${R.f&&R.f.log.length?`<div class="ghlog">${R.f.log.map(x=>`<div>${x}</div>`).join('')}</div>`:''}<button class="btn p" data-rdquit="2">Zurück</button></div>`;
+ const opts=R.step>=R.map.length?['boss']:R.map[R.step];
+ return top+`<div class="ghroom">${g.pts||rdSkillPick(g)?`<p class="rdnote">⭐ Level-Aufstieg! ${g.pts?'Verteile deine Punkte':''}${rdSkillPick(g)?' und wähle eine Fähigkeit':''} (unten bei deinen Werten).</p>`:''}${R.msg?`<p class="ghmsg">${R.msg}</p>`:''}${R.last?`<div class="ghlog">${R.last.map(x=>`<div>${x}</div>`).join('')}</div>`:''}
+ <h2>${R.step>=R.map.length?'Die Kammer des Endgegners':'Gang '+(R.step+1)+' von '+R.map.length}</h2>
+ <div class="ghloot">${opts.map(t=>t==='boss'?`<button class="ghli boss" data-rdroom="boss"><b>${RMON[R.boss].ic} ${RMON[R.boss].n}</b><small>Der Endgegner. Kündigt jeden 3. Zug einen Großangriff an.</small></button>`:`<button class="ghli" data-rdroom="${t}"><b>${RROOM[t].ic} ${RROOM[t].n}</b><small>${RROOM[t].d}</small></button>`).join('')}</div>
+ ${hpb}<details class="rdmore" ${g.pts||rdSkillPick(g)?'open':''}><summary>Deine Werte</summary>${rdSheet(m,st)}${rdSkillPick(g)}</details>${rdRules()}</div>`}
+function rdDraw(){const el=$('#ghRoot');if(!el)return render();el.innerHTML=rdBody(me());applyColors()}
+function gamesTab(){const m=me();if(S.game===undefined)S.game=rdOf(m).run?'mathe':'';
+ if(S.game==='mathe')return `<div class="box sec"><button class="btn w sm" data-game="">← Alle Spiele</button><div id="ghRoot" style="margin-top:10px">${rdBody(m)}</div></div>`;
+ const G=[['mathe','🗝️','Random Dungeon','Mathe','Deine Figur im Kampf-Look, Würfel, Werte und Elemente. Jeder Dungeon ist anders.',1],['deutsch','🕵️','Detektiv-Fall','Deutsch','Einen Fall lösen, Spuren in Texten finden.',0],['englisch','🚀','Space Trader','Englisch','Mit Aliens handeln und Aufträge erfüllen.',0],['nut','⚛️','Atom-Labor','NuT','Teilchen kombinieren, Elemente entdecken.',0]];
+ return `<div class="box sec"><h2>Spiele</h2><p class="muted" style="margin-top:0">Zu jedem Fach gibt es ein Spiel. Hier zählt Taktik, das Fachwissen steckt im Spiel selbst.</p><div class="kgrid">${G.map(([k,ic,n,s,d,ok])=>`<article class="kcard gcardx" style="--kc:${ok?'#ff5fa2':'#666'}"><div class="khead"><span class="kic">${ic}</span><div><span class="chip">${s}</span><h3>${n}</h3></div></div><p class="muted">${d}</p><div class="row">${ok?`<button class="btn p" data-game="${k}">Spielen</button>`:'<span class="chip">🔧 In Arbeit</span>'}</div></article>`).join('')}</div></div>`}
+
+/* ---------- Bildschirmzeit: zählt nur, wenn ein Kind angemeldet ist, die Seite sichtbar ist und es in den letzten 90 s etwas getippt hat ---------- */
+const TMAREA={quests:'Quests',kreativ:'Kreativ',spiele:'Spiele',wissen:'Wissen',stats:'Statistik',podium:'Siegertreppchen',bp:'Battle Pass',boss:'Wochen-Boss',road:'Klassenweg',comp:'Begleiter',arena:'Arena',gear:'Ausrüstung',wardrobe:'Garderobe',shop:'Shop',titles:'Titel',goal:'Klassenziel'};
+let TMlast=Date.now(),TMn=0,TMrun=0,TMbrk=0;
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>document.addEventListener(e,()=>{const n=Date.now();if(n-TMlast>300000){TMrun=0;TMbrk=0}TMlast=n},{passive:true}));
+const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function tmTick(){const m=S&&S.mode==='s'&&S.cur&&me();if(!m||document.hidden||Date.now()-TMlast>120000)return;
+ const d=today(),qa=typeof run!=='undefined'&&run&&$('#ov')&&!$('#ov').hidden?'quests':S.tab,a=TMAREA[qa]?qa:'quests';
+ m.tm=m.tm||{};m.tm[d]=(m.tm[d]||0)+5;m.tma=m.tma||{};const A=m.tma[d]=m.tma[d]||{};A[a]=(A[a]||0)+5;TMrun+=5;
+ if(S.tab==='spiele'&&S.game==='mathe'&&$('#ghRoot')){const g=rdOf(m);g.tm=g.tm||{};const before=rdTimeLeft(m);g.tm[d]=(g.tm[d]||0)+5;const tc=document.querySelector('.rdtorch');if(tc)tc.outerHTML=rdTorch(m);if(before>0&&rdTimeLeft(m)<=0)toast('🌙 Die Fackel ist erloschen. Beende deinen Kampf, morgen geht es weiter!')}
+ if(++TMn%6===0){const keep=dKey(new Date(Date.now()-35*864e5));Object.keys(m.tm).forEach(k=>{if(new Date(k)<new Date(keep)){delete m.tm[k];delete m.tma[k]}});tmSave()}
+ const b=S.brk||0;if(b&&TMrun>=b*60&&!TMbrk){TMbrk=1;open(`<h2>🌿 Zeit für eine kleine Pause</h2><p>Du bist schon <b>${b} Minuten</b> am Stück dabei. Steh kurz auf, trink etwas und schau aus dem Fenster. Danach geht es weiter!</p><div class="row" style="margin-top:12px"><button class="btn p" data-close>Okay</button></div>`)}}
+setInterval(tmTick,5000);
+function tmSave(){/* nur die Zeitfelder zurückschreiben, nichts anderes überschreiben */const m=S&&S.cur&&me();if(!m)return;try{const R=JSON.parse(localStorage.getItem(KEY)||'null');const u=R&&R.users&&R.users[S.cur];if(!u)return;u.tm=m.tm;u.tma=m.tma;if(m.rd&&m.rd.tm){u.rd=u.rd||m.rd;u.rd.tm=m.rd.tm}localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+addEventListener('pagehide',tmSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)tmSave()});
+const tmFmt=s=>{s=Math.round((s||0)/60);return s<60?s+' Min.':Math.floor(s/60)+' Std. '+(s%60)+' Min.'};
+function tmDays(u,n){const o=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5);o.push({d,k:dKey(d),s:((u.tm||{})[dKey(d)]||0)})}return o}
+function timeBox(u,self){if(!u)return '';const L=tmDays(u,7),wk=L.reduce((a,x)=>a+x.s,0),mx=Math.max(600,...L.map(x=>x.s)),td=(u.tma||{})[today()]||{},ar=Object.entries(td).sort((a,b)=>b[1]-a[1]);
+ const WD2=['So','Mo','Di','Mi','Do','Fr','Sa'];
+ return `<section class="box sec"><h2>⏱️ ${self?'Meine Zeit in School Quest':'Bildschirmzeit'}</h2><p class="muted" style="margin-top:0">Gezählt wird nur aktive Zeit, also wenn ${self?'du':'das Kind'} in den letzten 2 Minuten etwas getippt ${self?'hast':'hat'}.</p>
+ <div class="row" style="gap:10px"><div class="tmbig"><small>Heute</small><b>${tmFmt(L[6].s)}</b></div><div class="tmbig"><small>Letzte 7 Tage</small><b>${tmFmt(wk)}</b></div><div class="tmbig"><small>Schnitt pro Tag</small><b>${tmFmt(wk/7)}</b></div></div>
+ <div class="tmchart" role="img" aria-label="Minuten pro Tag, letzte 7 Tage">${L.map(x=>`<div><span style="height:${Math.round(x.s/mx*100)}%" title="${tmFmt(x.s)}"></span><small>${WD2[x.d.getDay()]}</small><em>${Math.round(x.s/60)}</em></div>`).join('')}</div>
+ ${ar.length?`<p style="margin:10px 0 4px"><b>Heute nach Bereichen</b></p><div class="tmareas">${ar.map(([a,s])=>`<span class="chip">${TMAREA[a]||a}: ${tmFmt(s)}</span>`).join('')}</div>`:''}</section>`}
+
 function render(){
  $('#mS').classList.toggle('on',S.mode==='s');$('#mT').classList.toggle('on',S.mode==='t');
  if(!gateOk()){$('#mS').parentElement.style.visibility='hidden';return gateScreen()}
@@ -2617,8 +2931,8 @@ function render(){
  if(S.mode==='t'){teacher();sndIc();drawWk();applyColors();return}
  if(!me()){S.reg?register():login();sndIc();return}
  const m=mig(me());sbCheck(m);const L=lv(m.xp),R=rnk(m),st=stOf(m),c=CL[m.cls],boost=m.boost===today(),cx=cxp(m),rA=rxp(R),rB=R<10?rxp(R+1):rA;
- const tabs=[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
- const TF={quests:qBoard,kreativ:kreTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
+ const tabs=[['quests','📜','Quests'],['kreativ','🎨','Kreativ'],['spiele','🎲','Spiele'],['wissen','📖','Wissen'],['stats','📊','Statistik'],...(S.podOff?[]:[['podium','🥇','Siegertreppchen']]),['bp','❄️','Battle Pass'],['boss','🐉','Wochen-Boss'],['road','🏆','Klassenweg'],['comp','🐾','Begleiter'],['arena','🛡️','Arena'],['gear','⚔️','Ausrüstung'],['wardrobe','👗','Garderobe'],['shop','🛒','Shop'],['titles','🏷️','Titel'],['goal','🎯','Klassenziel']];
+ const TF={quests:qBoard,kreativ:kreTab,spiele:gamesTab,boss:bossTab,wardrobe,shop,titles,goal,bp:bpTab,road:roadTab,comp:compTab,arena:arenaTab,gear:gearTab,wissen:wissenTab,stats:()=>kidProfile(m.tag,1),podium:()=>S.podOff?'':podium(1)};if(!TF[S.tab])S.tab='quests';
  const ws=wst(m),bp=bpOf(m),bpInto=bp.tier>=BPN?100:(bp.pts-bp.tier*BPT)/BPT*100,misOpen=misAct().some(x=>!bp.cl[misKey(x)]&&x.f(m)>=x.g),eggs=(m.eggs.n||0)+(m.eggs.g||0)+(m.eggs.l||0)+sbReady(m);
  const ca=m.cAct&&ownComp(m,m.cAct)?m.cAct:null,eqs=['hand','acc','charm'].map(s=>EQM[m.eq[s]]).filter(e=>e&&m.items.includes(e.id)&&(!e.cls||e.cls===m.cls)),ms=mastered(m),aura=ms.length&&m.aura;
  $('#app').innerHTML=`
@@ -3023,8 +3337,8 @@ ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <div class="row" style="margin-top:10px"><select id="hWho" aria-label="Schüler:in" style="max-width:240px">${all.map(x=>`<option>${esc(x.tag)}</option>`).join('')}</select><button class="btn p" id="bAward">Hilfe-Bonus direkt vergeben</button></div>
  </section>
  ${kreTeacher()}
- <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th></tr></thead><tbody>
- ${all.map((x,i)=>`<tr${x.real?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${esc(x.tag)}</b></td><td>${x.gen?x.gen.toUpperCase():'–'}</td><td>${G(CL[x.cls].n,x.gen)}</td><td>${rnk(x)}/10${x.cx?' · '+CK.filter(k=>rnk(x,k)>=10).length+' gemeistert':''}</td><td>${lv(x.xp).l}</td><td>${x.xp}</td><td>${x.helps}</td></tr>`).join('')}
+ <section class="box sec"><h2>Rangliste (nur für dich sichtbar)</h2><div class="scroll"><table class="stack"><thead><tr><th>Rang</th><th>Gamertag</th><th>M/W/D</th><th>Klasse</th><th>Klassen-Rang</th><th>Level</th><th>XP</th><th>Hilfen</th><th>Zeit heute · 7 Tage</th></tr></thead><tbody>
+ ${all.map((x,i)=>`<tr${x.real?' style="background:var(--soft)"':''}><td>${i+1}</td><td><b>${esc(x.tag)}</b></td><td>${x.gen?x.gen.toUpperCase():'–'}</td><td>${G(CL[x.cls].n,x.gen)}</td><td>${rnk(x)}/10${x.cx?' · '+CK.filter(k=>rnk(x,k)>=10).length+' gemeistert':''}</td><td>${lv(x.xp).l}</td><td>${x.xp}</td><td>${x.helps}</td><td>${S.users[x.tag]?tmFmt(tmDays(S.users[x.tag],1)[0].s)+' · '+tmFmt(tmDays(S.users[x.tag],7).reduce((a,y)=>a+y.s,0)):'–'}</td></tr>`).join('')}
  </tbody></table></div></section>
 `:''}
  ${tt==='lernstand'?lernstand():''}
@@ -3038,6 +3352,10 @@ ${tt==='uebersicht'?`${bossTeacher()}${podium(0)}
  <div class="row"><div style="flex:1 1 180px"><label for="rkm">Tempo der Ränge</label><select id="rkm">${[[.6,'Schnell (×0,6)'],[.8,'Etwas schneller (×0,8)'],[1,'Normal'],[1.25,'Etwas langsamer (×1,25)'],[1.5,'Langsam (×1,5)']].map(([v,n])=>`<option value="${v}" ${S.rkMul==v?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1 1 140px"><label for="xw">XP pro Woche (ca.)</label><input id="xw" type="number" min="20" max="2000" value="${S.xpw}"></div></div>
  <p style="font-weight:800">Rang 5: etwa ${Math.ceil(rxp(5)/S.xpw)} Wochen · Rang 10 (Klasse gemeistert): ${rxp(10)} Klassen-XP, etwa ${Math.ceil(rxp(10)/S.xpw)} Wochen</p>
  <p class="muted" style="font-size:14px">Richtwert: 5 Quests pro Woche ergeben etwa 200 XP. Ein Schuljahr hat rund 38 Unterrichtswochen.</p><button class="btn" id="bStage">Speichern</button></section>
+<section class="box sec"><h2>Bildschirmzeit &amp; Spiele</h2><p class="muted" style="margin-top:0">Die Zeit jedes Kindes siehst du in der Rangliste und im Lernstand. Gezählt wird nur aktive Zeit.</p>
+ <div class="row"><div style="flex:1 1 200px"><label for="rdMax">Random Dungeon pro Tag</label><select id="rdMax">${[15,20,25,30].map(v=>`<option value="${v}" ${(S.rdMax||30)==v?'selected':''}>${v} Minuten</option>`).join('')}</select></div>
+ <div style="flex:1 1 200px"><label for="brk">Pausen-Hinweis nach … am Stück</label><select id="brk">${[[0,'Aus'],[20,'20 Minuten'],[30,'30 Minuten'],[45,'45 Minuten'],[60,'60 Minuten']].map(([v,n])=>`<option value="${v}" ${(S.brk||0)==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ <button class="btn" id="bTime" style="margin-top:10px">Speichern</button></section>
 ${bossSettings()}
  <section class="box sec"><h2>Battle Pass (Saison)</h2><p class="muted" style="margin-top:0">Eine Saison läuft einige Wochen. Die Kinder sammeln Pass-Punkte durch Aktivität und schalten ${BPN} Stufen frei. Jeden Tag gibt es 4 neue Tagesaufträge, jeden Montag 7 Wochenaufträge aus einem Pool von über 30 (Fächer, Arena, Wochen-Boss, Helfen, Wissen). Eine neue Saison setzt nur die Pass-Stufen zurück, freigeschaltete Belohnungen bleiben.</p>
  <div class="row"><div style="flex:2 1 220px"><label for="sN">Name der Saison</label><input id="sN" value="${esc(bpS().n)}"></div><div style="flex:1 1 160px"><label for="sE">Saisonende</label><input id="sE" type="date" value="${bpS().end}"></div></div>
@@ -3321,6 +3639,25 @@ document.addEventListener('click',e=>{
  if(d.arteam&&m){const t=arTeam(m),id=d.arteam;if(t.includes(id)){toast('Tippe auf einen anderen Begleiter, um ihn ins Team zu holen');return}t.shift();t.push(id);m.arT=t;sfx('tap');save();return render()}
  if(d.arsub&&m){arOf(m).sub=d.arsub;save();return render()}
  if(d.arfight!==undefined&&m){const i=+d.arfight;if(i>arOf(m).best)return;return arStart(m,i)}
+ if(d.game!==undefined){S.game=d.game;save();return render()}
+ if(m&&Object.keys(d).some(k=>k.startsWith('rd'))){const g=rdOf(m),R=g.run,f=R&&R.f;
+  if(d.rdpt){if(g.pts<=0)return;g.ad[d.rdpt]=(g.ad[d.rdpt]||0)+1;g.pts--;if(R&&d.rdpt==='au')R.hp+=3;sfx('unlock');save();return rdDraw()}
+  if(d.rdsk){const due=RSK.find(x=>x.lv<=g.lv&&!x.o.some(o=>g.sk.includes(o.id)));if(due&&due.o.some(o=>o.id===d.rdsk)){g.sk.push(d.rdsk);if(R&&d.rdsk==='zaeh')R.hp+=20;sfx('fanfare');toast('Neue Fähigkeit: '+RSKM[d.rdsk].n);save()}return rdDraw()}
+  if(d.rdstart)return rdStart(m);
+  if(d.rdquit){if(d.rdquit==='1'&&!confirm('Abenteuer wirklich aufgeben? Die Erfahrung bleibt, Gold und Runen sind weg.'))return;g.run=null;save();return rdDraw()}
+  if(!R)return;
+  if(d.rdroom)return rdRoom(m,d.rdroom);
+  if(f&&d.rda){if(d.rda==='back'){f.act=null;f.pend=null;return rdDraw()}
+   const a=d.rda,st=rdStats(m),need=['atk','kraft','gift','doppel'].includes(a)||(a==='sp'&&!['influencer','fashion','musik'].includes(g.cls)),al=f.en.map((E,j)=>E.hp>0?j:-1).filter(j=>j>=0);
+   if(need&&al.length>1){f.act='target';f.pend=a;return rdDraw()}return rdAct(m,a,need?al[0]:null)}
+  if(f&&d.rdt!==undefined&&f.act==='target'){const a=f.pend;f.act=null;f.pend=null;return rdAct(m,a,+d.rdt)}
+  if(f&&d.rdel){f.elc=f.elc===d.rdel?null:d.rdel;return rdDraw()}
+  if(d.rdl!==undefined&&R.ph==='loot'){const o=R.loot[+d.rdl];if(!o)return;const t=rdTake(m,o);R.ph='map';R.msg='Du nimmst: '+t;R.loot=null;sfx('unlock');save();return rdDraw()}
+  if(d.rdb!==undefined&&R.ph==='shop'){const s0=R.shop[+d.rdb];if(!s0||s0.sold)return;const pr=rdPrice(m,s0);if(R.gold<pr.v){sfx('miss');return toast('Zu wenig Gold!')}R.gold-=pr.v;s0.sold=1;const t=rdTake(m,s0);toast('Gekauft für '+pr.v+' Gold: '+t.replace(/<[^>]+>/g,''));sfx('coin');save();return rdDraw()}
+  if(d.rdnext){R.ph='map';R.msg='';save();return rdDraw()}
+  if(d.rdrest){const st=rdStats(m);if(d.rdrest==='heal'){const v=Math.floor(st.hp/2),b=R.hp;R.hp=Math.min(st.hp,R.hp+v);R.msg=`Ausgeruht: +${v} Lebenspunkte (${b} → ${R.hp}).`}else{R.wb=(R.wb||0)+3;R.msg='Deine Waffe ist geschärft: +3 Schaden für dieses Abenteuer.'}R.ph='map';sfx('unlock');save();return rdDraw()}
+  if(d.rdev!==undefined&&R.ph==='event')return rdEvChoose(m,+d.rdev);
+  return}
  if(d.gbuy&&m){const g=GM[d.gbuy];if(!g||!g.p||gOwn(m,g.id)||m.coins<g.p)return;m.coins-=g.p;m.gear.push(g.id);gearWear(m,g.id);sfx('coin');save();toast(g.n+' gekauft und angelegt');return render()}
  if(d.gwear&&m){gearWear(m,d.gwear);sfx('tap');save();return render()}
  if(d.gw){S.gw=d.gw;save();return render()}
@@ -3338,6 +3675,7 @@ document.addEventListener('click',e=>{
  if(t.id==='bHit'){const st=bossState(),z=st.cur;if(!st.won&&!st.over&&z){if(z.g)st.b.grp[z.j]=z.need;else{const subs=[...new Set(z.qs.map(q=>q.s))];for(let i=0;i<z.need;i++)st.b.hl.push({w:'Demo'+i,j:z.j,d:1,day:wday(),s:subs[i%subs.length]})}st.b.log.unshift({w:'Klasse',t:'Demo: '+z.n,d:1,ts:Date.now()});bossState();save();toast('Die Klasse schafft: '+z.n)}else toast(z?'Der Boss ist schon erledigt':'Heute ist keine Etappe offen');return render()}
  if(t.id==='bGoal'){S.goal.lvl=Math.max(2,+$('#gL').value||5);S.goal.prize=$('#gP').value.trim()||S.goal.prize;save();toast('Klassenziel gespeichert');return render()}
  if(d.ncls){const m=me(),[k,f]=d.ncls.split(':');if(rnk(m)<10)return;m.cx=m.cx||{};m.cx[m.cls]=cxp(m);m.cls=k;m.fig=+f;m.wear=null;m.col='';if(m.cx[k]==null)m.cx[k]=0;save();toast(`Neue Klasse: ${CL[k].n}!`);return render()}
+ if(t.id==='bTime'){S.rdMax=+$('#rdMax').value||30;S.brk=+$('#brk').value||0;save();toast('Gespeichert');return render()}
  if(t.id==='bStage'){S.rkMul=+$('#rkm').value||1;S.xpw=Math.max(20,+$('#xw').value||200);save();toast('Tempo gespeichert');return render()}
  if(t.id==='bSeason'){bpS();S.season.n=$('#sN').value.trim()||S.season.n;S.season.end=$('#sE').value||S.season.end;save();toast('Saison gespeichert');return render()}
  if(t.id==='bSeasonNew'){if(!S.snConfirm){S.snConfirm=1;render();setTimeout(()=>{S.snConfirm=0},4000);return}S.snConfirm=0;bpS();S.season.id++;S.season.n=$('#sN').value.trim()||S.season.n;S.season.end=$('#sE').value||S.season.end;save();toast('Neue Saison gestartet');return render()}
