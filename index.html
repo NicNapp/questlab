@@ -930,6 +930,67 @@ nav.dock button.on small{color:#2a1600!important}
 @media(prefers-reduced-motion:reduce){.stage .gft{animation:none}}
 .stage{min-height:500px}
 .stage .fig{margin-top:110px}
+
+/* Ebenen: Fenster über HUD (30) und Dock (40) */
+.ov{z-index:50}
+#notes{z-index:52}
+.toast{z-index:70}
+/* COMIC-QUESTS */
+.cq{--mc:#6fd36b;--ink:#10081f}
+.cqpanel{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:end;margin:12px 0 14px;padding:14px 14px 12px;border:3px solid var(--ink);border-radius:20px;
+ background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) 1.3px,transparent 1.7px) 0 0/11px 11px,linear-gradient(155deg,color-mix(in srgb,var(--mc) 62%,#1d1140),#1d1140 78%);
+ box-shadow:6px 6px 0 var(--ink),inset 0 0 0 2px color-mix(in srgb,var(--mc) 70%,#fff);overflow:hidden;animation:cqin .45s cubic-bezier(.3,1.5,.5,1) both}
+.cqpanel::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.12) 0 8deg,transparent 8deg 22deg);border-radius:50%;pointer-events:none}
+.cqm{position:relative;align-self:end;text-align:center}
+.cqm .cqimg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 rgba(16,8,31,.55));animation:cqbob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.cqn{display:inline-flex;flex-direction:column;margin-top:4px;background:var(--ink);color:#fff;border-radius:10px;padding:3px 10px;line-height:1.1;transform:rotate(-3deg)}
+.cqn b{font-family:'Sedgwick Ave Display','M PLUS Rounded 1c',sans-serif;font-weight:400;font-size:19px;color:var(--mc)}.cqn small{font-size:11px;font-weight:800;opacity:.85}
+.cqb{position:relative;align-self:center;background:#fffdf4;color:#1a1033;border:3px solid var(--ink);border-radius:24px;padding:12px 16px 14px;box-shadow:4px 4px 0 var(--ink);animation:cqpop .5s .1s cubic-bezier(.3,1.6,.5,1) both}
+.cqb::before{content:"";position:absolute;left:-19px;bottom:22px;border:10px solid transparent;border-right:18px solid var(--ink)}
+.cqb::after{content:"";position:absolute;left:-12px;bottom:25px;border:7px solid transparent;border-right:13px solid #fffdf4}
+.cqi{display:block;font-family:'Sedgwick Ave Display','M PLUS Rounded 1c',sans-serif;font-size:19px;line-height:1.15;color:color-mix(in srgb,var(--mc) 55%,#1a1033);margin-bottom:4px}
+.cqi.long{font-family:inherit;font-weight:800;font-size:15px;line-height:1.3}
+.cq .cqb .qp{color:#1a1033;margin:2px 0 4px;font-size:20px;line-height:1.35}
+.cqty{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--mc) 30%,#fff);color:#1a1033;border:2px solid var(--ink);border-radius:999px;padding:1px 9px}
+.qp mark.neg{background:#ffe14d;color:#c0002a;padding:0 4px;border-radius:5px;text-transform:uppercase;font-weight:900;box-shadow:0 2px 0 #c0002a}
+.qp mark.key{background:color-mix(in srgb,var(--mc) 35%,#fff);color:#1a1033;padding:0 4px;border-radius:5px;font-weight:900}
+.cq.r-ok .cqimg{animation:cqjump .8s cubic-bezier(.3,1.6,.5,1)}.cq.r-bad .cqimg,.cq.r-part .cqimg{animation:cqshake .6s}.cq.r-hint .cqimg{animation:cqtilt 1s}
+.cq.r-ok .cqb{border-color:#16a34a;box-shadow:4px 4px 0 #16a34a}.cq.r-ok .cqi{color:#15803d}
+.cq.r-bad .cqb,.cq.r-part .cqb{border-color:#e0457b;box-shadow:4px 4px 0 #e0457b}.cq.r-bad .cqi,.cq.r-part .cqi{color:#c0265d}
+.cq.r-ok .cqi,.cq.r-bad .cqi,.cq.r-part .cqi,.cq.r-hint .cqi,.cq.r-rev .cqi{animation:cqpop .4s cubic-bezier(.3,1.6,.5,1)}
+.cq .opt{border-radius:14px;box-shadow:3px 3px 0 rgba(10,4,24,.8)}
+.cqconf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
+.cqconf small{font-weight:800;color:var(--mute);margin-right:4px}
+.cqconf button{border:2px solid var(--edge);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:800;font-size:14px;min-height:38px;cursor:pointer}
+.cqconf button.on{background:var(--mc);color:#1a1033;border-color:var(--ink)}
+.merk{position:relative;margin-top:12px;background:#fff3a3;color:#2a1a00;border-radius:3px 3px 14px 3px;padding:12px 14px 12px;transform:rotate(-.8deg);box-shadow:4px 4px 0 rgba(0,0,0,.4);font-weight:700;line-height:1.4;animation:cqpop .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+.merk b{display:block;font-family:'Sedgwick Ave Display','M PLUS Rounded 1c',sans-serif;font-weight:400;font-size:18px;color:#a0490b;margin-bottom:2px}
+.merk .mq{display:block;font-size:14px;opacity:.8;margin-bottom:4px}.merk .ma{display:block;font-size:17px;font-weight:900;color:#0f5132}
+.merk::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+.ordlad{display:flex;flex-direction:column}
+.ordlad .ordrow{flex-wrap:nowrap;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.ordlad .ordrow span{min-width:0}
+.ordlad .ordrow .mini{min-width:44px;min-height:44px}
+.catrow{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.catrow>span{grid-column:1/-1;font-size:17px}
+.catrow .mini{width:100%;min-height:42px}
+@media(max-width:640px){.cqconf small{width:100%}.cqconf button{font-size:13px;padding:4px 10px;min-height:34px}}
+.ordcap{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;font-weight:800;border:2px dashed color-mix(in srgb,var(--mc,#3ee8ff) 70%,#fff);background:color-mix(in srgb,var(--mc,#3ee8ff) 18%,transparent);color:#fff}
+.ordcap span{font-family:'Dela Gothic One',sans-serif;font-size:14px;background:var(--mc,#3ee8ff);color:#1a1033;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.ordcap.top{margin-bottom:4px}.ordcap.bot{margin-top:4px}
+.ordlad .ordrow b{min-width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--mc,#3ee8ff);color:#1a1033}
+.cqbye{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.cqbye .cqimg{width:100%;height:auto;animation:cqjump 1s cubic-bezier(.3,1.6,.5,1)}
+.cqbye .cqb p{margin:0;font-weight:800}
+@keyframes cqbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes cqjump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-26px) scale(1.08,0.94)}55%{transform:translateY(0) scale(1.05,.95)}75%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes cqshake{0%,100%{transform:none}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+@keyframes cqtilt{0%,100%{transform:none}40%{transform:rotate(-12deg) translateY(-4px)}}
+@keyframes cqpop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:none}}
+@keyframes cqin{0%{opacity:0;transform:translateY(16px) rotate(-1deg)}100%{opacity:1;transform:none}}
+@media(max-width:640px){.cqpanel{grid-template-columns:78px minmax(0,1fr);gap:8px;padding:10px 10px 10px}.cqn b{font-size:15px}.cqn small{display:none}.cq .cqb .qp{font-size:17px}.cqi{font-size:16px}.cqb{padding:10px 12px 12px;border-radius:18px}.cqbye{grid-template-columns:72px minmax(0,1fr)}}
+.bigq .cqpanel{grid-template-columns:100px minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){.cqpanel,.cqb,.cqm .cqimg,.cq .cqimg,.merk,.cqi{animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -3902,6 +3963,40 @@ let run;
 const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const norm=v=>String(v).toLowerCase().replace(/\s+/g,' ').trim();
 const fmt=n=>String(n).replace('.',',');
+/* ---------- Comic-Quests: feste Fragen-Figur je Thema (Lerntheorie: Persona-Effekt, Personalisierung, Signalisierung) ---------- */
+const MENT={
+ mat:{c:'nuri',n:'Nuri',r:'Forscher-Bär',col:'#6fd36b',hi:['Lupe raus! Ich hab da was entdeckt …','Hmm … woraus das wohl besteht?','Forscher-Frage aus dem Wald!','Schau genau hin, dann findest du es.','Mein Forscherbuch hat eine Lücke …'],ok:['Stark beobachtet!','Genau! Das kommt in mein Forscherbuch.','Volltreffer, Forscherteam!'],no:['Hmm, fast! Fehler sind Forschungsdaten.','Kein Problem! Lies den Merkzettel, dann sitzt es.','Knapp daneben. Beim nächsten Mal findest du es!']},
+ atom:{c:'fizz',n:'Fizz',r:'Funken-Professorin',col:'#ffd23f',hi:['Bzzzt! Atom-Alarm!','Funkenfrage! Bist du geladen?','Kleine Teilchen, große Frage!','Zzzapp! Jetzt wird es elektrisch.','Achtung, hier knistert es!'],ok:['Bzzzt! Voll geladen!','Funken-Treffer!','Elektrisierend gut!'],no:['Kurzschluss! Kein Ding, lies den Merkzettel.','Fast! Die Ladung stimmt noch nicht ganz.','Bzzt … daneben. Beim nächsten Mal funkt es!']},
+ mathe:{c:'kiro',n:'Kiro',r:'Rechen-Drache',col:'#ff9a3c',hi:['Ich zähle gerade meinen Drachenschatz …','Rechen-Feuer an!','Kopf an, Drachenflamme an!','Ein Drache rechnet nie zu schnell. Erst denken!','Hilfst du mir beim Rechnen?'],ok:['Rooaar! Richtig gerechnet!','Das kommt in meinen Schatz!','Feuer-Treffer!'],no:['Puff, Rauchwölkchen! Schau dir den Rechenweg an.','Nicht schlimm, auch Drachen verrechnen sich.','Fast! Prüf jeden Schritt einzeln.']},
+ deu:{c:'luma',n:'Luma',r:'Wort-Fuchs',col:'#b67bff',hi:['Psst, die Sterne haben mir ein Wort verraten …','Wörter sind meine Sternbilder!','Lies genau, jedes Wort zählt.','Ein Sprach-Rätsel für dich!','Na, findest du das richtige Wort?'],ok:['Sternklar richtig!','Wortgewandt!','Das funkelt!'],no:['Ein Stern ist noch verdeckt. Lies den Merkzettel.','Fast! Achte auf jedes Wort.','Kein Problem, Sprache braucht Übung.']},
+ eng:{c:'bubbel',n:'Bubbel',r:'Captain Blubb',col:'#5fc8ff',hi:['Hello there! Ready?','Blubb! Let’s go!','English time, my friend!','Bubbles up! Here we go.','Can you help me?'],ok:['Well done!','Awesome! Blubb!','Perfect!'],no:['Oops! No problem, look at the answer.','Almost! Remember this one.','Blubb … not quite. Next time!']},
+ team:{c:'mochi',n:'Mochi',r:'Team-Wölkchen',col:'#ff8fc8',hi:['Zusammen sind wir stärker!','Team-Wölkchen meldet sich!','Holt euch Hilfe, das ist erlaubt!'],ok:['Starkes Team!','Wolkig gut!','Super zusammengearbeitet!'],no:['Macht nichts, gemeinsam klappt es!','Fast! Sprecht nochmal darüber.','Weiter so, Team!']},
+ own:{c:'pip',n:'Pip',r:'Blatt-Bote',col:'#8bdc6a',hi:['Deine Lehrkraft hat mir eine Frage mitgegeben!','Blatt-Post für dich!','Eine Extra-Frage aus deiner Klasse!'],ok:['Blatt-tastisch!','Richtig! Das freut deine Lehrkraft.','Genau so!'],no:['Fast! Schau dir die Lösung an.','Kein Problem, weiter geht es!','Knapp daneben!']}};
+const mentKey=q=>q.th&&MENT[q.th]?q.th:q.id&&q.id[0]==='u'?'own':q.s==='Team'?'team':({NuT:'mat',Mathe:'mathe',Deutsch:'deu',Englisch:'eng'})[q.s]||'own';
+const mentOf=q=>MENT[mentKey(q)];
+const rpick=a=>a[Math.floor(Math.random()*a.length)];
+/* Signalisierung: Verneinungen und Sortier-Richtung hervorheben (sonst überliest man sie leicht) */
+const cqSig=t=>esc(t).replace(/\(([^()]*→[^()]*)\)/g,'<mark class="key">($1)</mark>').replace(/(^|[^A-Za-zÄÖÜäöüß])(nicht|keine?[nmrs]?|falsch|not|never|kein)(?=[^A-Za-zÄÖÜäöüß]|$)/gi,'$1<mark class="neg">$2</mark>');
+/* Sortier-Quests: was steht oben, was unten? */
+function ordEnds(s){if(s.top&&s.bot)return [s.top,s.bot];const p=s.p||'';
+ const m=p.match(/\(([^()]+?)\s*→\s*([^()]+?)\)/)||p.match(/Reihenfolge\s+([^\s.]+)\s*→\s*([^\s.]+)/);if(m)return [m[1].trim(),m[2].trim()];
+ if(/kleinsten zum größten|klein nach groß/i.test(p))return ['das Kleinste','das Größte'];
+ if(/größten zum kleinsten|groß nach klein/i.test(p))return ['das Größte','das Kleinste'];
+ if(/ABC/.test(p))return ['vorne im ABC (A …)','hinten im ABC (… Z)'];
+ if(/Steigerung/.test(p))return ['die Grundform','die höchste Stufe'];
+ if(/^(Make|Put)\b/.test(p))return /days/.test(p)?['the first day','the last day']:['the first word','the last word'];
+ if(/Satz/.test(p))return ['das erste Wort','das letzte Wort'];
+ return ['was zuerst kommt','was zuletzt kommt']}
+/* Mischen ohne Treppe: keine Lösung von oben nach unten, keine Diagonale */
+function mixOrder(items){const n=items.length,J=x=>x.join('\u0001');let best=items,bs=1e9;for(let t=0;t<80;t++){const l=shuf(items),inPl=l.filter((x,k)=>x===items[k]).length,succ=l.filter((x,k)=>k&&items.indexOf(x)===items.indexOf(l[k-1])+1).length,sc=(J(l)===J(items)?100:0)+(n>2&&J(l)===J([...items].reverse())?60:0)+Math.max(0,inPl-Math.floor(n/4))*3+Math.max(0,succ-1)*2;if(sc<bs){bs=sc;best=l}if(sc===0)break}return best}
+function mixMatch(n){const L=shuf([...Array(n).keys()]);let R=L,bs=1e9;for(let t=0;t<80;t++){const r=shuf(L),same=r.filter((x,k)=>x===L[k]).length,succ=r.filter((x,k)=>k&&L.indexOf(x)===L.indexOf(r[k-1])+1).length,sc=same*3+Math.max(0,succ-1)*2;if(sc<bs){bs=sc;R=r}if(sc===0)break}return [L,R]}
+function mixCat(items){const ix=[...items.keys()],n=ix.length;let best=ix,bs=1e9;for(let t=0;t<80;t++){const o=shuf(ix),c=o.map(k=>items[k][1]),runs=1+c.filter((x,j)=>j&&x!==c[j-1]).length,nc=new Set(c).size,grouped=runs===nc,alt=runs===n&&n>3,
+  sc=(grouped?50:0)+(alt?20:0)+(c.every((x,j)=>!j||x>=c[j-1])?50:0)+Math.max(0,o.filter((k,j)=>k===j).length-Math.floor(n/3));if(sc<bs){bs=sc;best=o}if(sc===0)break}return best}
+function cqReact(kind){const c=$('.cq');if(!c||!run)return;const M=mentOf(run.q),el=c.querySelector('.cqi');c.classList.remove('r-ok','r-part','r-bad','r-rev','r-hint');void c.offsetWidth;c.classList.add('r-'+kind);
+ let t=kind==='ok'?rpick(M.ok):kind==='rev'?'Super! Ich bringe das deiner Lehrkraft.':kind==='hint'?'Okay, ich verrate dir was …':rpick(M.no);
+ if(kind==='bad'&&run.cf===2)t='Überraschung! Wenn man sich sicher war, merkt sich das Gehirn die Lösung jetzt besonders gut. Lies sie genau!';
+ if(kind==='ok'&&run.cf===0)t='Siehst du? Du wusstest mehr, als du dachtest!';
+ if(el){el.textContent=t;el.classList.toggle('long',t.length>44)}const cf=$('#qConf');if(cf&&kind!=='hint')cf.remove()}
 function startQuest(q,pr){
  run={q,i:0,sc:[],rv:[],pr,res:[],hn:[]};notesReset();
  open(`<span class="diff ${q.d}">${q.d}</span> <span class="chip">${LENN[q.len]||''}</span><h2 style="margin-top:10px">${esc(q.t)}</h2><p style="font-size:18px">${esc(q.st||'')}</p>
@@ -3911,15 +4006,18 @@ function qStep(){
  const q=run.q,s=q.steps[run.i];run.done=0;run.hint=0;run.fh=0;run.reveal=null;run.st={};
  if(s.type==='mc'){run.st.o=shuf(s.o)}
  if(s.type==='multi'){run.st.o=shuf(s.o.map((t,k)=>k));run.st.sel=[]}
- if(s.type==='match'){run.st.r=shuf(s.pairs.map((p,k)=>k));run.st.pair={};run.st.sl=null}
- if(s.type==='order'){let l;do{l=shuf(s.items)}while(s.items.length>1&&l.join()===s.items.join());run.st.list=l}
- if(s.type==='cat'){run.st.ass={}}
- open(`<div class="row" style="justify-content:space-between"><span class="diff ${q.d}">${esc(q.t)}</span><span class="muted">Aufgabe ${run.i+1} von ${q.steps.length}</span></div>
+ if(s.type==='match'){const [L,Rr]=mixMatch(s.pairs.length);run.st.l=L;run.st.r=Rr;run.st.pair={};run.st.sl=null}
+ if(s.type==='order'){run.st.list=mixOrder(s.items)}
+ if(s.type==='cat'){run.st.ass={};run.st.ci=mixCat(s.items)}
+ run.cf=null;const M=mentOf(q),mk=mentKey(q),auto=!REV.includes(s.type);
+ open(`<div class="cq cq-${mk}" style="--mc:${M.col}"><div class="row" style="justify-content:space-between"><span class="diff ${q.d}">${esc(q.t)}</span><span class="muted">Aufgabe ${run.i+1} von ${q.steps.length}</span></div>
  <div class="steps">${q.steps.map((x,k)=>`<i class="${k<run.i?'y':k===run.i?'c':''}"></i>`).join('')}</div>
- <span class="chip" style="margin-top:10px">${TYN[s.type]}</span>
- <p class="qp ${s.big?'big':''}">${esc(s.p)}</p><div id="qBody">${qBody(s)}</div>
+ <div class="cqpanel"><div class="cqm">${compArt(M.c,'cqimg')}<span class="cqn"><b>${M.n}</b><small>${M.r}</small></span></div>
+ <div class="cqb"><small class="cqi">${esc(M.hi[hstr(q.id+':'+run.i)%M.hi.length])}</small><p class="qp ${s.big?'big':''}">${cqSig(s.p)}</p><span class="cqty">${TYN[s.type]}</span></div></div>
+ <div id="qBody">${qBody(s)}</div>
+ ${auto?`<div id="qConf" class="cqconf"><small>Wie sicher bist du?</small><button data-conf="0">😬 Geraten</button><button data-conf="1">🙂 Ziemlich</button><button data-conf="2">😎 Ganz sicher</button></div>`:''}
  <div id="qHintBox"></div><div id="qFb"></div>
- <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-close>Abbrechen</button></div>`);
+ <div class="row" style="margin-top:14px" id="qBtns"><button class="btn p" id="qCheck">${REV.includes(s.type)?'Abgeben':'Prüfen'}</button>${s.h?`<button class="btn w" id="qHint">Tipp <small>(${!run.pr&&hintFree(me())>0?'gratis vom Begleiter':'nur noch 25 % Punkte'})</small></button>`:''}${abBtn(s)}<button class="btn w" data-notes="1" aria-pressed="${!!(document.body.classList.contains('notes-on'))}">✏️ Notizen</button><button class="btn w" data-say="${esc(s.say||s.p)}" aria-label="Vorlesen">🔊</button><button class="btn w" data-close>Abbrechen</button></div></div>`);
  $('#md').classList.toggle('bigq',!!s.big);DP=s.type==='photo'?mkPad($('#dcv'),{bg:'#fff',w:3}):null;if(q.mini)setTimeout(()=>say(s.say||s.p),250);
 }
 function qBody(s){
@@ -3930,9 +4028,9 @@ function qBody(s){
   case 'tf':return `<div class="row">${(s.big?['👍 Stimmt','👎 Stimmt nicht']:['Wahr','Falsch']).map((n,j)=>`<button class="opt" style="flex:1 1 140px" data-tf="${j}" ${dis}>${n}</button>`).join('')}</div>`;
   case 'num':return `<div class="row"><input id="aNum" inputmode="decimal" autocomplete="off" style="max-width:220px" placeholder="Deine Lösung">${s.u?`<b>${esc(s.u)}</b>`:''}</div>`;
   case 'cloze':{let k=0;return `<p class="cloze">${s.t.split(/\[([^\]]+)\]/).map((x,j)=>j%2?`<input class="gap" data-g="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${k}">`:esc(x)).join('')}</p>${s.nowb?'':`<div class="wb"><small class="muted" style="width:100%">Wörterkasten:</small>${shuf([...s.t.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1].split('|')[0])).map(w=>`<span>${esc(w)}</span>`).join('')}</div>`}`}
-  case 'match':return `<p class="muted" style="margin:0 0 6px">Tippe links einen Begriff an und dann rechts den passenden Partner.</p><div class="mt"><div>${s.pairs.map((p,k)=>`<button class="opt ${st.sl===k?'sel':''} ${k in st.pair?'pd':''}" data-ml="${k}" ${dis}>${esc(p[0])}${k in st.pair?` <span class="pn">→ ${esc(s.pairs[st.pair[k]][1])}</span>`:''}</button>`).join('')}</div><div>${st.r.map(k=>{const used=Object.values(st.pair).includes(k);return `<button class="opt ${used?'pd':''}" data-mr="${k}" ${dis}>${esc(s.pairs[k][1])}</button>`}).join('')}</div></div>`;
-  case 'order':return st.list.map((x,k)=>`<div class="ordrow"><b>${k+1}.</b><span>${esc(x)}</span><button class="mini" data-up="${k}" aria-label="Nach oben" ${k&&!run.done?'':'disabled'}>▲</button><button class="mini" data-dn="${k}" aria-label="Nach unten" ${k<st.list.length-1&&!run.done?'':'disabled'}>▼</button></div>`).join('');
-  case 'cat':return s.items.map((it,k)=>`<div class="ordrow"><span>${esc(it[0])}</span>${s.cats.map((c,j)=>`<button class="mini wide ${st.ass[k]===j?'on':''}" data-ci="${k}:${j}" ${dis}>${esc(c)}</button>`).join('')}</div>`).join('');
+  case 'match':return `<p class="muted" style="margin:0 0 6px">Tippe links einen Begriff an und dann rechts den passenden Partner.</p><div class="mt"><div>${(st.l||s.pairs.map((p,k)=>k)).map(k=>{const p=s.pairs[k];return `<button class="opt ${st.sl===k?'sel':''} ${k in st.pair?'pd':''}" data-ml="${k}" ${dis}>${esc(p[0])}${k in st.pair?` <span class="pn">→ ${esc(s.pairs[st.pair[k]][1])}</span>`:''}</button>`}).join('')}</div><div>${st.r.map(k=>{const used=Object.values(st.pair).includes(k);return `<button class="opt ${used?'pd':''}" data-mr="${k}" ${dis}>${esc(s.pairs[k][1])}</button>`}).join('')}</div></div>`;
+  case 'order':{const [tp,bt]=ordEnds(s);return `<p class="muted" style="margin:0 0 8px">Verschiebe die Karten mit ▲ und ▼. <b>Oben</b> steht ${esc(tp)}, <b>unten</b> ${esc(bt)}.</p><div class="ordlad"><div class="ordcap top"><span>⬆ OBEN</span><b>${esc(tp)}</b></div>`+st.list.map((x,k)=>`<div class="ordrow"><b>${k+1}.</b><span>${esc(x)}</span><button class="mini" data-up="${k}" aria-label="Nach oben" ${k&&!run.done?'':'disabled'}>▲</button><button class="mini" data-dn="${k}" aria-label="Nach unten" ${k<st.list.length-1&&!run.done?'':'disabled'}>▼</button></div>`).join('')+`<div class="ordcap bot"><span>⬇ UNTEN</span><b>${esc(bt)}</b></div></div>`}
+  case 'cat':return (st.ci||s.items.map((x,k)=>k)).map(k=>{const it=s.items[k];return `<div class="ordrow catrow"><span>${esc(it[0])}</span>${s.cats.map((c,j)=>`<button class="mini wide ${st.ass[k]===j?'on':''}" data-ci="${k}:${j}" ${dis}>${esc(c)}</button>`).join('')}</div>`}).join('');
   case 'free':return '<textarea id="aFree" rows="5" placeholder="Deine Antwort"></textarea>';
   case 'photo':return `<div class="dpad"><div class="nbar">${NCOL.map(([c,l],j)=>`<button class="ncol ${j?'':'on'}" data-dcol="${c}" style="background:${c}" aria-label="Farbe ${l}"></button>`).join('')}<button class="btn w sm" data-der="1">🧽 Radierer</button><button class="btn w sm" data-dclr="1">Leeren</button></div><canvas id="dcv" aria-label="Zeichenfläche"></canvas></div>`;
   case 'task':return '<p>Erledige die Aufgabe im Unterricht und tippe danach auf „Abgeben“.</p>';
@@ -3952,17 +4050,17 @@ function qCheck(){
  if(s.type==='free'){const v=$('#aFree').value.trim();if(v.length<10)return toast('Schreib bitte etwas mehr');st.ans=v}
  if(s.type==='photo'){st.img=DP&&DP.dirty?DP.img():'';if(!st.img)return toast('Bitte zuerst etwas zeichnen')}
  run.done=1;
- if(REV.includes(s.type)){(run.an=run.an||[])[run.i]=st.ans||'';run.res[run.i]=null;run.hn[run.i]=false;run.rv.push({k:run.i,ans:st.ans||'',img:st.img||''});$('#qFb').innerHTML='<div class="fb part"><b>Abgegeben!</b> Deine Lehrkraft schaut sich das an und vergibt danach die XP.</div>';const ta=$('#aFree');if(ta)ta.disabled=true}
+ if(REV.includes(s.type)){(run.an=run.an||[])[run.i]=st.ans||'';run.res[run.i]=null;run.hn[run.i]=false;run.rv.push({k:run.i,ans:st.ans||'',img:st.img||''});cqReact('rev');$('#qFb').innerHTML='<div class="fb part"><b>Abgegeben!</b> Deine Lehrkraft schaut sich das an und vergibt danach die XP.</div>';const ta=$('#aFree');if(ta)ta.disabled=true}
  else{
   if(run.hint)sc*=.25;if(run.sh===run.i&&sc<.5)sc=.5;run.lastSc=sc;run.sc.push(sc);run.res[run.i]=sc;run.hn[run.i]=!!run.hint;ansFx(sc>=.999?'ok':sc>0?'part':'bad');(run.an=run.an||[])[run.i]=aStr(s,st);(run.so=run.so||[])[run.i]=sol;
-  const full=sc>=.999,cls=full?'ok':sc>0?'part':'bad';
+  const full=sc>=.999,cls=full?'ok':sc>0?'part':'bad';cqReact(cls);
   const reveal=()=>{
   if(s.type==='mc')document.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;const t=st.o[+b.dataset.qo];if(t===s.o[0])b.classList.add('right');else if(+b.dataset.qo===st.pick)b.classList.add('wrong')});
   else if(s.type==='multi')document.querySelectorAll('[data-mul]').forEach(b=>{b.disabled=true;const k=+b.dataset.mul;if(s.c.includes(k))b.classList.add('right');else if(st.sel.includes(k))b.classList.add('wrong')});
   else if(s.type==='tf')document.querySelectorAll('[data-tf]').forEach(b=>{b.disabled=true;const j=+b.dataset.tf;if((j===0)===s.a)b.classList.add('right');else if(j===st.tf)b.classList.add('wrong')});
   else if(s.type!=='cloze')rb();
   if(s.type==='num')$('#aNum').disabled=true;
-  $('#qFb').innerHTML=`<div class="fb ${cls}"><b>${full?'Richtig!':sc>0?'Teilweise richtig ('+Math.round(sc*100)+' %)':'Leider falsch.'}</b>${full&&!run.hint?'':`<br>Lösung: ${esc(sol)}`}${s.e?`<br><span>${esc(s.e)}</span>`:''}${run.hint?'<br><small>Mit Tipp gelöst: 25 % der Punkte.</small>':''}</div>`;};
+  const mk=!s.e&&!full;$('#qFb').innerHTML=`<div class="fb ${cls}"><b>${full?'Richtig!':sc>0?'Teilweise richtig ('+Math.round(sc*100)+' %)':'Leider falsch.'}</b>${(full&&!run.hint)||mk?'':`<br>Lösung: ${esc(sol)}`}${run.hint?'<br><small>Mit Tipp gelöst: 25 % der Punkte.</small>':''}</div>${s.e||mk?`<div class="merk"><b>📌 Merkzettel von ${esc(mentOf(run.q).n)}</b>${s.e?`<span>${esc(s.e)}</span>`:`<span class="mq">${esc(s.p.length>140?s.p.slice(0,137)+' …':s.p)}</span><span class="ma">✔ ${esc(sol)}</span>`}</div>`:''}`;};
   if(abBtn(s,1)){document.querySelectorAll('#qBody button').forEach(b=>b.disabled=true);if(s.type==='num')$('#aNum').disabled=true;
    $('#qFb').innerHTML=`<div class="fb ${cls}"><b>${sc>0?'Teilweise richtig ('+Math.round(sc*100)+' %)':'Leider falsch.'}</b><br>Nutze deinen Meteor-Nachschuss für einen zweiten Versuch. Oder geh weiter, dann siehst du die Lösung.</div>`;run.reveal=reveal}
   else reveal();
@@ -3982,7 +4080,8 @@ function finish(){
    if(can){const s1=bossState();run.bfx={hit:run.bd>0,crit:run.bd>1,d:run.bd,hp0:s0.tot-s0.got,zn:z0.n,down:run.bd>0&&s1.zs[run.bz].down,won:run.bd>0&&s1.won}}}
   sbCheck(m);run.bp=bpAdd(m,20+(perfect?10:0)+(qSince(m,dayStart()).length===1?15:0)+(run.bd>0?25:0));
  }
- open(`<h2>${na&&perfect?'Perfekt!':'Quest geschafft!'}</h2>
+ const MB=mentOf(q);
+ open(`<div class="cqbye" style="--mc:${MB.col}">${compArt(MB.c,'cqimg')}<div class="cqb"><small class="cqi">${MB.n} sagt:</small><p>${na&&perfect?'Alles richtig! Das erzähle ich allen im Wald, äh, in der Klasse!':na&&auto/na>=.6?'Gut gemacht! Morgen frage ich dich nochmal, dann sitzt es richtig.':'Danke fürs Mitmachen! Wiederholen macht dein Gehirn stärker. Versuch es bald nochmal.'}</p></div></div><h2>${na&&perfect?'Perfekt!':'Quest geschafft!'}</h2>
  ${na?`<p style="font-size:19px"><b>${Math.round(auto/na*100)} %</b> der automatisch geprüften Aufgaben richtig</p>`:''}
  <p style="font-size:19px">${run.pr?'Übungsmodus: keine XP, aber gut für dein Gehirn.':`<b>+${xp} XP</b> · <b>+${run.coins} Münzen</b>`}</p>${run.bp&&!run.pr?`<p class="muted" style="margin-top:-6px">❄️ +${run.bp} Pass-Punkte</p>`:''}${run.ab&&!run.pr?`<p class="muted">✦ ${ABIL[m.cls].n} war aktiv${run.ab==='nitro'?` (${run.nb||0} richtige in Folge: +${(run.nb||0)*10} %)`:''}</p>`:''}
  ${run.rv.length&&!run.pr?`<p>${run.rv.length} ${run.rv.length>1?'Aufgaben werden':'Aufgabe wird'} von deiner Lehrkraft geprüft: bis zu <b>+${calcXp(q,run.rv.length/n)} XP</b> extra.</p>`:''}
@@ -4112,7 +4211,8 @@ document.addEventListener('click',e=>{
    if(s.type==='multi'&&st.o.filter(x=>!s.c.includes(x)).length>1){const w=shuf(st.o.filter(x=>!s.c.includes(x)));st.o=st.o.filter(x=>x!==w[0]);st.sel=st.sel.filter(x=>x!==w[0]);t.remove();rb();return toast('Spürnase: Eine falsche Antwort ist weg!')}
    run.fh=1;$('#qHint')?.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${A.n}:</b> ${esc(s.h)}</div>`}
   t.remove();return toast(A.n+' aktiviert!')}
- if(t.id==='qHint'){const s=run.q.steps[run.i],u=me();let lb='Tipp';if(!run.pr&&hintFree(u)>0){u.hu=u.hu&&u.hu.d===today()?u.hu:{d:today(),u:0};u.hu.u++;save();run.fh=1;lb='Gratis-Tipp'}else run.hint=1;t.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${lb}:</b> ${esc(s.h)}</div>`;return}
+ if(t.id==='qHint'){const s=run.q.steps[run.i],u=me();let lb='Tipp';if(!run.pr&&hintFree(u)>0){u.hu=u.hu&&u.hu.d===today()?u.hu:{d:today(),u:0};u.hu.u++;save();run.fh=1;lb='Gratis-Tipp'}else run.hint=1;t.remove();$('#qHintBox').innerHTML=`<div class="fb part"><b>${lb}:</b> ${esc(s.h)}</div>`;cqReact('hint');return}
+ if(d.conf!==undefined&&run&&!run.done){run.cf=+d.conf;document.querySelectorAll('[data-conf]').forEach(b=>b.classList.toggle('on',b===t));sfx('tap');return}
  if(d.q)return startQuest(S.quests.find(x=>x.id===d.q),!!d.pr);
  if(run&&!run.done){const st=run.st;
   if(d.qo!==undefined){st.pick=+d.qo;return rb()}
